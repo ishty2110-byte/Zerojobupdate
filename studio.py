@@ -262,7 +262,7 @@ def speech_bounds(path, L):
 
 def mix(date, only=None):
     d, P, day = load_day(date)
-    VOICE = "highpass=f=80,lowpass=f=12000,acompressor=threshold=-20dB:ratio=3:attack=5:release=60:makeup=2"
+    VOICE = "aresample=48000,highpass=f=80,lowpass=f=12000,acompressor=threshold=-20dB:ratio=3:attack=5:release=60:makeup=2"
     for n, name, v in reel_names(day):
         if only and v["id"] != only:
             continue
