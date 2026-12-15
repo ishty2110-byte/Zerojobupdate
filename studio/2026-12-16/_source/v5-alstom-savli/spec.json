@@ -1,0 +1,838 @@
+{
+ "id": "v5-alstom-savli",
+ "pill": "<b>COMPANY</b> DECODED",
+ "foot": "Public info · figures approx · <b>Zero Job Update</b>",
+ "palette": [
+  "#2F6BFF",
+  "#FF7A1A",
+  "#A9C2FF"
+ ],
+ "coverAt": 2.4,
+ "caps": [
+  {
+   "a": 0.25,
+   "b": 0.836,
+   "words": [
+    {
+     "w": "Pata",
+     "a": 0.25,
+     "b": 0.567
+    },
+    {
+     "w": "hai?",
+     "a": 0.567,
+     "b": 0.836
+    }
+   ]
+  },
+  {
+   "a": 0.836,
+   "b": 2.13,
+   "words": [
+    {
+     "w": "Metro",
+     "a": 0.836,
+     "b": 1.202
+    },
+    {
+     "w": "trains",
+     "a": 1.202,
+     "b": 1.617
+    },
+    {
+     "w": "Vadodara",
+     "a": 1.617,
+     "b": 2.13
+    }
+   ]
+  },
+  {
+   "a": 2.13,
+   "b": 3.033,
+   "words": [
+    {
+     "w": "ke",
+     "a": 2.13,
+     "b": 2.35
+    },
+    {
+     "w": "paas",
+     "a": 2.35,
+     "b": 2.667
+    },
+    {
+     "w": "Savli",
+     "a": 2.667,
+     "b": 3.033
+    }
+   ]
+  },
+  {
+   "a": 3.033,
+   "b": 4.034,
+   "words": [
+    {
+     "w": "mein",
+     "a": 3.033,
+     "b": 3.35
+    },
+    {
+     "w": "banti",
+     "a": 3.35,
+     "b": 3.717
+    },
+    {
+     "w": "hain",
+     "a": 3.717,
+     "b": 4.034
+    }
+   ]
+  },
+  {
+   "a": 4.034,
+   "b": 5.035,
+   "words": [
+    {
+     "w": "Company",
+     "a": 4.034,
+     "b": 4.498
+    },
+    {
+     "w": "ka",
+     "a": 4.498,
+     "b": 4.718
+    },
+    {
+     "w": "naam",
+     "a": 4.718,
+     "b": 5.035
+    }
+   ]
+  },
+  {
+   "a": 5.035,
+   "b": 5.45,
+   "words": [
+    {
+     "w": "Alstom",
+     "a": 5.035,
+     "b": 5.45
+    }
+   ]
+  },
+  {
+   "a": 6.15,
+   "b": 7.278,
+   "words": [
+    {
+     "w": "French",
+     "a": 6.15,
+     "b": 6.542
+    },
+    {
+     "w": "rail",
+     "a": 6.542,
+     "b": 6.841
+    },
+    {
+     "w": "company",
+     "a": 6.841,
+     "b": 7.278
+    }
+   ]
+  },
+  {
+   "a": 7.278,
+   "b": 7.67,
+   "words": [
+    {
+     "w": "Alstom",
+     "a": 7.278,
+     "b": 7.67
+    }
+   ]
+  },
+  {
+   "a": 7.67,
+   "b": 8.66,
+   "words": [
+    {
+     "w": "Savli",
+     "a": 7.67,
+     "b": 8.015
+    },
+    {
+     "w": "plant",
+     "a": 8.015,
+     "b": 8.361
+    },
+    {
+     "w": "mein",
+     "a": 8.361,
+     "b": 8.66
+    }
+   ]
+  },
+  {
+   "a": 8.66,
+   "b": 9.743,
+   "words": [
+    {
+     "w": "approx",
+     "a": 8.66,
+     "b": 9.052
+    },
+    {
+     "w": "pandrah",
+     "a": 9.052,
+     "b": 9.489
+    },
+    {
+     "w": "sau",
+     "a": 9.489,
+     "b": 9.743
+    }
+   ]
+  },
+  {
+   "a": 9.743,
+   "b": 9.996,
+   "words": [
+    {
+     "w": "log",
+     "a": 9.743,
+     "b": 9.996
+    }
+   ]
+  },
+  {
+   "a": 9.996,
+   "b": 11.309,
+   "words": [
+    {
+     "w": "Australia",
+     "a": 9.996,
+     "b": 10.526
+    },
+    {
+     "w": "ke",
+     "a": 10.526,
+     "b": 10.733
+    },
+    {
+     "w": "Queensland",
+     "a": 10.733,
+     "b": 11.309
+    }
+   ]
+  },
+  {
+   "a": 11.309,
+   "b": 12.115,
+   "words": [
+    {
+     "w": "ko",
+     "a": 11.309,
+     "b": 11.516
+    },
+    {
+     "w": "chaar",
+     "a": 11.516,
+     "b": 11.862
+    },
+    {
+     "w": "sau",
+     "a": 11.862,
+     "b": 12.115
+    }
+   ]
+  },
+  {
+   "a": 12.115,
+   "b": 13.151,
+   "words": [
+    {
+     "w": "pachaas",
+     "a": 12.115,
+     "b": 12.552
+    },
+    {
+     "w": "rail",
+     "a": 12.552,
+     "b": 12.852
+    },
+    {
+     "w": "cars",
+     "a": 12.852,
+     "b": 13.151
+    }
+   ]
+  },
+  {
+   "a": 13.151,
+   "b": 13.75,
+   "words": [
+    {
+     "w": "export",
+     "a": 13.151,
+     "b": 13.543
+    },
+    {
+     "w": "ki",
+     "a": 13.543,
+     "b": 13.75
+    }
+   ]
+  },
+  {
+   "a": 14.45,
+   "b": 15.636,
+   "words": [
+    {
+     "w": "Namo",
+     "a": 14.45,
+     "b": 14.765
+    },
+    {
+     "w": "Bharat",
+     "a": 14.765,
+     "b": 15.176
+    },
+    {
+     "w": "coaches",
+     "a": 15.176,
+     "b": 15.636
+    }
+   ]
+  },
+  {
+   "a": 15.636,
+   "b": 16.725,
+   "words": [
+    {
+     "w": "Bhopal",
+     "a": 15.636,
+     "b": 16.047
+    },
+    {
+     "w": "aur",
+     "a": 16.047,
+     "b": 16.313
+    },
+    {
+     "w": "Indore",
+     "a": 16.313,
+     "b": 16.725
+    }
+   ]
+  },
+  {
+   "a": 16.725,
+   "b": 17.088,
+   "words": [
+    {
+     "w": "metro",
+     "a": 16.725,
+     "b": 17.088
+    }
+   ]
+  },
+  {
+   "a": 17.088,
+   "b": 18.129,
+   "words": [
+    {
+     "w": "aur",
+     "a": 17.088,
+     "b": 17.354
+    },
+    {
+     "w": "Australia",
+     "a": 17.354,
+     "b": 17.911
+    },
+    {
+     "w": "ke",
+     "a": 17.911,
+     "b": 18.129
+    }
+   ]
+  },
+  {
+   "a": 18.129,
+   "b": 18.903,
+   "words": [
+    {
+     "w": "liye",
+     "a": 18.129,
+     "b": 18.443
+    },
+    {
+     "w": "exports",
+     "a": 18.443,
+     "b": 18.903
+    }
+   ]
+  },
+  {
+   "a": 18.903,
+   "b": 19.75,
+   "words": [
+    {
+     "w": "Sab",
+     "a": 18.903,
+     "b": 19.169
+    },
+    {
+     "w": "yahin",
+     "a": 19.169,
+     "b": 19.532
+    },
+    {
+     "w": "se",
+     "a": 19.532,
+     "b": 19.75
+    }
+   ]
+  },
+  {
+   "a": 20.45,
+   "b": 21.089,
+   "words": [
+    {
+     "w": "ITI",
+     "a": 20.45,
+     "b": 20.701
+    },
+    {
+     "w": "welder",
+     "a": 20.701,
+     "b": 21.089
+    }
+   ]
+  },
+  {
+   "a": 21.089,
+   "b": 21.82,
+   "words": [
+    {
+     "w": "body",
+     "a": 21.089,
+     "b": 21.386
+    },
+    {
+     "w": "welding",
+     "a": 21.386,
+     "b": 21.82
+    }
+   ]
+  },
+  {
+   "a": 21.82,
+   "b": 22.687,
+   "words": [
+    {
+     "w": "ITI",
+     "a": 21.82,
+     "b": 22.071
+    },
+    {
+     "w": "electrician",
+     "a": 22.071,
+     "b": 22.687
+    }
+   ]
+  },
+  {
+   "a": 22.687,
+   "b": 23.075,
+   "words": [
+    {
+     "w": "wiring",
+     "a": 22.687,
+     "b": 23.075
+    }
+   ]
+  },
+  {
+   "a": 23.075,
+   "b": 23.92,
+   "words": [
+    {
+     "w": "Diploma",
+     "a": 23.075,
+     "b": 23.509
+    },
+    {
+     "w": "ya",
+     "a": 23.509,
+     "b": 23.714
+    },
+    {
+     "w": "BE",
+     "a": 23.714,
+     "b": 23.92
+    }
+   ]
+  },
+  {
+   "a": 23.92,
+   "b": 24.49,
+   "words": [
+    {
+     "w": "mechanical",
+     "a": 23.92,
+     "b": 24.49
+    }
+   ]
+  },
+  {
+   "a": 24.49,
+   "b": 25.746,
+   "words": [
+    {
+     "w": "production",
+     "a": 24.49,
+     "b": 25.061
+    },
+    {
+     "w": "aur",
+     "a": 25.061,
+     "b": 25.312
+    },
+    {
+     "w": "quality",
+     "a": 25.312,
+     "b": 25.746
+    }
+   ]
+  },
+  {
+   "a": 25.746,
+   "b": 26.316,
+   "words": [
+    {
+     "w": "Electrical",
+     "a": 25.746,
+     "b": 26.316
+    }
+   ]
+  },
+  {
+   "a": 26.316,
+   "b": 26.75,
+   "words": [
+    {
+     "w": "testing",
+     "a": 26.316,
+     "b": 26.75
+    }
+   ]
+  },
+  {
+   "a": 27.45,
+   "b": 28.212,
+   "words": [
+    {
+     "w": "Seekho",
+     "a": 27.45,
+     "b": 27.81
+    },
+    {
+     "w": "welding",
+     "a": 27.81,
+     "b": 28.212
+    }
+   ]
+  },
+  {
+   "a": 28.212,
+   "b": 28.973,
+   "words": [
+    {
+     "w": "drawing",
+     "a": 28.212,
+     "b": 28.613
+    },
+    {
+     "w": "padhna",
+     "a": 28.613,
+     "b": 28.973
+    }
+   ]
+  },
+  {
+   "a": 28.973,
+   "b": 29.967,
+   "words": [
+    {
+     "w": "wiring",
+     "a": 28.973,
+     "b": 29.333
+    },
+    {
+     "w": "aur",
+     "a": 29.333,
+     "b": 29.565
+    },
+    {
+     "w": "quality",
+     "a": 29.565,
+     "b": 29.967
+    }
+   ]
+  },
+  {
+   "a": 29.967,
+   "b": 30.496,
+   "words": [
+    {
+     "w": "inspection",
+     "a": 29.967,
+     "b": 30.496
+    }
+   ]
+  },
+  {
+   "a": 30.496,
+   "b": 31.448,
+   "words": [
+    {
+     "w": "Apply",
+     "a": 30.496,
+     "b": 30.813
+    },
+    {
+     "w": "sirf",
+     "a": 30.813,
+     "b": 31.088
+    },
+    {
+     "w": "Alstom",
+     "a": 31.088,
+     "b": 31.448
+    }
+   ]
+  },
+  {
+   "a": 31.448,
+   "b": 32.485,
+   "words": [
+    {
+     "w": "ki",
+     "a": 31.448,
+     "b": 31.638
+    },
+    {
+     "w": "official",
+     "a": 31.638,
+     "b": 32.083
+    },
+    {
+     "w": "careers",
+     "a": 32.083,
+     "b": 32.485
+    }
+   ]
+  },
+  {
+   "a": 32.485,
+   "b": 32.95,
+   "words": [
+    {
+     "w": "site",
+     "a": 32.485,
+     "b": 32.76
+    },
+    {
+     "w": "pe",
+     "a": 32.76,
+     "b": 32.95
+    }
+   ]
+  },
+  {
+   "a": 33.65,
+   "b": 35.124,
+   "words": [
+    {
+     "w": "Aisi",
+     "a": 33.65,
+     "b": 34.058
+    },
+    {
+     "w": "aur",
+     "a": 34.058,
+     "b": 34.403
+    },
+    {
+     "w": "companies",
+     "a": 34.403,
+     "b": 35.124
+    }
+   ]
+  },
+  {
+   "a": 35.124,
+   "b": 36.723,
+   "words": [
+    {
+     "w": "ka",
+     "a": 35.124,
+     "b": 35.406
+    },
+    {
+     "w": "breakdown",
+     "a": 35.406,
+     "b": 36.128
+    },
+    {
+     "w": "chahiye?",
+     "a": 36.128,
+     "b": 36.723
+    }
+   ]
+  },
+  {
+   "a": 36.723,
+   "b": 38.072,
+   "words": [
+    {
+     "w": "Follow",
+     "a": 36.723,
+     "b": 37.257
+    },
+    {
+     "w": "karo",
+     "a": 37.257,
+     "b": 37.664
+    },
+    {
+     "w": "Zero",
+     "a": 37.664,
+     "b": 38.072
+    }
+   ]
+  },
+  {
+   "a": 38.072,
+   "b": 38.95,
+   "words": [
+    {
+     "w": "Job",
+     "a": 38.072,
+     "b": 38.417
+    },
+    {
+     "w": "Update",
+     "a": 38.417,
+     "b": 38.95
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Company Decoded",
+   "title": "Metro trains\n*Vadodara* mein banti hain!",
+   "sub": "Alstom · _Savli plant_",
+   "vo": "Pata hai? Metro trains Vadodara ke paas Savli mein banti hain. Company ka naam: Alstom.",
+   "dur": 5.9
+  },
+  {
+   "type": "stats",
+   "kicker": "At a glance",
+   "title": "Savli plant *in numbers*",
+   "items": [
+    {
+     "v": "France",
+     "l": "HQ · global rail company"
+    },
+    {
+     "count": 1500,
+     "l": "people at Savli (approx)"
+    },
+    {
+     "count": 450,
+     "l": "rail cars exported to Queensland, Australia"
+    },
+    {
+     "v": "Metro",
+     "l": "coaches, bogies, propulsion"
+    }
+   ],
+   "vo": "French rail company Alstom. Savli plant mein approx pandrah sau log. Australia ke Queensland ko chaar sau pachaas rail cars export ki.",
+   "dur": 8.3
+  },
+  {
+   "type": "list",
+   "kicker": "Made here",
+   "title": "Yahan *kya* banta hai",
+   "items": [
+    {
+     "icon": "🚆",
+     "t": "Namo Bharat coaches"
+    },
+    {
+     "icon": "🚇",
+     "t": "Bhopal & Indore Metro",
+     "d": "Movia metro trains"
+    },
+    {
+     "icon": "🌏",
+     "t": "Exports",
+     "d": "Queensland, Australia"
+    }
+   ],
+   "vo": "Namo Bharat coaches, Bhopal aur Indore metro, aur Australia ke liye exports. Sab yahin se.",
+   "dur": 6.0
+  },
+  {
+   "type": "skillmap",
+   "kicker": "Who can work (typical)",
+   "title": "Kaun *kya* kare?",
+   "items": [
+    {
+     "k": "ITI welder",
+     "v": "Car-body welding"
+    },
+    {
+     "k": "ITI electrician",
+     "v": "Wiring & harness"
+    },
+    {
+     "k": "Diploma / BE mech",
+     "v": "Production · quality"
+    },
+    {
+     "k": "BE electrical",
+     "v": "Testing · propulsion"
+    }
+   ],
+   "vo": "ITI welder: body welding. ITI electrician: wiring. Diploma ya BE mechanical: production aur quality. Electrical: testing.",
+   "dur": 7.0
+  },
+  {
+   "type": "skills",
+   "kicker": "Prep",
+   "title": "Yeh *skills* seekho",
+   "items": [
+    "MIG / TIG welding",
+    "Drawing reading",
+    "Electrical wiring",
+    "Quality inspection",
+    "Safety · 5S"
+   ],
+   "sub": "Apply only: alstom.com → Careers",
+   "vo": "Seekho welding, drawing padhna, wiring aur quality inspection. Apply sirf Alstom ki official careers site pe.",
+   "dur": 6.2
+  },
+  {
+   "type": "cta",
+   "title": "Aisi aur companies?\n*Follow* karo",
+   "vo": "Aisi aur companies ka breakdown chahiye? Follow karo Zero Job Update.",
+   "dur": 6.0
+  }
+ ]
+}

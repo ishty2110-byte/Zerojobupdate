@@ -1,0 +1,1181 @@
+{
+ "id": "v1-easy-jobs-part1",
+ "pill": "<b>PART 1</b> · 10 EASY JOBS",
+ "foot": "Salaries = approx, from job-board listings · <b>Zero Job Update</b>",
+ "palette": null,
+ "coverAt": 2.4,
+ "caps": [
+  {
+   "a": 0.25,
+   "b": 1.499,
+   "words": [
+    {
+     "w": "Vadodara",
+     "a": 0.25,
+     "b": 0.808
+    },
+    {
+     "w": "mein",
+     "a": 0.808,
+     "b": 1.153
+    },
+    {
+     "w": "naye",
+     "a": 1.153,
+     "b": 1.499
+    }
+   ]
+  },
+  {
+   "a": 1.499,
+   "b": 2.482,
+   "words": [
+    {
+     "w": "ho",
+     "a": 1.499,
+     "b": 1.738
+    },
+    {
+     "w": "aur",
+     "a": 1.738,
+     "b": 2.03
+    },
+    {
+     "w": "turant",
+     "a": 2.03,
+     "b": 2.482
+    }
+   ]
+  },
+  {
+   "a": 2.482,
+   "b": 3.279,
+   "words": [
+    {
+     "w": "job",
+     "a": 2.482,
+     "b": 2.774
+    },
+    {
+     "w": "chahiye?",
+     "a": 2.774,
+     "b": 3.279
+    }
+   ]
+  },
+  {
+   "a": 3.279,
+   "b": 4.209,
+   "words": [
+    {
+     "w": "Yeh",
+     "a": 3.279,
+     "b": 3.572
+    },
+    {
+     "w": "hain",
+     "a": 3.572,
+     "b": 3.917
+    },
+    {
+     "w": "dus",
+     "a": 3.917,
+     "b": 4.209
+    }
+   ]
+  },
+  {
+   "a": 4.209,
+   "b": 5.14,
+   "words": [
+    {
+     "w": "easy",
+     "a": 4.209,
+     "b": 4.555
+    },
+    {
+     "w": "jobs",
+     "a": 4.555,
+     "b": 4.9
+    },
+    {
+     "w": "jo",
+     "a": 4.9,
+     "b": 5.14
+    }
+   ]
+  },
+  {
+   "a": 5.14,
+   "b": 6.176,
+   "words": [
+    {
+     "w": "bina",
+     "a": 5.14,
+     "b": 5.485
+    },
+    {
+     "w": "degree",
+     "a": 5.485,
+     "b": 5.937
+    },
+    {
+     "w": "ke",
+     "a": 5.937,
+     "b": 6.176
+    }
+   ]
+  },
+  {
+   "a": 6.176,
+   "b": 7.212,
+   "words": [
+    {
+     "w": "mil",
+     "a": 6.176,
+     "b": 6.468
+    },
+    {
+     "w": "sakti",
+     "a": 6.468,
+     "b": 6.867
+    },
+    {
+     "w": "hain",
+     "a": 6.867,
+     "b": 7.212
+    }
+   ]
+  },
+  {
+   "a": 7.212,
+   "b": 7.85,
+   "words": [
+    {
+     "w": "Part",
+     "a": 7.212,
+     "b": 7.558
+    },
+    {
+     "w": "one",
+     "a": 7.558,
+     "b": 7.85
+    }
+   ]
+  },
+  {
+   "a": 8.55,
+   "b": 9.321,
+   "words": [
+    {
+     "w": "Number",
+     "a": 8.55,
+     "b": 9.018
+    },
+    {
+     "w": "one",
+     "a": 9.018,
+     "b": 9.321
+    }
+   ]
+  },
+  {
+   "a": 9.321,
+   "b": 10.561,
+   "words": [
+    {
+     "w": "Telecaller",
+     "a": 9.321,
+     "b": 10.01
+    },
+    {
+     "w": "ya",
+     "a": 10.01,
+     "b": 10.258
+    },
+    {
+     "w": "BPO",
+     "a": 10.258,
+     "b": 10.561
+    }
+   ]
+  },
+  {
+   "a": 10.561,
+   "b": 11.966,
+   "words": [
+    {
+     "w": "Twelfth",
+     "a": 10.561,
+     "b": 11.084
+    },
+    {
+     "w": "pass",
+     "a": 11.084,
+     "b": 11.442
+    },
+    {
+     "w": "chalega",
+     "a": 11.442,
+     "b": 11.966
+    }
+   ]
+  },
+  {
+   "a": 11.966,
+   "b": 13.371,
+   "words": [
+    {
+     "w": "bas",
+     "a": 11.966,
+     "b": 12.269
+    },
+    {
+     "w": "confidently",
+     "a": 12.269,
+     "b": 13.013
+    },
+    {
+     "w": "baat",
+     "a": 13.013,
+     "b": 13.371
+    }
+   ]
+  },
+  {
+   "a": 13.371,
+   "b": 13.729,
+   "words": [
+    {
+     "w": "karo",
+     "a": 13.371,
+     "b": 13.729
+    }
+   ]
+  },
+  {
+   "a": 13.729,
+   "b": 14.858,
+   "words": [
+    {
+     "w": "Approx",
+     "a": 13.729,
+     "b": 14.197
+    },
+    {
+     "w": "barah",
+     "a": 14.197,
+     "b": 14.61
+    },
+    {
+     "w": "se",
+     "a": 14.61,
+     "b": 14.858
+    }
+   ]
+  },
+  {
+   "a": 14.858,
+   "b": 15.85,
+   "words": [
+    {
+     "w": "atharah",
+     "a": 14.858,
+     "b": 15.382
+    },
+    {
+     "w": "hazaar",
+     "a": 15.382,
+     "b": 15.85
+    }
+   ]
+  },
+  {
+   "a": 16.55,
+   "b": 17.227,
+   "words": [
+    {
+     "w": "Number",
+     "a": 16.55,
+     "b": 16.961
+    },
+    {
+     "w": "two",
+     "a": 16.961,
+     "b": 17.227
+    }
+   ]
+  },
+  {
+   "a": 17.227,
+   "b": 18.194,
+   "words": [
+    {
+     "w": "Delivery",
+     "a": 17.227,
+     "b": 17.734
+    },
+    {
+     "w": "partner",
+     "a": 17.734,
+     "b": 18.194
+    }
+   ]
+  },
+  {
+   "a": 18.194,
+   "b": 18.508,
+   "words": [
+    {
+     "w": "Bike",
+     "a": 18.194,
+     "b": 18.508
+    }
+   ]
+  },
+  {
+   "a": 18.508,
+   "b": 19.837,
+   "words": [
+    {
+     "w": "licence",
+     "a": 18.508,
+     "b": 18.967
+    },
+    {
+     "w": "aur",
+     "a": 18.967,
+     "b": 19.233
+    },
+    {
+     "w": "smartphone",
+     "a": 19.233,
+     "b": 19.837
+    }
+   ]
+  },
+  {
+   "a": 19.837,
+   "b": 20.297,
+   "words": [
+    {
+     "w": "chahiye",
+     "a": 19.837,
+     "b": 20.297
+    }
+   ]
+  },
+  {
+   "a": 20.297,
+   "b": 21.312,
+   "words": [
+    {
+     "w": "Incentives",
+     "a": 20.297,
+     "b": 20.901
+    },
+    {
+     "w": "milake",
+     "a": 20.901,
+     "b": 21.312
+    }
+   ]
+  },
+  {
+   "a": 21.312,
+   "b": 22.4,
+   "words": [
+    {
+     "w": "approx",
+     "a": 21.312,
+     "b": 21.723
+    },
+    {
+     "w": "atharah",
+     "a": 21.723,
+     "b": 22.182
+    },
+    {
+     "w": "se",
+     "a": 22.182,
+     "b": 22.4
+    }
+   ]
+  },
+  {
+   "a": 22.4,
+   "b": 23.125,
+   "words": [
+    {
+     "w": "tees",
+     "a": 22.4,
+     "b": 22.714
+    },
+    {
+     "w": "hazaar",
+     "a": 22.714,
+     "b": 23.125
+    }
+   ]
+  },
+  {
+   "a": 23.125,
+   "b": 23.85,
+   "words": [
+    {
+     "w": "Petrol",
+     "a": 23.125,
+     "b": 23.536
+    },
+    {
+     "w": "alag",
+     "a": 23.536,
+     "b": 23.85
+    }
+   ]
+  },
+  {
+   "a": 24.55,
+   "b": 25.488,
+   "words": [
+    {
+     "w": "Number",
+     "a": 24.55,
+     "b": 25.048
+    },
+    {
+     "w": "three",
+     "a": 25.048,
+     "b": 25.488
+    }
+   ]
+  },
+  {
+   "a": 25.488,
+   "b": 26.309,
+   "words": [
+    {
+     "w": "Data",
+     "a": 25.488,
+     "b": 25.869
+    },
+    {
+     "w": "entry",
+     "a": 25.869,
+     "b": 26.309
+    }
+   ]
+  },
+  {
+   "a": 26.309,
+   "b": 27.57,
+   "words": [
+    {
+     "w": "Typing",
+     "a": 26.309,
+     "b": 26.807
+    },
+    {
+     "w": "aur",
+     "a": 26.807,
+     "b": 27.13
+    },
+    {
+     "w": "Excel",
+     "a": 27.13,
+     "b": 27.57
+    }
+   ]
+  },
+  {
+   "a": 27.57,
+   "b": 28.83,
+   "words": [
+    {
+     "w": "basics",
+     "a": 27.57,
+     "b": 28.068
+    },
+    {
+     "w": "aate",
+     "a": 28.068,
+     "b": 28.449
+    },
+    {
+     "w": "hain",
+     "a": 28.449,
+     "b": 28.83
+    }
+   ]
+  },
+  {
+   "a": 28.83,
+   "b": 29.71,
+   "words": [
+    {
+     "w": "toh",
+     "a": 28.83,
+     "b": 29.153
+    },
+    {
+     "w": "perfect",
+     "a": 29.153,
+     "b": 29.71
+    }
+   ]
+  },
+  {
+   "a": 29.71,
+   "b": 30.795,
+   "words": [
+    {
+     "w": "Approx",
+     "a": 29.71,
+     "b": 30.208
+    },
+    {
+     "w": "das",
+     "a": 30.208,
+     "b": 30.531
+    },
+    {
+     "w": "se",
+     "a": 30.531,
+     "b": 30.795
+    }
+   ]
+  },
+  {
+   "a": 30.795,
+   "b": 31.85,
+   "words": [
+    {
+     "w": "atharah",
+     "a": 30.795,
+     "b": 31.352
+    },
+    {
+     "w": "hazaar",
+     "a": 31.352,
+     "b": 31.85
+    }
+   ]
+  },
+  {
+   "a": 32.55,
+   "b": 33.303,
+   "words": [
+    {
+     "w": "Number",
+     "a": 32.55,
+     "b": 32.976
+    },
+    {
+     "w": "four",
+     "a": 32.976,
+     "b": 33.303
+    }
+   ]
+  },
+  {
+   "a": 33.303,
+   "b": 34.105,
+   "words": [
+    {
+     "w": "Retail",
+     "a": 33.303,
+     "b": 33.729
+    },
+    {
+     "w": "sales",
+     "a": 33.729,
+     "b": 34.105
+    }
+   ]
+  },
+  {
+   "a": 34.105,
+   "b": 35.335,
+   "words": [
+    {
+     "w": "Malls",
+     "a": 34.105,
+     "b": 34.482
+    },
+    {
+     "w": "aur",
+     "a": 34.482,
+     "b": 34.758
+    },
+    {
+     "w": "showrooms",
+     "a": 34.758,
+     "b": 35.335
+    }
+   ]
+  },
+  {
+   "a": 35.335,
+   "b": 36.514,
+   "words": [
+    {
+     "w": "mein",
+     "a": 35.335,
+     "b": 35.661
+    },
+    {
+     "w": "hiring",
+     "a": 35.661,
+     "b": 36.087
+    },
+    {
+     "w": "chalti",
+     "a": 36.087,
+     "b": 36.514
+    }
+   ]
+  },
+  {
+   "a": 36.514,
+   "b": 37.166,
+   "words": [
+    {
+     "w": "rehti",
+     "a": 36.514,
+     "b": 36.89
+    },
+    {
+     "w": "hai",
+     "a": 36.89,
+     "b": 37.166
+    }
+   ]
+  },
+  {
+   "a": 37.166,
+   "b": 38.194,
+   "words": [
+    {
+     "w": "Approx",
+     "a": 37.166,
+     "b": 37.592
+    },
+    {
+     "w": "barah",
+     "a": 37.592,
+     "b": 37.969
+    },
+    {
+     "w": "se",
+     "a": 37.969,
+     "b": 38.194
+    }
+   ]
+  },
+  {
+   "a": 38.194,
+   "b": 38.947,
+   "words": [
+    {
+     "w": "bees",
+     "a": 38.194,
+     "b": 38.52
+    },
+    {
+     "w": "hazaar",
+     "a": 38.52,
+     "b": 38.947
+    }
+   ]
+  },
+  {
+   "a": 38.947,
+   "b": 39.85,
+   "words": [
+    {
+     "w": "plus",
+     "a": 38.947,
+     "b": 39.273
+    },
+    {
+     "w": "incentive",
+     "a": 39.273,
+     "b": 39.85
+    }
+   ]
+  },
+  {
+   "a": 40.55,
+   "b": 41.327,
+   "words": [
+    {
+     "w": "Number",
+     "a": 40.55,
+     "b": 40.99
+    },
+    {
+     "w": "five",
+     "a": 40.99,
+     "b": 41.327
+    }
+   ]
+  },
+  {
+   "a": 41.327,
+   "b": 42.077,
+   "words": [
+    {
+     "w": "Receptionist",
+     "a": 41.327,
+     "b": 42.077
+    }
+   ]
+  },
+  {
+   "a": 42.077,
+   "b": 42.517,
+   "words": [
+    {
+     "w": "Clinic",
+     "a": 42.077,
+     "b": 42.517
+    }
+   ]
+  },
+  {
+   "a": 42.517,
+   "b": 43.579,
+   "words": [
+    {
+     "w": "hotel",
+     "a": 42.517,
+     "b": 42.906
+    },
+    {
+     "w": "ya",
+     "a": 42.906,
+     "b": 43.139
+    },
+    {
+     "w": "office",
+     "a": 43.139,
+     "b": 43.579
+    }
+   ]
+  },
+  {
+   "a": 43.579,
+   "b": 44.537,
+   "words": [
+    {
+     "w": "ka",
+     "a": 43.579,
+     "b": 43.812
+    },
+    {
+     "w": "front",
+     "a": 43.812,
+     "b": 44.2
+    },
+    {
+     "w": "desk",
+     "a": 44.2,
+     "b": 44.537
+    }
+   ]
+  },
+  {
+   "a": 44.537,
+   "b": 45.909,
+   "words": [
+    {
+     "w": "Basic",
+     "a": 44.537,
+     "b": 44.925
+    },
+    {
+     "w": "English",
+     "a": 44.925,
+     "b": 45.417
+    },
+    {
+     "w": "chahiye",
+     "a": 45.417,
+     "b": 45.909
+    }
+   ]
+  },
+  {
+   "a": 45.909,
+   "b": 46.97,
+   "words": [
+    {
+     "w": "Approx",
+     "a": 45.909,
+     "b": 46.349
+    },
+    {
+     "w": "barah",
+     "a": 46.349,
+     "b": 46.737
+    },
+    {
+     "w": "se",
+     "a": 46.737,
+     "b": 46.97
+    }
+   ]
+  },
+  {
+   "a": 46.97,
+   "b": 47.85,
+   "words": [
+    {
+     "w": "satrah",
+     "a": 46.97,
+     "b": 47.41
+    },
+    {
+     "w": "hazaar",
+     "a": 47.41,
+     "b": 47.85
+    }
+   ]
+  },
+  {
+   "a": 48.55,
+   "b": 49.742,
+   "words": [
+    {
+     "w": "Baaki",
+     "a": 48.55,
+     "b": 48.947
+    },
+    {
+     "w": "paanch",
+     "a": 48.947,
+     "b": 49.398
+    },
+    {
+     "w": "jobs",
+     "a": 49.398,
+     "b": 49.742
+    }
+   ]
+  },
+  {
+   "a": 49.742,
+   "b": 50.617,
+   "words": [
+    {
+     "w": "ek",
+     "a": 49.742,
+     "b": 49.981
+    },
+    {
+     "w": "ITI",
+     "a": 49.981,
+     "b": 50.272
+    },
+    {
+     "w": "wali",
+     "a": 50.272,
+     "b": 50.617
+    }
+   ]
+  },
+  {
+   "a": 50.617,
+   "b": 50.908,
+   "words": [
+    {
+     "w": "bhi",
+     "a": 50.617,
+     "b": 50.908
+    }
+   ]
+  },
+  {
+   "a": 50.908,
+   "b": 51.888,
+   "words": [
+    {
+     "w": "Part",
+     "a": 50.908,
+     "b": 51.253
+    },
+    {
+     "w": "two",
+     "a": 51.253,
+     "b": 51.544
+    },
+    {
+     "w": "mein",
+     "a": 51.544,
+     "b": 51.888
+    }
+   ]
+  },
+  {
+   "a": 51.888,
+   "b": 52.975,
+   "words": [
+    {
+     "w": "Follow",
+     "a": 51.888,
+     "b": 52.339
+    },
+    {
+     "w": "karo",
+     "a": 52.339,
+     "b": 52.683
+    },
+    {
+     "w": "aur",
+     "a": 52.683,
+     "b": 52.975
+    }
+   ]
+  },
+  {
+   "a": 52.975,
+   "b": 54.22,
+   "words": [
+    {
+     "w": "comment",
+     "a": 52.975,
+     "b": 53.478
+    },
+    {
+     "w": "mein",
+     "a": 53.478,
+     "b": 53.823
+    },
+    {
+     "w": "likho",
+     "a": 53.823,
+     "b": 54.22
+    }
+   ]
+  },
+  {
+   "a": 54.22,
+   "b": 54.75,
+   "words": [
+    {
+     "w": "PART",
+     "a": 54.22,
+     "b": 54.565
+    },
+    {
+     "w": "2",
+     "a": 54.565,
+     "b": 54.75
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Naye ho Vadodara mein?",
+   "big": "10",
+   "title": "*Easy jobs*\nbina degree ke",
+   "sub": "Salary + kahan milegi · _Part 1_",
+   "vo": "Vadodara mein naye ho aur turant job chahiye? Yeh hain dus easy jobs jo bina degree ke mil sakti hain. Part one.",
+   "dur": 8.3
+  },
+  {
+   "type": "gig",
+   "n": 1,
+   "of": 10,
+   "icon": "📞",
+   "title": "Telecaller / BPO",
+   "tag": "No degree needed",
+   "pay": [
+    12,
+    18
+   ],
+   "ease": 5,
+   "rows": [
+    [
+     "🎓",
+     "Who can do",
+     "12th pass + Hindi/Gujarati bolna"
+    ],
+    [
+     "📍",
+     "Where",
+     "Alkapuri, Vasna-Bhayli Road"
+    ],
+    [
+     "📲",
+     "How to get",
+     "apna · WorkIndia · walk-in"
+    ]
+   ],
+   "vo": "Number one: Telecaller ya BPO. Twelfth pass chalega, bas confidently baat karo. Approx barah se atharah hazaar.",
+   "dur": 8.0
+  },
+  {
+   "type": "gig",
+   "n": 2,
+   "of": 10,
+   "icon": "🛵",
+   "title": "Delivery partner",
+   "tag": "Flexible timing",
+   "pay": [
+    18,
+    30
+   ],
+   "payNote": "/month · approx, incl. incentives",
+   "ease": 4,
+   "rows": [
+    [
+     "🎓",
+     "Who can do",
+     "Bike + driving licence + smartphone"
+    ],
+    [
+     "📍",
+     "Where",
+     "Poore sheher mein"
+    ],
+    [
+     "📲",
+     "How to get",
+     "Swiggy · Zomato · Blinkit · Zepto apps"
+    ]
+   ],
+   "vo": "Number two: Delivery partner. Bike, licence aur smartphone chahiye. Incentives milake approx atharah se tees hazaar. Petrol alag.",
+   "dur": 8.0
+  },
+  {
+   "type": "gig",
+   "n": 3,
+   "of": 10,
+   "icon": "⌨️",
+   "title": "Data entry",
+   "tag": "Computer basics",
+   "pay": [
+    10,
+    18
+   ],
+   "ease": 4,
+   "rows": [
+    [
+     "🎓",
+     "Who can do",
+     "12th / graduate + typing + Excel"
+    ],
+    [
+     "📍",
+     "Where",
+     "Offices · Alkapuri, Race Course"
+    ],
+    [
+     "📲",
+     "How to get",
+     "apna · WorkIndia · Indeed"
+    ]
+   ],
+   "vo": "Number three: Data entry. Typing aur Excel basics aate hain toh perfect. Approx das se atharah hazaar.",
+   "dur": 8.0
+  },
+  {
+   "type": "gig",
+   "n": 4,
+   "of": 10,
+   "icon": "🛍️",
+   "title": "Retail sales",
+   "tag": "Malls & showrooms",
+   "pay": [
+    12,
+    20
+   ],
+   "payNote": "/month · approx + incentive",
+   "ease": 4,
+   "rows": [
+    [
+     "🎓",
+     "Who can do",
+     "10th/12th pass + achhi baat-cheet"
+    ],
+    [
+     "📍",
+     "Where",
+     "Malls, showrooms, Alkapuri"
+    ],
+    [
+     "📲",
+     "How to get",
+     "Walk-in with resume · apna"
+    ]
+   ],
+   "vo": "Number four: Retail sales. Malls aur showrooms mein hiring chalti rehti hai. Approx barah se bees hazaar, plus incentive.",
+   "dur": 8.0
+  },
+  {
+   "type": "gig",
+   "n": 5,
+   "of": 10,
+   "icon": "🛎️",
+   "title": "Receptionist",
+   "tag": "Front desk",
+   "pay": [
+    12,
+    17
+   ],
+   "ease": 4,
+   "rows": [
+    [
+     "🎓",
+     "Who can do",
+     "12th / graduate + basic English"
+    ],
+    [
+     "📍",
+     "Where",
+     "Clinics, hotels, offices"
+    ],
+    [
+     "📲",
+     "How to get",
+     "Jobhai · apna · walk-in"
+    ]
+   ],
+   "vo": "Number five: Receptionist. Clinic, hotel ya office ka front desk. Basic English chahiye. Approx barah se satrah hazaar.",
+   "dur": 8.0
+  },
+  {
+   "type": "next",
+   "kicker": "Part 2 ⏭",
+   "title": "Baaki *5 jobs*\nPart 2 mein",
+   "sub": "Follow karo · comment \"PART 2\"",
+   "items": [
+    {
+     "n": "06",
+     "t": "Security guard"
+    },
+    {
+     "n": "07",
+     "t": "Warehouse packer"
+    },
+    {
+     "n": "08",
+     "t": "Factory helper"
+    },
+    {
+     "n": "09",
+     "t": "ITI fitter welder"
+    },
+    {
+     "n": "10",
+     "t": "Hotel staff"
+    }
+   ],
+   "vo": "Baaki paanch jobs, ek ITI wali bhi, Part two mein. Follow karo aur comment mein likho PART 2.",
+   "dur": 6.9
+  }
+ ]
+}

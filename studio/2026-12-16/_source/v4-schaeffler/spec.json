@@ -1,0 +1,896 @@
+{
+ "id": "v4-schaeffler",
+ "pill": "<b>COMPANY</b> DECODED",
+ "foot": "Public info · figures approx · <b>Zero Job Update</b>",
+ "palette": [
+  "#2F6BFF",
+  "#A9C2FF",
+  "#FF7A1A"
+ ],
+ "coverAt": 2.4,
+ "caps": [
+  {
+   "a": 0.25,
+   "b": 1.373,
+   "words": [
+    {
+     "w": "Vadodara",
+     "a": 0.25,
+     "b": 0.712
+    },
+    {
+     "w": "mein",
+     "a": 0.712,
+     "b": 0.999
+    },
+    {
+     "w": "German",
+     "a": 0.999,
+     "b": 1.373
+    }
+   ]
+  },
+  {
+   "a": 1.373,
+   "b": 2.342,
+   "words": [
+    {
+     "w": "company",
+     "a": 1.373,
+     "b": 1.791
+    },
+    {
+     "w": "Schaeffler",
+     "a": 1.791,
+     "b": 2.342
+    }
+   ]
+  },
+  {
+   "a": 2.342,
+   "b": 3.2,
+   "words": [
+    {
+     "w": "Kya",
+     "a": 2.342,
+     "b": 2.584
+    },
+    {
+     "w": "banati",
+     "a": 2.584,
+     "b": 2.958
+    },
+    {
+     "w": "hai",
+     "a": 2.958,
+     "b": 3.2
+    }
+   ]
+  },
+  {
+   "a": 3.2,
+   "b": 4.103,
+   "words": [
+    {
+     "w": "aur",
+     "a": 3.2,
+     "b": 3.443
+    },
+    {
+     "w": "aapko",
+     "a": 3.443,
+     "b": 3.773
+    },
+    {
+     "w": "yahan",
+     "a": 3.773,
+     "b": 4.103
+    }
+   ]
+  },
+  {
+   "a": 4.103,
+   "b": 5.05,
+   "words": [
+    {
+     "w": "job",
+     "a": 4.103,
+     "b": 4.345
+    },
+    {
+     "w": "kaise",
+     "a": 4.345,
+     "b": 4.676
+    },
+    {
+     "w": "milegi?",
+     "a": 4.676,
+     "b": 5.05
+    }
+   ]
+  },
+  {
+   "a": 5.75,
+   "b": 6.828,
+   "words": [
+    {
+     "w": "Schaeffler",
+     "a": 5.75,
+     "b": 6.336
+    },
+    {
+     "w": "bearings",
+     "a": 6.336,
+     "b": 6.828
+    }
+   ]
+  },
+  {
+   "a": 6.828,
+   "b": 7.742,
+   "words": [
+    {
+     "w": "aur",
+     "a": 6.828,
+     "b": 7.086
+    },
+    {
+     "w": "auto",
+     "a": 7.086,
+     "b": 7.39
+    },
+    {
+     "w": "parts",
+     "a": 7.39,
+     "b": 7.742
+    }
+   ]
+  },
+  {
+   "a": 7.742,
+   "b": 8.398,
+   "words": [
+    {
+     "w": "banati",
+     "a": 7.742,
+     "b": 8.14
+    },
+    {
+     "w": "hai",
+     "a": 8.14,
+     "b": 8.398
+    }
+   ]
+  },
+  {
+   "a": 8.398,
+   "b": 9.406,
+   "words": [
+    {
+     "w": "Vadodara",
+     "a": 8.398,
+     "b": 8.89
+    },
+    {
+     "w": "mein",
+     "a": 8.89,
+     "b": 9.195
+    },
+    {
+     "w": "do",
+     "a": 9.195,
+     "b": 9.406
+    }
+   ]
+  },
+  {
+   "a": 9.406,
+   "b": 9.804,
+   "words": [
+    {
+     "w": "plants",
+     "a": 9.406,
+     "b": 9.804
+    }
+   ]
+  },
+  {
+   "a": 9.804,
+   "b": 10.718,
+   "words": [
+    {
+     "w": "Maneja",
+     "a": 9.804,
+     "b": 10.202
+    },
+    {
+     "w": "1962",
+     "a": 10.202,
+     "b": 10.507
+    },
+    {
+     "w": "se",
+     "a": 10.507,
+     "b": 10.718
+    }
+   ]
+  },
+  {
+   "a": 10.718,
+   "b": 11.585,
+   "words": [
+    {
+     "w": "Savli",
+     "a": 10.718,
+     "b": 11.069
+    },
+    {
+     "w": "2012",
+     "a": 11.069,
+     "b": 11.374
+    },
+    {
+     "w": "se",
+     "a": 11.374,
+     "b": 11.585
+    }
+   ]
+  },
+  {
+   "a": 11.585,
+   "b": 12.78,
+   "words": [
+    {
+     "w": "India",
+     "a": 11.585,
+     "b": 11.936
+    },
+    {
+     "w": "revenue",
+     "a": 11.936,
+     "b": 12.382
+    },
+    {
+     "w": "approx",
+     "a": 12.382,
+     "b": 12.78
+    }
+   ]
+  },
+  {
+   "a": 12.78,
+   "b": 13.741,
+   "words": [
+    {
+     "w": "nau",
+     "a": 12.78,
+     "b": 13.038
+    },
+    {
+     "w": "hazaar",
+     "a": 13.038,
+     "b": 13.436
+    },
+    {
+     "w": "saat",
+     "a": 13.436,
+     "b": 13.741
+    }
+   ]
+  },
+  {
+   "a": 13.741,
+   "b": 14.35,
+   "words": [
+    {
+     "w": "sau",
+     "a": 13.741,
+     "b": 13.999
+    },
+    {
+     "w": "crore",
+     "a": 13.999,
+     "b": 14.35
+    }
+   ]
+  },
+  {
+   "a": 15.05,
+   "b": 15.797,
+   "words": [
+    {
+     "w": "ITI",
+     "a": 15.05,
+     "b": 15.272
+    },
+    {
+     "w": "fitter",
+     "a": 15.272,
+     "b": 15.615
+    },
+    {
+     "w": "ya",
+     "a": 15.615,
+     "b": 15.797
+    }
+   ]
+  },
+  {
+   "a": 15.797,
+   "b": 16.262,
+   "words": [
+    {
+     "w": "machinist",
+     "a": 15.797,
+     "b": 16.262
+    }
+   ]
+  },
+  {
+   "a": 16.262,
+   "b": 17.372,
+   "words": [
+    {
+     "w": "operator",
+     "a": 16.262,
+     "b": 16.686
+    },
+    {
+     "w": "ya",
+     "a": 16.686,
+     "b": 16.867
+    },
+    {
+     "w": "apprentice",
+     "a": 16.867,
+     "b": 17.372
+    }
+   ]
+  },
+  {
+   "a": 17.372,
+   "b": 18.261,
+   "words": [
+    {
+     "w": "Diploma",
+     "a": 17.372,
+     "b": 17.756
+    },
+    {
+     "w": "mechanical",
+     "a": 17.756,
+     "b": 18.261
+    }
+   ]
+  },
+  {
+   "a": 18.261,
+   "b": 19.048,
+   "words": [
+    {
+     "w": "shop",
+     "a": 18.261,
+     "b": 18.523
+    },
+    {
+     "w": "floor",
+     "a": 18.523,
+     "b": 18.826
+    },
+    {
+     "w": "aur",
+     "a": 18.826,
+     "b": 19.048
+    }
+   ]
+  },
+  {
+   "a": 19.048,
+   "b": 19.432,
+   "words": [
+    {
+     "w": "quality",
+     "a": 19.048,
+     "b": 19.432
+    }
+   ]
+  },
+  {
+   "a": 19.432,
+   "b": 20.118,
+   "words": [
+    {
+     "w": "BE",
+     "a": 19.432,
+     "b": 19.613
+    },
+    {
+     "w": "mechanical",
+     "a": 19.613,
+     "b": 20.118
+    }
+   ]
+  },
+  {
+   "a": 20.118,
+   "b": 20.966,
+   "words": [
+    {
+     "w": "graduate",
+     "a": 20.118,
+     "b": 20.542
+    },
+    {
+     "w": "engineer",
+     "a": 20.542,
+     "b": 20.966
+    }
+   ]
+  },
+  {
+   "a": 20.966,
+   "b": 21.35,
+   "words": [
+    {
+     "w": "trainee",
+     "a": 20.966,
+     "b": 21.35
+    }
+   ]
+  },
+  {
+   "a": 22.05,
+   "b": 22.459,
+   "words": [
+    {
+     "w": "Seekho",
+     "a": 22.05,
+     "b": 22.459
+    }
+   ]
+  },
+  {
+   "a": 22.459,
+   "b": 23.326,
+   "words": [
+    {
+     "w": "bearing",
+     "a": 22.459,
+     "b": 22.917
+    },
+    {
+     "w": "basics",
+     "a": 22.917,
+     "b": 23.326
+    }
+   ]
+  },
+  {
+   "a": 23.326,
+   "b": 24.386,
+   "words": [
+    {
+     "w": "vernier",
+     "a": 23.326,
+     "b": 23.784
+    },
+    {
+     "w": "micrometer",
+     "a": 23.784,
+     "b": 24.386
+    }
+   ]
+  },
+  {
+   "a": 24.386,
+   "b": 25.253,
+   "words": [
+    {
+     "w": "drawing",
+     "a": 24.386,
+     "b": 24.843
+    },
+    {
+     "w": "padhna",
+     "a": 24.843,
+     "b": 25.253
+    }
+   ]
+  },
+  {
+   "a": 25.253,
+   "b": 25.903,
+   "words": [
+    {
+     "w": "GD",
+     "a": 25.253,
+     "b": 25.47
+    },
+    {
+     "w": "and",
+     "a": 25.47,
+     "b": 25.734
+    },
+    {
+     "w": "T",
+     "a": 25.734,
+     "b": 25.903
+    }
+   ]
+  },
+  {
+   "a": 25.903,
+   "b": 26.794,
+   "words": [
+    {
+     "w": "aur",
+     "a": 25.903,
+     "b": 26.168
+    },
+    {
+     "w": "5S",
+     "a": 26.168,
+     "b": 26.385
+    },
+    {
+     "w": "Kaizen",
+     "a": 26.385,
+     "b": 26.794
+    }
+   ]
+  },
+  {
+   "a": 26.794,
+   "b": 27.685,
+   "words": [
+    {
+     "w": "NPTEL",
+     "a": 26.794,
+     "b": 27.155
+    },
+    {
+     "w": "pe",
+     "a": 27.155,
+     "b": 27.372
+    },
+    {
+     "w": "free",
+     "a": 27.372,
+     "b": 27.685
+    }
+   ]
+  },
+  {
+   "a": 27.685,
+   "b": 27.95,
+   "words": [
+    {
+     "w": "hai",
+     "a": 27.685,
+     "b": 27.95
+    }
+   ]
+  },
+  {
+   "a": 28.65,
+   "b": 29.749,
+   "words": [
+    {
+     "w": "Apply",
+     "a": 28.65,
+     "b": 28.987
+    },
+    {
+     "w": "sirf",
+     "a": 28.987,
+     "b": 29.278
+    },
+    {
+     "w": "official",
+     "a": 29.278,
+     "b": 29.749
+    }
+   ]
+  },
+  {
+   "a": 29.749,
+   "b": 30.669,
+   "words": [
+    {
+     "w": "careers",
+     "a": 29.749,
+     "b": 30.175
+    },
+    {
+     "w": "page",
+     "a": 30.175,
+     "b": 30.467
+    },
+    {
+     "w": "se",
+     "a": 30.467,
+     "b": 30.669
+    }
+   ]
+  },
+  {
+   "a": 30.669,
+   "b": 31.723,
+   "words": [
+    {
+     "w": "LinkedIn",
+     "a": 30.669,
+     "b": 31.14
+    },
+    {
+     "w": "pe",
+     "a": 31.14,
+     "b": 31.342
+    },
+    {
+     "w": "follow",
+     "a": 31.342,
+     "b": 31.723
+    }
+   ]
+  },
+  {
+   "a": 31.723,
+   "b": 32.015,
+   "words": [
+    {
+     "w": "karo",
+     "a": 31.723,
+     "b": 32.015
+    }
+   ]
+  },
+  {
+   "a": 32.015,
+   "b": 32.8,
+   "words": [
+    {
+     "w": "aur",
+     "a": 32.015,
+     "b": 32.262
+    },
+    {
+     "w": "ITI",
+     "a": 32.262,
+     "b": 32.509
+    },
+    {
+     "w": "wale",
+     "a": 32.509,
+     "b": 32.8
+    }
+   ]
+  },
+  {
+   "a": 32.8,
+   "b": 33.922,
+   "words": [
+    {
+     "w": "apprenticeship",
+     "a": 32.8,
+     "b": 33.54
+    },
+    {
+     "w": "portal",
+     "a": 33.54,
+     "b": 33.922
+    }
+   ]
+  },
+  {
+   "a": 33.922,
+   "b": 34.55,
+   "words": [
+    {
+     "w": "check",
+     "a": 33.922,
+     "b": 34.258
+    },
+    {
+     "w": "karo",
+     "a": 34.258,
+     "b": 34.55
+    }
+   ]
+  },
+  {
+   "a": 35.25,
+   "b": 36.568,
+   "words": [
+    {
+     "w": "Agla",
+     "a": 35.25,
+     "b": 35.6
+    },
+    {
+     "w": "kaunsi",
+     "a": 35.6,
+     "b": 36.057
+    },
+    {
+     "w": "company",
+     "a": 36.057,
+     "b": 36.568
+    }
+   ]
+  },
+  {
+   "a": 36.568,
+   "b": 37.483,
+   "words": [
+    {
+     "w": "decode",
+     "a": 36.568,
+     "b": 37.026
+    },
+    {
+     "w": "karein?",
+     "a": 37.026,
+     "b": 37.483
+    }
+   ]
+  },
+  {
+   "a": 37.483,
+   "b": 38.344,
+   "words": [
+    {
+     "w": "Comment",
+     "a": 37.483,
+     "b": 37.994
+    },
+    {
+     "w": "karo",
+     "a": 37.994,
+     "b": 38.344
+    }
+   ]
+  },
+  {
+   "a": 38.344,
+   "b": 39.447,
+   "words": [
+    {
+     "w": "aur",
+     "a": 38.344,
+     "b": 38.64
+    },
+    {
+     "w": "follow",
+     "a": 38.64,
+     "b": 39.097
+    },
+    {
+     "w": "karo",
+     "a": 39.097,
+     "b": 39.447
+    }
+   ]
+  },
+  {
+   "a": 39.447,
+   "b": 40.55,
+   "words": [
+    {
+     "w": "Zero",
+     "a": 39.447,
+     "b": 39.797
+    },
+    {
+     "w": "Job",
+     "a": 39.797,
+     "b": 40.093
+    },
+    {
+     "w": "Update",
+     "a": 40.093,
+     "b": 40.55
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Company Decoded",
+   "title": "Schaeffler mein\n*job* kaise milegi?",
+   "sub": "German MNC · _Maneja & Savli plants_",
+   "vo": "Vadodara mein German company Schaeffler. Kya banati hai, aur aapko yahan job kaise milegi?",
+   "dur": 5.5
+  },
+  {
+   "type": "stats",
+   "kicker": "At a glance",
+   "title": "Bearings & *auto parts*",
+   "items": [
+    {
+     "count": 1962,
+     "l": "Maneja plant, since"
+    },
+    {
+     "count": 2012,
+     "l": "Savli plant, since"
+    },
+    {
+     "v": "₹9.7K Cr",
+     "l": "India revenue 2025 (approx)"
+    },
+    {
+     "v": "3,000+",
+     "l": "employees in India"
+    }
+   ],
+   "vo": "Schaeffler bearings aur auto parts banati hai. Vadodara mein do plants: Maneja 1962 se, Savli 2012 se. India revenue approx nau hazaar saat sau crore.",
+   "dur": 9.3
+  },
+  {
+   "type": "skillmap",
+   "kicker": "Entry routes (typical)",
+   "title": "Kaun *apply* kare?",
+   "items": [
+    {
+     "k": "ITI fitter / machinist",
+     "v": "Operator · apprentice"
+    },
+    {
+     "k": "Diploma mech",
+     "v": "Shop floor · quality"
+    },
+    {
+     "k": "BE mech / production",
+     "v": "Graduate engineer trainee"
+    }
+   ],
+   "vo": "ITI fitter ya machinist: operator ya apprentice. Diploma mechanical: shop floor aur quality. BE mechanical: graduate engineer trainee.",
+   "dur": 7.0
+  },
+  {
+   "type": "skills",
+   "kicker": "Prep",
+   "title": "Yeh *skills* seekho",
+   "items": [
+    "Bearing basics",
+    "Vernier · micrometer",
+    "Drawing reading",
+    "GD&T",
+    "5S · Kaizen",
+    "7 QC tools"
+   ],
+   "sub": "Free: NPTEL + YouTube",
+   "vo": "Seekho: bearing basics, vernier micrometer, drawing padhna, GD and T, aur 5S Kaizen. NPTEL pe free hai.",
+   "dur": 6.6
+  },
+  {
+   "type": "steps",
+   "kicker": "Apply",
+   "title": "Sirf *official* route",
+   "items": [
+    {
+     "t": "schaeffler.co.in → Careers",
+     "d": "Openings + trainee programs"
+    },
+    {
+     "t": "LinkedIn: Schaeffler India",
+     "d": "Follow for new posts"
+    },
+    {
+     "t": "ITI? Apprenticeship portal",
+     "d": "apprenticeshipindia.gov.in"
+    }
+   ],
+   "vo": "Apply sirf official careers page se. LinkedIn pe follow karo, aur ITI wale apprenticeship portal check karo.",
+   "dur": 6.6
+  },
+  {
+   "type": "cta",
+   "title": "Next company?\n*Comment* karo",
+   "vo": "Agla kaunsi company decode karein? Comment karo, aur follow karo Zero Job Update.",
+   "dur": 6.0
+  }
+ ]
+}

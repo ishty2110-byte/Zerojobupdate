@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-16",
+ "name": "10-Easy-Jobs-Vadodara",
+ "captions": true,
+ "videos": [
+  {
+   "id": "v1-easy-jobs-part1",
+   "label": "10 Easy Jobs if You're New in Vadodara: Part 1",
+   "pill": "<b>PART 1</b> · 10 EASY JOBS",
+   "mood": "bright",
+   "foot": "Salaries = approx, from job-board listings · <b>Zero Job Update</b>",
+   "coverAt": 2.4,
+   "scenes": [
+    {"type": "hook", "kicker": "Naye ho Vadodara mein?", "big": "10", "title": "*Easy jobs*\nbina degree ke", "sub": "Salary + kahan milegi · _Part 1_",
+     "vo": "Vadodara mein naye ho aur turant job chahiye? Yeh hain dus easy jobs jo bina degree ke mil sakti hain. Part one."},
+    {"type": "gig", "n": 1, "of": 10, "icon": "📞", "title": "Telecaller / BPO", "tag": "No degree needed", "pay": [12, 18], "ease": 5,
+     "rows": [["🎓", "Who can do", "12th pass + Hindi/Gujarati bolna"], ["📍", "Where", "Alkapuri, Vasna-Bhayli Road"], ["📲", "How to get", "apna · WorkIndia · walk-in"]],
+     "vo": "Number one: Telecaller ya BPO. Twelfth pass chalega, bas confidently baat karo. Approx barah se atharah hazaar."},
+    {"type": "gig", "n": 2, "of": 10, "icon": "🛵", "title": "Delivery partner", "tag": "Flexible timing", "pay": [18, 30], "payNote": "/month · approx, incl. incentives", "ease": 4,
+     "rows": [["🎓", "Who can do", "Bike + driving licence + smartphone"], ["📍", "Where", "Poore sheher mein"], ["📲", "How to get", "Swiggy · Zomato · Blinkit · Zepto apps"]],
+     "vo": "Number two: Delivery partner. Bike, licence aur smartphone chahiye. Incentives milake approx atharah se tees hazaar. Petrol alag."},
+    {"type": "gig", "n": 3, "of": 10, "icon": "⌨️", "title": "Data entry", "tag": "Computer basics", "pay": [10, 18], "ease": 4,
+     "rows": [["🎓", "Who can do", "12th / graduate + typing + Excel"], ["📍", "Where", "Offices · Alkapuri, Race Course"], ["📲", "How to get", "apna · WorkIndia · Indeed"]],
+     "vo": "Number three: Data entry. Typing aur Excel basics aate hain toh perfect. Approx das se atharah hazaar."},
+    {"type": "gig", "n": 4, "of": 10, "icon": "🛍️", "title": "Retail sales", "tag": "Malls & showrooms", "pay": [12, 20], "payNote": "/month · approx + incentive", "ease": 4,
+     "rows": [["🎓", "Who can do", "10th/12th pass + achhi baat-cheet"], ["📍", "Where", "Malls, showrooms, Alkapuri"], ["📲", "How to get", "Walk-in with resume · apna"]],
+     "vo": "Number four: Retail sales. Malls aur showrooms mein hiring chalti rehti hai. Approx barah se bees hazaar, plus incentive."},
+    {"type": "gig", "n": 5, "of": 10, "icon": "🛎️", "title": "Receptionist", "tag": "Front desk", "pay": [12, 17], "ease": 4,
+     "rows": [["🎓", "Who can do", "12th / graduate + basic English"], ["📍", "Where", "Clinics, hotels, offices"], ["📲", "How to get", "Jobhai · apna · walk-in"]],
+     "vo": "Number five: Receptionist. Clinic, hotel ya office ka front desk. Basic English chahiye. Approx barah se satrah hazaar."},
+    {"type": "next", "kicker": "Part 2 ⏭", "title": "Baaki *5 jobs*\nPart 2 mein", "sub": "Follow karo · comment \"PART 2\"",
+     "items": [{"n": "06", "t": "Security guard"}, {"n": "07", "t": "Warehouse packer"}, {"n": "08", "t": "Factory helper"}, {"n": "09", "t": "ITI fitter welder"}, {"n": "10", "t": "Hotel staff"}],
+     "vo": "Baaki paanch jobs, ek ITI wali bhi, Part two mein. Follow karo aur comment mein likho PART 2."}
+   ],
+   "social": {
+    "ig_caption": "Vadodara mein naye ho? 10 easy jobs jo bina degree ke mil sakti hain 💼 (Part 1/2)\n\n📞 Telecaller / BPO: approx ₹12k–18k\n🛵 Delivery partner: approx ₹18k–30k (incl. incentives)\n⌨️ Data entry: approx ₹10k–18k\n🛍️ Retail sales: approx ₹12k–20k + incentive\n🛎️ Receptionist: approx ₹12k–17k\n\nSalaries = approx ranges from job-board listings. Apply only on official apps / walk-in. Koi job ke liye paise maange = SCAM ⚠️\n\n📌 Save karo · Share karo us dost ko jo naya aaya hai · Comment \"PART 2\"",
+    "hashtags": ["#vadodarajobs", "#vadodara", "#jobsinvadodara", "#fresherjobs", "#nodegreejobs", "#barodajobs", "#zerojobupdate", "#jobupdate"],
+    "yt_title": "10 Easy Jobs in Vadodara Without a Degree (Part 1) | Salary + Where to Apply #Shorts",
+    "yt_desc": "New in Vadodara? Part 1 of 10 easy jobs you can get without a degree: telecaller, delivery partner, data entry, retail sales, receptionist. Salaries are approx ranges from job-board listings. Never pay money for a job."
+   }
+  },
+  {
+   "id": "v2-easy-jobs-part2",
+   "label": "10 Easy Jobs if You're New in Vadodara: Part 2",
+   "pill": "<b>PART 2</b> · 10 EASY JOBS",
+   "mood": "bright",
+   "palette": ["#2F6BFF", "#FF7A1A", "#A9C2FF"],
+   "foot": "Salaries = approx, from job-board listings · <b>Zero Job Update</b>",
+   "coverAt": 2.4,
+   "scenes": [
+    {"type": "hook", "kicker": "Part 2 · Naye ho Vadodara mein?", "big": "10", "title": "Easy jobs\n*6 se 10*", "sub": "ITI wale, yeh _aapke liye_",
+     "vo": "Part two! Vadodara ki dus easy jobs, number chhe se dus. Part one nahi dekha? Profile pe hai."},
+    {"type": "gig", "n": 6, "of": 10, "icon": "💂", "title": "Security guard", "tag": "10th pass OK", "pay": [12, 20], "ease": 5,
+     "rows": [["🎓", "Who can do", "10th pass, fit, 18+"], ["📍", "Where", "Societies, factories, malls"], ["📲", "How to get", "Security agencies · apna"]],
+     "vo": "Number six: Security guard. Dasvi pass aur fit ho toh chalega. Approx barah se bees hazaar."},
+    {"type": "gig", "n": 7, "of": 10, "icon": "📦", "title": "Warehouse picker / packer", "tag": "Shift work", "pay": [13, 20], "ease": 5,
+     "rows": [["🎓", "Who can do", "10th/12th pass, 18+"], ["📍", "Where", "Waghodia Road, Alkapuri"], ["📲", "How to get", "WorkIndia · apna"]],
+     "vo": "Number seven: Warehouse picker packer. Orders pick aur pack karna. Approx terah se bees hazaar."},
+    {"type": "gig", "n": 8, "of": 10, "icon": "🏭", "title": "Factory helper", "tag": "No experience", "pay": [12, 15], "ease": 5,
+     "rows": [["🎓", "Who can do", "8th–10th pass, 18+"], ["📍", "Where", "Makarpura, Dabhoi Road"], ["📲", "How to get", "Factory walk-in · WorkIndia"]],
+     "vo": "Number eight: Factory helper. Experience nahi chahiye. Approx barah se pandrah hazaar, aur kaam karte karte skill seekho."},
+    {"type": "gig", "n": 9, "of": 10, "icon": "🔧", "title": "ITI fitter / welder", "tag": "ITI = better pay", "pay": [14, 22], "ease": 3, "easeLabel": "SKILL LEVEL",
+     "rows": [["🎓", "Who can do", "ITI fitter / welder / electrician"], ["📍", "Where", "Makarpura, Manjusar, Savli"], ["📲", "How to get", "Company careers · apprenticeship"]],
+     "vo": "Number nine: ITI fitter ya welder. Approx chaudah se baais hazaar. Do saal experience ke baad machine operator, aur zyada salary."},
+    {"type": "gig", "n": 10, "of": 10, "icon": "🍽️", "title": "Hotel / restaurant staff", "tag": "Fresher friendly", "pay": [10, 15], "ease": 5,
+     "rows": [["🎓", "Who can do", "No degree · smart & on time"], ["📍", "Where", "Gotri, Alkapuri, Mandvi"], ["📲", "How to get", "Walk-in · Jobhai · apna"]],
+     "vo": "Number ten: Hotel ya restaurant staff. Waiter ya kitchen helper. Approx das se pandrah hazaar."},
+    {"type": "list", "kicker": "Apply safely", "kc": "cor", "title": "Job ke liye\n~paise~ mat do",
+     "items": [{"icon": "✅", "t": "Official apps / walk-in only", "d": "apna · WorkIndia · Jobhai · company site"}, {"icon": "🚫", "t": "Registration fee = scam"}, {"icon": "📄", "t": "Offer letter mein salary likhwao"}],
+     "vo": "Dhyaan rakho: job ke liye koi paise maange, toh scam hai. Aur offer letter mein salary likhwa lo."},
+    {"type": "cta", "title": "Resume banana hai?\n*DM karo*",
+     "vo": "Resume chahiye? DM karo RESUME. Aur follow karo Zero Job Update, roz nayi jobs."}
+   ],
+   "social": {
+    "ig_caption": "Part 2/2: Vadodara ki 10 easy jobs, number 6 se 10 🔧\n\n💂 Security guard: approx ₹12k–20k\n📦 Warehouse picker/packer: approx ₹13k–20k\n🏭 Factory helper: approx ₹12k–15k\n🔧 ITI fitter / welder: approx ₹14k–22k\n🍽️ Hotel / restaurant staff: approx ₹10k–15k\n\nSalaries = approx ranges from job-board listings. Job ke liye paise maange = SCAM ⚠️ Offer letter mein salary likhwao.\n\n📌 Save karo · Part 1 profile pe · DM \"RESUME\" for resume help",
+    "hashtags": ["#vadodarajobs", "#itijobs", "#jobsinvadodara", "#fresherjobs", "#nodegreejobs", "#barodajobs", "#zerojobupdate", "#jobupdate"],
+    "yt_title": "10 Easy Jobs in Vadodara (Part 2) | ITI, Factory, Warehouse, Security #Shorts",
+    "yt_desc": "Part 2 of 10 easy jobs in Vadodara: security guard, warehouse picker/packer, factory helper, ITI fitter/welder, hotel staff. Salaries are approx ranges from job-board listings. Never pay money for a job."
+   }
+  },
+  {
+   "id": "v3-vadodara-job-map",
+   "label": "Vadodara Job Map: Where the Jobs Are",
+   "pill": "<b>JOB MAP</b> · VADODARA",
+   "mood": "warm",
+   "palette": ["#2F6BFF", "#A9C2FF", "#FF7A1A"],
+   "foot": "Source: GIDC notified areas & public listings · <b>Zero Job Update</b>",
+   "coverAt": 2.0,
+   "scenes": [
+    {"type": "hook", "kicker": "Job Map 📍", "title": "Vadodara mein\n*kaam kahan* hai?", "sub": "Industrial + office hubs · _save karo_",
+     "vo": "Vadodara mein job dhundh rahe ho, par pata nahi kahan jaayein? Yeh raha job map."},
+    {"type": "skillmap", "kicker": "Industrial belt (GIDC)", "title": "Factory jobs *yahan*",
+     "items": [{"k": "Makarpura", "v": "Sheher ka pehla industrial estate · small engineering units"}, {"k": "Nandesari", "v": "Chemical industries ka estate"},
+               {"k": "Savli", "v": "832 ha GIDC · Alstom, Schaeffler"}, {"k": "Waghodia", "v": "338 ha GIDC · factories, warehouses"}],
+     "vo": "Makarpura, sheher ka pehla industrial estate. Nandesari, chemicals. Savli, sabse bada, Alstom aur Schaeffler yahin. Aur Waghodia, factories aur warehouses."},
+    {"type": "list", "kicker": "City jobs", "title": "Office jobs *yahan*",
+     "items": [{"icon": "🏢", "t": "Alkapuri", "d": "BPO, sales, front desk, retail"}, {"icon": "📞", "t": "Vasna-Bhayli Road", "d": "BPO / telecaller listings"}, {"icon": "🏬", "t": "Race Course", "d": "Offices, data entry"}],
+     "vo": "Office jobs chahiye? Alkapuri, Vasna-Bhayli Road aur Race Course. BPO, sales, front desk."},
+    {"type": "steps", "kicker": "Pro trick", "title": "Job jaldi kaise *mile*",
+     "items": [{"t": "Area + job search karo", "d": "e.g. \"helper Makarpura\" on apna / WorkIndia"}, {"t": "Walk-in jao", "d": "Resume + ID copy saath rakho"}, {"t": "Ghar ke paas pehle", "d": "Travel = time + paisa"}],
+     "vo": "Trick: app pe area aur job saath mein search karo, jaise helper Makarpura. Walk-in pe resume aur ID copy le jao. Aur ghar ke paas wali job pehle."},
+    {"type": "cta", "title": "Map *save* karo\nFollow karo",
+     "vo": "Yeh map save karo. Aur follow karo Zero Job Update."}
+   ],
+   "social": {
+    "ig_caption": "Vadodara mein kaam kahan hai? 📍 Job map:\n\n🏭 Makarpura: sheher ka pehla industrial estate, small engineering units\n🧪 Nandesari: chemical estate\n🚆 Savli: 832 ha GIDC, Alstom & Schaeffler\n📦 Waghodia: 338 ha GIDC, factories & warehouses\n🏢 Alkapuri, Vasna-Bhayli Road, Race Course: BPO, sales, front desk, data entry\n\nTrick: app pe \"job + area\" search karo (e.g. helper Makarpura).\nSource: GIDC notified areas + public job listings.\n\n📌 Save karo · Share karo · Follow for daily jobs",
+    "hashtags": ["#vadodara", "#vadodarajobs", "#gidc", "#makarpura", "#savli", "#jobsinvadodara", "#zerojobupdate", "#barodajobs"],
+    "yt_title": "Vadodara Job Map: Where to Find Jobs (GIDC + Office Areas) #Shorts",
+    "yt_desc": "Where the jobs are in Vadodara: Makarpura, Nandesari, Savli and Waghodia GIDC for factory jobs; Alkapuri, Vasna-Bhayli Road and Race Course for office jobs. Source: GIDC notified areas and public listings."
+   }
+  },
+  {
+   "id": "v4-schaeffler",
+   "label": "Company Decoded: Schaeffler (Vadodara)",
+   "pill": "<b>COMPANY</b> DECODED",
+   "mood": "drive",
+   "palette": ["#2F6BFF", "#A9C2FF", "#FF7A1A"],
+   "foot": "Public info · figures approx · <b>Zero Job Update</b>",
+   "coverAt": 2.4,
+   "scenes": [
+    {"type": "hook", "kicker": "Company Decoded", "title": "Schaeffler mein\n*job* kaise milegi?", "sub": "German MNC · _Maneja & Savli plants_",
+     "vo": "Vadodara mein German company Schaeffler. Kya banati hai, aur aapko yahan job kaise milegi?"},
+    {"type": "stats", "kicker": "At a glance", "title": "Bearings & *auto parts*",
+     "items": [{"count": 1962, "l": "Maneja plant, since"}, {"count": 2012, "l": "Savli plant, since"}, {"v": "₹9.7K Cr", "l": "India revenue 2025 (approx)"}, {"v": "3,000+", "l": "employees in India"}],
+     "vo": "Schaeffler bearings aur auto parts banati hai. Vadodara mein do plants: Maneja 1962 se, Savli 2012 se. India revenue approx nau hazaar saat sau crore."},
+    {"type": "skillmap", "kicker": "Entry routes (typical)", "title": "Kaun *apply* kare?",
+     "items": [{"k": "ITI fitter / machinist", "v": "Operator · apprentice"}, {"k": "Diploma mech", "v": "Shop floor · quality"}, {"k": "BE mech / production", "v": "Graduate engineer trainee"}],
+     "vo": "ITI fitter ya machinist: operator ya apprentice. Diploma mechanical: shop floor aur quality. BE mechanical: graduate engineer trainee."},
+    {"type": "skills", "kicker": "Prep", "title": "Yeh *skills* seekho",
+     "items": ["Bearing basics", "Vernier · micrometer", "Drawing reading", "GD&T", "5S · Kaizen", "7 QC tools"], "sub": "Free: NPTEL + YouTube",
+     "vo": "Seekho: bearing basics, vernier micrometer, drawing padhna, GD and T, aur 5S Kaizen. NPTEL pe free hai."},
+    {"type": "steps", "kicker": "Apply", "title": "Sirf *official* route",
+     "items": [{"t": "schaeffler.co.in → Careers", "d": "Openings + trainee programs"}, {"t": "LinkedIn: Schaeffler India", "d": "Follow for new posts"}, {"t": "ITI? Apprenticeship portal", "d": "apprenticeshipindia.gov.in"}],
+     "vo": "Apply sirf official careers page se. LinkedIn pe follow karo, aur ITI wale apprenticeship portal check karo."},
+    {"type": "cta", "title": "Next company?\n*Comment* karo",
+     "vo": "Agla kaunsi company decode karein? Comment karo, aur follow karo Zero Job Update."}
+   ],
+   "social": {
+    "ig_caption": "Schaeffler decoded ⚙️ German MNC, bearings & auto parts, 2 plants in Vadodara.\n\n🏭 Maneja (since 1962) + Savli (since 2012)\n📈 India revenue 2025: approx ₹9,700 crore · 3,000+ employees in India\n🎓 Typical entry: ITI fitter/machinist, Diploma Mech, BE Mech (GET)\n📚 Learn: bearing basics, measuring instruments, drawing, GD&T, 5S/Kaizen, 7 QC tools\n\nApply only via schaeffler.co.in Careers. Public info; figures approx.\n\n📌 Save · Comment the next company you want decoded",
+    "hashtags": ["#schaeffler", "#vadodarajobs", "#savli", "#itijobs", "#mechanicalengineering", "#mncjobs", "#zerojobupdate", "#fresherjobs"],
+    "yt_title": "Schaeffler Vadodara: Who Can Apply + Skills to Learn | Company Decoded #Shorts",
+    "yt_desc": "Schaeffler India: German MNC making bearings and auto parts, with plants at Maneja (1962) and Savli (2012) in Vadodara. Typical entry routes, skills to learn and how to apply officially. Public info; figures approx."
+   }
+  },
+  {
+   "id": "v5-alstom-savli",
+   "label": "Company Decoded: Alstom Savli",
+   "pill": "<b>COMPANY</b> DECODED",
+   "mood": "drive",
+   "palette": ["#2F6BFF", "#FF7A1A", "#A9C2FF"],
+   "foot": "Public info · figures approx · <b>Zero Job Update</b>",
+   "coverAt": 2.4,
+   "scenes": [
+    {"type": "hook", "kicker": "Company Decoded", "title": "Metro trains\n*Vadodara* mein banti hain!", "sub": "Alstom · _Savli plant_",
+     "vo": "Pata hai? Metro trains Vadodara ke paas Savli mein banti hain. Company ka naam: Alstom."},
+    {"type": "stats", "kicker": "At a glance", "title": "Savli plant *in numbers*",
+     "items": [{"v": "France", "l": "HQ · global rail company"}, {"count": 1500, "l": "people at Savli (approx)"}, {"count": 450, "l": "rail cars exported to Queensland, Australia"}, {"v": "Metro", "l": "coaches, bogies, propulsion"}],
+     "vo": "French rail company Alstom. Savli plant mein approx pandrah sau log. Australia ke Queensland ko chaar sau pachaas rail cars export ki."},
+    {"type": "list", "kicker": "Made here", "title": "Yahan *kya* banta hai",
+     "items": [{"icon": "🚆", "t": "Namo Bharat coaches"}, {"icon": "🚇", "t": "Bhopal & Indore Metro", "d": "Movia metro trains"}, {"icon": "🌏", "t": "Exports", "d": "Queensland, Australia"}],
+     "vo": "Namo Bharat coaches, Bhopal aur Indore metro, aur Australia ke liye exports. Sab yahin se."},
+    {"type": "skillmap", "kicker": "Who can work (typical)", "title": "Kaun *kya* kare?",
+     "items": [{"k": "ITI welder", "v": "Car-body welding"}, {"k": "ITI electrician", "v": "Wiring & harness"}, {"k": "Diploma / BE mech", "v": "Production · quality"}, {"k": "BE electrical", "v": "Testing · propulsion"}],
+     "vo": "ITI welder: body welding. ITI electrician: wiring. Diploma ya BE mechanical: production aur quality. Electrical: testing."},
+    {"type": "skills", "kicker": "Prep", "title": "Yeh *skills* seekho",
+     "items": ["MIG / TIG welding", "Drawing reading", "Electrical wiring", "Quality inspection", "Safety · 5S"], "sub": "Apply only: alstom.com → Careers",
+     "vo": "Seekho welding, drawing padhna, wiring aur quality inspection. Apply sirf Alstom ki official careers site pe."},
+    {"type": "cta", "title": "Aisi aur companies?\n*Follow* karo",
+     "vo": "Aisi aur companies ka breakdown chahiye? Follow karo Zero Job Update."}
+   ],
+   "social": {
+    "ig_caption": "Metro trains Vadodara mein banti hain! 🚆 Alstom Savli decoded.\n\n🇫🇷 French rail company · approx 1,500 people at Savli\n🚇 Namo Bharat coaches, Bhopal & Indore Metro (Movia)\n🌏 450 rail cars exported to Queensland, Australia\n🎓 Typical roles: ITI welder/electrician, Diploma/BE Mech (production, quality), BE Electrical (testing)\n📚 Learn: MIG/TIG welding, drawing reading, wiring, quality inspection, 5S\n\nApply only on Alstom's official careers site. Public info; figures approx.\n\n📌 Save · Share with an ITI friend · Follow for more",
+    "hashtags": ["#alstom", "#savli", "#vadodarajobs", "#itijobs", "#metro", "#mncjobs", "#zerojobupdate", "#railways"],
+    "yt_title": "Metro Trains Made in Vadodara! Alstom Savli Jobs & Skills | Company Decoded #Shorts",
+    "yt_desc": "Alstom's Savli plant near Vadodara builds metro coaches, Namo Bharat coaches and trains for Bhopal & Indore Metro, and exported 450 rail cars to Queensland. Typical roles, skills and how to apply officially. Public info; figures approx."
+   }
+  }
+ ]
+}

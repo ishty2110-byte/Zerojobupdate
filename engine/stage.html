@@ -136,6 +136,51 @@ body { font-family: "Inter", sans-serif; color: var(--cloud); -webkit-font-smoot
 .svc div i { display: block; font-style: normal; font-size: 22px; letter-spacing: 2px; color: var(--mint); margin-bottom: 8px; }
 .dm { margin-top: 36px; text-align: center; font-size: 40px; font-weight: 800; padding: 28px; border-radius: 60px; background: var(--saffron); color: var(--ink); box-shadow: 0 16px 50px rgba(255,122,26,.45); }
 .warnbar { margin-top: 26px; text-align: center; font-size: 26px; font-weight: 700; color: var(--coral); letter-spacing: .3px; }
+
+/* captions (karaoke, synced to the VO) */
+body.hascaps .scene { bottom: 520px; }
+#caps { position: absolute; left: 0; right: 0; top: 1438px; height: 190px; z-index: 6; }
+.cap { position: absolute; left: 50%; top: 0; max-width: 900px; width: max-content; text-align: center; transform-origin: 50% 60%;
+  font-family: "Brico"; font-weight: 800; font-size: 66px; line-height: 1.12; letter-spacing: -1px; color: #fff;
+  text-shadow: 0 4px 0 #0A1435, 0 -2px 0 #0A1435, 3px 0 0 #0A1435, -3px 0 0 #0A1435, 0 10px 30px rgba(0,0,0,.55); }
+.cap span { display: inline-block; padding: 2px 12px; border-radius: 14px; transition: none; }
+.cap span.on { background: var(--saffron); color: var(--ink); text-shadow: none; transform: scale(1.08) rotate(-2deg); box-shadow: 0 8px 24px rgba(255,122,26,.45); }
+.cap span.said { color: #fff; }
+
+/* big hook number */
+.big { position: relative; align-self: flex-start; font-family: "Brico"; font-weight: 800; font-size: 380px; line-height: .78; letter-spacing: -16px;
+  color: var(--saffron); text-shadow: 0 0 80px rgba(255,122,26,.45), 14px 14px 0 var(--phthalo); overflow: hidden; padding: 10px 30px 20px 0; margin-bottom: 18px; }
+.bigshine, .shine { position: absolute; top: -20%; left: 0; width: 120px; height: 140%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); opacity: 0; pointer-events: none; }
+.h1.after-big { font-size: 104px; }
+
+/* easy-job (gig) card */
+.ease { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 14px; background: rgba(240,238,233,.08); border: 1.5px solid rgba(240,238,233,.16); }
+.ease b { font-size: 22px; letter-spacing: 2px; color: var(--mint); margin-right: 8px; }
+.ease i { width: 18px; height: 40px; border-radius: 5px; background: rgba(240,238,233,.16); }
+.ease i.on { background: linear-gradient(var(--saffron), #FFB067); box-shadow: 0 0 14px rgba(255,122,26,.6); }
+.card.gig { padding: 40px 40px 36px; }
+.gtop { display: flex; gap: 28px; align-items: center; }
+.gicon { flex: none; width: 150px; height: 150px; border-radius: 40px; display: grid; place-items: center; font-size: 92px; line-height: 1;
+  font-family: "Noto Color Emoji"; background: radial-gradient(circle at 35% 30%, #fff 0%, var(--paper) 60%, #d9d5cc 100%); box-shadow: 0 16px 40px rgba(3,8,30,.45), inset 0 -6px 0 rgba(0,0,0,.08); }
+.gt { font-family: "Brico"; font-weight: 800; font-size: 66px; line-height: 1.0; letter-spacing: -1.5px; }
+.gtag { display: inline-block; margin-top: 14px; font-size: 26px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 8px 16px; border-radius: 10px; background: var(--phthalo); }
+.money { margin-top: 30px; font-family: "Brico"; font-weight: 800; font-size: 104px; line-height: 1; letter-spacing: -3px; color: var(--ink);
+  background: var(--saffron); border-radius: 28px; padding: 22px 30px 20px; box-shadow: 0 18px 50px rgba(255,122,26,.35); align-self: flex-start; display: inline-block; }
+.money .rs { font-size: 80px; margin-right: 4px; }
+.money small { display: block; font-family: "Inter"; font-size: 26px; font-weight: 700; letter-spacing: 1px; margin-top: 8px; color: rgba(10,20,53,.75); text-transform: uppercase; }
+.rows { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; gap: 18px; align-items: center; padding: 16px 20px; border-radius: 20px; background: rgba(10,20,53,.38); }
+.row .ri { flex: none; font-family: "Noto Color Emoji"; font-size: 44px; width: 60px; text-align: center; }
+.row div { font-size: 32px; font-weight: 700; line-height: 1.22; }
+.row small { display: block; font-size: 20px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--mint); margin-bottom: 2px; }
+
+/* next-part teaser */
+.locked { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+.lk { display: flex; align-items: center; gap: 22px; padding: 22px 26px; border-radius: 24px; background: rgba(240,238,233,.07); border: 1.5px dashed rgba(169,194,255,.45); }
+.lk .n { font-family: "Brico"; font-weight: 800; font-size: 46px; color: var(--saffron); width: 70px; }
+.lk .t { flex: 1; font-size: 38px; font-weight: 800; filter: blur(9px); opacity: .8; }
+.lk .lock { font-family: "Noto Color Emoji"; font-size: 44px; }
+.pillcta { margin-top: 34px; text-align: center; font-size: 40px; font-weight: 800; padding: 26px; border-radius: 60px; background: var(--saffron); color: var(--ink); box-shadow: 0 16px 50px rgba(255,122,26,.45); }
 </style>
 </head>
 <body>
@@ -146,6 +191,7 @@ body { font-family: "Inter", sans-serif; color: var(--cloud); -webkit-font-smoot
 </div>
 <div id="stage"></div>
 <div id="wipe"></div>
+<div id="caps"></div>
 <div id="chrome">
   <div id="brand"></div>
   <div id="datepill"></div>

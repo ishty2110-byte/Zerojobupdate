@@ -1,0 +1,763 @@
+{
+ "id": "v3-vadodara-job-map",
+ "pill": "<b>JOB MAP</b> · VADODARA",
+ "foot": "Source: GIDC notified areas & public listings · <b>Zero Job Update</b>",
+ "palette": [
+  "#2F6BFF",
+  "#A9C2FF",
+  "#FF7A1A"
+ ],
+ "coverAt": 2.0,
+ "caps": [
+  {
+   "a": 0.25,
+   "b": 1.414,
+   "words": [
+    {
+     "w": "Vadodara",
+     "a": 0.25,
+     "b": 0.793
+    },
+    {
+     "w": "mein",
+     "a": 0.793,
+     "b": 1.13
+    },
+    {
+     "w": "job",
+     "a": 1.13,
+     "b": 1.414
+    }
+   ]
+  },
+  {
+   "a": 1.414,
+   "b": 2.423,
+   "words": [
+    {
+     "w": "dhundh",
+     "a": 1.414,
+     "b": 1.854
+    },
+    {
+     "w": "rahe",
+     "a": 1.854,
+     "b": 2.19
+    },
+    {
+     "w": "ho",
+     "a": 2.19,
+     "b": 2.423
+    }
+   ]
+  },
+  {
+   "a": 2.423,
+   "b": 3.38,
+   "words": [
+    {
+     "w": "par",
+     "a": 2.423,
+     "b": 2.708
+    },
+    {
+     "w": "pata",
+     "a": 2.708,
+     "b": 3.044
+    },
+    {
+     "w": "nahi",
+     "a": 3.044,
+     "b": 3.38
+    }
+   ]
+  },
+  {
+   "a": 3.38,
+   "b": 4.26,
+   "words": [
+    {
+     "w": "kahan",
+     "a": 3.38,
+     "b": 3.768
+    },
+    {
+     "w": "jaayein?",
+     "a": 3.768,
+     "b": 4.26
+    }
+   ]
+  },
+  {
+   "a": 4.26,
+   "b": 5.165,
+   "words": [
+    {
+     "w": "Yeh",
+     "a": 4.26,
+     "b": 4.545
+    },
+    {
+     "w": "raha",
+     "a": 4.545,
+     "b": 4.881
+    },
+    {
+     "w": "job",
+     "a": 4.881,
+     "b": 5.165
+    }
+   ]
+  },
+  {
+   "a": 5.165,
+   "b": 5.45,
+   "words": [
+    {
+     "w": "map",
+     "a": 5.165,
+     "b": 5.45
+    }
+   ]
+  },
+  {
+   "a": 6.15,
+   "b": 6.598,
+   "words": [
+    {
+     "w": "Makarpura",
+     "a": 6.15,
+     "b": 6.598
+    }
+   ]
+  },
+  {
+   "a": 6.598,
+   "b": 7.397,
+   "words": [
+    {
+     "w": "sheher",
+     "a": 6.598,
+     "b": 6.93
+    },
+    {
+     "w": "ka",
+     "a": 6.93,
+     "b": 7.105
+    },
+    {
+     "w": "pehla",
+     "a": 7.105,
+     "b": 7.397
+    }
+   ]
+  },
+  {
+   "a": 7.397,
+   "b": 8.216,
+   "words": [
+    {
+     "w": "industrial",
+     "a": 7.397,
+     "b": 7.885
+    },
+    {
+     "w": "estate",
+     "a": 7.885,
+     "b": 8.216
+    }
+   ]
+  },
+  {
+   "a": 8.216,
+   "b": 8.664,
+   "words": [
+    {
+     "w": "Nandesari",
+     "a": 8.216,
+     "b": 8.664
+    }
+   ]
+  },
+  {
+   "a": 8.664,
+   "b": 9.113,
+   "words": [
+    {
+     "w": "chemicals",
+     "a": 8.664,
+     "b": 9.113
+    }
+   ]
+  },
+  {
+   "a": 9.113,
+   "b": 9.405,
+   "words": [
+    {
+     "w": "Savli",
+     "a": 9.113,
+     "b": 9.405
+    }
+   ]
+  },
+  {
+   "a": 9.405,
+   "b": 9.951,
+   "words": [
+    {
+     "w": "sabse",
+     "a": 9.405,
+     "b": 9.697
+    },
+    {
+     "w": "bada",
+     "a": 9.697,
+     "b": 9.951
+    }
+   ]
+  },
+  {
+   "a": 9.951,
+   "b": 10.984,
+   "words": [
+    {
+     "w": "Alstom",
+     "a": 9.951,
+     "b": 10.282
+    },
+    {
+     "w": "aur",
+     "a": 10.282,
+     "b": 10.497
+    },
+    {
+     "w": "Schaeffler",
+     "a": 10.497,
+     "b": 10.984
+    }
+   ]
+  },
+  {
+   "a": 10.984,
+   "b": 11.276,
+   "words": [
+    {
+     "w": "yahin",
+     "a": 10.984,
+     "b": 11.276
+    }
+   ]
+  },
+  {
+   "a": 11.276,
+   "b": 11.9,
+   "words": [
+    {
+     "w": "Aur",
+     "a": 11.276,
+     "b": 11.491
+    },
+    {
+     "w": "Waghodia",
+     "a": 11.491,
+     "b": 11.9
+    }
+   ]
+  },
+  {
+   "a": 11.9,
+   "b": 13.05,
+   "words": [
+    {
+     "w": "factories",
+     "a": 11.9,
+     "b": 12.348
+    },
+    {
+     "w": "aur",
+     "a": 12.348,
+     "b": 12.563
+    },
+    {
+     "w": "warehouses",
+     "a": 12.563,
+     "b": 13.05
+    }
+   ]
+  },
+  {
+   "a": 13.75,
+   "b": 15.017,
+   "words": [
+    {
+     "w": "Office",
+     "a": 13.75,
+     "b": 14.19
+    },
+    {
+     "w": "jobs",
+     "a": 14.19,
+     "b": 14.526
+    },
+    {
+     "w": "chahiye?",
+     "a": 14.526,
+     "b": 15.017
+    }
+   ]
+  },
+  {
+   "a": 15.017,
+   "b": 15.56,
+   "words": [
+    {
+     "w": "Alkapuri",
+     "a": 15.017,
+     "b": 15.56
+    }
+   ]
+  },
+  {
+   "a": 15.56,
+   "b": 16.594,
+   "words": [
+    {
+     "w": "Vasna-Bhayli",
+     "a": 15.56,
+     "b": 16.258
+    },
+    {
+     "w": "Road",
+     "a": 16.258,
+     "b": 16.594
+    }
+   ]
+  },
+  {
+   "a": 16.594,
+   "b": 17.654,
+   "words": [
+    {
+     "w": "aur",
+     "a": 16.594,
+     "b": 16.878
+    },
+    {
+     "w": "Race",
+     "a": 16.878,
+     "b": 17.214
+    },
+    {
+     "w": "Course",
+     "a": 17.214,
+     "b": 17.654
+    }
+   ]
+  },
+  {
+   "a": 17.654,
+   "b": 17.938,
+   "words": [
+    {
+     "w": "BPO",
+     "a": 17.654,
+     "b": 17.938
+    }
+   ]
+  },
+  {
+   "a": 17.938,
+   "b": 18.326,
+   "words": [
+    {
+     "w": "sales",
+     "a": 17.938,
+     "b": 18.326
+    }
+   ]
+  },
+  {
+   "a": 18.326,
+   "b": 19.05,
+   "words": [
+    {
+     "w": "front",
+     "a": 18.326,
+     "b": 18.714
+    },
+    {
+     "w": "desk",
+     "a": 18.714,
+     "b": 19.05
+    }
+   ]
+  },
+  {
+   "a": 19.75,
+   "b": 20.15,
+   "words": [
+    {
+     "w": "Trick",
+     "a": 19.75,
+     "b": 20.15
+    }
+   ]
+  },
+  {
+   "a": 20.15,
+   "b": 21.029,
+   "words": [
+    {
+     "w": "app",
+     "a": 20.15,
+     "b": 20.443
+    },
+    {
+     "w": "pe",
+     "a": 20.443,
+     "b": 20.683
+    },
+    {
+     "w": "area",
+     "a": 20.683,
+     "b": 21.029
+    }
+   ]
+  },
+  {
+   "a": 21.029,
+   "b": 22.015,
+   "words": [
+    {
+     "w": "aur",
+     "a": 21.029,
+     "b": 21.322
+    },
+    {
+     "w": "job",
+     "a": 21.322,
+     "b": 21.615
+    },
+    {
+     "w": "saath",
+     "a": 21.615,
+     "b": 22.015
+    }
+   ]
+  },
+  {
+   "a": 22.015,
+   "b": 23.161,
+   "words": [
+    {
+     "w": "mein",
+     "a": 22.015,
+     "b": 22.362
+    },
+    {
+     "w": "search",
+     "a": 22.362,
+     "b": 22.815
+    },
+    {
+     "w": "karo",
+     "a": 22.815,
+     "b": 23.161
+    }
+   ]
+  },
+  {
+   "a": 23.161,
+   "b": 24.627,
+   "words": [
+    {
+     "w": "jaise",
+     "a": 23.161,
+     "b": 23.561
+    },
+    {
+     "w": "helper",
+     "a": 23.561,
+     "b": 24.014
+    },
+    {
+     "w": "Makarpura",
+     "a": 24.014,
+     "b": 24.627
+    }
+   ]
+  },
+  {
+   "a": 24.627,
+   "b": 25.773,
+   "words": [
+    {
+     "w": "Walk-in",
+     "a": 24.627,
+     "b": 25.08
+    },
+    {
+     "w": "pe",
+     "a": 25.08,
+     "b": 25.32
+    },
+    {
+     "w": "resume",
+     "a": 25.32,
+     "b": 25.773
+    }
+   ]
+  },
+  {
+   "a": 25.773,
+   "b": 26.652,
+   "words": [
+    {
+     "w": "aur",
+     "a": 25.773,
+     "b": 26.066
+    },
+    {
+     "w": "ID",
+     "a": 26.066,
+     "b": 26.305
+    },
+    {
+     "w": "copy",
+     "a": 26.305,
+     "b": 26.652
+    }
+   ]
+  },
+  {
+   "a": 26.652,
+   "b": 27.185,
+   "words": [
+    {
+     "w": "le",
+     "a": 26.652,
+     "b": 26.892
+    },
+    {
+     "w": "jao",
+     "a": 26.892,
+     "b": 27.185
+    }
+   ]
+  },
+  {
+   "a": 27.185,
+   "b": 28.064,
+   "words": [
+    {
+     "w": "Aur",
+     "a": 27.185,
+     "b": 27.478
+    },
+    {
+     "w": "ghar",
+     "a": 27.478,
+     "b": 27.824
+    },
+    {
+     "w": "ke",
+     "a": 27.824,
+     "b": 28.064
+    }
+   ]
+  },
+  {
+   "a": 28.064,
+   "b": 29.05,
+   "words": [
+    {
+     "w": "paas",
+     "a": 28.064,
+     "b": 28.411
+    },
+    {
+     "w": "wali",
+     "a": 28.411,
+     "b": 28.757
+    },
+    {
+     "w": "job",
+     "a": 28.757,
+     "b": 29.05
+    }
+   ]
+  },
+  {
+   "a": 29.05,
+   "b": 29.45,
+   "words": [
+    {
+     "w": "pehle",
+     "a": 29.05,
+     "b": 29.45
+    }
+   ]
+  },
+  {
+   "a": 30.15,
+   "b": 31.577,
+   "words": [
+    {
+     "w": "Yeh",
+     "a": 30.15,
+     "b": 30.598
+    },
+    {
+     "w": "map",
+     "a": 30.598,
+     "b": 31.047
+    },
+    {
+     "w": "save",
+     "a": 31.047,
+     "b": 31.577
+    }
+   ]
+  },
+  {
+   "a": 31.577,
+   "b": 32.107,
+   "words": [
+    {
+     "w": "karo",
+     "a": 31.577,
+     "b": 32.107
+    }
+   ]
+  },
+  {
+   "a": 32.107,
+   "b": 33.778,
+   "words": [
+    {
+     "w": "Aur",
+     "a": 32.107,
+     "b": 32.555
+    },
+    {
+     "w": "follow",
+     "a": 32.555,
+     "b": 33.248
+    },
+    {
+     "w": "karo",
+     "a": 33.248,
+     "b": 33.778
+    }
+   ]
+  },
+  {
+   "a": 33.778,
+   "b": 35.45,
+   "words": [
+    {
+     "w": "Zero",
+     "a": 33.778,
+     "b": 34.308
+    },
+    {
+     "w": "Job",
+     "a": 34.308,
+     "b": 34.757
+    },
+    {
+     "w": "Update",
+     "a": 34.757,
+     "b": 35.45
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Job Map 📍",
+   "title": "Vadodara mein\n*kaam kahan* hai?",
+   "sub": "Industrial + office hubs · _save karo_",
+   "vo": "Vadodara mein job dhundh rahe ho, par pata nahi kahan jaayein? Yeh raha job map.",
+   "dur": 5.9
+  },
+  {
+   "type": "skillmap",
+   "kicker": "Industrial belt (GIDC)",
+   "title": "Factory jobs *yahan*",
+   "items": [
+    {
+     "k": "Makarpura",
+     "v": "Sheher ka pehla industrial estate · small engineering units"
+    },
+    {
+     "k": "Nandesari",
+     "v": "Chemical industries ka estate"
+    },
+    {
+     "k": "Savli",
+     "v": "832 ha GIDC · Alstom, Schaeffler"
+    },
+    {
+     "k": "Waghodia",
+     "v": "338 ha GIDC · factories, warehouses"
+    }
+   ],
+   "vo": "Makarpura, sheher ka pehla industrial estate. Nandesari, chemicals. Savli, sabse bada, Alstom aur Schaeffler yahin. Aur Waghodia, factories aur warehouses.",
+   "dur": 7.6
+  },
+  {
+   "type": "list",
+   "kicker": "City jobs",
+   "title": "Office jobs *yahan*",
+   "items": [
+    {
+     "icon": "🏢",
+     "t": "Alkapuri",
+     "d": "BPO, sales, front desk, retail"
+    },
+    {
+     "icon": "📞",
+     "t": "Vasna-Bhayli Road",
+     "d": "BPO / telecaller listings"
+    },
+    {
+     "icon": "🏬",
+     "t": "Race Course",
+     "d": "Offices, data entry"
+    }
+   ],
+   "vo": "Office jobs chahiye? Alkapuri, Vasna-Bhayli Road aur Race Course. BPO, sales, front desk.",
+   "dur": 6.0
+  },
+  {
+   "type": "steps",
+   "kicker": "Pro trick",
+   "title": "Job jaldi kaise *mile*",
+   "items": [
+    {
+     "t": "Area + job search karo",
+     "d": "e.g. \"helper Makarpura\" on apna / WorkIndia"
+    },
+    {
+     "t": "Walk-in jao",
+     "d": "Resume + ID copy saath rakho"
+    },
+    {
+     "t": "Ghar ke paas pehle",
+     "d": "Travel = time + paisa"
+    }
+   ],
+   "vo": "Trick: app pe area aur job saath mein search karo, jaise helper Makarpura. Walk-in pe resume aur ID copy le jao. Aur ghar ke paas wali job pehle.",
+   "dur": 10.4
+  },
+  {
+   "type": "cta",
+   "title": "Map *save* karo\nFollow karo",
+   "vo": "Yeh map save karo. Aur follow karo Zero Job Update.",
+   "dur": 6.0
+  }
+ ]
+}

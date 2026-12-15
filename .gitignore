@@ -8,6 +8,9 @@ studio/*/06_Final/*
 !studio/*/06_Final/.gitkeep
 studio/*/_source/*/video.mp4
 studio/*/_source/*/vo*.wav
+studio/*/_source/*/music.wav
+studio/*/_source/*/sfx.wav
+studio/*/03_Visuals/stems/
 studio/*/_source/*/vo*.txt
 studio/*/_source/*/tmp.mp4
 studio/*/_source/*/preview_*.png

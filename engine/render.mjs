@@ -1,4 +1,4 @@
-// Render a video spec to MP4 (silent, ready for your voiceover), plus a cover image.
+// Render a video spec to MP4 (silent, ready for your voiceover), plus a cover image and cues.json (sound-effect timings).
 //   node engine/render.mjs studio/<date>/_source/<id>/spec.json   -> video.mp4 + cover.jpg
 //   node engine/render.mjs <spec.json> --preview 2,8.5,20               -> preview PNGs only
 import { createRequire } from "node:module";
@@ -24,6 +24,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, de
 await page.goto("file://" + join(here, "stage.html"));
 const total = await page.evaluate(async s => { await document.fonts.ready; return ZJU.init(s); }, spec);
 await page.evaluate(() => document.fonts.ready);
+writeFileSync(join(outDir, "cues.json"), JSON.stringify({ total, cues: await page.evaluate(() => ZJU.cues()) }));
 
 async function frame(t, type = "jpeg") {
   await page.evaluate(t => ZJU.render(t), t);
@@ -39,7 +40,9 @@ if (pv > 0) {
 }
 
 // cover (thumbnail) at coverAt seconds, with all animations settled
+await page.evaluate(() => document.getElementById("caps").style.visibility = "hidden"); // clean thumbnail
 writeFileSync(join(outDir, "cover.jpg"), await frame(spec.coverAt ?? 2.6));
+await page.evaluate(() => document.getElementById("caps").style.visibility = "");
 
 const dur = total + TAIL, n = Math.round(dur * FPS);
 const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
