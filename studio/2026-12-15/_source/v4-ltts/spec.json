@@ -1,0 +1,135 @@
+{
+ "id": "v4-ltts",
+ "pill": "<b>15 DEC</b> · VADODARA",
+ "foot": "Public info · figures as reported · <b>Zero Job Update</b>",
+ "palette": [
+  "#3B4BFF",
+  "#A9C2FF",
+  "#FF7A1A"
+ ],
+ "coverAt": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Company Decoded",
+   "title": "LTTS GET:\n*₹4 LPA* job",
+   "sub": "HQ in Vadodara · _agla drive miss mat karna_",
+   "vo": "L and T Technology Services ka headquarters yahin Vadodara mein hai. GET job ki tayyari abhi se karo.",
+   "dur": 6.9
+  },
+  {
+   "type": "stats",
+   "kicker": "At a glance",
+   "title": "Engineering R&D\n*powerhouse*",
+   "items": [
+    {
+     "count": 23000,
+     "v": "+",
+     "l": "employees (approx)"
+    },
+    {
+     "v": "Vadodara",
+     "l": "headquarters"
+    },
+    {
+     "count": 2016,
+     "l": "listed on NSE & BSE"
+    },
+    {
+     "count": 3,
+     "l": "business segments"
+    }
+   ],
+   "vo": "L and T group ki engineering R and D company. Around teyees hazaar employees, twenty sixteen se listed.",
+   "dur": 6.9
+  },
+  {
+   "type": "list",
+   "kicker": "What they do",
+   "title": "3 *segments*",
+   "items": [
+    {
+     "t": "Mobility",
+     "d": "Automotive, aerospace, rail engineering"
+    },
+    {
+     "t": "Sustainability",
+     "d": "Industrial products, plants, energy"
+    },
+    {
+     "t": "Hi-Tech",
+     "d": "Software, medical devices, telecom"
+    }
+   ],
+   "vo": "Teen segments: Mobility, Sustainability aur Hi-Tech. Cars aur aircraft se lekar medical devices tak.",
+   "dur": 6.0
+  },
+  {
+   "type": "steps",
+   "kicker": "Selection process",
+   "kc": "saf",
+   "title": "GET *selection*",
+   "items": [
+    {
+     "t": "Online test",
+     "d": "Aptitude + technical (branch-wise)"
+    },
+    {
+     "t": "Technical interview",
+     "d": "Core subjects + projects"
+    },
+    {
+     "t": "HR interview",
+     "d": "Communication, relocation, bond"
+    },
+    {
+     "t": "Offer ~₹4.0–4.1 LPA",
+     "d": "Reported bond: ₹2L for 2 yrs 9 months"
+    }
+   ],
+   "vo": "Selection: online test, technical interview, phir HR. Package around chaar LPA, reported bond do saal nau mahine.",
+   "dur": 6.6
+  },
+  {
+   "type": "skillmap",
+   "kicker": "What to learn",
+   "title": "Branch-wise *skills*",
+   "items": [
+    {
+     "k": "CS / IT",
+     "v": "C, Java or Python + DSA basics"
+    },
+    {
+     "k": "Mechanical",
+     "v": "CAD (Creo/CATIA) + GD&T"
+    },
+    {
+     "k": "ECE / EEE",
+     "v": "Embedded C + electronics basics"
+    },
+    {
+     "k": "Everyone",
+     "v": "Aptitude + project explanation"
+    }
+   ],
+   "vo": "CS walon ke liye coding aur DSA. Mechanical ke liye CAD. ECE ke liye embedded C. Aptitude sabke liye.",
+   "dur": 7.3
+  },
+  {
+   "type": "title",
+   "kicker": "Scam alert",
+   "kc": "cor",
+   "title": "LTTS *never* charges\nany fee",
+   "sub": "Koi \"registration fee\" maange = ~fraud~",
+   "vo": "LTTS kabhi fees nahi leti. Registration fee maange, toh fraud hai.",
+   "dur": 4.5
+  },
+  {
+   "type": "cta",
+   "title": "Next drive alert?\n*Follow*",
+   "dm": "Comment \"LTTS\" for the prep sheet",
+   "vo": "Next drive alert ke liye follow karo, aur comment karo LTTS.",
+   "dur": 6.0
+  }
+ ]
+}

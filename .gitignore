@@ -1,0 +1,17 @@
+# rendered / recorded media stays out of git (download the day's zip instead)
+studio/*/03_Visuals/*.mp4
+studio/*/04_Voiceover/*
+!studio/*/04_Voiceover/.gitkeep
+studio/*/05_Music/*
+!studio/*/05_Music/.gitkeep
+studio/*/06_Final/*
+!studio/*/06_Final/.gitkeep
+studio/*/_source/*/video.mp4
+studio/*/_source/*/vo*.wav
+studio/*/_source/*/vo*.txt
+studio/*/_source/*/tmp.mp4
+studio/*/_source/*/preview_*.png
+studio/*/*.zip
+studio/zz-test/
+__pycache__/
+.DS_Store

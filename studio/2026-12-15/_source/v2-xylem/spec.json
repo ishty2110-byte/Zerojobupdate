@@ -1,0 +1,145 @@
+{
+ "id": "v2-xylem",
+ "pill": "<b>15 DEC</b> · VADODARA",
+ "foot": "Public info · salaries are estimates · <b>Zero Job Update</b>",
+ "palette": [
+  "#1E8BFF",
+  "#A9C2FF",
+  "#FF7A1A"
+ ],
+ "coverAt": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Company Decoded",
+   "title": "Xylem mein\n*job* kaise milegi?",
+   "sub": "Water-tech MNC · _Vadodara GCC_",
+   "vo": "Xylem mein job chahiye? Company, job aur skills, sab ek minute mein.",
+   "dur": 4.8
+  },
+  {
+   "type": "stats",
+   "kicker": "At a glance",
+   "title": "World's water\nproblems = *their business*",
+   "items": [
+    {
+     "count": 23000,
+     "v": "+",
+     "l": "employees worldwide"
+    },
+    {
+     "v": "$8.5B",
+     "l": "revenue (2024)"
+    },
+    {
+     "count": 2011,
+     "l": "spun off from ITT"
+    },
+    {
+     "v": "XYL",
+     "l": "listed on NYSE"
+    }
+   ],
+   "vo": "Xylem American company hai jo duniya ki paani ki problems solve karti hai. Teyees hazaar employees, saadhe aath billion dollar revenue.",
+   "dur": 7.9
+  },
+  {
+   "type": "list",
+   "kicker": "What they make",
+   "title": "Famous *brands*",
+   "items": [
+    {
+     "t": "Flygt",
+     "d": "Submersible pumps for sewage & flood"
+    },
+    {
+     "t": "Goulds",
+     "d": "Industrial & building pumps"
+    },
+    {
+     "t": "Sensus",
+     "d": "Smart water & energy meters"
+    },
+    {
+     "t": "Evoqua",
+     "d": "Water treatment (acquired 2023)"
+    }
+   ],
+   "vo": "Famous brands: Flygt, Goulds, Sensus aur Evoqua. Pumps se lekar smart water meters tak.",
+   "dur": 6.0
+  },
+  {
+   "type": "list",
+   "kicker": "The job in Vadodara",
+   "kc": "saf",
+   "title": "Graduate\n*Engineer Trainee*",
+   "items": [
+    {
+     "icon": "?",
+     "t": "What you do",
+     "d": "Project & design engineering at the Vadodara GCC"
+    },
+    {
+     "icon": "✓",
+     "t": "Who can apply",
+     "d": "B.E/B.Tech Mech, Chem, Env, Industrial, Production"
+    },
+    {
+     "icon": "₹",
+     "t": "Salary",
+     "d": "Approx ₹4.5–7 LPA (estimates, not official)"
+    }
+   ],
+   "vo": "Vadodara mein inka Global Capability Centre hai. Yahan Graduate Engineer Trainee hire hote hain, Mechanical, Chemical aur Production se.",
+   "dur": 7.3
+  },
+  {
+   "type": "skills",
+   "kicker": "Skills to learn",
+   "title": "Ye *skills*\nseekh lo",
+   "items": [
+    "Creo Parametric",
+    "SolidWorks",
+    "GD&T",
+    "Engg. Drawing",
+    "Pumps & Fluid Mech.",
+    "Excel",
+    "English"
+   ],
+   "vo": "Seekho Creo ya SolidWorks, GD and T, drawing, pumps ke basics, Excel aur achhi English.",
+   "dur": 5.9
+  },
+  {
+   "type": "steps",
+   "kicker": "30-day prep plan",
+   "title": "Preparation *plan*",
+   "items": [
+    {
+     "t": "Week 1–2",
+     "d": "CAD: model 10 real parts in Creo"
+    },
+    {
+     "t": "Week 3",
+     "d": "Revise fluid mechanics + pump basics"
+    },
+    {
+     "t": "Week 4",
+     "d": "ATS resume + 2 mock interviews"
+    },
+    {
+     "t": "Apply",
+     "d": "Only on Xylem's official careers portal"
+    }
+   ],
+   "vo": "Plan: do hafte CAD, ek hafta pumps revise, phir resume aur mock interview. Apply sirf official portal pe.",
+   "dur": 6.9
+  },
+  {
+   "type": "cta",
+   "title": "Want company\nbreakdowns? *Follow*",
+   "dm": "DM \"RESUME\" for an ATS resume",
+   "vo": "Resume chahiye? DM karo RESUME. Aur follow karo Zero Job Update.",
+   "dur": 6.0
+  }
+ ]
+}

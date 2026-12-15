@@ -1,0 +1,115 @@
+{
+ "id": "v3-prakash-chemicals",
+ "pill": "<b>15 DEC</b> · VADODARA",
+ "foot": "Public info · salary is an estimate · <b>Zero Job Update</b>",
+ "palette": [
+  "#2F6BFF",
+  "#FF7A1A",
+  "#A9C2FF"
+ ],
+ "coverAt": 2.6,
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Company Decoded",
+   "kc": "saf",
+   "title": "Chemical engineer?\nYe *EMT* job dekho",
+   "sub": "Prakash Chemicals International · _Vadodara_",
+   "vo": "Chemical engineer ya MBA marketing? Ye Vadodara wali EMT job aapke liye hai.",
+   "dur": 5.2
+  },
+  {
+   "type": "list",
+   "kicker": "Company snapshot",
+   "title": "Who are *they*?",
+   "items": [
+    {
+     "icon": "HQ",
+     "t": "Headquartered in Vadodara"
+    },
+    {
+     "icon": "⚗",
+     "t": "Chemicals business",
+     "d": "Distribution, trading & manufacturing"
+    },
+    {
+     "icon": "🌐",
+     "t": "International markets",
+     "d": "Global customers & suppliers"
+    }
+   ],
+   "vo": "Prakash Chemicals International, Vadodara ki company. Chemicals ki distribution, trading aur manufacturing, international markets mein.",
+   "dur": 6.0
+  },
+  {
+   "type": "list",
+   "kicker": "The job",
+   "kc": "saf",
+   "title": "Executive\n*Management Trainee*",
+   "items": [
+    {
+     "icon": "✓",
+     "t": "Who",
+     "d": "B.E Chemical OR MBA Marketing, 2027 batch"
+    },
+    {
+     "icon": "!",
+     "t": "Must",
+     "d": "Zero backlogs"
+    },
+    {
+     "icon": "₹",
+     "t": "Salary",
+     "d": "Approx ₹3.5 LPA (public estimate)"
+    }
+   ],
+   "vo": "Role: Executive Management Trainee. Twenty twenty-seven batch, zero backlog. Salary approx saadhe teen LPA.",
+   "dur": 6.0
+  },
+  {
+   "type": "skills",
+   "kicker": "Skills to learn",
+   "title": "Is job ke\nliye *skills*",
+   "items": [
+    "Solvents & Petrochem basics",
+    "B2B Sales",
+    "Negotiation",
+    "Excel",
+    "Market Research",
+    "Email Writing",
+    "LinkedIn"
+   ],
+   "vo": "Skills: chemical basics, B to B sales, negotiation, Excel aur market research.",
+   "dur": 5.5
+  },
+  {
+   "type": "list",
+   "kicker": "Interview questions",
+   "kc": "cor",
+   "title": "Ye *sawaal* pakka\npooche jaayenge",
+   "items": [
+    {
+     "t": "Why sales, not plant job?"
+    },
+    {
+     "t": "Explain one solvent and its uses"
+    },
+    {
+     "t": "How will you find new clients?"
+    },
+    {
+     "t": "Sell me this pen"
+    }
+   ],
+   "vo": "Interview mein poochenge: sales kyun? Ek solvent explain karo. Aur sell me this pen!",
+   "dur": 6.0
+  },
+  {
+   "type": "cta",
+   "title": "Prep help chahiye?\n*Follow*",
+   "dm": "DM \"PREP\" for mock interviews",
+   "vo": "Mock interview chahiye? DM karo PREP. Follow karo Zero Job Update.",
+   "dur": 6.0
+  }
+ ]
+}

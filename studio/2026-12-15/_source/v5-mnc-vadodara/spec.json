@@ -1,0 +1,132 @@
+{
+ "id": "v5-mnc-vadodara",
+ "pill": "<b>15 DEC</b> · VADODARA",
+ "foot": "Based on public info · <b>Zero Job Update</b>",
+ "palette": [
+  "#2F6BFF",
+  "#FF7A1A",
+  "#A9C2FF"
+ ],
+ "coverAt": 2.8,
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Vadodara Decoded",
+   "title": "Vadodara ke\n*MNC* giants",
+   "sub": "Kaun kya karta hai + _kaun join kar sakta hai_",
+   "vo": "Vadodara sirf Sayajirao ki nagri nahi, MNCs ka hub hai! Dekho aap kahan fit hote ho.",
+   "dur": 6.2
+  },
+  {
+   "type": "stats",
+   "kicker": "Why Vadodara?",
+   "title": "Industrial\n*powerhouse*",
+   "items": [
+    {
+     "count": 35,
+     "v": "%+",
+     "l": "of India's power T&D equipment base (reported)"
+    },
+    {
+     "count": 1962,
+     "l": "Schaeffler's Maneja plant opened"
+    },
+    {
+     "count": 2024,
+     "l": "C295 aircraft line inaugurated"
+    },
+    {
+     "count": 7,
+     "v": "+",
+     "l": "global giants in this reel"
+    }
+   ],
+   "vo": "Reports ke hisaab se India ke power equipment base ka paintees percent se zyada yahin hai. Aur ab aircraft bhi yahin bante hain.",
+   "dur": 8.6
+  },
+  {
+   "type": "companies",
+   "kicker": "Who does what",
+   "title": "Top *MNCs*",
+   "items": [
+    {
+     "name": "Schaeffler",
+     "ind": "Bearings",
+     "what": "Maneja & Savli plants"
+    },
+    {
+     "name": "Alstom",
+     "ind": "Rail & Metro",
+     "what": "Coaches & rail systems"
+    },
+    {
+     "name": "Siemens",
+     "ind": "Automation & Power",
+     "what": "Industrial automation"
+    },
+    {
+     "name": "Hitachi Energy",
+     "ind": "Power Grids",
+     "what": "Transformers & grid tech"
+    },
+    {
+     "name": "Linde",
+     "ind": "Industrial Gases",
+     "what": "Gases & plant engineering"
+    },
+    {
+     "name": "Xylem",
+     "ind": "Water Tech",
+     "what": "Engineering GCC"
+    }
+   ],
+   "vo": "Schaeffler bearings. Alstom rail. Siemens automation. Hitachi Energy grids. Linde gases. Xylem water tech.",
+   "dur": 7.5
+  },
+  {
+   "type": "title",
+   "kicker": "Big news",
+   "kc": "saf",
+   "title": "Tata–Airbus\n*C295* aircraft line",
+   "sub": "India's first private military aircraft final assembly line · _Vadodara_",
+   "vo": "Aur Tata-Airbus ki C295 aircraft assembly line, Vadodara mein! Diploma aur ITI walon ke liye bada mauka.",
+   "dur": 6.6
+  },
+  {
+   "type": "skillmap",
+   "kicker": "Where do YOU fit?",
+   "title": "Skill → *company*",
+   "items": [
+    {
+     "k": "Mechanical",
+     "v": "Schaeffler · Alstom · Xylem"
+    },
+    {
+     "k": "Electrical",
+     "v": "Siemens · Hitachi Energy"
+    },
+    {
+     "k": "Chemical",
+     "v": "Linde + chemical cos"
+    },
+    {
+     "k": "Diploma / ITI",
+     "v": "Tata–Airbus C295 · plants"
+    },
+    {
+     "k": "CS / IT",
+     "v": "LTTS + IT centres"
+    }
+   ],
+   "vo": "Mechanical? Schaeffler, Alstom. Electrical? Siemens, Hitachi. Chemical? Linde. Diploma? Aircraft line. CS? LTTS.",
+   "dur": 7.0
+  },
+  {
+   "type": "cta",
+   "title": "Har company ka\nbreakdown? *Follow*",
+   "dm": "Comment your branch 👇",
+   "vo": "Apni branch comment karo, aur follow karo Zero Job Update.",
+   "dur": 6.0
+  }
+ ]
+}

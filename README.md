@@ -1,0 +1,47 @@
+# Zero Job Update Studio
+
+5 faceless reels a day for Instagram Reels + YouTube Shorts, in the Zero Job Update brand:
+**1×** "5 Fresher Jobs in Vadodara" · **3×** "Company Decoded" · **1×** MNC / industry explainer.
+
+## One folder per day: `studio/YYYY-MM-DD/`
+```
+00_CHECKLIST.md      ← today's to-do list (verify → record → mix → post)
+01_Research/         ← sources + a ☐ verify box for every job
+02_Scripts/          ← Hinglish VO script per reel, one row per scene
+03_Visuals/          ← silent motion-graphics videos + covers
+04_Voiceover/        ← YOU DROP YOUR RECORDINGS HERE
+05_Music/            ← optional background music
+06_Final/            ← finished reels: visuals + your voice + music, ready to post
+07_Captions/         ← Instagram caption + YouTube title/description
+_source/             ← day.json (all the content) + render files
+```
+
+## Daily routine (about 20 min)
+1. **Verify:** open `01_Research/research.md` and tick the jobs that are still open.
+2. **Record:** follow `02_Scripts/<reel>_VO.md`. Record **one short clip per row** and name them
+   `1-1.m4a, 1-2.m4a …` (reel-scene). Any phone voice recorder works. Put them in `04_Voiceover/`.
+   *(One full take per reel, named `1.m4a`, also works; the scenes stretch evenly to fit it.)*
+3. **Music (optional):** put `music.mp3` in `05_Music/` (or `3-music.mp3` for reel 3 only).
+   It automatically ducks under your voice.
+4. **Auto-edit:** `python3 studio.py mix 2026-12-15`. Each scene is re-timed to your actual voice, the
+   voice is cleaned up (rumble cut, compression), music is ducked, and loudness is set to −14 LUFS.
+   Output goes to `06_Final/`.
+5. **Post:** use the `06_Final/` video, `07_Captions/` text and `03_Visuals/*_cover.jpg`. Tick it in the checklist.
+
+## Making the next day
+Open this folder in Claude Code and say **"make tomorrow's Zero Job Update package"**. Claude researches new
+jobs, writes `_source/day.json` and builds the whole day folder.
+
+```bash
+python3 studio.py build 2026-12-16 [--no-render] [--only v2-xylem]   # visuals, scripts, captions, checklist
+python3 studio.py mix   2026-12-16                                   # your VO + music → 06_Final
+python3 studio.py pack  2026-12-16                                   # zip of the day
+```
+Requires Node + Playwright (Chromium), Python 3 + `edge-tts` (only for testing), ffmpeg.
+
+## Brand
+`brand/brand-guide.png`: the palette from your logo (navy, royal blue, periwinkle, orange dot) plus Pantone 2026
+"Cloud Dancer". `brand/logo.svg` is a vector recreation of your logo. Your logo animation (`intro_eruption.mp4`)
+closes every reel, because the first 2 seconds are kept for the hook.
+
+Rendered videos and recordings are not stored in git; keep the day's zip or the files on your device.

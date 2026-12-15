@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 130 680 820">
+  <defs>
+    <linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A9C2FF"/></linearGradient>
+    <mask id="zm"><rect x="0" y="0" width="1080" height="1080" fill="#fff"/><circle cx="708" cy="283" r="101" fill="#000"/></mask>
+  </defs>
+  <path mask="url(#zm)" fill="url(#zg)" fill-rule="evenodd" d="M540 147a320 393 0 1 0 0.01 0ZM540 261a204 279 0 1 1 -0.01 0Z"/>
+  <circle cx="708" cy="283" r="67" fill="#FF7A1A"/>
+  <rect x="482" y="438" width="116" height="90" rx="28" fill="none" stroke="#FFFFFF" stroke-width="30"/>
+  <rect x="398" y="502" width="284" height="187" rx="30" fill="#FFFFFF"/>
+  <rect x="508" y="567" width="64" height="44" rx="12" fill="#2F6BFF"/>
+</svg>

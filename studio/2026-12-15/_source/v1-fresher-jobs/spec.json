@@ -1,0 +1,134 @@
+{
+ "id": "v1-fresher-jobs",
+ "pill": "<b>15 DEC</b> · VADODARA",
+ "foot": "Verify on official site · <b>We never charge for jobs</b>",
+ "palette": [
+  "#2F6BFF",
+  "#A9C2FF",
+  "#FF7A1A"
+ ],
+ "coverAt": 2.8,
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Fresher Alert · 15 Dec",
+   "title": "*5 Fresher* Jobs\nin Vadodara",
+   "sub": "Salary · JD · Apply link. _Save this reel_",
+   "vo": "Vadodara ke freshers, ruko! Aaj ki paanch fresher jobs, salary aur apply link ke saath.",
+   "dur": 5.9
+  },
+  {
+   "type": "job",
+   "n": 1,
+   "of": 5,
+   "status": "MNC · GCC",
+   "company": "Xylem",
+   "role": "Graduate Engineer Trainee",
+   "chips": [
+    "<b>₹4.5–7 LPA</b> approx",
+    "B.E / B.Tech",
+    "0–1 yr"
+   ],
+   "jd": [
+    "Mech / Chem / Env / Industrial / Production",
+    "Creo Parametric = *big plus*",
+    "Project & design engineering work"
+   ],
+   "apply": "Xylem Careers (Workday) → search \"Vadodara\"",
+   "vo": "Number one, Xylem. American water-tech MNC. Graduate Engineer Trainee, Mechanical ya Chemical engineers. Salary approx saadhe chaar se saat LPA.",
+   "dur": 9.0
+  },
+  {
+   "type": "job",
+   "n": 2,
+   "of": 5,
+   "status": "2027 BATCH",
+   "warn": true,
+   "company": "Prakash Chemicals International",
+   "role": "Executive Management Trainee",
+   "chips": [
+    "<b>~₹3.5 LPA</b> approx",
+    "2027 pass-outs",
+    "0 backlogs"
+   ],
+   "jd": [
+    "B.E Chemical *or* MBA Marketing",
+    "Sales, marketing & supply-chain exposure",
+    "Final-year students can apply"
+   ],
+   "apply": "Email as given in the official PCIPL posting",
+   "vo": "Number two, Prakash Chemicals. Management Trainee, twenty twenty-seven batch, B.E Chemical ya MBA Marketing. Approx saadhe teen LPA.",
+   "dur": 9.0
+  },
+  {
+   "type": "job",
+   "n": 3,
+   "of": 5,
+   "status": "CS FRESHERS",
+   "company": "Polysil Irrigation Systems",
+   "role": "Associate Company Secretary",
+   "chips": [
+    "<b>₹20–30K</b>/month",
+    "+ PF",
+    "Fresh CS (ACS)"
+   ],
+   "jd": [
+    "Companies Act + SEBI listing compliance",
+    "Drafting & statutory filings",
+    "Savli, Vadodara · *locals preferred*"
+   ],
+   "apply": "Indeed / SimplyHired → \"Polysil Company Secretary\"",
+   "vo": "Number three, CS freshers! Polysil, Savli. Associate Company Secretary. Bees se tees hazaar per month, plus PF.",
+   "dur": 9.0
+  },
+  {
+   "type": "job",
+   "n": 4,
+   "of": 5,
+   "status": "POSTED 1 DEC",
+   "company": "Servilink Engineers",
+   "role": "Accounts Executive",
+   "chips": [
+    "<b>Salary</b> not disclosed",
+    "Fresher",
+    "Full-time · Office"
+   ],
+   "jd": [
+    "B.Com / M.Com graduates",
+    "Tip: *Tally + GST + Excel* basics",
+    "Listed on Unstop, 1 Dec 2026"
+   ],
+   "apply": "Unstop → Jobs in Vadodara → Servilink",
+   "vo": "Number four, commerce walon ke liye. Servilink Engineers mein Accounts Executive, fresher role. Tally aur GST strong rakho.",
+   "dur": 9.0
+  },
+  {
+   "type": "job",
+   "n": 5,
+   "of": 5,
+   "status": "IT · IoT",
+   "company": "SmartNode",
+   "role": "Network & IoT Infrastructure Engineer",
+   "chips": [
+    "<b>₹11–25K</b>/month",
+    "Health insurance + PF",
+    "Freshers welcome"
+   ],
+   "jd": [
+    "Routers, switches, Wi-Fi, NAS setup",
+    "IoT: MQTT · Zigbee · Thread · BLE",
+    "Some site visits · listing also says 1–2 yrs"
+   ],
+   "apply": "Indeed → \"SmartNode Vadodara\"",
+   "vo": "Number five, SmartNode. Network aur IoT Engineer. Routers aur IoT protocols aane chahiye. Gyaarah se pachchees hazaar per month.",
+   "dur": 9.0
+  },
+  {
+   "type": "cta",
+   "title": "Daily jobs?\nFollow *Zero Job Update*",
+   "dm": "Comment \"JOB\" for full details",
+   "vo": "Details caption mein hain. Job ke liye kabhi paisa mat dena. Daily updates ke liye follow karo Zero Job Update!",
+   "dur": 7.6
+  }
+ ]
+}

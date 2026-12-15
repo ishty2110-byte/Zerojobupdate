@@ -1,0 +1,706 @@
+{
+ "date": "15 Dec 2026",
+ "pill": "<b>15 DEC</b> · VADODARA",
+ "videos": [
+  {
+   "id": "v1-fresher-jobs",
+   "label": "Daily 5 Fresher Jobs",
+   "palette": [
+    "#2F6BFF",
+    "#A9C2FF",
+    "#FF7A1A"
+   ],
+   "foot": "Verify on official site · <b>We never charge for jobs</b>",
+   "coverAt": 2.8,
+   "scenes": [
+    {
+     "type": "hook",
+     "kicker": "Fresher Alert · 15 Dec",
+     "title": "*5 Fresher* Jobs\nin Vadodara",
+     "sub": "Salary · JD · Apply link. _Save this reel_",
+     "vo": "Vadodara ke freshers, ruko! Aaj ki paanch fresher jobs, salary aur apply link ke saath."
+    },
+    {
+     "type": "job",
+     "n": 1,
+     "of": 5,
+     "status": "MNC · GCC",
+     "company": "Xylem",
+     "role": "Graduate Engineer Trainee",
+     "chips": [
+      "<b>₹4.5–7 LPA</b> approx",
+      "B.E / B.Tech",
+      "0–1 yr"
+     ],
+     "jd": [
+      "Mech / Chem / Env / Industrial / Production",
+      "Creo Parametric = *big plus*",
+      "Project & design engineering work"
+     ],
+     "apply": "Xylem Careers (Workday) → search \"Vadodara\"",
+     "vo": "Number one, Xylem. American water-tech MNC. Graduate Engineer Trainee, Mechanical ya Chemical engineers. Salary approx saadhe chaar se saat LPA."
+    },
+    {
+     "type": "job",
+     "n": 2,
+     "of": 5,
+     "status": "2027 BATCH",
+     "warn": true,
+     "company": "Prakash Chemicals International",
+     "role": "Executive Management Trainee",
+     "chips": [
+      "<b>~₹3.5 LPA</b> approx",
+      "2027 pass-outs",
+      "0 backlogs"
+     ],
+     "jd": [
+      "B.E Chemical *or* MBA Marketing",
+      "Sales, marketing & supply-chain exposure",
+      "Final-year students can apply"
+     ],
+     "apply": "Email as given in the official PCIPL posting",
+     "vo": "Number two, Prakash Chemicals. Management Trainee, twenty twenty-seven batch, B.E Chemical ya MBA Marketing. Approx saadhe teen LPA."
+    },
+    {
+     "type": "job",
+     "n": 3,
+     "of": 5,
+     "status": "CS FRESHERS",
+     "company": "Polysil Irrigation Systems",
+     "role": "Associate Company Secretary",
+     "chips": [
+      "<b>₹20–30K</b>/month",
+      "+ PF",
+      "Fresh CS (ACS)"
+     ],
+     "jd": [
+      "Companies Act + SEBI listing compliance",
+      "Drafting & statutory filings",
+      "Savli, Vadodara · *locals preferred*"
+     ],
+     "apply": "Indeed / SimplyHired → \"Polysil Company Secretary\"",
+     "vo": "Number three, CS freshers! Polysil, Savli. Associate Company Secretary. Bees se tees hazaar per month, plus PF."
+    },
+    {
+     "type": "job",
+     "n": 4,
+     "of": 5,
+     "status": "POSTED 1 DEC",
+     "company": "Servilink Engineers",
+     "role": "Accounts Executive",
+     "chips": [
+      "<b>Salary</b> not disclosed",
+      "Fresher",
+      "Full-time · Office"
+     ],
+     "jd": [
+      "B.Com / M.Com graduates",
+      "Tip: *Tally + GST + Excel* basics",
+      "Listed on Unstop, 1 Dec 2026"
+     ],
+     "apply": "Unstop → Jobs in Vadodara → Servilink",
+     "vo": "Number four, commerce walon ke liye. Servilink Engineers mein Accounts Executive, fresher role. Tally aur GST strong rakho."
+    },
+    {
+     "type": "job",
+     "n": 5,
+     "of": 5,
+     "status": "IT · IoT",
+     "company": "SmartNode",
+     "role": "Network & IoT Infrastructure Engineer",
+     "chips": [
+      "<b>₹11–25K</b>/month",
+      "Health insurance + PF",
+      "Freshers welcome"
+     ],
+     "jd": [
+      "Routers, switches, Wi-Fi, NAS setup",
+      "IoT: MQTT · Zigbee · Thread · BLE",
+      "Some site visits · listing also says 1–2 yrs"
+     ],
+     "apply": "Indeed → \"SmartNode Vadodara\"",
+     "vo": "Number five, SmartNode. Network aur IoT Engineer. Routers aur IoT protocols aane chahiye. Gyaarah se pachchees hazaar per month."
+    },
+    {
+     "type": "cta",
+     "title": "Daily jobs?\nFollow *Zero Job Update*",
+     "dm": "Comment \"JOB\" for full details",
+     "vo": "Details caption mein hain. Job ke liye kabhi paisa mat dena. Daily updates ke liye follow karo Zero Job Update!"
+    }
+   ],
+   "social": {
+    "ig_caption": "5 fresher jobs in Vadodara today (15 Dec) 🔥\n\n1️⃣ Xylem: Graduate Engineer Trainee (B.E Mech/Chem/Prod) · approx ₹4.5–7 LPA · Xylem Careers (Workday)\n2️⃣ Prakash Chemicals International: Executive Management Trainee (2027 batch, B.E Chem / MBA Mktg) · approx ₹3.5 LPA · email per official posting\n3️⃣ Polysil Irrigation Systems, Savli: Associate Company Secretary (fresh CS) · ₹20–30K/month + PF · Indeed\n4️⃣ Servilink Engineers: Accounts Executive (fresher, B.Com) · Unstop\n5️⃣ SmartNode: Network & IoT Engineer · ₹11–25K/month · Indeed\n\n⚠️ Salaries marked approx are estimates. Always apply on the official site, and never pay any fee for a job.\n\nSave 📌 · Share with a fresher friend · Comment JOB\nResume help? DM \"RESUME\"",
+    "hashtags": [
+     "#vadodarajobs",
+     "#fresherjobs",
+     "#barodajobs",
+     "#gujaratjobs",
+     "#jobsforfreshers",
+     "#zerojobupdate",
+     "#mncjobs",
+     "#jobalert"
+    ],
+    "yt_title": "5 Fresher Jobs in Vadodara Today | Salary + Apply Link | 15 Dec #Shorts",
+    "yt_desc": "Today's verified-lead fresher openings in Vadodara: Xylem GET, Prakash Chemicals EMT, Polysil Associate CS, Servilink Accounts Executive, SmartNode Network/IoT Engineer. Always apply on official sites; never pay for jobs."
+   }
+  },
+  {
+   "id": "v2-xylem",
+   "label": "Company Decoded: Xylem",
+   "palette": [
+    "#1E8BFF",
+    "#A9C2FF",
+    "#FF7A1A"
+   ],
+   "foot": "Public info · salaries are estimates · <b>Zero Job Update</b>",
+   "coverAt": 2.6,
+   "scenes": [
+    {
+     "type": "hook",
+     "kicker": "Company Decoded",
+     "title": "Xylem mein\n*job* kaise milegi?",
+     "sub": "Water-tech MNC · _Vadodara GCC_",
+     "vo": "Xylem mein job chahiye? Company, job aur skills, sab ek minute mein."
+    },
+    {
+     "type": "stats",
+     "kicker": "At a glance",
+     "title": "World's water\nproblems = *their business*",
+     "items": [
+      {
+       "count": 23000,
+       "v": "+",
+       "l": "employees worldwide"
+      },
+      {
+       "v": "$8.5B",
+       "l": "revenue (2024)"
+      },
+      {
+       "count": 2011,
+       "l": "spun off from ITT"
+      },
+      {
+       "v": "XYL",
+       "l": "listed on NYSE"
+      }
+     ],
+     "vo": "Xylem American company hai jo duniya ki paani ki problems solve karti hai. Teyees hazaar employees, saadhe aath billion dollar revenue."
+    },
+    {
+     "type": "list",
+     "kicker": "What they make",
+     "title": "Famous *brands*",
+     "items": [
+      {
+       "t": "Flygt",
+       "d": "Submersible pumps for sewage & flood"
+      },
+      {
+       "t": "Goulds",
+       "d": "Industrial & building pumps"
+      },
+      {
+       "t": "Sensus",
+       "d": "Smart water & energy meters"
+      },
+      {
+       "t": "Evoqua",
+       "d": "Water treatment (acquired 2023)"
+      }
+     ],
+     "vo": "Famous brands: Flygt, Goulds, Sensus aur Evoqua. Pumps se lekar smart water meters tak."
+    },
+    {
+     "type": "list",
+     "kicker": "The job in Vadodara",
+     "kc": "saf",
+     "title": "Graduate\n*Engineer Trainee*",
+     "items": [
+      {
+       "icon": "?",
+       "t": "What you do",
+       "d": "Project & design engineering at the Vadodara GCC"
+      },
+      {
+       "icon": "✓",
+       "t": "Who can apply",
+       "d": "B.E/B.Tech Mech, Chem, Env, Industrial, Production"
+      },
+      {
+       "icon": "₹",
+       "t": "Salary",
+       "d": "Approx ₹4.5–7 LPA (estimates, not official)"
+      }
+     ],
+     "vo": "Vadodara mein inka Global Capability Centre hai. Yahan Graduate Engineer Trainee hire hote hain, Mechanical, Chemical aur Production se."
+    },
+    {
+     "type": "skills",
+     "kicker": "Skills to learn",
+     "title": "Ye *skills*\nseekh lo",
+     "items": [
+      "Creo Parametric",
+      "SolidWorks",
+      "GD&T",
+      "Engg. Drawing",
+      "Pumps & Fluid Mech.",
+      "Excel",
+      "English"
+     ],
+     "vo": "Seekho Creo ya SolidWorks, GD and T, drawing, pumps ke basics, Excel aur achhi English."
+    },
+    {
+     "type": "steps",
+     "kicker": "30-day prep plan",
+     "title": "Preparation *plan*",
+     "items": [
+      {
+       "t": "Week 1–2",
+       "d": "CAD: model 10 real parts in Creo"
+      },
+      {
+       "t": "Week 3",
+       "d": "Revise fluid mechanics + pump basics"
+      },
+      {
+       "t": "Week 4",
+       "d": "ATS resume + 2 mock interviews"
+      },
+      {
+       "t": "Apply",
+       "d": "Only on Xylem's official careers portal"
+      }
+     ],
+     "vo": "Plan: do hafte CAD, ek hafta pumps revise, phir resume aur mock interview. Apply sirf official portal pe."
+    },
+    {
+     "type": "cta",
+     "title": "Want company\nbreakdowns? *Follow*",
+     "dm": "DM \"RESUME\" for an ATS resume",
+     "vo": "Resume chahiye? DM karo RESUME. Aur follow karo Zero Job Update."
+    }
+   ],
+   "social": {
+    "ig_caption": "Xylem decoded 💧 The US water-tech MNC with a Global Capability Centre in Vadodara.\n\n👉 Role: Graduate Engineer Trainee (project & design engineering)\n👉 Eligible: B.E/B.Tech Mech, Chem, Env, Industrial, Production\n👉 Learn: Creo/SolidWorks, GD&T, drawing, pumps & fluid mechanics, Excel\n👉 Salary: approx ₹4.5–7 LPA (public estimates)\n\nApply only on Xylem's official careers portal.\nSave this for your prep 📌 · DM \"RESUME\" for an ATS resume",
+    "hashtags": [
+     "#xylem",
+     "#vadodarajobs",
+     "#graduateengineertrainee",
+     "#mechanicalengineering",
+     "#fresherjobs",
+     "#zerojobupdate",
+     "#mncjobs"
+    ],
+    "yt_title": "Xylem Vadodara: Job, Salary & Skills to Learn | Company Decoded #Shorts",
+    "yt_desc": "What Xylem does, the Graduate Engineer Trainee role in Vadodara, the skills to learn and a 30-day prep plan. Based on public information; salaries are estimates."
+   }
+  },
+  {
+   "id": "v3-prakash-chemicals",
+   "label": "Company Decoded: Prakash Chemicals",
+   "palette": [
+    "#2F6BFF",
+    "#FF7A1A",
+    "#A9C2FF"
+   ],
+   "foot": "Public info · salary is an estimate · <b>Zero Job Update</b>",
+   "coverAt": 2.6,
+   "scenes": [
+    {
+     "type": "hook",
+     "kicker": "Company Decoded",
+     "kc": "saf",
+     "title": "Chemical engineer?\nYe *EMT* job dekho",
+     "sub": "Prakash Chemicals International · _Vadodara_",
+     "vo": "Chemical engineer ya MBA marketing? Ye Vadodara wali EMT job aapke liye hai."
+    },
+    {
+     "type": "list",
+     "kicker": "Company snapshot",
+     "title": "Who are *they*?",
+     "items": [
+      {
+       "icon": "HQ",
+       "t": "Headquartered in Vadodara"
+      },
+      {
+       "icon": "⚗",
+       "t": "Chemicals business",
+       "d": "Distribution, trading & manufacturing"
+      },
+      {
+       "icon": "🌐",
+       "t": "International markets",
+       "d": "Global customers & suppliers"
+      }
+     ],
+     "vo": "Prakash Chemicals International, Vadodara ki company. Chemicals ki distribution, trading aur manufacturing, international markets mein."
+    },
+    {
+     "type": "list",
+     "kicker": "The job",
+     "kc": "saf",
+     "title": "Executive\n*Management Trainee*",
+     "items": [
+      {
+       "icon": "✓",
+       "t": "Who",
+       "d": "B.E Chemical OR MBA Marketing, 2027 batch"
+      },
+      {
+       "icon": "!",
+       "t": "Must",
+       "d": "Zero backlogs"
+      },
+      {
+       "icon": "₹",
+       "t": "Salary",
+       "d": "Approx ₹3.5 LPA (public estimate)"
+      }
+     ],
+     "vo": "Role: Executive Management Trainee. Twenty twenty-seven batch, zero backlog. Salary approx saadhe teen LPA."
+    },
+    {
+     "type": "skills",
+     "kicker": "Skills to learn",
+     "title": "Is job ke\nliye *skills*",
+     "items": [
+      "Solvents & Petrochem basics",
+      "B2B Sales",
+      "Negotiation",
+      "Excel",
+      "Market Research",
+      "Email Writing",
+      "LinkedIn"
+     ],
+     "vo": "Skills: chemical basics, B to B sales, negotiation, Excel aur market research."
+    },
+    {
+     "type": "list",
+     "kicker": "Interview questions",
+     "kc": "cor",
+     "title": "Ye *sawaal* pakka\npooche jaayenge",
+     "items": [
+      {
+       "t": "Why sales, not plant job?"
+      },
+      {
+       "t": "Explain one solvent and its uses"
+      },
+      {
+       "t": "How will you find new clients?"
+      },
+      {
+       "t": "Sell me this pen"
+      }
+     ],
+     "vo": "Interview mein poochenge: sales kyun? Ek solvent explain karo. Aur sell me this pen!"
+    },
+    {
+     "type": "cta",
+     "title": "Prep help chahiye?\n*Follow*",
+     "dm": "DM \"PREP\" for mock interviews",
+     "vo": "Mock interview chahiye? DM karo PREP. Follow karo Zero Job Update."
+    }
+   ],
+   "social": {
+    "ig_caption": "Prakash Chemicals International decoded ⚗️ A Vadodara chemical company hiring Executive Management Trainees.\n\n👉 Eligible: B.E Chemical or MBA Marketing, 2027 batch, zero backlogs\n👉 Salary: approx ₹3.5 LPA (public estimate)\n👉 Learn: chemical basics, B2B sales, negotiation, Excel, market research\n👉 Practise: Why sales? · Explain a solvent · Sell me this pen\n\nApply via the official posting only.\nTag a chemical engineer friend 👇",
+    "hashtags": [
+     "#chemicalengineering",
+     "#vadodarajobs",
+     "#managementtrainee",
+     "#mbajobs",
+     "#fresherjobs",
+     "#zerojobupdate",
+     "#2027batch"
+    ],
+    "yt_title": "Chemical Engineers: This Vadodara EMT Job is for You | #Shorts",
+    "yt_desc": "Prakash Chemicals International's Executive Management Trainee role: eligibility, skills and interview questions. Based on public information; salary is an estimate."
+   }
+  },
+  {
+   "id": "v4-ltts",
+   "label": "Company Decoded: L&T Technology Services",
+   "palette": [
+    "#3B4BFF",
+    "#A9C2FF",
+    "#FF7A1A"
+   ],
+   "foot": "Public info · figures as reported · <b>Zero Job Update</b>",
+   "coverAt": 2.6,
+   "scenes": [
+    {
+     "type": "hook",
+     "kicker": "Company Decoded",
+     "title": "LTTS GET:\n*₹4 LPA* job",
+     "sub": "HQ in Vadodara · _agla drive miss mat karna_",
+     "vo": "L and T Technology Services ka headquarters yahin Vadodara mein hai. GET job ki tayyari abhi se karo."
+    },
+    {
+     "type": "stats",
+     "kicker": "At a glance",
+     "title": "Engineering R&D\n*powerhouse*",
+     "items": [
+      {
+       "count": 23000,
+       "v": "+",
+       "l": "employees (approx)"
+      },
+      {
+       "v": "Vadodara",
+       "l": "headquarters"
+      },
+      {
+       "count": 2016,
+       "l": "listed on NSE & BSE"
+      },
+      {
+       "count": 3,
+       "l": "business segments"
+      }
+     ],
+     "vo": "L and T group ki engineering R and D company. Around teyees hazaar employees, twenty sixteen se listed."
+    },
+    {
+     "type": "list",
+     "kicker": "What they do",
+     "title": "3 *segments*",
+     "items": [
+      {
+       "t": "Mobility",
+       "d": "Automotive, aerospace, rail engineering"
+      },
+      {
+       "t": "Sustainability",
+       "d": "Industrial products, plants, energy"
+      },
+      {
+       "t": "Hi-Tech",
+       "d": "Software, medical devices, telecom"
+      }
+     ],
+     "vo": "Teen segments: Mobility, Sustainability aur Hi-Tech. Cars aur aircraft se lekar medical devices tak."
+    },
+    {
+     "type": "steps",
+     "kicker": "Selection process",
+     "kc": "saf",
+     "title": "GET *selection*",
+     "items": [
+      {
+       "t": "Online test",
+       "d": "Aptitude + technical (branch-wise)"
+      },
+      {
+       "t": "Technical interview",
+       "d": "Core subjects + projects"
+      },
+      {
+       "t": "HR interview",
+       "d": "Communication, relocation, bond"
+      },
+      {
+       "t": "Offer ~₹4.0–4.1 LPA",
+       "d": "Reported bond: ₹2L for 2 yrs 9 months"
+      }
+     ],
+     "vo": "Selection: online test, technical interview, phir HR. Package around chaar LPA, reported bond do saal nau mahine."
+    },
+    {
+     "type": "skillmap",
+     "kicker": "What to learn",
+     "title": "Branch-wise *skills*",
+     "items": [
+      {
+       "k": "CS / IT",
+       "v": "C, Java or Python + DSA basics"
+      },
+      {
+       "k": "Mechanical",
+       "v": "CAD (Creo/CATIA) + GD&T"
+      },
+      {
+       "k": "ECE / EEE",
+       "v": "Embedded C + electronics basics"
+      },
+      {
+       "k": "Everyone",
+       "v": "Aptitude + project explanation"
+      }
+     ],
+     "vo": "CS walon ke liye coding aur DSA. Mechanical ke liye CAD. ECE ke liye embedded C. Aptitude sabke liye."
+    },
+    {
+     "type": "title",
+     "kicker": "Scam alert",
+     "kc": "cor",
+     "title": "LTTS *never* charges\nany fee",
+     "sub": "Koi \"registration fee\" maange = ~fraud~",
+     "vo": "LTTS kabhi fees nahi leti. Registration fee maange, toh fraud hai."
+    },
+    {
+     "type": "cta",
+     "title": "Next drive alert?\n*Follow*",
+     "dm": "Comment \"LTTS\" for the prep sheet",
+     "vo": "Next drive alert ke liye follow karo, aur comment karo LTTS."
+    }
+   ],
+   "social": {
+    "ig_caption": "L&T Technology Services decoded ⚙️ HQ in Vadodara.\n\n👉 GET package: ~₹4.0–4.1 LPA (reported) · bond reported at ₹2L for 2 yrs 9 months\n👉 Selection: online test → technical interview → HR\n👉 Learn: CS (coding + DSA) · Mech (CAD + GD&T) · ECE (embedded C) · aptitude for all\n\nThe 2026 drive closed on 30 Nov. Start preparing now for the next one.\n🚫 LTTS never charges any fee.\n\nComment LTTS for the prep sheet 👇",
+    "hashtags": [
+     "#ltts",
+     "#landt",
+     "#graduateengineertrainee",
+     "#vadodarajobs",
+     "#engineeringjobs",
+     "#zerojobupdate",
+     "#offcampusdrive"
+    ],
+    "yt_title": "L&T Technology Services GET: Salary, Selection & Prep | #Shorts",
+    "yt_desc": "LTTS (HQ Vadodara) Graduate Engineer Trainee: selection process, reported package and bond, and branch-wise skills to prepare. LTTS never charges any fee."
+   }
+  },
+  {
+   "id": "v5-mnc-vadodara",
+   "label": "MNCs of Vadodara",
+   "palette": [
+    "#2F6BFF",
+    "#FF7A1A",
+    "#A9C2FF"
+   ],
+   "foot": "Based on public info · <b>Zero Job Update</b>",
+   "coverAt": 2.8,
+   "scenes": [
+    {
+     "type": "hook",
+     "kicker": "Vadodara Decoded",
+     "title": "Vadodara ke\n*MNC* giants",
+     "sub": "Kaun kya karta hai + _kaun join kar sakta hai_",
+     "vo": "Vadodara sirf Sayajirao ki nagri nahi, MNCs ka hub hai! Dekho aap kahan fit hote ho."
+    },
+    {
+     "type": "stats",
+     "kicker": "Why Vadodara?",
+     "title": "Industrial\n*powerhouse*",
+     "items": [
+      {
+       "count": 35,
+       "v": "%+",
+       "l": "of India's power T&D equipment base (reported)"
+      },
+      {
+       "count": 1962,
+       "l": "Schaeffler's Maneja plant opened"
+      },
+      {
+       "count": 2024,
+       "l": "C295 aircraft line inaugurated"
+      },
+      {
+       "count": 7,
+       "v": "+",
+       "l": "global giants in this reel"
+      }
+     ],
+     "vo": "Reports ke hisaab se India ke power equipment base ka paintees percent se zyada yahin hai. Aur ab aircraft bhi yahin bante hain."
+    },
+    {
+     "type": "companies",
+     "kicker": "Who does what",
+     "title": "Top *MNCs*",
+     "items": [
+      {
+       "name": "Schaeffler",
+       "ind": "Bearings",
+       "what": "Maneja & Savli plants"
+      },
+      {
+       "name": "Alstom",
+       "ind": "Rail & Metro",
+       "what": "Coaches & rail systems"
+      },
+      {
+       "name": "Siemens",
+       "ind": "Automation & Power",
+       "what": "Industrial automation"
+      },
+      {
+       "name": "Hitachi Energy",
+       "ind": "Power Grids",
+       "what": "Transformers & grid tech"
+      },
+      {
+       "name": "Linde",
+       "ind": "Industrial Gases",
+       "what": "Gases & plant engineering"
+      },
+      {
+       "name": "Xylem",
+       "ind": "Water Tech",
+       "what": "Engineering GCC"
+      }
+     ],
+     "vo": "Schaeffler bearings. Alstom rail. Siemens automation. Hitachi Energy grids. Linde gases. Xylem water tech."
+    },
+    {
+     "type": "title",
+     "kicker": "Big news",
+     "kc": "saf",
+     "title": "Tata–Airbus\n*C295* aircraft line",
+     "sub": "India's first private military aircraft final assembly line · _Vadodara_",
+     "vo": "Aur Tata-Airbus ki C295 aircraft assembly line, Vadodara mein! Diploma aur ITI walon ke liye bada mauka."
+    },
+    {
+     "type": "skillmap",
+     "kicker": "Where do YOU fit?",
+     "title": "Skill → *company*",
+     "items": [
+      {
+       "k": "Mechanical",
+       "v": "Schaeffler · Alstom · Xylem"
+      },
+      {
+       "k": "Electrical",
+       "v": "Siemens · Hitachi Energy"
+      },
+      {
+       "k": "Chemical",
+       "v": "Linde + chemical cos"
+      },
+      {
+       "k": "Diploma / ITI",
+       "v": "Tata–Airbus C295 · plants"
+      },
+      {
+       "k": "CS / IT",
+       "v": "LTTS + IT centres"
+      }
+     ],
+     "vo": "Mechanical? Schaeffler, Alstom. Electrical? Siemens, Hitachi. Chemical? Linde. Diploma? Aircraft line. CS? LTTS."
+    },
+    {
+     "type": "cta",
+     "title": "Har company ka\nbreakdown? *Follow*",
+     "dm": "Comment your branch 👇",
+     "vo": "Apni branch comment karo, aur follow karo Zero Job Update."
+    }
+   ],
+   "social": {
+    "ig_caption": "Vadodara's MNC map 🏭 Who does what, and where YOU fit.\n\n⚙️ Schaeffler: bearings (Maneja & Savli)\n🚆 Alstom: rail & metro\n⚡ Siemens: automation & power\n🔌 Hitachi Energy: transformers & grids\n🧪 Linde: industrial gases\n💧 Xylem: water tech GCC\n✈️ Tata–Airbus: C295 aircraft final assembly line\n\nMechanical · Electrical · Chemical · Diploma/ITI · CS/IT: comment your branch and we'll make your company list 👇",
+    "hashtags": [
+     "#vadodara",
+     "#baroda",
+     "#mnc",
+     "#vadodarajobs",
+     "#engineeringjobs",
+     "#zerojobupdate",
+     "#gujarat",
+     "#careerguidance"
+    ],
+    "yt_title": "Top MNCs in Vadodara & Who Can Work There | #Shorts",
+    "yt_desc": "Schaeffler, Alstom, Siemens, Hitachi Energy, Linde, Xylem and the Tata–Airbus C295 line: what each does in Vadodara and which skills fit where. Based on public information."
+   }
+  }
+ ]
+}
