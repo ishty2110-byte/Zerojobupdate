@@ -1,0 +1,587 @@
+/* Kathakaar — app logic. No dependencies, no network: everything runs and saves locally. */
+(function(){
+"use strict";
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "kathakaar.v1";
+const T = Object.fromEntries(KK.tracks.map(t => [t.id, t]));
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+/* ---------------- state ---------------- */
+const blank = () => ({name:"", theme:"light", xp:0, done:{}, ex:{}, quiz:{}, streak:{last:"",count:0}, plan:null, ticks:{},
+  desk:{mode:"prose", docs:{prose:"", screen:"", standup:""}}, beats:{struct:"Three-Act", title:"", data:{}}, sprints:[], log:[]});
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){ S = blank(); }
+let saveT;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 150); };
+
+/* ---------------- dates ---------------- */
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const dow = d => (d.getDay()+6)%7; // Mon=0
+const monday = d => addDays(d, -dow(d));
+const today = () => ymd(new Date());
+const nice = d => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`;
+
+/* ---------------- xp, streak, toast ---------------- */
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2400); }
+function touchStreak(){
+  const t = today(); if (S.streak.last === t) return;
+  const y = ymd(addDays(new Date(), -1));
+  S.streak.count = (S.streak.last === y) ? S.streak.count + 1 : 1; S.streak.last = t;
+}
+function addXP(n, why){ if(n<=0) return; S.xp += n; touchStreak(); S.log.unshift({d:today(), n, why}); S.log = S.log.slice(0,60); save(); toast(`+${n} XP · ${why}`); renderSide(); }
+function level(){ let cur=KK.levels[0], next=null; for(const l of KK.levels){ if(S.xp>=l[0]) cur=l; else { next=l; break; } } return {cur,next}; }
+function trackPct(id){ const n=T[id].lessons.length; return Math.round(((S.done[id]||[]).length/n)*100); }
+function totalLessons(){ return KK.tracks.reduce((a,t)=>a+t.lessons.length,0); }
+function doneLessons(){ return KK.tracks.reduce((a,t)=>a+(S.done[t.id]||[]).length,0); }
+
+/* ---------------- navigation ---------------- */
+const NAV = [
+ ["Start", [["home","🏠","Home"],["planner","🗓️","My Plan & Wall Calendar"],["weekly","✅","Weekly Tasks"]]],
+ ["Learn", KK.tracks.map(t=>["track/"+t.id, t.icon, t.name]).concat([["genres","🎭","Genre Lab"]])],
+ ["Practice", [["desk","✍️","Writing Desk"],["beats","🧩","Beat Board"],["tests","🏆","Tests & Sprints"]]],
+ ["Explore", [["library","📚","Library: Books & Videos"],["works","⭐","Must-Study Works"]]],
+ ["You", [["me","👤","Portfolio & Settings"]]]
+];
+function renderNav(){
+  const r = route();
+  $("#nav").innerHTML = NAV.map(([g,items]) => `<div class="nav-group">${g}</div>` + items.map(([id,ic,label]) => {
+    const pc = id.startsWith("track/") ? `<span class="pc">${trackPct(id.slice(6))}%</span>` : "";
+    return `<a href="#/${id}" class="${r===id?"on":""}"><span class="ic">${ic}</span>${esc(label)}${pc}</a>`;
+  }).join("")).join("");
+}
+function renderSide(){
+  const {cur,next} = level();
+  const pct = next ? Math.round((S.xp-cur[0])/(next[0]-cur[0])*100) : 100;
+  $("#sideLvl").innerHTML = `<div class="row between"><b>${esc(cur[1])}</b><span>🔥 ${S.streak.count||0}</span></div>
+   <div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div>
+   <div class="tiny muted">${S.xp} XP${next?` · ${next[0]-S.xp} to ${esc(next[1].split(" ")[0])}`:" · max level!"}</div>`;
+  $("#topXp").textContent = `${S.xp} XP · 🔥${S.streak.count||0}`;
+  renderNav();
+}
+const route = () => (location.hash.replace(/^#\/?/,"").split("?")[0] || "home");
+function go(){
+  document.documentElement.dataset.theme = S.theme;
+  const r = route(); const v = $("#view");
+  $("#side").classList.remove("open");
+  stopSprint();
+  if (r.startsWith("track/") && T[r.slice(6)]) v.innerHTML = vTrack(r.slice(6));
+  else v.innerHTML = (VIEWS[r] || VIEWS.home)();
+  (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
+  renderSide(); window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", go);
+$("#menuBtn").onclick = () => $("#side").classList.toggle("open");
+function modal(html){ $("#modalBody").innerHTML = html + `<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Close</button></div>`; $("#modal").classList.add("on"); }
+$("#modal").addEventListener("click", e => { if (e.target.id==="modal" || e.target.hasAttribute("data-close")) $("#modal").classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key==="Escape") $("#modal").classList.remove("on"); });
+function download(name, text, type="text/plain"){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
+}
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const dayIndex = () => Math.floor((new Date(today()) - new Date("2024-01-01"))/864e5);
+
+/* ---------------- plan engine ---------------- */
+function lessonSeq(tracks){
+  const seq=[]; const max=Math.max(...tracks.map(t=>T[t].lessons.length));
+  for(let i=0;i<max;i++) for(const t of tracks) if(T[t].lessons[i]) seq.push([t,i]);
+  return seq;
+}
+function worksFor(track){
+  const pool = KK.works.filter(w=>w.t===track || (track==="indian" && w.r==="india" && w.t==="film"));
+  const ind = pool.filter(w=>w.r==="india"), glo = pool.filter(w=>w.r!=="india"); const out=[];
+  for(let i=0;i<Math.max(ind.length,glo.length);i++){ if(ind[i]) out.push(ind[i]); if(glo[i]) out.push(glo[i]); }
+  return out.length?out:KK.works;
+}
+function buildPlan(p){
+  const seq = lessonSeq(p.tracks), start = parse(p.start), w0 = monday(start);
+  const words = Math.max(150, Math.round(p.minutes*12/50)*50);
+  const weeks=[], days=[], used={};
+  for(let i=0;i<p.weeks;i++){
+    const [tid,li] = seq[i % seq.length]; const L = T[tid].lessons[li];
+    const pool = worksFor(tid); used[tid]=used[tid]||0;
+    const w1 = pool[used[tid]++ % pool.length], w2 = pool[used[tid]++ % pool.length];
+    const ch = KK.challenges[i % KK.challenges.length];
+    weeks.push({i, start:ymd(addDays(w0,i*7)), tid, li, title:L.t, w1, w2, ch});
+    const tasks = [
+      ["📖","Learn",`${T[tid].icon} ${L.t}`],
+      ["🔍","Study",`${w1.k}: ${w1.n}`],
+      ["✏️","Exercise",L.ex],
+      ["📝","Write",`${words} words / 2 pages on your project`],
+      ["🏆","Creative test",ch],
+      ["🎬","Watch/Read",`${w2.k}: ${w2.n}`],
+      ["🪷","Reflect","Journal 1 page · take the quiz · plan next week"]
+    ];
+    for(let d=0; d<7; d++){
+      const date = addDays(w0, i*7+d); if (date < start) continue;
+      const active = d < p.days; const [ic,lab,txt] = tasks[d];
+      days.push({date:ymd(date), week:i, ic: active?ic:"☕", lab: active?lab:"Rest", txt: active?txt:`Free day — optional: ${tasks[5][2]}`, rest:!active});
+    }
+  }
+  return {weeks, days};
+}
+function planData(){ return S.plan ? buildPlan(S.plan) : null; }
+function weekOf(pd, dateStr){ const d = pd.days.find(x=>x.date===dateStr); return d ? d.week : (dateStr < pd.days[0].date ? 0 : pd.weeks.length-1); }
+
+/* ---------------- views ---------------- */
+const VIEWS = {}, AFTER = {};
+
+VIEWS.home = () => {
+  const {cur} = level(); const q = KK.quotes[dayIndex()%KK.quotes.length];
+  const pd = planData(); const td = pd && pd.days.find(d=>d.date===today());
+  const next = (()=>{ for(const t of KK.tracks){ const i=t.lessons.findIndex((_,k)=>!(S.done[t.id]||[]).includes(k)); if(i>=0 && (S.done[t.id]||[]).length) return [t,i]; } const t=KK.tracks[0]; return [t,t.lessons.findIndex((_,k)=>!(S.done[t.id]||[]).includes(k))]; })();
+  const prompt = KK.prompts[dayIndex()%KK.prompts.length];
+  return `
+  <section class="hero"><div class="ink">क</div>
+    <p class="small" style="opacity:.85;margin-bottom:4px">${S.name?`Namaste, ${esc(S.name)}`:"Namaste, writer"} · ${esc(cur[1])}</p>
+    <h1>Learn to write anything that moves people.</h1>
+    <p>Stories, films, series, documentaries, shorts and stand-up — Indian and global craft, commercial and art. Self-paced, gamified, and completely offline.</p>
+    <div class="row" style="margin-top:16px">
+      <a class="btn pri" style="background:#fff;color:#c2410c;border-color:#fff" href="#/${S.plan?"weekly":"planner"}">${S.plan?"Open this week's tasks":"Create my learning plan"}</a>
+      <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.6)" href="#/desk">Start writing</a>
+    </div>
+  </section>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card"><div class="muted small">XP</div><div class="stat">${S.xp}</div></div>
+    <div class="card"><div class="muted small">Day streak</div><div class="stat">🔥 ${S.streak.count||0}</div></div>
+    <div class="card"><div class="muted small">Lessons done</div><div class="stat">${doneLessons()}<span class="muted" style="font-size:1rem">/${totalLessons()}</span></div></div>
+    <div class="card"><div class="muted small">Writing sprints</div><div class="stat">${S.sprints.length}</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card wk">
+      <div class="muted small">TODAY</div>
+      ${td ? `<h3>${td.ic} ${esc(td.lab)}</h3><p>${esc(td.txt)}</p><a class="btn sm" href="#/weekly">Go to weekly tasks →</a>`
+           : `<h3>Continue: ${next[0].icon} ${esc(next[0].lessons[Math.max(0,next[1])].t)}</h3><p class="muted small">${esc(next[0].name)}</p><a class="btn sm pri" href="#/track/${next[0].id}">Open lesson →</a>`}
+    </div>
+    <div class="card"><div class="muted small">QUOTE OF THE DAY</div><p class="quote">“${esc(q[0])}”</p><div class="small muted">— ${esc(q[1])}</div></div>
+  </div>
+  <div class="section-title"><h2>Learning tracks</h2><span class="muted small">Pick any. Mix freely.</span></div>
+  <div class="grid auto">${KK.tracks.map(t=>`
+    <a class="card click" href="#/track/${t.id}" style="text-decoration:none;color:inherit">
+      <div class="row between"><span style="font-size:2rem">${t.icon}</span><div class="ring" style="--p:${trackPct(t.id)};--c:${t.color}"><span>${trackPct(t.id)}%</span></div></div>
+      <h3 style="margin-top:8px">${esc(t.name)}</h3><p class="small muted" style="margin:0">${esc(t.tag)}</p>
+      <div class="tiny muted" style="margin-top:8px">${t.lessons.length} lessons · quiz · references</div>
+    </a>`).join("")}
+    <a class="card click" href="#/genres" style="text-decoration:none;color:inherit"><span style="font-size:2rem">🎭</span><h3 style="margin-top:8px">Genre Lab</h3><p class="small muted" style="margin:0">${KK.genres.length} genres with conventions, rasa, Indian & global examples and prompts.</p></a>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="muted small">PROMPT OF THE DAY</div><p class="quote" style="font-style:normal">${esc(prompt)}</p><a class="btn sm" href="#/tests">Write it as a 10-minute sprint →</a></div>
+    <div class="card"><div class="muted small">WORKS OFFLINE</div><p class="small">Save this page (or install it from your browser menu → "Install app" / "Add to Home screen"). All lessons, tools, tests and your progress work without internet. Back up your progress anytime from <a href="#/me">Settings</a>.</p></div>
+  </div>`;
+};
+
+/* ---- track ---- */
+function vTrack(id){
+  const t = T[id], done = S.done[id]||[];
+  const refs = KK.library.filter(b=>b.t.includes(id));
+  const works = KK.works.filter(w=>w.t===id).slice(0,12);
+  return `
+  <section class="thead" style="background:linear-gradient(120deg,${t.color},#1f1a17)"><div class="big">${t.icon}</div>
+    <div class="small" style="opacity:.85">LEARNING TRACK</div><h1>${esc(t.name)}</h1><p style="max-width:640px;margin:.3em 0 0">${esc(t.tag)}</p>
+    <div class="row" style="margin-top:14px"><div class="bar" style="width:220px;background:rgba(255,255,255,.25)"><i style="width:${trackPct(id)}%;background:#fff"></i></div><span class="small">${done.length}/${t.lessons.length} lessons</span>
+    <a class="btn sm" style="margin-left:auto" href="#/tests?${id}">Take the ${esc(t.name)} quiz</a></div>
+  </section>
+  ${t.lessons.map((L,i)=>`
+  <details class="lesson ${done.includes(i)?"done":""}" data-i="${i}">
+    <summary><span class="num">${done.includes(i)?"✓":i+1}</span><div><b>${esc(L.t)}</b><div class="tiny muted">${esc(L.core.slice(0,90))}…</div></div></summary>
+    <div class="body">
+      <p>${esc(L.core)}</p>
+      <div class="lens"><b>🪔 Indian lens</b>${esc(L.in)}</div>
+      <div class="lens gl"><b>🌍 Global lens</b>${esc(L.gl)}</div>
+      <label>✏️ Try it: ${esc(L.ex)}</label>
+      <textarea data-ex="${id}:${i}" placeholder="Write here — saved automatically on this device.">${esc(S.ex[id+":"+i]||"")}</textarea>
+      <div class="row between" style="margin-top:10px"><span class="tiny muted" data-wc="${id}:${i}"></span>
+        <button class="btn ${done.includes(i)?"":"pri"}" data-done="${i}">${done.includes(i)?"Completed ✓":"Mark complete (+20 XP)"}</button></div>
+    </div>
+  </details>`).join("")}
+  <div class="section-title"><h2>Best references</h2><a class="small" href="#/library">Full library →</a></div>
+  <div class="grid auto">${refs.map(cardRes).join("")}</div>
+  <div class="section-title"><h2>Study these works</h2><a class="small" href="#/works">All must-study works →</a></div>
+  <div class="grid auto">${works.map(w=>`<div class="card"><span class="chip ${w.r==="india"?"india":"global"}">${w.r==="india"?"India":"Global"}</span><span class="chip">${esc(w.k)}</span><div style="margin-top:6px"><b>${esc(w.n)}</b></div></div>`).join("")}</div>`;
+}
+AFTER.track = r => {
+  const id = r.slice(6);
+  $$("textarea[data-ex]").forEach(ta => { const k=ta.dataset.ex; const wc=$(`[data-wc="${k}"]`);
+    const upd=()=>{ wc.textContent = `${(ta.value.trim().match(/\S+/g)||[]).length} words`; }; upd();
+    ta.addEventListener("input", ()=>{ S.ex[k]=ta.value; upd(); save(); }); });
+  $$("[data-done]").forEach(b => b.onclick = () => {
+    const i=+b.dataset.done; S.done[id]=S.done[id]||[];
+    if (!S.done[id].includes(i)) { S.done[id].push(i); addXP(20, "Lesson complete");
+      if (S.done[id].length===T[id].lessons.length) setTimeout(()=>addXP(100, `${T[id].name} track complete! 🎉`), 800); }
+    const d=b.closest("details"); d.classList.add("done"); d.querySelector(".num").textContent="✓"; b.textContent="Completed ✓"; b.classList.remove("pri");
+  });
+};
+function cardRes(b){
+  return `<div class="card"><div><span class="chip ${b.c}">${b.c==="free"?"Free":"Paid"}</span><span class="chip ${b.r}">${b.r==="india"?"India":"Global"}</span><span class="chip">${esc(b.ty)}</span></div>
+  <h3 style="margin:8px 0 2px">${esc(b.n)}</h3>${b.by?`<div class="small muted">${esc(b.by)}</div>`:""}<p class="small" style="margin:6px 0">${esc(b.d)}</p>
+  ${b.u?`<a class="btn sm" href="${esc(b.u)}" target="_blank" rel="noopener">Open ↗</a>`:`<span class="tiny muted">Find at your library / bookstore / e-book store</span>`}</div>`;
+}
+
+/* ---- genres ---- */
+VIEWS.genres = () => `
+  <h1>🎭 Genre Lab</h1><p class="muted">Every genre is a promise to the audience. Learn its conventions, its core rasa, and how Indian and global writers deliver it. Tap a genre for a writing prompt.</p>
+  <div class="grid auto" style="margin-top:14px">${KK.genres.map((g,i)=>`
+   <div class="card click" data-g="${i}"><div class="row between"><h3 style="margin:0">${esc(g.n)}</h3><span class="chip">${esc(g.r)}</span></div>
+   <p class="small">${esc(g.c)}</p><div class="tiny"><b>🪔</b> ${esc(g.in)}</div><div class="tiny" style="margin-top:4px"><b>🌍</b> ${esc(g.gl)}</div></div>`).join("")}</div>`;
+AFTER.genres = () => $$("[data-g]").forEach(c => c.onclick = () => {
+  const g = KK.genres[+c.dataset.g]; const p = pick(KK.prompts);
+  modal(`<h2>${esc(g.n)}</h2><p><b>Core rasa:</b> ${esc(g.r)}</p><p><b>Conventions:</b> ${esc(g.c)}</p>
+  <p><b>Study (India):</b> ${esc(g.in)}<br><b>Study (Global):</b> ${esc(g.gl)}</p>
+  <div class="lens"><b>Genre prompt</b>Write "${esc(p)}" as a <b>${esc(g.n)}</b>. Deliver its core emotion in the first page.</div>
+  <a class="btn pri" href="#/desk" data-close>Write it in the Desk</a>`);
+});
+
+/* ---- library ---- */
+let LF = {q:"", ty:"", c:"", r:"", t:""};
+VIEWS.library = () => `
+  <h1>📚 Library</h1><p class="muted">Hand-picked books, scripts, courses, video channels and podcasts — free and paid, Indian and global. Links open online; everything else in this app works offline.</p>
+  <div class="card" style="margin:14px 0"><div class="grid g4">
+   <div><label>Search</label><input type="search" id="lq" placeholder="McKee, documentary, Hindi…" value="${esc(LF.q)}"></div>
+   <div><label>Track</label><select id="lt"><option value="">All tracks</option>${KK.tracks.map(t=>`<option value="${t.id}" ${LF.t===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div>
+   <div><label>Type</label><select id="lty"><option value="">All types</option>${["book","script","video","course","site","podcast"].map(x=>`<option ${LF.ty===x?"selected":""}>${x}</option>`).join("")}</select></div>
+   <div><label>Cost & region</label><div class="row"><select id="lc" style="flex:1"><option value="">Free+Paid</option><option value="free" ${LF.c==="free"?"selected":""}>Free</option><option value="paid" ${LF.c==="paid"?"selected":""}>Paid</option></select>
+   <select id="lr" style="flex:1"><option value="">All</option><option value="india" ${LF.r==="india"?"selected":""}>India</option><option value="global" ${LF.r==="global"?"selected":""}>Global</option></select></div></div>
+  </div></div>
+  <div class="small muted" id="lcount"></div><div class="grid auto" id="lres" style="margin-top:8px"></div>`;
+AFTER.library = () => {
+  const run = () => {
+    LF = {q:$("#lq").value.toLowerCase(), t:$("#lt").value, ty:$("#lty").value, c:$("#lc").value, r:$("#lr").value};
+    const res = KK.library.filter(b => (!LF.t||b.t.includes(LF.t)) && (!LF.ty||b.ty===LF.ty) && (!LF.c||b.c===LF.c) && (!LF.r||b.r===LF.r) &&
+      (!LF.q || (b.n+" "+b.by+" "+b.d).toLowerCase().includes(LF.q)));
+    $("#lcount").textContent = `${res.length} resources`; $("#lres").innerHTML = res.map(cardRes).join("") || `<div class="empty">Nothing matches — try fewer filters.</div>`;
+  };
+  ["lq","lt","lty","lc","lr"].forEach(id => $("#"+id).addEventListener("input", run)); run();
+};
+VIEWS.works = () => {
+  const groups = KK.tracks.map(t=>[t, KK.works.filter(w=>w.t===t.id)]).filter(g=>g[1].length);
+  return `<h1>⭐ Must-Study Works</h1><p class="muted">Best-selling, landmark and award-winning works to read, watch and binge — the same list that fills your wall calendar. Tick what you've finished.</p>
+  ${groups.map(([t,ws])=>`<div class="section-title"><h2>${t.icon} ${esc(t.name)}</h2><span class="small muted">${ws.filter(w=>S.ticks["w:"+w.n]).length}/${ws.length} done</span></div>
+  <div class="grid auto">${ws.map(w=>`<label class="card row" style="margin:0;color:var(--ink);font-weight:500;cursor:pointer"><input type="checkbox" data-w="${esc(w.n)}" ${S.ticks["w:"+w.n]?"checked":""} style="width:20px;height:20px;accent-color:var(--good)">
+  <span><b>${esc(w.n)}</b><br><span class="chip ${w.r==="india"?"india":"global"}">${w.r==="india"?"India":"Global"}</span><span class="chip">${esc(w.k)}</span></span></label>`).join("")}</div>`).join("")}`;
+};
+AFTER.works = () => $$("[data-w]").forEach(c => c.onchange = () => { S.ticks["w:"+c.dataset.w] = c.checked; if (c.checked) addXP(15, "Studied a great work"); else save(); });
+
+/* ---- planner ---- */
+VIEWS.planner = () => {
+  const p = S.plan || {name:S.name, goal:"", tracks:["story","film"], start:ymd(monday(addDays(new Date(),7))), weeks:12, days:6, minutes:45};
+  const pd = S.plan ? buildPlan(S.plan) : null;
+  return `<h1>🗓️ My Plan & Wall Calendar</h1>
+  <p class="muted">Set your goal, choose what to learn, and get a week-by-week plan with daily tasks and a best-selling work to study every week. Then export a printable wall calendar (PDF).</p>
+  <div class="grid g2" style="margin-top:14px">
+   <div class="card">
+    <h3>1 · Your goal</h3>
+    <label>Your name</label><input type="text" id="pname" value="${esc(p.name||"")}" placeholder="e.g. Ishty">
+    <label>My writing goal</label><input type="text" id="pgoal" value="${esc(p.goal)}" placeholder="e.g. Finish my first feature screenplay draft">
+    <div class="row" style="margin-top:6px">${["Finish a short-film script","Write 10 short stories","Write a web-series pilot + bible","Build a tight 10-minute stand-up set","Make a 10-min documentary treatment","Write a feature screenplay"].map(g=>`<button class="btn sm" data-goal="${esc(g)}">${esc(g)}</button>`).join("")}</div>
+    <h3 style="margin-top:18px">2 · What to learn</h3>
+    <div class="row">${KK.tracks.map(t=>`<label class="chip" style="cursor:pointer;font-size:.85rem;padding:6px 12px;color:var(--ink)"><input type="checkbox" class="ptrack" value="${t.id}" ${p.tracks.includes(t.id)?"checked":""}> ${t.icon} ${esc(t.name)}</label>`).join("")}</div>
+    <h3 style="margin-top:18px">3 · Your rhythm</h3>
+    <div class="grid g2">
+     <div><label>Start date</label><input type="date" id="pstart" value="${p.start}"></div>
+     <div><label>Length</label><select id="pweeks">${[4,8,12,16,24,36,52].map(w=>`<option value="${w}" ${p.weeks==w?"selected":""}>${w} weeks${w===52?" (1 year)":""}</option>`).join("")}</select></div>
+     <div><label>Days per week</label><select id="pdays">${[3,4,5,6,7].map(d=>`<option ${p.days==d?"selected":""}>${d}</option>`).join("")}</select></div>
+     <div><label>Minutes per day</label><select id="pmin">${[20,30,45,60,90,120].map(m=>`<option ${p.minutes==m?"selected":""}>${m}</option>`).join("")}</select></div>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="pmake">${S.plan?"Update my plan":"Create my plan"} (+50 XP)</button>${S.plan?`<button class="btn ghost" id="pdel">Delete plan</button>`:""}</div>
+   </div>
+   <div class="card">
+    <h3>4 · Export</h3>
+    ${pd?`<p class="small">Your plan: <b>${pd.weeks.length} weeks</b>, ${pd.days.filter(d=>!d.rest).length} learning days, ${new Set(pd.weeks.flatMap(w=>[w.w1.n,w.w2.n])).size} great works to study.</p>
+    <div class="grid" style="gap:10px">
+     <button class="btn pri" id="pprint">🖨️ Wall calendar → PDF</button>
+     <button class="btn" id="pics">📅 Add to phone/Google calendar (.ics)</button>
+     <button class="btn" id="ptxt">📄 Download plan as text</button>
+    </div>
+    <p class="tiny muted" style="margin-top:10px">PDF: in the print window choose <b>"Save as PDF"</b>, A4 or A3, <b>Landscape</b>, and turn on "Background graphics". Page 1 is a poster of your whole plan; then one calendar page per month.</p>`
+    :`<div class="empty">Create your plan to unlock the wall calendar export.</div>`}
+   </div>
+  </div>
+  ${pd?`<div class="section-title"><h2>Your weeks</h2></div><div class="grid auto">${pd.weeks.map(w=>`
+    <div class="card wk" style="border-left-color:${T[w.tid].color}"><div class="tiny muted">WEEK ${w.i+1} · from ${nice(parse(w.start))}</div>
+    <b>${T[w.tid].icon} ${esc(w.title)}</b><div class="small" style="margin-top:6px">⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}</div><div class="tiny muted" style="margin-top:6px">🏆 ${esc(w.ch)}</div></div>`).join("")}</div>`:""}`;
+};
+AFTER.planner = () => {
+  $$("[data-goal]").forEach(b => b.onclick = () => { $("#pgoal").value = b.dataset.goal; });
+  $("#pmake").onclick = () => {
+    const tracks = $$(".ptrack:checked").map(c=>c.value);
+    if (!tracks.length) return toast("Pick at least one track");
+    if (!$("#pstart").value) return toast("Pick a start date");
+    const first = !S.plan;
+    S.plan = {name:$("#pname").value.trim(), goal:$("#pgoal").value.trim()||"Become a better writer", tracks, start:$("#pstart").value, weeks:+$("#pweeks").value, days:+$("#pdays").value, minutes:+$("#pmin").value};
+    if (S.plan.name) S.name = S.plan.name;
+    save(); if (first) addXP(50, "Plan created"); else toast("Plan updated"); go();
+  };
+  const del = $("#pdel"); if (del) del.onclick = () => { if (confirm("Delete your plan? (Your progress stays.)")) { S.plan=null; save(); go(); } };
+  const pr = $("#pprint"); if (!pr) return;
+  pr.onclick = printCalendar;
+  $("#pics").onclick = () => {
+    const pd = buildPlan(S.plan); const st = new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+    const escI = s => s.replace(/([,;\\])/g,"\\$1");
+    const ev = pd.days.filter(d=>!d.rest).map((d,i)=>{ const n=ymd(addDays(parse(d.date),1)).replace(/-/g,"");
+      return `BEGIN:VEVENT\r\nUID:kathakaar-${d.date}-${i}\r\nDTSTAMP:${st}\r\nDTSTART;VALUE=DATE:${d.date.replace(/-/g,"")}\r\nDTEND;VALUE=DATE:${n}\r\nSUMMARY:${escI(`✍️ ${d.lab}: ${d.txt}`).slice(0,240)}\r\nEND:VEVENT`; }).join("\r\n");
+    download("kathakaar-plan.ics", `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kathakaar//Plan//EN\r\n${ev}\r\nEND:VCALENDAR\r\n`, "text/calendar");
+  };
+  $("#ptxt").onclick = () => {
+    const pd = buildPlan(S.plan);
+    download("kathakaar-plan.txt", `KATHAKAAR LEARNING PLAN\nGoal: ${S.plan.goal}\n\n` + pd.weeks.map(w=>
+      `WEEK ${w.i+1} (${w.start}) — ${T[w.tid].name}: ${w.title}\n` + pd.days.filter(d=>d.week===w.i).map(d=>`  ${DAYS[dow(parse(d.date))]} ${d.date}  ${d.lab}: ${d.txt}`).join("\n")).join("\n\n"));
+  };
+};
+function printCalendar(){
+  const p = S.plan, pd = buildPlan(p), map = Object.fromEntries(pd.days.map(d=>[d.date,d]));
+  const q = KK.quotes; const start = parse(pd.days[0].date), end = parse(pd.days[pd.days.length-1].date);
+  let html = `<section class="pp"><div class="pp-head"><div><div style="font-size:9pt;color:#777;letter-spacing:2px">KATHAKAAR · SELF-PACED WRITERS' SCHOOL</div>
+    <h1>${esc(p.name?p.name+"'s":"My")} Creative Learning Calendar</h1></div>
+    <div class="g"><b>Goal:</b> ${esc(p.goal)}<br>${p.weeks} weeks · ${p.days} days/week · ${p.minutes} min/day<br>${p.tracks.map(t=>T[t].icon+" "+esc(T[t].name)).join(" · ")}</div></div>
+    <div class="poster-weeks">${pd.weeks.map(w=>`<div><b>W${w.i+1} · ${nice(parse(w.start))}</b><br>${T[w.tid].icon} ${esc(w.title)}<br>⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}</div>`).join("")}</div>
+    <div class="pp-quote">“${esc(q[0][0])}” — ${esc(q[0][1])}</div></section>`;
+  let m = new Date(start.getFullYear(), start.getMonth(), 1), qi = 1;
+  while (m <= end) {
+    const y=m.getFullYear(), mo=m.getMonth(), dim=new Date(y,mo+1,0).getDate(), lead=dow(m);
+    const inMonth = pd.days.filter(d=>{const x=parse(d.date); return x.getFullYear()===y && x.getMonth()===mo;});
+    const wk = [...new Set(inMonth.map(d=>d.week))].map(i=>pd.weeks[i]);
+    let cells = DAYS.map(d=>`<div class="dh">${d}</div>`).join("") + Array(lead).fill(`<div class="x"></div>`).join("");
+    for (let d=1; d<=dim; d++){ const k=`${y}-${pad(mo+1)}-${pad(d)}`, t=map[k];
+      cells += `<div class="${t&&t.rest?"rest":""}"><span class="n">${d}</span> ${t?`${t.ic} <b>${esc(t.lab)}</b><br>${esc(t.txt.length>80?t.txt.slice(0,78)+"…":t.txt)}`:""}</div>`; }
+    const tail = (7 - (lead+dim)%7)%7; cells += Array(tail).fill(`<div class="x"></div>`).join("");
+    const qq = q[qi++ % q.length];
+    html += `<section class="pp"><div class="pp-head"><h1>${MONTHS[mo]} ${y}</h1><div class="g"><b>Goal:</b> ${esc(p.goal)}</div></div>
+      <div class="cal">${cells}</div>
+      <div class="pp-foot"><div class="b"><b>This month I learn</b><br>${wk.map(w=>`${T[w.tid].icon} ${esc(w.title)}`).join("<br>")}</div>
+      <div class="b"><b>Must read / watch</b><br>${wk.map(w=>`⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}`).join("<br>")}</div>
+      <div class="b"><b>Creative tests</b><br>${wk.map(w=>`🏆 ${esc(w.ch.length>70?w.ch.slice(0,68)+"…":w.ch)}`).join("<br>")}<br><i>“${esc(qq[0])}” — ${esc(qq[1])}</i></div></div></section>`;
+    m = new Date(y, mo+1, 1);
+  }
+  $("#print").innerHTML = html; addXP(10, "Calendar exported"); setTimeout(()=>window.print(), 200);
+}
+
+/* ---- weekly ---- */
+VIEWS.weekly = () => {
+  if (!S.plan) return `<h1>✅ Weekly Tasks</h1><div class="card empty"><p>Your weekly tasks come from your learning plan.</p><a class="btn pri" href="#/planner">Create my plan (2 minutes)</a></div>`;
+  const pd = buildPlan(S.plan); let wi = +(sessionStorage.getItem("kk.wk") ?? weekOf(pd, today())); wi = Math.max(0, Math.min(pd.weeks.length-1, wi));
+  const w = pd.weeks[wi], days = pd.days.filter(d=>d.week===wi);
+  const doneN = days.filter(d=>S.ticks[d.date]).length;
+  return `<h1>✅ Weekly Tasks</h1>
+  <div class="row between card" style="margin:12px 0"><button class="btn sm" id="wprev" ${wi?"":"disabled"}>← Prev</button>
+   <div style="text-align:center"><div class="tiny muted">WEEK ${wi+1} OF ${pd.weeks.length} · from ${nice(parse(w.start))}</div><b>${T[w.tid].icon} ${esc(w.title)}</b></div>
+   <button class="btn sm" id="wnext" ${wi<pd.weeks.length-1?"":"disabled"}>Next →</button></div>
+  <div class="grid g2">
+   <div><div class="row between"><h3>Daily tasks</h3><span class="small muted">${doneN}/${days.length} done</span></div>
+   ${days.map(d=>`<label class="day ${d.date===today()?"today":""} ${S.ticks[d.date]?"ok":""}"><input type="checkbox" data-day="${d.date}" ${S.ticks[d.date]?"checked":""}>
+     <div><div class="tiny muted">${DAYS[dow(parse(d.date))]} · ${nice(parse(d.date))}${d.date===today()?" · TODAY":""}</div><div class="txt"><b>${d.ic} ${esc(d.lab)}:</b> ${esc(d.txt)}</div></div></label>`).join("")}</div>
+   <div>
+    <div class="card"><h3>This week's lesson</h3><p class="small">${esc(T[w.tid].lessons[w.li].core)}</p><a class="btn sm pri" href="#/track/${w.tid}">Open lesson →</a></div>
+    <div class="card" style="margin-top:12px"><h3>🏆 Weekly creative challenge</h3><p>${esc(w.ch)}</p><button class="btn sm" id="wsprint">Do it as a timed sprint</button></div>
+    <div class="card" style="margin-top:12px"><h3>⭐ Works of the week</h3><p>${esc(w.w1.k)}: <b>${esc(w.w1.n)}</b><br>${esc(w.w2.k)}: <b>${esc(w.w2.n)}</b></p>
+    <p class="tiny muted">Study tip: watch/read once for pleasure, then a second time with a notebook — mark the inciting incident, midpoint, climax and your favourite line.</p></div>
+    <div class="card" style="margin-top:12px"><h3>Quiz</h3><a class="btn sm" href="#/tests?${w.tid}">Take the ${esc(T[w.tid].name)} quiz →</a></div>
+   </div></div>`;
+};
+AFTER.weekly = () => {
+  const pd = S.plan && buildPlan(S.plan); if (!pd) return;
+  const cur = () => +(sessionStorage.getItem("kk.wk") ?? weekOf(pd, today()));
+  const p=$("#wprev"), n=$("#wnext");
+  if (p) p.onclick = () => { sessionStorage.setItem("kk.wk", cur()-1); go(); };
+  if (n) n.onclick = () => { sessionStorage.setItem("kk.wk", cur()+1); go(); };
+  $$("[data-day]").forEach(c => c.onchange = () => { S.ticks[c.dataset.day]=c.checked; c.closest(".day").classList.toggle("ok", c.checked);
+    if (c.checked) { addXP(15, "Daily task done"); const wk = pd.days.find(d=>d.date===c.dataset.day).week;
+      if (pd.days.filter(d=>d.week===wk).every(d=>S.ticks[d.date])) setTimeout(()=>addXP(50,"Perfect week! 🌟"),900); } else save(); });
+  $("#wsprint").onclick = () => { sessionStorage.setItem("kk.sprint", pd.weeks[cur()].ch); location.hash = "#/tests"; };
+};
+
+/* ---- tests ---- */
+let sprintT = null;
+function stopSprint(){ if (sprintT) { clearInterval(sprintT); sprintT=null; } }
+VIEWS.tests = () => {
+  const sel = (location.hash.split("?")[1]) || sessionStorage.getItem("kk.qt") || "story";
+  return `<h1>🏆 Tests & Sprints</h1><p class="muted">Knowledge quizzes for every track, plus timed creative sprints you score with a professional rubric.</p>
+  <div class="grid g2" style="margin-top:14px">
+   <div class="card"><h3>Knowledge quiz</h3><div class="tabs" id="qtabs">${KK.tracks.map(t=>`<button data-qt="${t.id}" class="${t.id===sel?"on":""}">${t.icon} ${esc(t.name.split(" ")[0])}</button>`).join("")}</div><div id="quiz"></div></div>
+   <div class="card"><h3>⏱️ Creative sprint</h3>
+    <p class="small muted">Write against the clock, no editing. Then score yourself honestly.</p>
+    <label>Prompt</label><div class="row"><input type="text" id="sprompt" value="${esc(sessionStorage.getItem("kk.sprint") || pick(KK.prompts))}" style="flex:1"><button class="btn sm" id="snew" title="New prompt">🎲</button></div>
+    <div class="row" style="margin-top:10px"><select id="smin" style="width:auto">${[5,10,15,25].map(m=>`<option value="${m}" ${m===10?"selected":""}>${m} min</option>`).join("")}</select>
+    <button class="btn pri" id="sgo">Start sprint</button><span class="timer" id="stime" style="margin-left:auto">10:00</span></div>
+    <textarea id="stext" style="min-height:220px;margin-top:10px" placeholder="Press Start, then write without stopping…" disabled></textarea>
+    <div id="srubric"></div>
+   </div>
+  </div>
+  <div class="section-title"><h2>Sprint history</h2></div>
+  ${S.sprints.length?`<table><tr><th>Date</th><th>Prompt</th><th>Words</th><th>Score</th></tr>${S.sprints.slice(0,12).map(s=>`<tr><td>${esc(s.d)}</td><td>${esc(s.p)}</td><td>${s.w}</td><td>${s.s}/25</td></tr>`).join("")}</table>`:`<div class="empty card">No sprints yet — your first one is 10 minutes away.</div>`}`;
+};
+AFTER.tests = () => {
+  sessionStorage.removeItem("kk.sprint");
+  const showQuiz = id => {
+    sessionStorage.setItem("kk.qt", id); $$("#qtabs button").forEach(b=>b.classList.toggle("on", b.dataset.qt===id));
+    const qs = KK.quizzes[id]; let ans = 0, right = 0;
+    $("#quiz").innerHTML = qs.map((q,i)=>`<div style="margin-top:12px"><b>${i+1}. ${esc(q[0])}</b>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join("")}</div>`).join("")
+      + `<p class="small muted" id="qres">Best score: ${S.quiz[id]??"–"}/${qs.length}</p>`;
+    $$("#quiz .opt").forEach(b => b.onclick = () => {
+      const i=+b.dataset.q, j=+b.dataset.o, q=qs[i]; const grp=$$(`#quiz .opt[data-q="${i}"]`); if (grp.some(x=>x.disabled)) return;
+      grp.forEach((x,k)=>{ x.disabled=true; if(k===q[2]) x.classList.add("right"); }); if (j!==q[2]) b.classList.add("wrong"); else right++;
+      if (++ans === qs.length) { const prev=S.quiz[id]||0; $("#qres").innerHTML = `<b>You scored ${right}/${qs.length}</b> ${right===qs.length?"— perfect! 🌟":""}`;
+        if (right>prev) { S.quiz[id]=right; addXP((right-prev)*10, "Quiz personal best"); } }
+    });
+  };
+  $$("#qtabs button").forEach(b => b.onclick = () => showQuiz(b.dataset.qt));
+  showQuiz($("#qtabs .on").dataset.qt);
+  $("#snew").onclick = () => { $("#sprompt").value = pick(KK.prompts.concat(KK.challenges)); };
+  const fmt = s => `${pad(Math.floor(s/60))}:${pad(s%60)}`;
+  $("#smin").onchange = () => { $("#stime").textContent = fmt(+$("#smin").value*60); };
+  $("#sgo").onclick = () => {
+    if (sprintT) return finish();
+    let left = +$("#smin").value*60; const ta=$("#stext"); ta.disabled=false; ta.focus(); $("#sgo").textContent="Finish now"; $("#srubric").innerHTML="";
+    sprintT = setInterval(()=>{ left--; $("#stime").textContent=fmt(Math.max(0,left)); if (left<=0) finish(); }, 1000);
+  };
+  function finish(){
+    stopSprint(); const ta=$("#stext"); ta.disabled=true; $("#sgo").textContent="Start sprint";
+    const words=(ta.value.match(/\S+/g)||[]).length;
+    const crit=["Hook — does the opening grab?","Character — do we know who wants what?","Conflict — is there resistance?","Voice — does it sound like you?","Ending/turn — does something change?"];
+    $("#srubric").innerHTML = `<p><b>${words} words.</b> Rate 1–5:</p>` + crit.map((c,i)=>`<label>${c}</label><input type="range" min="1" max="5" value="3" data-r="${i}" style="width:100%">`).join("")
+      + `<button class="btn pri" id="ssave" style="margin-top:10px">Save to portfolio (+30 XP)</button>`;
+    $("#ssave").onclick = () => { const s=$$("[data-r]").reduce((a,r)=>a+ +r.value,0);
+      S.sprints.unshift({d:today(), p:$("#sprompt").value, w:words, s, text:ta.value}); addXP(30, "Sprint saved"); go(); };
+  }
+};
+
+/* ---- desk ---- */
+VIEWS.desk = () => {
+  const m = S.desk.mode;
+  return `<h1>✍️ Writing Desk</h1><p class="muted">A distraction-free desk with prose, screenplay and stand-up modes, plus idea tools. Autosaves on this device.</p>
+  <div class="tabs" style="margin-top:12px">${[["prose","📖 Prose / Story"],["screen","🎬 Screenplay"],["standup","🎤 Stand-up bits"]].map(([k,l])=>`<button data-mode="${k}" class="${m===k?"on":""}">${l}</button>`).join("")}</div>
+  <div class="desk">
+   <div>
+    <div class="paper ${m==="screen"?"screen":""}"><textarea id="dtext" spellcheck="true" placeholder="${m==="screen"?"INT. CHAI STALL - NIGHT\n\nRain hammers the tin roof. RAJU (60s) wipes the same glass for the tenth time.\n\nRAJU\n(without looking up)\nWe're closed.\n\nTip: start scene headings with INT. or EXT.; write CHARACTER names in caps on their own line.":m==="standup"?"PREMISE: My mom treats WhatsApp forwards like the Supreme Court.\nSETUP:\nPUNCH:\nTAG:\nACT-OUT:\n\nTip: one bit per block. Funniest word last.":"Once upon a time…"}">${esc(S.desk.docs[m]||"")}</textarea></div>
+    <div class="row between" style="margin-top:10px"><span class="small muted" id="dstat"></span>
+     <div class="row">${m==="screen"?`<button class="btn sm" id="dprev">👁️ Formatted preview</button>`:""}${m==="standup"?`<button class="btn sm" id="dbit">+ Joke template</button>`:""}
+     <button class="btn sm" id="ddl">⬇️ Download</button><button class="btn sm" id="dclear">Clear</button></div></div>
+    <div id="dpv"></div>
+   </div>
+   <div>
+    <div class="card"><h3>🎯 Logline builder</h3>
+     <label>Protagonist (with a flaw)</label><input type="text" id="l1" placeholder="a timid bank clerk">
+     <label>wants / must…</label><input type="text" id="l2" placeholder="win a dance competition">
+     <label>but…</label><input type="text" id="l3" placeholder="her conservative family is the judge">
+     <label>or else…</label><input type="text" id="l4" placeholder="she'll be married off in a month">
+     <p class="quote" style="font-size:1rem" id="lout"></p><button class="btn sm" id="lins">Insert into desk</button></div>
+    <div class="card" style="margin-top:12px"><h3>🎲 Idea spark</h3><p id="spark" class="small">${esc(pick(KK.prompts))}</p><div class="row"><button class="btn sm" id="sparkb">New idea</button><button class="btn sm" id="sparkg">+ random genre</button></div></div>
+    <div class="card" style="margin-top:12px"><h3>🪔 Rasa wheel</h3><p class="tiny muted">Pick the emotion your scene must create.</p>
+     <div class="wheel">${KK.rasas.map((r,i)=>`<button data-rasa="${i}" style="background:${r[2]}">${r[0]}<br><span style="font-weight:400">${r[1]}</span></button>`).join("")}</div><p class="small" id="rasaOut" style="margin-bottom:0"></p></div>
+   </div>
+  </div>`;
+};
+function fountain(src){
+  const L = src.replace(/\r/g,"").split("\n"); let out="", prevBlank=true, inDia=false;
+  for (let i=0;i<L.length;i++){ const s=L[i].trim();
+    if (!s){ inDia=false; prevBlank=true; continue; }
+    const next=(L[i+1]||"").trim();
+    if (/^(INT|EXT|EST|INT\.?\/EXT|I\/E)[\.\s]/i.test(s) || /^\.[A-Z]/.test(s)) { out+=`<div class="sh">${esc(s.replace(/^\./,""))}</div>`; inDia=false; }
+    else if (inDia && /^\(.*\)$/.test(s)) out+=`<div class="pa">${esc(s)}</div>`;
+    else if (inDia) out+=`<div class="dl">${esc(s)}</div>`;
+    else if (prevBlank && next && /[A-Z]/.test(s) && s===s.toUpperCase() && !/TO:$/.test(s) && s.length<40) { out+=`<div class="ch">${esc(s)}</div>`; inDia=true; }
+    else if (/^[A-Z\s]+TO:$/.test(s) || /^>/.test(s)) out+=`<div class="tr">${esc(s.replace(/^>\s*/,""))}</div>`;
+    else out+=`<div class="ac">${esc(s)}</div>`;
+    prevBlank=false;
+  }
+  return out;
+}
+AFTER.desk = () => {
+  const m=S.desk.mode, ta=$("#dtext");
+  const stat = () => { const w=(ta.value.match(/\S+/g)||[]).length, lines=ta.value.split("\n").length;
+    $("#dstat").textContent = m==="screen" ? `${w} words · ~${Math.max(1,Math.round(lines/55))} page(s) ≈ ${Math.max(1,Math.round(lines/55))} min screen time`
+      : m==="standup" ? `${w} words · ~${(w/150).toFixed(1)} min on stage` : `${w} words · ~${Math.max(1,Math.ceil(w/250))} page(s) · ${Math.ceil(w/200)} min read`; };
+  let xpGiven = false;
+  ta.addEventListener("input", () => { S.desk.docs[m]=ta.value; save(); stat();
+    if (!xpGiven && (ta.value.match(/\S+/g)||[]).length >= 300 && S.ticks["desk300:"+today()]!==true) { xpGiven=true; S.ticks["desk300:"+today()]=true; addXP(25,"300 words today"); } });
+  stat();
+  $$("[data-mode]").forEach(b => b.onclick = () => { S.desk.mode=b.dataset.mode; save(); go(); });
+  const pv=$("#dprev"); if (pv) pv.onclick = () => { const el=$("#dpv"); el.innerHTML = el.innerHTML ? "" : `<div class="card sp" style="margin-top:12px">${fountain(ta.value)||"<span class='muted'>Nothing yet.</span>"}</div>`; };
+  const bit=$("#dbit"); if (bit) bit.onclick = () => { ta.value += `${ta.value?"\n\n":""}PREMISE:\nSETUP:\nPUNCH:\nTAG 1:\nTAG 2:\nACT-OUT:\nCALLBACK IDEA:`; ta.dispatchEvent(new Event("input")); ta.focus(); };
+  $("#ddl").onclick = () => download(`kathakaar-${m}-${today()}.${m==="screen"?"fountain":"txt"}`, ta.value);
+  $("#dclear").onclick = () => { if (confirm("Clear this page? Download it first if you want to keep it.")) { ta.value=""; ta.dispatchEvent(new Event("input")); } };
+  const lb = () => { const v=[1,2,3,4].map(i=>$("#l"+i).value.trim()); $("#lout").textContent = v[0]||v[1] ? `When ${v[0]||"…"} must ${v[1]||"…"}, but ${v[2]||"…"}${v[3]?`, or else ${v[3]}`:""}.` : ""; };
+  [1,2,3,4].forEach(i => $("#l"+i).addEventListener("input", lb));
+  $("#lins").onclick = () => { if (!$("#lout").textContent) return toast("Fill the logline fields first"); ta.value = `LOGLINE: ${$("#lout").textContent}\n\n` + ta.value; ta.dispatchEvent(new Event("input")); addXP(5,"Logline written"); };
+  $("#sparkb").onclick = () => { $("#spark").textContent = pick(KK.prompts); };
+  $("#sparkg").onclick = () => { $("#spark").textContent = `${pick(KK.prompts)} — as a ${pick(KK.genres).n.toUpperCase()}.`; };
+  $$("[data-rasa]").forEach(b => b.onclick = () => { const r=KK.rasas[+b.dataset.rasa]; $("#rasaOut").innerHTML = `<b>${r[0]} (${r[1]})</b> — scene seed: ${esc(r[3])}`; });
+};
+
+/* ---- beat board ---- */
+VIEWS.beats = () => {
+  const B=S.beats, names=Object.keys(KK.structures), beats=KK.structures[B.struct]||KK.structures["Three-Act"];
+  const vals = B.data[B.struct]||[]; const filled = beats.filter((_,i)=>(vals[i]||"").trim()).length;
+  return `<h1>🧩 Beat Board</h1><p class="muted">Plan any story on proven structures — Hollywood, Japanese, Indian masala, documentary, stand-up. Each structure keeps its own cards.</p>
+  <div class="card row" style="margin:14px 0">
+   <div style="flex:2;min-width:200px"><label>Project title</label><input type="text" id="btitle" value="${esc(B.title)}" placeholder="My film / story / set"></div>
+   <div style="flex:2;min-width:200px"><label>Structure</label><select id="bstruct">${names.map(n=>`<option ${n===B.struct?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+   <div style="flex:1;min-width:150px"><label>Progress</label><div class="bar"><i style="width:${Math.round(filled/beats.length*100)}%"></i></div><div class="tiny muted">${filled}/${beats.length} beats</div></div>
+   <div class="row" style="align-self:end"><button class="btn sm" id="bexp">⬇️ Text</button><button class="btn sm" id="bprint">🖨️ PDF</button></div>
+  </div>
+  <div class="beats">${beats.map((b,i)=>`<div class="beat ${(vals[i]||"").trim()?"filled":""} ${/INTERVAL/.test(b)?"interval":""}"><div class="bn">${i+1} · ${esc(b)}</div><textarea data-b="${i}" placeholder="What happens here?">${esc(vals[i]||"")}</textarea></div>`).join("")}</div>`;
+};
+AFTER.beats = () => {
+  const B=S.beats;
+  $("#btitle").oninput = e => { B.title=e.target.value; save(); };
+  $("#bstruct").onchange = e => { B.struct=e.target.value; save(); go(); };
+  $$("[data-b]").forEach(t => t.oninput = () => { B.data[B.struct]=B.data[B.struct]||[]; const was=(B.data[B.struct][+t.dataset.b]||"").trim();
+    B.data[B.struct][+t.dataset.b]=t.value; t.closest(".beat").classList.toggle("filled", !!t.value.trim()); save();
+    if (!was && t.value.trim().length>20 && !S.ticks[`beat:${B.struct}:${t.dataset.b}`]) { S.ticks[`beat:${B.struct}:${t.dataset.b}`]=true; addXP(5,"Beat planned"); } });
+  const txt = () => { const beats=KK.structures[B.struct], v=B.data[B.struct]||[]; return `${B.title||"Untitled"} — ${B.struct}\n\n`+beats.map((b,i)=>`${i+1}. ${b}\n${v[i]||""}\n`).join("\n"); };
+  $("#bexp").onclick = () => download(`beats-${(B.title||"untitled").replace(/\W+/g,"-")}.txt`, txt());
+  $("#bprint").onclick = () => { const beats=KK.structures[B.struct], v=B.data[B.struct]||[];
+    $("#print").innerHTML = `<div class="printdoc"><h1 style="color:#c2410c;margin:0">${esc(B.title||"Untitled")}</h1><p>${esc(B.struct)} · Kathakaar Beat Board</p>${beats.map((b,i)=>`<div class="beatp"><b>${i+1}. ${esc(b)}</b><br>${esc(v[i]||"—")}</div>`).join("")}</div>`; window.print(); };
+};
+
+/* ---- me ---- */
+const BADGES = [
+ ["🌱","First step","Complete your first lesson", ()=>doneLessons()>=1],
+ ["🗓️","Planner","Create a learning plan", ()=>!!S.plan],
+ ["⏱️","Sprinter","Finish a creative sprint", ()=>S.sprints.length>=1],
+ ["🔥","On fire","7-day streak", ()=>S.streak.count>=7],
+ ["🎓","Track master","Complete any full track", ()=>KK.tracks.some(t=>trackPct(t.id)===100)],
+ ["🧠","Quiz whiz","Perfect score on any quiz", ()=>Object.entries(S.quiz).some(([k,v])=>v===KK.quizzes[k].length)],
+ ["🧩","Architect","Fill every beat of a structure", ()=>Object.entries(S.beats.data).some(([k,v])=>KK.structures[k] && KK.structures[k].every((_,i)=>(v[i]||"").trim()))],
+ ["⭐","Cinephile","Study 10 must-study works", ()=>Object.keys(S.ticks).filter(k=>k.startsWith("w:")&&S.ticks[k]).length>=10],
+ ["🪔","Kathakaar","Reach 600 XP", ()=>S.xp>=600],
+ ["👑","Maha-Kathakaar","Complete all lessons", ()=>doneLessons()===totalLessons()]
+];
+VIEWS.me = () => {
+  const ex = Object.entries(S.ex).filter(([,v])=>v.trim());
+  return `<h1>👤 Portfolio & Settings</h1>
+  <div class="grid g2" style="margin-top:12px">
+   <div class="card"><h3>Profile</h3><label>Your name</label><input type="text" id="mname" value="${esc(S.name)}">
+    <label>Theme</label><div class="tabs"><button data-th="light" class="${S.theme==="light"?"on":""}">☀️ Paper</button><button data-th="dark" class="${S.theme==="dark"?"on":""}">🌙 Ink</button></div>
+    <h3 style="margin-top:14px">Backup (offline-safe)</h3><p class="small muted">Progress lives in this browser. Download a backup file to move to another device.</p>
+    <div class="row"><button class="btn sm" id="mexp">⬇️ Export backup</button><label class="btn sm" style="margin:0;color:var(--ink)">⬆️ Import backup<input type="file" id="mimp" accept=".json" hidden></label><button class="btn sm" id="mreset">Reset all</button></div>
+   </div>
+   <div class="card"><h3>Badges</h3><div class="grid g2" style="gap:8px">${BADGES.map(b=>{const ok=b[3](); return `<div class="row" style="opacity:${ok?1:.4}"><span style="font-size:1.6rem">${b[0]}</span><div><b class="small">${b[1]}</b><div class="tiny muted">${b[2]}</div></div></div>`;}).join("")}</div></div>
+  </div>
+  <div class="section-title"><h2>My writing portfolio</h2><button class="btn sm" id="mport">⬇️ Download portfolio</button></div>
+  ${ex.length||S.sprints.length ? `<div class="grid auto">${ex.map(([k,v])=>{const [t,i]=k.split(":"); return T[t]?`<div class="card"><div class="tiny muted">${T[t].icon} ${esc(T[t].lessons[+i].t)}</div><p class="small" style="white-space:pre-wrap">${esc(v.slice(0,280))}${v.length>280?"…":""}</p></div>`:"";}).join("")}
+   ${S.sprints.map(s=>`<div class="card"><div class="tiny muted">⏱️ Sprint · ${esc(s.d)} · ${s.s}/25</div><b class="small">${esc(s.p)}</b><p class="small" style="white-space:pre-wrap">${esc((s.text||"").slice(0,240))}</p></div>`).join("")}</div>`
+   : `<div class="card empty">Your exercises and sprints will collect here.</div>`}
+  <div class="section-title"><h2>Recent XP</h2></div>
+  <div class="card">${S.log.length?`<table>${S.log.slice(0,10).map(l=>`<tr><td>${esc(l.d)}</td><td>${esc(l.why)}</td><td>+${l.n}</td></tr>`).join("")}</table>`:`<span class="muted">Nothing yet.</span>`}</div>`;
+};
+AFTER.me = () => {
+  $("#mname").oninput = e => { S.name=e.target.value; save(); };
+  $$("[data-th]").forEach(b => b.onclick = () => { S.theme=b.dataset.th; save(); go(); });
+  $("#mexp").onclick = () => download(`kathakaar-backup-${today()}.json`, JSON.stringify(S,null,1), "application/json");
+  $("#mimp").onchange = e => { const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ S=Object.assign(blank(), JSON.parse(t)); save(); toast("Backup restored"); go(); }catch(err){ toast("That file isn't a Kathakaar backup"); } }); };
+  $("#mreset").onclick = () => { if (confirm("Erase ALL progress, writing and plan on this device?")) { S=blank(); save(); go(); } };
+  $("#mport").onclick = () => download(`kathakaar-portfolio-${today()}.txt`,
+    Object.entries(S.ex).filter(([,v])=>v.trim()).map(([k,v])=>{const [t,i]=k.split(":"); return T[t]?`### ${T[t].name} — ${T[t].lessons[+i].t}\n${v}\n`:"";}).join("\n")
+    + "\n" + S.sprints.map(s=>`### Sprint ${s.d} (${s.s}/25): ${s.p}\n${s.text||""}\n`).join("\n"));
+};
+
+/* ---------------- boot ---------------- */
+go();
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();

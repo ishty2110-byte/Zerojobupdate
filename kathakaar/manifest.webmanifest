@@ -1,0 +1,10 @@
+{
+  "name": "Kathakaar — Self-Paced Writers' School",
+  "short_name": "Kathakaar",
+  "description": "Learn story, screenplay, TV, documentary, short film and stand-up writing — Indian & global, offline.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf6ee",
+  "theme_color": "#e8743b",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}
