@@ -10,11 +10,12 @@ const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
 /* ---------------- state ---------------- */
-const blank = () => ({name:"", theme:"light", xp:0, done:{}, ex:{}, quiz:{}, streak:{last:"",count:0}, plan:null, ticks:{},
+const blank = () => ({name:"", theme:"dark", themeV:2, xp:0, done:{}, ex:{}, quiz:{}, streak:{last:"",count:0}, plan:null, ticks:{},
   desk:{mode:"prose", docs:{prose:"", screen:"", standup:""}}, beats:{struct:"Three-Act", title:"", data:{}}, sprints:[], log:[]});
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){ S = blank(); }
 let saveT;
+if (S.themeV !== 2) { S.theme = "dark"; S.themeV = 2; } // new night theme becomes the default once
 if (S.lang !== "hi") S.lang = "en";
 const HI = S.lang === "hi" && !!KK.hi;
 const tx = o => (o && (o[S.lang] || o.en)) || {};
@@ -25,6 +26,8 @@ if (HI) {
   KK.genres.forEach((g,i) => { const x = H.genres[i]; if (x) [g.n, g.c] = x; });
   Object.keys(H.quizzes).forEach(k => { if (KK.quizzes[k]) KK.quizzes[k] = H.quizzes[k]; });
   ["challenges","prompts","dos","donts"].forEach(k => { if (H[k]) KK[k] = H[k]; });
+  const LV = {"Shishya (Student)":"शिष्य","Lekhak (Writer)":"लेखक","Kathakaar (Storyteller)":"कथाकार","Patkatha Lekhak (Screenwriter)":"पटकथा लेखक","Ustad (Master)":"उस्ताद","Maha-Kathakaar (Legend)":"महा-कथाकार"};
+  KK.levels = KK.levels.map(([x,n]) => [x, LV[n] || n]);
 }
 document.documentElement.lang = HI ? "hi" : "en";
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 150); };
@@ -46,7 +49,7 @@ function touchStreak(){
   const y = ymd(addDays(new Date(), -1));
   S.streak.count = (S.streak.last === y) ? S.streak.count + 1 : 1; S.streak.last = t;
 }
-function addXP(n, why){ if(n<=0) return; S.xp += n; touchStreak(); S.log.unshift({d:today(), n, why}); S.log = S.log.slice(0,60); save(); toast(`+${n} XP · ${why}`); renderSide(); }
+function addXP(n, why){ if(n<=0) return; const lvBefore = level().cur; S.xp += n; touchStreak(); S.log.unshift({d:today(), n, why}); S.log = S.log.slice(0,60); save(); toast(`+${n} XP · ${why}`); renderSide(); onXP(lvBefore); }
 function level(){ let cur=KK.levels[0], next=null; for(const l of KK.levels){ if(S.xp>=l[0]) cur=l; else { next=l; break; } } return {cur,next}; }
 function trackPct(id){ const n=T[id].lessons.length; return Math.round(((S.done[id]||[]).length/n)*100); }
 function totalLessons(){ return KK.tracks.reduce((a,t)=>a+t.lessons.length,0); }
@@ -58,7 +61,7 @@ const NAV = [
  ["Learn", KK.tracks.map(t=>["track/"+t.id, t.icon, t.name]).concat([["genres","🎭","Genre Lab"]])],
  ["Practice", [["desk","✍️","Writing Desk"],["beats","🧩","Beat Board"],["tests","🏆","Tests & Sprints"]]],
  ["Explore", [["library","📚","Library: Books & Videos"],["works","⭐","Must-Study Works"]]],
- ["Research", [["methods","🧭","Methods Atlas"],["readroom","📖","Read & Watch Room"],["history","⏳","History of Storytelling"],["writers","🌏","Writers of the World"],["advice","💡","Do's & Don'ts"]]],
+ ["Research", [["methods","🧭","Methods Atlas"],["readroom","📖","Read & Watch Room"],["history","⏳","History of Storytelling"],["writers","🌏","Writers of the World"],["arabic","🌙","Arabic Storytelling"],["advice","💡","Do's & Don'ts"]]],
  ["Grow", [["forms","🖋️","Forms Academy"],["guides","🗺️","Career & Craft Guides"],["talks","🎙️","Conferences, Lectures & Podcasts"]]],
  ["You", [["me","👤","Portfolio & Settings"]]]
 ];
@@ -87,6 +90,7 @@ function go(){
   if (r.startsWith("track/") && T[r.slice(6)]) v.innerHTML = vTrack(r.slice(6));
   else v.innerHTML = (VIEWS[r] || VIEWS.home)();
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
+  if (!REDUCED) { v.classList.remove("turn"); void v.offsetWidth; v.classList.add("turn"); }
   renderSide(); window.scrollTo(0,0);
 }
 /* ---- Hindi interface: translate visible English UI strings after every render ---- */
@@ -174,14 +178,16 @@ VIEWS.home = () => {
   const next = (()=>{ for(const t of KK.tracks){ const i=t.lessons.findIndex((_,k)=>!(S.done[t.id]||[]).includes(k)); if(i>=0 && (S.done[t.id]||[]).length) return [t,i]; } const t=KK.tracks[0]; return [t,t.lessons.findIndex((_,k)=>!(S.done[t.id]||[]).includes(k))]; })();
   const prompt = KK.prompts[dayIndex()%KK.prompts.length];
   return `
-  <section class="hero"><div class="ink">क़</div>
+  <section class="hero"><div>
     <p class="small" style="opacity:.85;margin-bottom:4px">${S.name?`Namaste, ${esc(S.name)}`:"Namaste, writer"} · ${esc(cur[1])}</p>
     <h1>Learn to write anything that moves people.</h1>
     <p>Stories, films, series, documentaries, shorts and stand-up — Indian and global craft, commercial and art. Self-paced, gamified, and completely offline.</p>
     <div class="row" style="margin-top:16px">
-      <a class="btn pri" style="background:#fff;color:#c2410c;border-color:#fff" href="#/${S.plan?"weekly":"planner"}">${S.plan?"Open this week's tasks":"Create my learning plan"}</a>
-      <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.6)" href="#/desk">Start writing</a>
-    </div>
+      <a class="btn pri" href="#/${S.plan?"weekly":"planner"}">${S.plan?"Open this week's tasks":"Create my learning plan"}</a>
+      <a class="btn ghost" href="#/desk">Start writing</a>
+    </div></div>
+    <div><div class="emb" id="heroEmb" title="${HI?"फिर से खोलें":"Open the story again"}">${emblemNow()}</div>
+    <div class="emb-cap">${HI?`${doneLessons()}/${totalLessons()} पाठ · आसमान में ${Math.min(KK.emblemStars,2+(S.streak.count||0))} तारे · टैप करके कहानी फिर खोलें`:`${doneLessons()}/${totalLessons()} lessons · ${Math.min(KK.emblemStars,2+(S.streak.count||0))} stars in your sky · tap to reopen the story`}</div></div>
   </section>
   <div class="grid g4" style="margin-top:16px">
     <div class="card"><div class="muted small">XP</div><div class="stat">${S.xp}</div></div>
@@ -207,7 +213,7 @@ VIEWS.home = () => {
     <a class="card click" href="#/genres" style="text-decoration:none;color:inherit"><span style="font-size:2rem">🎭</span><h3 style="margin-top:8px">Genre Lab</h3><p class="small muted" style="margin:0">${KK.genres.length} genres with conventions, rasa, Indian & global examples and prompts.</p></a>
   </div>
   <div class="section-title"><h2>Research library</h2><span class="muted small">The world of storytelling</span></div>
-  <div class="grid auto">${[["methods","🧭","Methods Atlas",KK.methods.length+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",KK.read.length+" works + "+KK.freeLibs.length+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",KK.writers.length+" life stories, 30+ languages"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span style="font-size:1.6rem">${i}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
+  <div class="grid auto">${[["methods","🧭","Methods Atlas",KK.methods.length+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",KK.read.length+" works + "+KK.freeLibs.length+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",KK.writers.length+" life stories, 30+ languages"],["arabic","🌙","Arabic Storytelling","Hakawati, 1001 Nights, maqama, Mahfouz → today"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span style="font-size:1.6rem">${i}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
   <div class="section-title"><h2>Grow your career</h2><span class="muted small">Skills, money, rights, courses, events</span></div>
   <div class="grid auto">${[["forms","🖋️","Forms Academy",KK.forms.length+(HI?" लेखन-रूप: अकादमिक, पत्रकारिता, प्रोफ़ेशनल, रचनात्मक":" forms of writing: academic, journalism, professional, creative")],
     ...KK.guides.map(g=>["guides?"+g.id,g.i,tx(g).t,tx(g).d.slice(0,90)+"…"]),
@@ -219,13 +225,14 @@ VIEWS.home = () => {
   </div>`;
 };
 
+AFTER.home = () => { const h = $("#heroEmb"); if (h) h.onclick = () => { const e = $(".kq-emblem", h); e.classList.remove("play"); void e.getBoundingClientRect(); e.classList.add("play"); }; };
 /* ---- track ---- */
 function vTrack(id){
   const t = T[id], done = S.done[id]||[];
   const refs = KK.library.filter(b=>b.t.includes(id));
   const works = KK.works.filter(w=>w.t===id).slice(0,12);
   return `
-  <section class="thead" style="background:linear-gradient(120deg,${t.color},#1f1a17)"><div class="big">${t.icon}</div>
+  <section class="thead" style="background:linear-gradient(120deg,${t.color},#0B1430 75%)"><div class="big">${t.icon}</div>
     <div class="small" style="opacity:.85">LEARNING TRACK</div><h1>${esc(t.name)}</h1><p style="max-width:640px;margin:.3em 0 0">${esc(t.tag)}</p>
     <div class="row" style="margin-top:14px"><div class="bar" style="width:220px;background:rgba(255,255,255,.25)"><i style="width:${trackPct(id)}%;background:#fff"></i></div><span class="small">${done.length}/${t.lessons.length} lessons</span>
     <a class="btn sm" style="margin-left:auto" href="#/tests?${id}">Take the ${esc(t.name)} quiz</a></div>
@@ -500,7 +507,10 @@ VIEWS.desk = () => {
   <div class="tabs" style="margin-top:12px">${[["prose","📖 Prose / Story"],["screen","🎬 Screenplay"],["standup","🎤 Stand-up bits"]].map(([k,l])=>`<button data-mode="${k}" class="${m===k?"on":""}">${l}</button>`).join("")}</div>
   <div class="desk">
    <div>
-    <div class="paper ${m==="screen"?"screen":""}"><textarea id="dtext" spellcheck="true" placeholder="${m==="screen"?"INT. CHAI STALL - NIGHT\n\nRain hammers the tin roof. RAJU (60s) wipes the same glass for the tenth time.\n\nRAJU\n(without looking up)\nWe're closed.\n\nTip: start scene headings with INT. or EXT.; write CHARACTER names in caps on their own line.":m==="standup"?"PREMISE: My mom treats WhatsApp forwards like the Supreme Court.\nSETUP:\nPUNCH:\nTAG:\nACT-OUT:\n\nTip: one bit per block. Funniest word last.":"Once upon a time…"}">${esc(S.desk.docs[m]||"")}</textarea></div>
+    <div class="fontbar"><label class="tiny" for="dfont">${HI?"फ़ॉन्ट":"Font"}</label><select id="dfont">${fontOptions(S.font.desk[m])}</select>
+     <button class="btn sm" id="dfsDn" aria-label="Smaller text">A−</button><span class="tiny" id="dfsv">${S.font.size}px</span><button class="btn sm" id="dfsUp" aria-label="Bigger text">A+</button>
+     <select id="dlh" aria-label="Line spacing">${[[1.4,HI?"घनी पंक्तियाँ":"Tight lines"],[1.7,HI?"सामान्य":"Normal lines"],[2,HI?"खुली पंक्तियाँ":"Airy lines"]].map(([v,l])=>`<option value="${v}" ${+S.font.lh===v?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div class="paper ${m==="screen"?"screen":""}"><textarea id="dtext" dir="auto" style="font-family:${FONT(S.font.desk[m])[2]}" spellcheck="true" placeholder="${m==="screen"?"INT. CHAI STALL - NIGHT\n\nRain hammers the tin roof. RAJU (60s) wipes the same glass for the tenth time.\n\nRAJU\n(without looking up)\nWe're closed.\n\nTip: start scene headings with INT. or EXT.; write CHARACTER names in caps on their own line.":m==="standup"?"PREMISE: My mom treats WhatsApp forwards like the Supreme Court.\nSETUP:\nPUNCH:\nTAG:\nACT-OUT:\n\nTip: one bit per block. Funniest word last.":"Once upon a time…"}">${esc(S.desk.docs[m]||"")}</textarea></div>
     <div class="row between" style="margin-top:10px"><span class="small muted" id="dstat"></span>
      <div class="row">${m==="screen"?`<button class="btn sm" id="dprev">👁️ Formatted preview</button>`:""}${m==="standup"?`<button class="btn sm" id="dbit">+ Joke template</button>`:""}
      <button class="btn sm" id="ddl">⬇️ Download</button><button class="btn sm" id="dclear">Clear</button></div></div>
@@ -544,6 +554,11 @@ AFTER.desk = () => {
     if (!xpGiven && (ta.value.match(/\S+/g)||[]).length >= 300 && S.ticks["desk300:"+today()]!==true) { xpGiven=true; S.ticks["desk300:"+today()]=true; addXP(25,"300 words today"); } });
   stat();
   $$("[data-mode]").forEach(b => b.onclick = () => { S.desk.mode=b.dataset.mode; save(); go(); });
+  $("#dfont").onchange = e => { S.font.desk[m]=e.target.value; save(); ta.style.fontFamily=FONT(e.target.value)[2]; ta.dir = RTL_FONTS.includes(e.target.value)?"rtl":"auto"; toast(`${HI?"फ़ॉन्ट":"Font"}: ${FONT(e.target.value)[1]}`); };
+  if (RTL_FONTS.includes(S.font.desk[m])) ta.dir="rtl";
+  const fs = d => { S.font.size=Math.max(13,Math.min(30,S.font.size+d)); save(); applyFonts(); $("#dfsv").textContent=S.font.size+"px"; };
+  $("#dfsDn").onclick = () => fs(-1); $("#dfsUp").onclick = () => fs(1);
+  $("#dlh").onchange = e => { S.font.lh=+e.target.value; save(); applyFonts(); };
   const pv=$("#dprev"); if (pv) pv.onclick = () => { const el=$("#dpv"); el.innerHTML = el.innerHTML ? "" : `<div class="card sp" style="margin-top:12px">${fountain(ta.value)||"<span class='muted'>Nothing yet.</span>"}</div>`; };
   const bit=$("#dbit"); if (bit) bit.onclick = () => { ta.value += `${ta.value?"\n\n":""}PREMISE:\nSETUP:\nPUNCH:\nTAG 1:\nTAG 2:\nACT-OUT:\nCALLBACK IDEA:`; ta.dispatchEvent(new Event("input")); ta.focus(); };
   $("#ddl").onclick = () => download(`kqd-${m}-${today()}.${m==="screen"?"fountain":"txt"}`, ta.value);
@@ -560,6 +575,8 @@ AFTER.desk = () => {
 VIEWS.beats = () => {
   const B=S.beats, names=Object.keys(KK.structures), beats=KK.structures[B.struct]||KK.structures["Three-Act"];
   const vals = B.data[B.struct]||[]; const filled = beats.filter((_,i)=>(vals[i]||"").trim()).length;
+  const exs = (KK.beatEx||{})[B.struct]||[]; B.ex = B.ex||{}; const ei = B.ex[B.struct]==null ? 0 : B.ex[B.struct]; const ex = exs[ei];
+  const exLine = i => ex ? `<div class="bex"><span class="tiny">💡 ${esc(ex.w)}</span><p>${esc((ex[S.lang]||ex.en)[i]||"")}</p>${(vals[i]||"").trim()?"":`<button class="bexuse" data-use="${i}">${HI?"इससे शुरू करें":"Start from this"}</button>`}</div>` : "";
   return `<h1>🧩 Beat Board</h1><p class="muted">Plan any story on proven structures — Hollywood, Japanese, Indian masala, documentary, stand-up. Each structure keeps its own cards.</p>
   <div class="card row" style="margin:14px 0">
    <div style="flex:2;min-width:200px"><label>Project title</label><input type="text" id="btitle" value="${esc(B.title)}" placeholder="My film / story / set"></div>
@@ -567,19 +584,24 @@ VIEWS.beats = () => {
    <div style="flex:1;min-width:150px"><label>Progress</label><div class="bar"><i style="width:${Math.round(filled/beats.length*100)}%"></i></div><div class="tiny muted">${filled}/${beats.length} beats</div></div>
    <div class="row" style="align-self:end"><button class="btn sm" id="bexp">⬇️ Text</button><button class="btn sm" id="bprint">🖨️ PDF</button></div>
   </div>
-  <div class="beats">${beats.map((b,i)=>`<div class="beat ${(vals[i]||"").trim()?"filled":""} ${/INTERVAL/.test(b)?"interval":""}"><div class="bn">${i+1} · ${esc(b)}</div><textarea data-b="${i}" placeholder="What happens here?">${esc(vals[i]||"")}</textarea></div>`).join("")}</div>`;
+  ${exs.length?`<div class="card exbar"><div><b>💡 ${HI?"उदाहरण से सीखें":"Learn from an example"}</b><div class="tiny muted">${HI?"हर बीट में देखें कि किसी मशहूर कृति ने उसे कैसे भरा।":"See how a famous work fills each beat, then write your own."}</div></div>
+   <div class="tabs">${exs.map((e,i)=>`<button data-ex="${i}" class="${ei===i?"on":""}">${esc(e.w)}${e.r?` <span class="tiny">· ${esc(HI?({india:"भारत",global:"विश्व"}[e.r]||e.r):e.r)}</span>`:""}</button>`).join("")}<button data-ex="-1" class="${ei===-1?"on":""}">${HI?"छिपाएँ":"Hide"}</button></div></div>`:""}
+  <div class="beats">${beats.map((b,i)=>`<div class="beat ${(vals[i]||"").trim()?"filled":""} ${/INTERVAL/.test(b)?"interval":""}"><div class="bn">${i+1} · ${esc(b)}</div><textarea data-b="${i}" placeholder="What happens here?">${esc(vals[i]||"")}</textarea>${exLine(i)}</div>`).join("")}</div>`;
 };
 AFTER.beats = () => {
   const B=S.beats;
   $("#btitle").oninput = e => { B.title=e.target.value; save(); };
   $("#bstruct").onchange = e => { B.struct=e.target.value; save(); go(); };
+  $$("[data-ex]").forEach(b => b.onclick = () => { B.ex=B.ex||{}; B.ex[B.struct]=+b.dataset.ex; save(); go(); });
+  $$("[data-use]").forEach(b => b.onclick = () => { const i=+b.dataset.use, ex=KK.beatEx[B.struct][B.ex[B.struct]||0], ta=$(`[data-b="${i}"]`);
+    ta.value = (HI?"मेरी कहानी में: ":"In my story: ") ; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); b.remove(); });
   $$("[data-b]").forEach(t => t.oninput = () => { B.data[B.struct]=B.data[B.struct]||[]; const was=(B.data[B.struct][+t.dataset.b]||"").trim();
     B.data[B.struct][+t.dataset.b]=t.value; t.closest(".beat").classList.toggle("filled", !!t.value.trim()); save();
     if (!was && t.value.trim().length>20 && !S.ticks[`beat:${B.struct}:${t.dataset.b}`]) { S.ticks[`beat:${B.struct}:${t.dataset.b}`]=true; addXP(5,"Beat planned"); } });
   const txt = () => { const beats=KK.structures[B.struct], v=B.data[B.struct]||[]; return `${B.title||"Untitled"} — ${B.struct}\n\n`+beats.map((b,i)=>`${i+1}. ${b}\n${v[i]||""}\n`).join("\n"); };
   $("#bexp").onclick = () => download(`beats-${(B.title||"untitled").replace(/\W+/g,"-")}.txt`, txt());
   $("#bprint").onclick = () => { const beats=KK.structures[B.struct], v=B.data[B.struct]||[];
-    $("#print").innerHTML = `<div class="printdoc"><h1 style="color:#c2410c;margin:0">${esc(B.title||"Untitled")}</h1><p>${esc(B.struct)} · Kagaz Qalam Dawaat Beat Board</p>${beats.map((b,i)=>`<div class="beatp"><b>${i+1}. ${esc(b)}</b><br>${esc(v[i]||"—")}</div>`).join("")}</div>`; window.print(); };
+    $("#print").innerHTML = `<div class="printdoc"><h1 style="color:#0B1430;margin:0">${esc(B.title||"Untitled")}</h1><p>${esc(B.struct)} · Kagaz Qalam Dawaat Beat Board</p>${beats.map((b,i)=>`<div class="beatp"><b>${i+1}. ${esc(b)}</b><br>${esc(v[i]||"—")}</div>`).join("")}</div>`; window.print(); };
 };
 
 /* ---- me ---- */
@@ -600,8 +622,11 @@ VIEWS.me = () => {
   return `<h1>👤 Portfolio & Settings</h1>
   <div class="grid g2" style="margin-top:12px">
    <div class="card"><h3>Profile</h3><label>Your name</label><input type="text" id="mname" value="${esc(S.name)}">
-    <label>Theme</label><div class="tabs"><button data-th="light" class="${S.theme==="light"?"on":""}">☀️ Paper</button><button data-th="dark" class="${S.theme==="dark"?"on":""}">🌙 Ink</button></div>
+    <label>Theme</label><div class="tabs"><button data-th="light" class="${S.theme==="light"?"on":""}">📜 Kagaz (paper)</button><button data-th="dark" class="${S.theme==="dark"?"on":""}">🌙 Raat (night)</button></div>
     <label>Language</label><div class="tabs"><button data-lang2="en" class="${S.lang==="en"?"on":""}">English</button><button data-lang2="hi" class="${S.lang==="hi"?"on":""}">हिन्दी</button></div>
+    <label>${HI?"ऐप पढ़ने का फ़ॉन्ट":"App reading font"}</label><select id="mread"><option value="default" ${S.font.read==="default"?"selected":""}>${HI?"डिफ़ॉल्ट (ऐप का अपना)":"Default (app style)"}</option>${FONTS.filter(f=>!RTL_FONTS.includes(f[0])&&f[0]!=="kalam"&&f[0]!=="courier").map(f=>`<option value="${f[0]}" ${S.font.read===f[0]?"selected":""}>${esc(f[1])} — ${esc(fnote(f))}</option>`).join("")}</select>
+    <label>${HI?"लेखन-ख़ानों का फ़ॉन्ट (अभ्यास, बीट बोर्ड, स्प्रिंट)":"Font for writing boxes (exercises, Beat Board, sprints)"}</label><select id="mwrap">${fontOptions(S.font.wrap||"lora")}</select>
+    <p class="tiny muted" style="margin:6px 0 0">${HI?"लेखन मेज़ में हर मोड (कहानी, पटकथा, स्टैंड-अप) का अपना फ़ॉन्ट, आकार और पंक्ति-अंतर चुनें। सभी फ़ॉन्ट मुफ़्त (SIL OFL) और ऑफ़लाइन हैं।":"In the Writing Desk, each mode (prose, screenplay, stand-up) has its own font, size and line spacing. All fonts are free (SIL OFL) and work offline."}</p>
     <h3 style="margin-top:14px">Backup (offline-safe)</h3><p class="small muted">Progress lives in this browser. Download a backup file to move to another device.</p>
     <div class="row"><button class="btn sm" id="mexp">⬇️ Export backup</button><label class="btn sm" style="margin:0;color:var(--ink)">⬆️ Import backup<input type="file" id="mimp" accept=".json" hidden></label><button class="btn sm" id="mreset">Reset all</button></div>
    </div>
@@ -618,6 +643,8 @@ VIEWS.me = () => {
 AFTER.me = () => {
   $("#mname").oninput = e => { S.name=e.target.value; save(); };
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme=b.dataset.th; save(); go(); });
+  $("#mread").onchange = e => { S.font.read=e.target.value; save(); applyFonts(); };
+  $("#mwrap").onchange = e => { S.font.wrap=e.target.value; save(); applyFonts(); };
   $$("[data-lang2]").forEach(b => b.onclick = () => { if (b.dataset.lang2!==S.lang) setLang(b.dataset.lang2); });
   $("#mexp").onclick = () => download(`kagaz-qalam-dawaat-backup-${today()}.json`, JSON.stringify(S,null,1), "application/json");
   $("#mimp").onchange = e => { const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ S=Object.assign(blank(), JSON.parse(t)); save(); toast("Backup restored"); go(); }catch(err){ toast("That file isn't a backup from this app"); } }); };
@@ -733,16 +760,16 @@ AFTER.writers = () => {
 
 /* ---- brand story ---- */
 function brandStory(){
-  const en = `<p><b>Kagaz Qalam Dawaat</b> (کاغذ قلم دوات · काग़ज़ क़लम दवात) is Urdu for <i>paper, pen and ink</i>: the three things every story in history has needed. <b>Kagaz</b> holds the story, <b>qalam</b> shapes it, and <b>dawaat</b> gives it life.</p>
-   <p>The logo tells this story in three shapes. The folded <b>page</b> is the kagaz. The single tapered <b>stroke</b> is the qalam, a calligrapher's reed pen cut at an angle. It begins as a thin hairline and grows bold, the way a writer grows. The gold <b>ring with an ink centre</b> is the dawaat seen from above. It is also the <i>nukta</i>, the small dot that turns क into क़ and ग into ग़. One drop of ink changes the sound of a word, and one writer can change a story.</p>
-   <p>The stroke leaves the page because stories don't stay on paper: they become films, series, stages, podcasts and stand-up sets. Ink indigo stands for the classics, saffron for India, and rose for the new voices to come.</p>`;
-  const hi = `<p><b>काग़ज़ क़लम दवात</b> (کاغذ قلم دوات) उर्दू में <i>काग़ज़, क़लम और स्याही</i> है — वे तीन चीज़ें जिनकी इतिहास की हर कहानी को ज़रूरत पड़ी। <b>काग़ज़</b> कहानी को थामता है, <b>क़लम</b> उसे आकार देती है और <b>दवात</b> उसमें जान डालती है।</p>
-   <p>लोगो यही कहानी तीन आकारों में कहता है। मुड़ा हुआ <b>पन्ना</b> काग़ज़ है। पतली से मोटी होती एक <b>रेखा</b> क़लम है — ख़त्तात (सुलेखक) की तिरछी कटी सरकंडे की क़लम। वह बाल-सी पतली शुरू होती है और गहरी होती जाती है, जैसे लेखक बढ़ता है। स्याही भरे बीच वाला सुनहरा <b>घेरा</b> ऊपर से दिखती दवात है। यही <i>नुक़्ता</i> भी है — वह छोटा बिंदु जो क को क़ और ग को ग़ बनाता है। स्याही की एक बूँद शब्द की आवाज़ बदल देती है, और एक लेखक कहानी बदल सकता है।</p>
-   <p>रेखा पन्ने से बाहर निकलती है, क्योंकि कहानियाँ काग़ज़ पर नहीं रुकतीं: वे फ़िल्म, सीरीज़, मंच, पॉडकास्ट और स्टैंड-अप बन जाती हैं। गहरा नील क्लासिक्स का, केसरिया भारत का और गुलाबी आने वाली नई आवाज़ों का रंग है।</p>`;
+  const en = `<p><b>Kagaz Qalam Dawaat</b> (کاغذ قلم دوات · काग़ज़ क़लम दवात) is Urdu for <i>paper, pen and ink</i>: the three things every story in history has needed.</p>
+   <p>In our logo the <b>kagaz</b> is an open book, its pages fanned like wings. From its spine rises the <b>qalam</b>, a gold nib engraved like old filigree, standing on its <b>dawaat</b>, the black ink barrel. Gold ink curls up from the page into a night sky over an old city, and a star lights up at the nib's tip: the moment an idea arrives. A gold frame holds it all, like the border of an old manuscript.</p>
+   <p>The logo is alive in the app. Each time you open it, the picture rises out of the book and the star ignites. Every day of your streak adds a star to the sky, and each new level opens the story again. Midnight blue stands for the long night of writing, gold for the craft, and parchment for the page that waits for you.</p>`;
+  const hi = `<p><b>काग़ज़ क़लम दवात</b> (کاغذ قلم دوات) उर्दू में <i>काग़ज़, क़लम और स्याही</i> है — वे तीन चीज़ें जिनकी इतिहास की हर कहानी को ज़रूरत पड़ी।</p>
+   <p>हमारे लोगो में <b>काग़ज़</b> एक खुली किताब है, जिसके पन्ने पंखों की तरह फैले हैं। उसकी जिल्द से <b>क़लम</b> उठती है — पुरानी नक़्क़ाशी जैसी सुनहरी निब — जो अपनी <b>दवात</b>, यानी स्याही की काली नली पर खड़ी है। सुनहरी स्याही पन्ने से उठकर एक पुराने शहर के ऊपर रात के आसमान में लहराती है, और निब की नोक पर एक तारा जल उठता है: वह पल जब कोई विचार आता है। एक सुनहरा घेरा सबको थामे है, जैसे किसी पुरानी पांडुलिपि का हाशिया।</p>
+   <p>ऐप में यह लोगो जीवंत है। हर बार ऐप खोलने पर तस्वीर किताब से उठती है और तारा जल उठता है। लगातार हर दिन आसमान में एक नया तारा जोड़ता है, और हर नया स्तर कहानी को फिर से खोलता है। गहरा नीला लेखन की लंबी रात का, सुनहरा शिल्प का, और काग़ज़ी रंग उस पन्ने का है जो आपका इंतज़ार करता है।</p>`;
   return `<div class="card story-card" style="margin-top:16px"><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:nowrap">
-   <div style="flex:none;width:84px">${LOGO}</div><div><h3 style="margin-top:0">${HI?"हमारे नाम और लोगो की कहानी":"The story of our name & logo"}</h3>${HI?hi:en}</div></div></div>`;
+   <img class="kq-full" src="img/logo-full.jpg" alt="Kagaz Qalam Dawaat logo"><div><h3 style="margin-top:0">${HI?"हमारे नाम और लोगो की कहानी":"The story of our name & logo"}</h3>${HI?hi:en}</div></div></div>`;
 }
-const LOGO = (document.querySelector(".brand svg")||{outerHTML:""}).outerHTML;
+const LOGO = KK.icon;
 
 /* ---- grow: forms academy ---- */
 let FF = {c:"", q:""};
@@ -777,7 +804,7 @@ VIEWS.guides = () => {
   const g = KK.guides.find(x=>x.id===id) || KK.guides[0]; sessionStorage.setItem("kk.guide", g.id); const x = tx(g);
   return `<h1>🗺️ ${HI?"करियर और शिल्प गाइड":"Career & Craft Guides"}</h1>
   <div class="tabs" style="margin:12px 0">${KK.guides.map(o=>`<a class="btn sm ${o.id===g.id?"pri":""}" href="#/guides?${o.id}">${o.i} ${esc(tx(o).t)}</a>`).join("")}</div>
-  <section class="thead" style="background:linear-gradient(120deg,#1d2657,#5a1f4f)"><div class="big">${g.i}</div><h1>${esc(x.t)}</h1><p style="max-width:760px;margin:.3em 0 0">${esc(x.d)}</p></section>
+  <section class="thead" style="background:linear-gradient(160deg,#0B1430,#14264A 60%,#1d3557)"><div class="big">${g.i}</div><h1>${esc(x.t)}</h1><p style="max-width:760px;margin:.3em 0 0">${esc(x.d)}</p></section>
   <div class="grid g2">${x.s.map(([h,pts])=>`<div class="card"><h3>${esc(h)}</h3><ul class="small" style="margin:0;padding-left:1.1em">${pts.map(p=>`<li style="margin:4px 0">${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div>
   ${["earn","clients","copyright"].includes(g.id)?`<p class="tiny muted" style="margin-top:14px">Notes: rates are approximate and change by city, client and experience. Legal and tax points are general information, not legal advice; confirm with SWA, a lawyer or a CA.</p>`:""}`;
 };
@@ -800,7 +827,199 @@ AFTER.talks = () => {
   run();
 };
 
+/* ---------------- living logo: the story opens with every action ---------------- */
+const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const OPENINGS = [
+ ["Call me Ishmael.","Herman Melville, Moby-Dick (1851)"],
+ ["It was the best of times, it was the worst of times…","Charles Dickens, A Tale of Two Cities (1859)"],
+ ["Marley was dead: to begin with.","Charles Dickens, A Christmas Carol (1843)"],
+ ["All happy families are alike; each unhappy family is unhappy in its own way.","Leo Tolstoy, Anna Karenina (1878)"],
+ ["It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.","Jane Austen, Pride and Prejudice (1813)"],
+ ["As Gregor Samsa awoke one morning from uneasy dreams he found himself transformed in his bed into a gigantic insect.","Franz Kafka, The Metamorphosis (1915)"],
+ ["Mrs Dalloway said she would buy the flowers herself.","Virginia Woolf, Mrs Dalloway (1925)"],
+ ["रमज़ान के पूरे तीस रोज़ों के बाद ईद आयी है।","प्रेमचंद, ईदगाह"],
+ ["हल्कू ने आकर स्त्री से कहा — सहना आया है। लाओ, जो रुपये रखे हैं, उसे दे दूँ।","प्रेमचंद, पूस की रात"],
+ ["किसी ज़माने में…","हर क़िस्सागो, हर ज़माने में"],
+ ["Once upon a time…","Every storyteller, everywhere"]
+];
+const tod = () => { const h = new Date().getHours(); return h>=5&&h<8 ? "tod-dawn" : h>=8&&h<17 ? "tod-day" : h>=17&&h<19 ? "tod-dusk" : "tod-night"; };
+function emblemNow(cls){ return KK.emblem({stars: Math.min(KK.emblemStars, 2 + (S.streak.count||0)), cls}); }
+function showIntro(opt){
+  opt = opt || {};
+  if (REDUCED && !opt.force) return;
+  const el = $("#intro");
+  const once = opt.line || (HI ? "किसी ज़माने में…" : "Once upon a time…");
+  el.innerHTML = `<div class="box">${emblemNow("play")}<div class="kq-name">Kagaz Qalam Dawaat</div>
+    <div class="kq-sub">${HI?"काग़ज़ · क़लम · दवात":"WRITING TECHNIQUES PLATFORM"}</div>
+    ${opt.levelUp?`<div class="lvl-up">${esc(opt.levelUp)}</div>`:""}<div class="kq-once"></div></div><div class="kq-skip">${HI?"छोड़ने के लिए टैप करें":"tap to skip"}</div>`;
+  el.classList.remove("out"); el.classList.add("on");
+  const o = $(".kq-once", el); let i = 0;
+  const typer = setTimeout(function step(){ if (i <= once.length) { o.textContent = once.slice(0, i++); el._t = setTimeout(step, 45); } }, 1900);
+  const close = () => { clearTimeout(typer); clearTimeout(el._t); clearTimeout(el._c); el.classList.add("out"); setTimeout(()=>el.classList.remove("on","out"), 600); el.onclick = null; document.removeEventListener("keydown", close); };
+  el.onclick = close; document.addEventListener("keydown", close, {once:true});
+  el._c = setTimeout(close, opt.levelUp ? 4200 : 3600);
+}
+let lastPt = null, lastDrop = 0, lastScroll = 0;
+function inkDrop(x, y){
+  if (REDUCED) return;
+  const d = document.createElement("i"); d.className = "kq-drop"; d.style.left = x+"px"; d.style.top = y+"px";
+  const r = document.createElement("i"); r.className = "kq-ripple"; r.style.left = x+"px"; r.style.top = (y+6)+"px";
+  document.body.append(d, r); setTimeout(()=>{ d.remove(); r.remove(); }, 900);
+  const ic = $(".brand .kq-icon"); if (ic) ic.animate([{transform:"none"},{transform:"translateY(3px) rotate(-6deg)"},{transform:"none"}], {duration:420, easing:"ease-out"});
+  $$(".kq-emblem:not(.play)").forEach(e => { e.classList.remove("dip"); void e.getBoundingClientRect(); e.classList.add("dip"); });
+}
+document.addEventListener("pointerdown", e => {
+  lastPt = [e.clientX, e.clientY];
+  if (!e.target.closest("a,button,.card.click,summary,label,input[type=checkbox],.opt")) return;
+  const now = Date.now(); if (now - lastDrop < 140) return; lastDrop = now; inkDrop(e.clientX, e.clientY);
+}, {passive:true});
+function spark(){
+  if (REDUCED) return;
+  const tgt = [$("#topXp"), $("#sideLvl")].find(t => t && t.offsetParent !== null && t.getBoundingClientRect().width); if (!tgt) return;
+  const b = tgt.getBoundingClientRect(), from = lastPt || [innerWidth/2, innerHeight/2];
+  const s = document.createElement("i"); s.className = "kq-spark"; document.body.append(s);
+  const tx = b.left + b.width/2, ty = b.top + b.height/2, mx = (from[0]+tx)/2, my = Math.min(from[1], ty) - 80;
+  s.animate([{left:from[0]+"px",top:from[1]+"px",transform:"scale(1)"},{left:mx+"px",top:my+"px",transform:"scale(1.6)"},{left:tx+"px",top:ty+"px",transform:"scale(.4)",opacity:.3}], {duration:800, easing:"cubic-bezier(.3,.1,.3,1)"}).onfinish = () => s.remove();
+  setTimeout(() => $$(".kq-emblem:not(.play)").forEach(e => { e.classList.remove("flash"); void e.getBoundingClientRect(); e.classList.add("flash"); }), 650);
+}
+function openingScroll(){
+  const now = Date.now(); if (REDUCED || now - lastScroll < 150000) return; lastScroll = now;
+  const pool = HI ? OPENINGS : OPENINGS.filter(o => !/[\u0900-\u097F]/.test(o[0]));
+  const [q, by] = pool[Math.floor(Math.random()*pool.length)];
+  const el = document.createElement("div"); el.className = "kq-scroll";
+  el.innerHTML = `<small>${HI?"आज की पहली पंक्ति":"A first line to open your day"}</small><q>${esc(q)}</q><span class="by">${esc(by)}</span>`;
+  document.body.append(el); setTimeout(()=>el.remove(), 4300);
+}
+function onXP(before){
+  spark();
+  const after = level().cur;
+  if (after[0] !== before[0]) setTimeout(() => showIntro({force:true, levelUp:`${before[1].split(" ")[0]} → ${after[1]}`, line: HI?"आपकी कहानी का नया अध्याय…":"A new chapter of your story…"}), 900);
+  else setTimeout(openingScroll, 900);
+}
+
+
+/* ---------------- fonts: writing & reading ---------------- */
+const FONTS = [
+ ["lora","Lora","'Lora',Georgia,serif","Prose · novels","गद्य · उपन्यास"],
+ ["cormorant","Cormorant Garamond","'Cormorant Garamond',Georgia,serif","Elegant · poetry","सुरुचिपूर्ण · कविता"],
+ ["courier","Courier Prime","'Courier Prime','Courier New',monospace","Screenplay standard","पटकथा का मानक"],
+ ["atkinson","Atkinson Hyperlegible","'Atkinson Hyperlegible',system-ui,sans-serif","Easiest to read","पढ़ने में सबसे आसान"],
+ ["tiro","Tiro Devanagari Hindi","'Tiro Devanagari Hindi','Lora',serif","हिन्दी · किताबी"],
+ ["hind","Hind","'Hind',system-ui,sans-serif","हिन्दी · साफ़"],
+ ["mukta","Mukta","'Mukta',system-ui,sans-serif","हिन्दी · आधुनिक"],
+ ["kalam","Kalam","'Kalam',cursive","Handwriting · हस्तलिपि"],
+ ["nastaliq","Noto Nastaliq Urdu","'Noto Nastaliq Urdu',serif","اردو نستعلیق"],
+ ["amiri","Amiri","'Amiri',serif","العربية"],
+ ["system","System","system-ui,-apple-system,'Segoe UI',Roboto,sans-serif","Your device font","आपके डिवाइस का फ़ॉन्ट"]
+];
+const FONT = id => (FONTS.find(f=>f[0]===id)||FONTS[0]);
+const RTL_FONTS = ["nastaliq","amiri"];
+if (!S.font) S.font = {desk:{prose: HI?"tiro":"lora", screen:"courier", standup: HI?"mukta":"atkinson"}, size:18, lh:1.7, read:"default", wrap:"lora"};
+function applyFonts(){
+  const r = document.documentElement.style, f = S.font;
+  r.setProperty("--wsize", f.size+"px"); r.setProperty("--wlh", f.lh);
+  r.setProperty("--wfont", FONT(f.wrap||"lora")[2]);
+  if (f.read && f.read!=="default") { r.setProperty("--sans", FONT(f.read)[2]); r.setProperty("--serif", FONT(f.read)[2]); }
+  else { r.removeProperty("--sans"); r.removeProperty("--serif"); }
+}
+applyFonts();
+const fnote = f => HI && f[4] ? f[4] : f[3];
+const fontOptions = sel => FONTS.map(f=>`<option value="${f[0]}" ${f[0]===sel?"selected":""}>${esc(f[1])} — ${esc(fnote(f))}</option>`).join("");
+
+/* ---------------- Arabic storytelling ---------------- */
+const AT = o => (o && (o[S.lang]||o.en)) || "";
+VIEWS.arabic = () => { const A = KK.arabic;
+  const badge = c => c ? `<span class="pill ${c==="free"?"free":""}">${c==="free"?(HI?"मुफ़्त":"Free"):c==="paid"?(HI?"सशुल्क":"Paid"):esc(c)}</span>` : "";
+  return `<section class="thead arab"><div class="big">🌙</div><h1>${HI?"अरबी क़िस्सागोई और लेखन":"Arabic Storytelling & Writing"}</h1>
+   <p class="ar" lang="ar" dir="rtl">الحكاية · ألف ليلة وليلة · الحكواتي</p><p style="max-width:780px;margin:.3em 0 0">${esc(AT(A.intro))}</p></section>
+  <div class="tabs" style="margin:12px 0">${[["atl","⏳",HI?"इतिहास":"History"],["afo","🪶",HI?"रूप":"Forms"],["ape","👤",HI?"प्रसिद्ध नाम":"Famous names"],["awo","📖",HI?"पढ़ें और देखें":"Read & watch"],["aar","🎨",HI?"कला":"Art"],["are","🔗",HI?"संदर्भ":"References"]].map(([id,i,t])=>`<a class="btn sm" href="javascript:void 0" data-jump="${id}">${i} ${t}</a>`).join("")}</div>
+  <h2 id="atl">⏳ ${HI?"समय-रेखा: अतीत से आज तक":"Timeline: past to present"}</h2>
+  <div class="tl">${A.timeline.map(t=>{const x=AT(t); return `<div class="tli"><div class="era" style="margin:0;font-size:1rem">${esc(t.d)}</div><div class="card" style="padding:12px 14px"><b>${esc(x[0])}</b><p class="small" style="margin:.2em 0 0">${esc(x[1])}</p></div></div>`;}).join("")}</div>
+  <h2 id="afo">🪶 ${HI?"अरबी कथा और लेखन के रूप":"Forms of Arabic storytelling & writing"}</h2>
+  <div class="grid auto">${A.forms.map(f=>`<div class="card"><h3>${esc(f.n)}</h3><p class="small" style="margin:0">${esc(AT(f))}</p></div>`).join("")}</div>
+  <h2 id="ape">👤 ${HI?"प्रसिद्ध क़िस्सागो और लेखक":"Famous storytellers & writers"}</h2>
+  <div class="grid auto">${A.people.map(p=>`<div class="card"><h3 style="margin-bottom:0">${esc(p.n)}</h3><div class="tiny muted">${esc(p.y)}</div><p class="small" style="margin:.4em 0 0">${esc(AT(p))}</p></div>`).join("")}</div>
+  <h2 id="awo">📖 ${HI?"प्रसिद्ध कृतियाँ: कहाँ पढ़ें और देखें":"Famous works: where to read & watch"}</h2>
+  <div class="grid auto">${A.works.map(w=>`<div class="card"><div class="row between"><span class="tiny muted">${esc(w.f)}</span>${badge(w.c)}</div><h3 style="margin:4px 0">${esc(w.n)}</h3><p class="small" style="margin:0 0 6px">${esc(AT(w))}</p>${(()=>{const u=w.u||(/film|tv|series/i.test(w.f)?"https://www.justwatch.com/in/search?q=":"https://openlibrary.org/search?q=")+encodeURIComponent(w.n.split(" · ")[0].replace(/\s*\(.*\)$/,"")); return `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${w.u?(HI?"खोलें ↗":"Open ↗"):(HI?"कहाँ मिलेगा ↗":"Find it ↗")}</a>`;})()}</div>`).join("")}</div>
+  <h2 id="aar">🎨 ${HI?"कला: सुलेख, लघुचित्र और प्रदर्शन":"Art: calligraphy, miniatures & performance"}</h2>
+  <div class="grid auto">${A.art.map(a=>`<div class="card"><h3>${esc(a.n)}</h3><p class="small">${esc(AT(a))}</p><a class="btn sm" href="${esc(a.u)}" target="_blank" rel="noopener">${HI?"देखें ↗":"View ↗"}</a></div>`).join("")}</div>
+  <h2 id="are">🔗 ${HI?"संदर्भ, पुस्तकें और व्याख्यान":"References, books & lectures"}</h2>
+  <div class="card"><table>${A.refs.map(r=>`<tr><td><b>${esc(r.n)}</b><div class="tiny muted">${esc(AT(r))}</div></td><td>${badge(r.c)}</td><td><a href="${esc(r.u)}" target="_blank" rel="noopener">${HI?"लिंक":"Link"} ↗</a></td></tr>`).join("")}</table></div>
+  <p class="tiny muted">${HI?"कई कड़ियाँ खोज-पृष्ठ खोलती हैं ताकि आप उपलब्ध अनुवाद चुन सकें। उपलब्धता देश के हिसाब से बदलती है।":"Many links open a search page so you can pick an available translation. Availability changes by country."}</p>`;
+};
+AFTER.arabic = () => $$("[data-jump]").forEach(b => b.onclick = () => { const t=document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({behavior:REDUCED?"auto":"smooth"}); });
+
+/* ---------------- Qalam Saathi: built-in offline guide ---------------- */
+const QS = KK.saathi;
+const QS_STOP = ["the","and","how","what","is","are","a","an","to","in","of","for","me","my","do","does","i","can","it","this","about","kya","hai","kaise","है","का","की","के","में","कैसे","क्या","करें","करूँ","करूं","मैं","मुझे","मेरा","मेरी","को","से","और","यह","हैं"];
+const QS_ALIAS = {"प्रेमचंद":"premchand","ग़ालिब":"ghalib","गालिब":"ghalib","मंटो":"manto","टैगोर":"tagore","गुलज़ार":"gulzar","गुलजार":"gulzar","शेक्सपियर":"shakespeare","इस्मत":"ismat","फ़ैज़":"faiz","फैज":"faiz","कबीर":"kabir","निराला":"nirala","रेणु":"renu","महफ़ूज़":"mahfouz","नजीब":"naguib","रूमी":"rumi","हाफ़िज़":"hafez","तोल्स्तोय":"tolstoy","चेख़व":"chekhov","चेखव":"chekhov","सत्यजीत":"satyajit","पटकथा":"screenplay","स्क्रिप्ट":"script","फ़िल्म":"film","फिल्म":"film","कहानी":"story","उपन्यास":"novel","कविता":"poetry","ग़ज़ल":"ghazal","गजल":"ghazal","गीत":"lyrics","कॉमेडी":"comedy","डॉक्यूमेंट्री":"documentary","वृत्तचित्र":"documentary","अरबी":"arabic","नाटक":"play","रंगमंच":"theatre","शोध":"research","पत्रकारिता":"journalism","कॉपीराइट":"copyright","कमाई":"earn","विज्ञापन":"copywriting","ब्लॉग":"blog","मसाला":"masala","शोले":"sholay","लगान":"lagaan"};
+function qsNorm(s){ return (s||"").toLowerCase().replace(/[?!.,'"()।:;]/g," ").split(/\s+/).filter(w=>w.length>1 && !QS_STOP.includes(w)).flatMap(w=>QS_ALIAS[w]?[w,QS_ALIAS[w]]:[w]); }
+function qsSearch(q){
+  const ws = qsNorm(q); if (!ws.length) return [];
+  const hit = s => { s=(s||"").toLowerCase(); return ws.reduce((a,w)=>a+(s.includes(w)?1:0),0); };
+  const C = [];
+  KK.tracks.forEach(t => t.lessons.forEach((l,i) => C.push([hit(l.t+" "+(l.core||"")), "track/"+t.id, `${t.icon} ${l.t}`])));
+  KK.forms.forEach(f => C.push([hit(f.en.n+" "+(f.hi&&f.hi.n||"")+" "+f.en.what)*1.2, "forms", `🖋️ ${tx(f).n}`]));
+  KK.guides.forEach(g => C.push([hit(g.en.t+" "+(g.hi&&g.hi.t||"")+" "+g.en.d)*1.3, "guides?"+g.id, `${g.i} ${tx(g).t}`]));
+  KK.methods.forEach(m => C.push([hit(m.n+" "+m.o+" "+m.k), "methods", `🧭 ${m.n}`]));
+  KK.writers.forEach(w => C.push([hit(w.n+" "+w.g)*1.5, "writers", `🌏 ${w.n} (${w.g})`]));
+  KK.read.forEach(r => C.push([hit(r.n+" "+r.by+" "+r.f), "readroom", `📖 ${r.n} — ${r.by}`]));
+  KK.genres.forEach(g => C.push([hit(g.n+" "+g.in+" "+g.gl), "genres", `🎭 ${g.n}`]));
+  KK.talks.forEach(t => C.push([hit(t.n+" "+t.en), "talks", `🎙️ ${t.n}`]));
+  if (KK.arabic) { KK.arabic.people.forEach(p => C.push([hit(p.n+" arabic arab अरबी")*1.3, "arabic", `🌙 ${p.n}`])); KK.arabic.works.forEach(w => C.push([hit(w.n+" "+w.f+" arabic अरबी"), "arabic", `🌙 ${w.n}`])); }
+  Object.keys(KK.structures).forEach(n => C.push([hit(n+" structure beat"), "beats", `🧩 ${n}`]));
+  return C.filter(c=>c[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,6);
+}
+function qsAnswer(q){
+  const ws = qsNorm(q);
+  if (/path|route|रास्ता|राह|रोडमैप|roadmap/i.test(q)) return {paths:true};
+  let best=null, bs=0;
+  QS.intents.forEach(it => { const ks = it.k.toLowerCase().split(/\s+/); let s=0; ws.forEach(w => { if (ks.includes(w)) s+=2; else if (w.length>3 && ks.some(k=>k.length>3 && (k.startsWith(w)||w.startsWith(k)))) s+=1; }); if (s>bs) { bs=s; best=it; } });
+  if (best && bs>=2) return {text:AT(best), go:best.go};
+  const r = qsSearch(q);
+  return r.length ? {text:AT(QS.fallback), go:r.map(x=>[x[1],x[2],x[2]])} : {text:AT(QS.none)};
+}
+function qsMsg(who, html){ const b=$("#qsLog"); b.insertAdjacentHTML("beforeend", `<div class="qsm ${who}">${html}</div>`); b.scrollTop = b.scrollHeight; }
+const qsLinks = go => go&&go.length ? `<div class="qsgo">${go.map(g=>`<a href="#/${g[0]}" data-qsgo>${esc(HI?(g[2]||g[1]):g[1])} →</a>`).join("")}</div>` : "";
+function qsReply(q){
+  qsMsg("me", esc(q));
+  const a = qsAnswer(q);
+  setTimeout(() => {
+    if (a.paths) qsMsg("bot", `${HI?"आप क्या लिखना चाहते हैं? एक चुनें, मैं आपको क़दम-दर-क़दम रास्ता दूँगा।":"What do you want to write? Pick one and I'll give you a step-by-step path."}<div class="qsgo">${QS.paths.map(p=>`<button data-qspath="${p.id}">${esc(AT(p))}</button>`).join("")}</div>`);
+    else qsMsg("bot", esc(a.text).replace(/\n/g,"<br>") + qsLinks(a.go));
+  }, REDUCED?0:260);
+}
+function qsPath(id){ const p = QS.paths.find(x=>x.id===id); if (!p) return;
+  qsMsg("me", esc(AT(p)));
+  qsMsg("bot", `<b>${HI?"आपका रास्ता":"Your path"}: ${esc(AT(p))}</b><ol class="qsol">${p.steps.map(s=>`<li><a href="#/${s[0]}" data-qsgo>${esc(HI?s[2]:s[1])}</a></li>`).join("")}</ol><span class="tiny">${HI?"सुझाव: इसे 'मेरी योजना' में लक्ष्य बनाकर रोज़ के काम पाएँ।":"Tip: set this as your goal in My Plan to get daily tasks."}</span>`);
+}
+function saathiInit(){
+  if (!QS || $("#qsBtn")) return;
+  document.body.insertAdjacentHTML("beforeend", `
+  <button id="qsBtn" class="${S.qsSeen?"":"pulse"}" aria-label="Qalam Saathi guide"><span class="qsi">🪶</span><span class="qst">${HI?"क़लम साथी":"Qalam Saathi"}</span></button>
+  <div id="qsPanel" role="dialog" aria-label="Qalam Saathi">
+   <div class="qshead"><div><b>🪶 ${HI?"क़लम साथी":"Qalam Saathi"}</b><div class="tiny">${HI?"ऐप का अंतर्निहित गाइड · ऑफ़लाइन चलता है":"Built-in app guide · works offline"}</div></div><button id="qsX" aria-label="Close">✕</button></div>
+   <div id="qsLog"></div>
+   <div class="qschips">${(QS.chips[S.lang]||QS.chips.en).map(c=>`<button data-qschip>${esc(c)}</button>`).join("")}</div>
+   <form id="qsForm"><input id="qsIn" type="text" autocomplete="off" placeholder="${HI?"कुछ भी पूछें… जैसे 'कॉपीराइट', 'पटकथा', 'प्रेमचंद'":"Ask anything… e.g. 'copyright', 'screenplay', 'Premchand'"}"><button class="btn pri sm">${HI?"पूछें":"Ask"}</button></form>
+  </div>`);
+  const P=$("#qsPanel"), B=$("#qsBtn");
+  const open = () => { P.classList.add("on"); B.classList.remove("pulse"); if (!S.qsSeen) { S.qsSeen=true; save(); }
+    if (!$("#qsLog").children.length) qsMsg("bot", esc(AT(QS.hello))); setTimeout(()=>$("#qsIn").focus({preventScroll:true}), 50); };
+  B.onclick = () => P.classList.contains("on") ? P.classList.remove("on") : open();
+  $("#qsX").onclick = () => P.classList.remove("on");
+  $("#qsForm").onsubmit = e => { e.preventDefault(); const v=$("#qsIn").value.trim(); if (!v) return; $("#qsIn").value=""; qsReply(v); };
+  P.addEventListener("click", e => {
+    const c = e.target.closest("[data-qschip]"); if (c) return qsReply(c.textContent);
+    const p = e.target.closest("[data-qspath]"); if (p) return qsPath(p.dataset.qspath);
+    if (e.target.closest("[data-qsgo]") && innerWidth < 700) P.classList.remove("on");
+  });
+  window.qsOpen = open;
+}
+
 /* ---------------- boot ---------------- */
-go(); translate(document.body);
+$("#brandIcon").outerHTML = KK.icon;
+go(); saathiInit(); translate(document.body);
+try { if (!sessionStorage.getItem("kq.intro")) { sessionStorage.setItem("kq.intro","1"); showIntro(); } } catch(e) {}
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();

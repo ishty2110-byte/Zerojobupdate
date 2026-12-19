@@ -2,10 +2,13 @@
 from pathlib import Path
 d = Path(__file__).parent
 html = (d / "index.html").read_text()
-for js in ("data.js", "data2.js", "data3.js", "data-hi.js", "i18n.js", "app.js"):
+for js in ("data.js", "data2.js", "data3.js", "data-hi.js", "data-beats.js", "data-arabic.js", "data-saathi.js", "i18n.js", "logo.js", "app.js"):
     html = html.replace(f'<script src="{js}"></script>', "<script>\n" + (d / js).read_text().replace("</script>", "<\\/script>") + "\n</script>")
 html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', "")
-icon = (d / "icon.svg").read_text().strip().replace('"', "'").replace("#", "%23")
-html = html.replace('href="icon.svg"', f'href="data:image/svg+xml,{icon}"')
+html = html.replace('<link rel="stylesheet" href="fonts/fonts.css">\n', "")  # single file uses device fonts to stay small
+import base64
+for name, mime in (("img/logo-emblem.jpg","image/jpeg"),("img/logo-full.jpg","image/jpeg"),("img/icon-192.jpg","image/jpeg"),("img/icon-64.png","image/png"),("img/icon-192.png","image/png")):
+    uri = f"data:{mime};base64," + base64.b64encode((d / name).read_bytes()).decode()
+    html = html.replace(name, uri)
 (d / "KagazQalamDawaat-offline.html").write_text(html)
 print("wrote KagazQalamDawaat-offline.html", len(html) // 1024, "KB")
