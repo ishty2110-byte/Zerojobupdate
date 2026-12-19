@@ -1,6 +1,6 @@
 /* Kathakaar service worker: caches the app so it works offline after the first visit. */
-const C = "kathakaar-v1";
-const FILES = ["./", "index.html", "data.js", "app.js", "manifest.webmanifest", "icon.svg"];
+const C = "kathakaar-v2";
+const FILES = ["./", "index.html", "data.js", "data2.js", "app.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {

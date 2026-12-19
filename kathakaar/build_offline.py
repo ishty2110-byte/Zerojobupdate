@@ -2,7 +2,7 @@
 from pathlib import Path
 d = Path(__file__).parent
 html = (d / "index.html").read_text()
-for js in ("data.js", "app.js"):
+for js in ("data.js", "data2.js", "app.js"):
     html = html.replace(f'<script src="{js}"></script>', "<script>\n" + (d / js).read_text().replace("</script>", "<\\/script>") + "\n</script>")
 html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', "")
 icon = (d / "icon.svg").read_text().strip().replace('"', "'").replace("#", "%23")

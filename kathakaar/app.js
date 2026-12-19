@@ -46,6 +46,7 @@ const NAV = [
  ["Learn", KK.tracks.map(t=>["track/"+t.id, t.icon, t.name]).concat([["genres","🎭","Genre Lab"]])],
  ["Practice", [["desk","✍️","Writing Desk"],["beats","🧩","Beat Board"],["tests","🏆","Tests & Sprints"]]],
  ["Explore", [["library","📚","Library: Books & Videos"],["works","⭐","Must-Study Works"]]],
+ ["Research", [["methods","🧭","Methods Atlas"],["readroom","📖","Read & Watch Room"],["history","⏳","History of Storytelling"],["writers","🌏","Writers of the World"],["advice","💡","Do's & Don'ts"]]],
  ["You", [["me","👤","Portfolio & Settings"]]]
 ];
 function renderNav(){
@@ -170,6 +171,8 @@ VIEWS.home = () => {
     </a>`).join("")}
     <a class="card click" href="#/genres" style="text-decoration:none;color:inherit"><span style="font-size:2rem">🎭</span><h3 style="margin-top:8px">Genre Lab</h3><p class="small muted" style="margin:0">${KK.genres.length} genres with conventions, rasa, Indian & global examples and prompts.</p></a>
   </div>
+  <div class="section-title"><h2>Research library</h2><span class="muted small">The world of storytelling</span></div>
+  <div class="grid auto">${[["methods","🧭","Methods Atlas",KK.methods.length+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",KK.read.length+" works + "+KK.freeLibs.length+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",KK.writers.length+" life stories, 30+ languages"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span style="font-size:1.6rem">${i}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><div class="muted small">PROMPT OF THE DAY</div><p class="quote" style="font-style:normal">${esc(prompt)}</p><a class="btn sm" href="#/tests">Write it as a 10-minute sprint →</a></div>
     <div class="card"><div class="muted small">WORKS OFFLINE</div><p class="small">Save this page (or install it from your browser menu → "Install app" / "Add to Home screen"). All lessons, tools, tests and your progress work without internet. Back up your progress anytime from <a href="#/me">Settings</a>.</p></div>
@@ -564,7 +567,7 @@ VIEWS.me = () => {
    <div class="card"><h3>Badges</h3><div class="grid g2" style="gap:8px">${BADGES.map(b=>{const ok=b[3](); return `<div class="row" style="opacity:${ok?1:.4}"><span style="font-size:1.6rem">${b[0]}</span><div><b class="small">${b[1]}</b><div class="tiny muted">${b[2]}</div></div></div>`;}).join("")}</div></div>
   </div>
   <div class="section-title"><h2>My writing portfolio</h2><button class="btn sm" id="mport">⬇️ Download portfolio</button></div>
-  ${ex.length||S.sprints.length ? `<div class="grid auto">${ex.map(([k,v])=>{const [t,i]=k.split(":"); return T[t]?`<div class="card"><div class="tiny muted">${T[t].icon} ${esc(T[t].lessons[+i].t)}</div><p class="small" style="white-space:pre-wrap">${esc(v.slice(0,280))}${v.length>280?"…":""}</p></div>`:"";}).join("")}
+  ${ex.length||S.sprints.length ? `<div class="grid auto">${ex.map(([k,v])=>{const [t,i]=k.split(":"); if(t==="m") return `<div class="card"><div class="tiny muted">🧭 Method · ${esc(k.slice(2))}</div><p class="small" style="white-space:pre-wrap">${esc(v.slice(0,280))}</p></div>`; return T[t]?`<div class="card"><div class="tiny muted">${T[t].icon} ${esc(T[t].lessons[+i].t)}</div><p class="small" style="white-space:pre-wrap">${esc(v.slice(0,280))}${v.length>280?"…":""}</p></div>`:"";}).join("")}
    ${S.sprints.map(s=>`<div class="card"><div class="tiny muted">⏱️ Sprint · ${esc(s.d)} · ${s.s}/25</div><b class="small">${esc(s.p)}</b><p class="small" style="white-space:pre-wrap">${esc((s.text||"").slice(0,240))}</p></div>`).join("")}</div>`
    : `<div class="card empty">Your exercises and sprints will collect here.</div>`}
   <div class="section-title"><h2>Recent XP</h2></div>
@@ -579,6 +582,110 @@ AFTER.me = () => {
   $("#mport").onclick = () => download(`kathakaar-portfolio-${today()}.txt`,
     Object.entries(S.ex).filter(([,v])=>v.trim()).map(([k,v])=>{const [t,i]=k.split(":"); return T[t]?`### ${T[t].name} — ${T[t].lessons[+i].t}\n${v}\n`:"";}).join("\n")
     + "\n" + S.sprints.map(s=>`### Sprint ${s.d} (${s.s}/25): ${s.p}\n${s.text||""}\n`).join("\n"));
+};
+
+/* ---- research: methods atlas ---- */
+let MF = {k:"", q:""};
+VIEWS.methods = () => `
+  <h1>🧭 Methods Atlas</h1><p class="muted">${KK.methods.length} storytelling methods used professionally and artistically around the world, from the Natyashastra and Aristotle to K-drama, web novels and branching games. Each has a practice exercise.</p>
+  <div class="card row" style="margin:14px 0"><input type="search" id="mq" placeholder="Search: Japan, comedy, structure, Brecht…" value="${esc(MF.q)}" style="flex:2;min-width:200px">
+   <div class="tabs" style="margin:0" id="mk">${["","Structure","Craft","Form","Industry","Artistic"].map(k=>`<button data-k="${k}" class="${MF.k===k?"on":""}">${k||"All"}</button>`).join("")}</div></div>
+  <div class="small muted" id="mcount"></div><div class="grid auto" id="mres" style="margin-top:8px"></div>`;
+AFTER.methods = () => {
+  const run = () => { MF.q=$("#mq").value.toLowerCase();
+    const res = KK.methods.filter(m => (!MF.k||m.k===MF.k) && (!MF.q||(m.n+" "+m.o+" "+m.how+" "+m.use).toLowerCase().includes(MF.q)));
+    $("#mcount").textContent = `${res.length} methods`;
+    $("#mres").innerHTML = res.map(m=>`<div class="card"><div><span class="chip">${esc(m.k)}</span>${S.ticks["m:"+m.n]?`<span class="chip free">Practised ✓</span>`:""}</div>
+      <h3 style="margin:8px 0 2px">${esc(m.n)}</h3><div class="tiny muted">${esc(m.o)}</div><p class="small">${esc(m.how)}</p>
+      <div class="tiny"><b>Used in:</b> ${esc(m.use)}</div><button class="btn sm" style="margin-top:10px" data-m="${esc(m.n)}">✏️ Practise it</button></div>`).join("") || `<div class="empty">No match.</div>`;
+    $$("[data-m]").forEach(b => b.onclick = () => { const m = KK.methods.find(x=>x.n===b.dataset.m);
+      modal(`<span class="chip">${esc(m.k)}</span><h2>${esc(m.n)}</h2><p class="small muted">${esc(m.o)}</p><p>${esc(m.how)}</p>
+      <div class="lens"><b>Exercise</b>${esc(m.ex)}</div><textarea id="mtext" placeholder="Write here…">${esc(S.ex["m:"+m.n]||"")}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="msave">Save to portfolio (+10 XP)</button></div>`);
+      $("#msave").onclick = () => { const v=$("#mtext").value; if(!v.trim()) return toast("Write something first");
+        S.ex["m:"+m.n]=v; if(!S.ticks["m:"+m.n]){ S.ticks["m:"+m.n]=true; addXP(10,"Method practised"); } else save();
+        $("#modal").classList.remove("on"); run(); }; }); };
+  $("#mq").addEventListener("input", run);
+  $$("#mk button").forEach(b => b.onclick = () => { MF.k=b.dataset.k; $$("#mk button").forEach(x=>x.classList.toggle("on",x===b)); run(); });
+  run();
+};
+
+/* ---- research: read & watch room ---- */
+let RF = {q:"", f:"", l:"", c:""};
+VIEWS.readroom = () => {
+  const forms=[...new Set(KK.read.map(r=>r.f))].sort(), langs=[...new Set(KK.read.map(r=>r.l.split(/[\/(]/)[0].trim()))].sort();
+  return `<h1>📖 Read & Watch Room</h1><p class="muted">${KK.read.length} essential works, from epics, novels, stories and poetry to plays, theatre, TV, OTT and films. They come from Hindi, English, Urdu and every Indian language, plus works translated from Persian, Arabic, Russian, French, German, Spanish, Dutch, Japanese, Korean, Chinese, Thai, Malay and more. Each one says where to read or watch it, free or paid.</p>
+  <div class="section-title"><h2>Free libraries by language</h2></div>
+  <div class="grid auto">${KK.freeLibs.map(l=>`<a class="card click" href="${esc(l[2])}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;padding:12px 14px"><b>${esc(l[0])} ↗</b><div class="tiny muted">${esc(l[1])}</div></a>`).join("")}</div>
+  <div class="section-title"><h2>The list</h2><span class="tiny muted">Streaming availability changes by country; "Find where to watch" opens JustWatch.</span></div>
+  <div class="card" style="margin-bottom:10px"><div class="grid g4">
+   <div><label>Search</label><input type="search" id="rq" placeholder="Premchand, Korean, theatre…" value="${esc(RF.q)}"></div>
+   <div><label>Form</label><select id="rf"><option value="">All forms</option>${forms.map(x=>`<option ${RF.f===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+   <div><label>Original language</label><select id="rl"><option value="">All languages</option>${langs.map(x=>`<option ${RF.l===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+   <div><label>Cost</label><select id="rc"><option value="">Free + paid</option><option value="free" ${RF.c==="free"?"selected":""}>Free</option><option value="paid" ${RF.c==="paid"?"selected":""}>Paid</option></select></div>
+  </div></div><div class="small muted" id="rcount"></div><div class="grid auto" id="rres" style="margin-top:8px"></div>`;
+};
+AFTER.readroom = () => {
+  const run = () => { RF={q:$("#rq").value.toLowerCase(), f:$("#rf").value, l:$("#rl").value, c:$("#rc").value};
+    const res = KK.read.filter(r => (!RF.f||r.f===RF.f) && (!RF.l||r.l.startsWith(RF.l)) && (!RF.c||r.c===RF.c) && (!RF.q||(r.n+" "+r.by+" "+r.l+" "+r.f+" "+r.w).toLowerCase().includes(RF.q)));
+    $("#rcount").textContent = `${res.length} works · ${res.filter(r=>S.ticks["r:"+r.n]).length} done`;
+    $("#rres").innerHTML = res.map(r=>`<div class="card"><div><span class="chip ${r.c}">${r.c==="free"?"Free":"Paid"}</span><span class="chip">${esc(r.f)}</span><span class="chip">${esc(r.l)}</span></div>
+      <h3 style="margin:8px 0 2px">${esc(r.n)}</h3>${r.by?`<div class="small muted">${esc(r.by)}</div>`:""}<p class="small" style="margin:6px 0">📍 ${esc(r.w)}</p>
+      <div class="row between">${r.u?`<a class="btn sm" href="${esc(r.u)}" target="_blank" rel="noopener">${/justwatch/.test(r.u)?"Find where to watch ↗":"Open ↗"}</a>`:`<span class="tiny muted">Bookstores · Kindle · libraries</span>`}
+      <label class="small" style="margin:0;color:var(--ink);cursor:pointer"><input type="checkbox" data-r="${esc(r.n)}" ${S.ticks["r:"+r.n]?"checked":""}> Done</label></div></div>`).join("") || `<div class="empty">No match.</div>`;
+    $$("[data-r]").forEach(c => c.onchange = () => { S.ticks["r:"+c.dataset.r]=c.checked; if (c.checked) addXP(15,"Read/watched a classic"); else save(); }); };
+  ["rq","rf","rl","rc"].forEach(id => $("#"+id).addEventListener("input", run)); run();
+};
+
+/* ---- research: history ---- */
+let HF = "";
+VIEWS.history = () => `
+  <h1>⏳ History of Storytelling</h1><p class="muted">From cave walls to OTT and AI: the past, present and future of how humans tell stories, in India and around the world.</p>
+  <div class="tabs" id="hf" style="margin-top:12px">${[["","All"],["india","🪔 India"],["global","🌍 World"],["future","🚀 Future"]].map(([k,l])=>`<button data-h="${k}" class="${HF===k?"on":""}">${l}</button>`).join("")}</div>
+  <div class="tl" id="tl"></div>`;
+AFTER.history = () => {
+  const run = () => { let era="";
+    $("#tl").innerHTML = KK.history.filter(h=>!HF||h.r===HF).map(h=>{ const head = h.e!==era ? `<div class="era">${esc(era=h.e)}</div>` : "";
+      return head + `<div class="tli ${h.r}"><div class="tld">${esc(h.d)}</div><div class="card"><div class="row between"><h3 style="margin:0">${esc(h.t)}</h3><span class="chip ${h.r==="india"?"india":h.r==="global"?"global":""}">${h.r==="india"?"India":h.r==="global"?"World":"Forecast"}</span></div><p class="small" style="margin:6px 0 0">${esc(h.x)}</p></div></div>`; }).join(""); };
+  $$("#hf button").forEach(b => b.onclick = () => { HF=b.dataset.h; $$("#hf button").forEach(x=>x.classList.toggle("on",x===b)); run(); }); run();
+};
+
+/* ---- research: advice ---- */
+VIEWS.advice = () => `
+  <h1>💡 Do's & Don'ts for Beginner Writers</h1><p class="muted">Practical rules for aspiring writers in any language or format, for both craft and career.</p>
+  <div class="grid g2" style="margin-top:14px">
+   <div><h2 style="color:var(--good)">✅ Do</h2>${KK.dos.map(d=>`<div class="card" style="margin-bottom:10px;border-left:5px solid var(--good)"><b>${esc(d[0])}</b><p class="small" style="margin:4px 0 0">${esc(d[1])}</p></div>`).join("")}</div>
+   <div><h2 style="color:var(--bad)">❌ Don't</h2>${KK.donts.map(d=>`<div class="card" style="margin-bottom:10px;border-left:5px solid var(--bad)"><b>${esc(d[0])}</b><p class="small" style="margin:4px 0 0">${esc(d[1])}</p></div>`).join("")}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Lessons from the masters</h3><p class="small muted">One lesson from each writer in Writers of the World:</p>
+   <div class="grid auto" style="gap:8px">${KK.writers.slice().sort(()=>Math.random()-.5).slice(0,9).map(w=>`<div class="small"><b>${esc(w.n)}:</b> ${esc(w.k)}</div>`).join("")}</div>
+   <a class="btn sm" href="#/writers" style="margin-top:10px">Meet all ${KK.writers.length} writers →</a></div>`;
+
+/* ---- research: writers of the world ---- */
+const INDIAN = ["Hindi","Hindi/Urdu","Urdu","Urdu/Hindi","Urdu/Persian","Bengali","Sanskrit","Tamil","Malayalam","Malayalam/English","Kannada","Kannada/English","Telugu","Marathi","Gujarati","Punjabi","Odia","Indian English"];
+let WF = {q:"", g:""};
+const wgroup = w => w.g.split(" (")[0];
+VIEWS.writers = () => {
+  const groups=[...new Set(KK.writers.map(wgroup))];
+  return `<h1>🌏 Writers of the World</h1><p class="muted">The life stories of ${KK.writers.length} great storytellers, from India's many languages to Urdu, Persian, Arabic, Russian, French, German, Spanish, Dutch, Japanese, Korean, Chinese, Thai, Malay, Indonesian, African and more. Each comes with their key works and one lesson for your own writing.</p>
+  <div class="card" style="margin:14px 0"><div class="grid g3">
+   <div><label>Search</label><input type="search" id="wq" placeholder="Name, work, country…" value="${esc(WF.q)}"></div>
+   <div><label>Language</label><select id="wg"><option value="">All languages</option><option value="@india" ${WF.g==="@india"?"selected":""}>🪔 All Indian languages</option>${groups.map(g=>`<option ${WF.g===g?"selected":""}>${esc(g)}</option>`).join("")}</select></div>
+   <div><label>Quick pick</label><div class="row">${[["@india","India"],["Russian","Russian"],["Persian","Persian"],["Japanese","Japanese"],["Korean","Korean"],["Arabic","Arabic"]].map(([v,l])=>`<button class="btn sm" data-wq="${v}">${l}</button>`).join("")}</div></div>
+  </div></div><div class="small muted" id="wcount"></div><div class="grid auto" id="wres" style="margin-top:8px"></div>`;
+};
+AFTER.writers = () => {
+  const run = () => { WF={q:$("#wq").value.toLowerCase(), g:$("#wg").value};
+    const res = KK.writers.filter(w => (!WF.g || (WF.g==="@india" ? INDIAN.includes(wgroup(w)) : wgroup(w)===WF.g)) && (!WF.q||(w.n+" "+w.g+" "+w.w+" "+w.life).toLowerCase().includes(WF.q)));
+    $("#wcount").textContent = `${res.length} writers`;
+    $("#wres").innerHTML = res.map(w=>`<div class="card click" data-wr="${esc(w.n)}"><div class="row between"><span class="chip ${INDIAN.includes(wgroup(w))?"india":"global"}">${esc(w.g)}</span><span class="tiny muted">${esc(w.y)}</span></div>
+      <h3 style="margin:8px 0 4px">${esc(w.n)}</h3><p class="small" style="margin:0 0 6px">${esc(w.life.length>150?w.life.slice(0,148)+"…":w.life)}</p><div class="tiny"><b>Works:</b> ${esc(w.w)}</div></div>`).join("") || `<div class="empty">No match.</div>`;
+    $$("[data-wr]").forEach(c => c.onclick = () => { const w = KK.writers.find(x=>x.n===c.dataset.wr);
+      modal(`<span class="chip">${esc(w.g)}</span> <span class="tiny muted">${esc(w.y)}</span><h2>${esc(w.n)}</h2><p>${esc(w.life)}</p><p><b>Key works:</b> ${esc(w.w)}</p>
+      <div class="lens"><b>Lesson for your writing</b>${esc(w.k)}</div>`); }); };
+  $("#wq").addEventListener("input", run); $("#wg").addEventListener("input", run);
+  $$("[data-wq]").forEach(b => b.onclick = () => { $("#wg").value=b.dataset.wq; run(); });
+  run();
 };
 
 /* ---------------- boot ---------------- */
