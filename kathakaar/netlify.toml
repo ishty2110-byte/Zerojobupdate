@@ -6,3 +6,8 @@
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[redirects]]
+  from = "/Kathakaar-offline.html"
+  to = "/KagazQalamDawaat-offline.html"
+  status = 301

@@ -1,10 +1,10 @@
 {
-  "name": "Kathakaar — Self-Paced Writers' School",
-  "short_name": "Kathakaar",
+  "name": "Kagaz Qalam Dawaat — Self-Paced Writers' School",
+  "short_name": "Qalam Dawaat",
   "description": "Learn story, screenplay, TV, documentary, short film and stand-up writing — Indian & global, offline.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fbf6ee",
-  "theme_color": "#e8743b",
+  "theme_color": "#1d2657",
   "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
 }

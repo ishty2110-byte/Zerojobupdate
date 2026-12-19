@@ -1,10 +1,10 @@
-/* Kathakaar — app logic. No dependencies, no network: everything runs and saves locally. */
+/* Kagaz Qalam Dawaat — app logic. No dependencies, no network: everything runs and saves locally. */
 (function(){
 "use strict";
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEY = "kathakaar.v1";
+const KEY = "kathakaar.v1"; // storage key kept from the first version so existing progress survives the rename
 const T = Object.fromEntries(KK.tracks.map(t => [t.id, t]));
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -15,6 +15,18 @@ const blank = () => ({name:"", theme:"light", xp:0, done:{}, ex:{}, quiz:{}, str
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){ S = blank(); }
 let saveT;
+if (S.lang !== "hi") S.lang = "en";
+const HI = S.lang === "hi" && !!KK.hi;
+const tx = o => (o && (o[S.lang] || o.en)) || {};
+if (HI) {
+  const H = KK.hi;
+  KK.tracks.forEach(t => { const h = H.tracks[t.id]; if (!h) return; t.name = h.name; t.tag = h.tag;
+    t.lessons.forEach((L,i) => { const x = h.lessons[i]; if (x) [L.t, L.core, L.in, L.gl, L.ex] = x; }); });
+  KK.genres.forEach((g,i) => { const x = H.genres[i]; if (x) [g.n, g.c] = x; });
+  Object.keys(H.quizzes).forEach(k => { if (KK.quizzes[k]) KK.quizzes[k] = H.quizzes[k]; });
+  ["challenges","prompts","dos","donts"].forEach(k => { if (H[k]) KK[k] = H[k]; });
+}
+document.documentElement.lang = HI ? "hi" : "en";
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 150); };
 
 /* ---------------- dates ---------------- */
@@ -28,7 +40,7 @@ const today = () => ymd(new Date());
 const nice = d => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`;
 
 /* ---------------- xp, streak, toast ---------------- */
-function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2400); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; if (typeof HI!=="undefined" && HI) translate(t); t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2400); }
 function touchStreak(){
   const t = today(); if (S.streak.last === t) return;
   const y = ymd(addDays(new Date(), -1));
@@ -47,6 +59,7 @@ const NAV = [
  ["Practice", [["desk","✍️","Writing Desk"],["beats","🧩","Beat Board"],["tests","🏆","Tests & Sprints"]]],
  ["Explore", [["library","📚","Library: Books & Videos"],["works","⭐","Must-Study Works"]]],
  ["Research", [["methods","🧭","Methods Atlas"],["readroom","📖","Read & Watch Room"],["history","⏳","History of Storytelling"],["writers","🌏","Writers of the World"],["advice","💡","Do's & Don'ts"]]],
+ ["Grow", [["forms","🖋️","Forms Academy"],["guides","🗺️","Career & Craft Guides"],["talks","🎙️","Conferences, Lectures & Podcasts"]]],
  ["You", [["me","👤","Portfolio & Settings"]]]
 ];
 function renderNav(){
@@ -76,6 +89,28 @@ function go(){
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
   renderSide(); window.scrollTo(0,0);
 }
+/* ---- Hindi interface: translate visible English UI strings after every render ---- */
+const LEAD = /^([^A-Za-z0-9"'(“←+.,]*)(.*?)(\s*)$/s;
+function trStr(t){
+  const m = t.match(LEAD); if (!m || !m[2]) return null;
+  const pre = m[1], body = m[2], post = m[3];
+  if (KK.ui[t.trim()] != null) return t.replace(t.trim(), KK.ui[t.trim()]);
+  if (KK.ui[body] != null) return pre + KK.ui[body] + post;
+  for (const [re, rep] of KK.uiPat) if (re.test(body)) return pre + body.replace(re, rep) + post;
+  return null;
+}
+function translate(root){
+  if (!HI || !KK.ui || !root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { const p = n.parentNode && n.parentNode.nodeName; if (p==="SCRIPT"||p==="STYLE"||p==="TEXTAREA") continue;
+    const v = n.nodeValue; if (!/[A-Za-z]/.test(v)) continue; const r = trStr(v); if (r != null && r !== v) n.nodeValue = r; }
+  if (root.querySelectorAll) root.querySelectorAll("[placeholder],[title]").forEach(el => {
+    ["placeholder","title"].forEach(a => { const v = el.getAttribute(a); if (v) { const r = trStr(v); if (r != null) el.setAttribute(a, r); } }); });
+}
+if (HI) new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(nd => { if (nd.nodeType===1) translate(nd); else if (nd.nodeType===3 && nd.parentNode) translate(nd.parentNode); }); })
+  .observe(document.body, {childList:true, subtree:true});
+function setLang(l){ S.lang = l; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} location.reload(); }
+$$("[data-lang]").forEach(b => { b.classList.toggle("on", b.dataset.lang===S.lang); b.onclick = () => { if (b.dataset.lang!==S.lang) setLang(b.dataset.lang); }; });
 window.addEventListener("hashchange", go);
 $("#menuBtn").onclick = () => $("#side").classList.toggle("open");
 function modal(html){ $("#modalBody").innerHTML = html + `<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Close</button></div>`; $("#modal").classList.add("on"); }
@@ -139,7 +174,7 @@ VIEWS.home = () => {
   const next = (()=>{ for(const t of KK.tracks){ const i=t.lessons.findIndex((_,k)=>!(S.done[t.id]||[]).includes(k)); if(i>=0 && (S.done[t.id]||[]).length) return [t,i]; } const t=KK.tracks[0]; return [t,t.lessons.findIndex((_,k)=>!(S.done[t.id]||[]).includes(k))]; })();
   const prompt = KK.prompts[dayIndex()%KK.prompts.length];
   return `
-  <section class="hero"><div class="ink">क</div>
+  <section class="hero"><div class="ink">क़</div>
     <p class="small" style="opacity:.85;margin-bottom:4px">${S.name?`Namaste, ${esc(S.name)}`:"Namaste, writer"} · ${esc(cur[1])}</p>
     <h1>Learn to write anything that moves people.</h1>
     <p>Stories, films, series, documentaries, shorts and stand-up — Indian and global craft, commercial and art. Self-paced, gamified, and completely offline.</p>
@@ -173,6 +208,11 @@ VIEWS.home = () => {
   </div>
   <div class="section-title"><h2>Research library</h2><span class="muted small">The world of storytelling</span></div>
   <div class="grid auto">${[["methods","🧭","Methods Atlas",KK.methods.length+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",KK.read.length+" works + "+KK.freeLibs.length+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",KK.writers.length+" life stories, 30+ languages"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span style="font-size:1.6rem">${i}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
+  <div class="section-title"><h2>Grow your career</h2><span class="muted small">Skills, money, rights, courses, events</span></div>
+  <div class="grid auto">${[["forms","🖋️","Forms Academy",KK.forms.length+(HI?" लेखन-रूप: अकादमिक, पत्रकारिता, प्रोफ़ेशनल, रचनात्मक":" forms of writing: academic, journalism, professional, creative")],
+    ...KK.guides.map(g=>["guides?"+g.id,g.i,tx(g).t,tx(g).d.slice(0,90)+"…"]),
+    ["talks","🎙️","Conferences, Lectures & Podcasts",KK.talks.length+(HI?" — SWA, महोत्सव, व्याख्यान, पॉडकास्ट":" — SWA, festivals, lectures, podcasts")]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span style="font-size:1.6rem">${i}</span><h3 style="margin:6px 0 2px">${esc(t)}</h3><p class="small muted" style="margin:0">${esc(d)}</p></a>`).join("")}</div>
+  ${brandStory()}
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><div class="muted small">PROMPT OF THE DAY</div><p class="quote" style="font-style:normal">${esc(prompt)}</p><a class="btn sm" href="#/tests">Write it as a 10-minute sprint →</a></div>
     <div class="card"><div class="muted small">WORKS OFFLINE</div><p class="small">Save this page (or install it from your browser menu → "Install app" / "Add to Home screen"). All lessons, tools, tests and your progress work without internet. Back up your progress anytime from <a href="#/me">Settings</a>.</p></div>
@@ -327,19 +367,19 @@ AFTER.planner = () => {
     const pd = buildPlan(S.plan); const st = new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
     const escI = s => s.replace(/([,;\\])/g,"\\$1");
     const ev = pd.days.filter(d=>!d.rest).map((d,i)=>{ const n=ymd(addDays(parse(d.date),1)).replace(/-/g,"");
-      return `BEGIN:VEVENT\r\nUID:kathakaar-${d.date}-${i}\r\nDTSTAMP:${st}\r\nDTSTART;VALUE=DATE:${d.date.replace(/-/g,"")}\r\nDTEND;VALUE=DATE:${n}\r\nSUMMARY:${escI(`✍️ ${d.lab}: ${d.txt}`).slice(0,240)}\r\nEND:VEVENT`; }).join("\r\n");
-    download("kathakaar-plan.ics", `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kathakaar//Plan//EN\r\n${ev}\r\nEND:VCALENDAR\r\n`, "text/calendar");
+      return `BEGIN:VEVENT\r\nUID:kqd-${d.date}-${i}\r\nDTSTAMP:${st}\r\nDTSTART;VALUE=DATE:${d.date.replace(/-/g,"")}\r\nDTEND;VALUE=DATE:${n}\r\nSUMMARY:${escI(`✍️ ${d.lab}: ${d.txt}`).slice(0,240)}\r\nEND:VEVENT`; }).join("\r\n");
+    download("kagaz-qalam-dawaat-plan.ics", `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kagaz Qalam Dawaat//Plan//EN\r\n${ev}\r\nEND:VCALENDAR\r\n`, "text/calendar");
   };
   $("#ptxt").onclick = () => {
     const pd = buildPlan(S.plan);
-    download("kathakaar-plan.txt", `KATHAKAAR LEARNING PLAN\nGoal: ${S.plan.goal}\n\n` + pd.weeks.map(w=>
+    download("kagaz-qalam-dawaat-plan.txt", `KAGAZ QALAM DAWAAT · LEARNING PLAN\nGoal: ${S.plan.goal}\n\n` + pd.weeks.map(w=>
       `WEEK ${w.i+1} (${w.start}) — ${T[w.tid].name}: ${w.title}\n` + pd.days.filter(d=>d.week===w.i).map(d=>`  ${DAYS[dow(parse(d.date))]} ${d.date}  ${d.lab}: ${d.txt}`).join("\n")).join("\n\n"));
   };
 };
 function printCalendar(){
   const p = S.plan, pd = buildPlan(p), map = Object.fromEntries(pd.days.map(d=>[d.date,d]));
   const q = KK.quotes; const start = parse(pd.days[0].date), end = parse(pd.days[pd.days.length-1].date);
-  let html = `<section class="pp"><div class="pp-head"><div><div style="font-size:9pt;color:#777;letter-spacing:2px">KATHAKAAR · SELF-PACED WRITERS' SCHOOL</div>
+  let html = `<section class="pp"><div class="pp-head"><div><div style="font-size:9pt;color:#777;letter-spacing:2px">KAGAZ QALAM DAWAAT · काग़ज़ क़लम दवात · SELF-PACED WRITERS' SCHOOL</div>
     <h1>${esc(p.name?p.name+"'s":"My")} Creative Learning Calendar</h1></div>
     <div class="g"><b>Goal:</b> ${esc(p.goal)}<br>${p.weeks} weeks · ${p.days} days/week · ${p.minutes} min/day<br>${p.tracks.map(t=>T[t].icon+" "+esc(T[t].name)).join(" · ")}</div></div>
     <div class="poster-weeks">${pd.weeks.map(w=>`<div><b>W${w.i+1} · ${nice(parse(w.start))}</b><br>${T[w.tid].icon} ${esc(w.title)}<br>⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}</div>`).join("")}</div>
@@ -506,7 +546,7 @@ AFTER.desk = () => {
   $$("[data-mode]").forEach(b => b.onclick = () => { S.desk.mode=b.dataset.mode; save(); go(); });
   const pv=$("#dprev"); if (pv) pv.onclick = () => { const el=$("#dpv"); el.innerHTML = el.innerHTML ? "" : `<div class="card sp" style="margin-top:12px">${fountain(ta.value)||"<span class='muted'>Nothing yet.</span>"}</div>`; };
   const bit=$("#dbit"); if (bit) bit.onclick = () => { ta.value += `${ta.value?"\n\n":""}PREMISE:\nSETUP:\nPUNCH:\nTAG 1:\nTAG 2:\nACT-OUT:\nCALLBACK IDEA:`; ta.dispatchEvent(new Event("input")); ta.focus(); };
-  $("#ddl").onclick = () => download(`kathakaar-${m}-${today()}.${m==="screen"?"fountain":"txt"}`, ta.value);
+  $("#ddl").onclick = () => download(`kqd-${m}-${today()}.${m==="screen"?"fountain":"txt"}`, ta.value);
   $("#dclear").onclick = () => { if (confirm("Clear this page? Download it first if you want to keep it.")) { ta.value=""; ta.dispatchEvent(new Event("input")); } };
   const lb = () => { const v=[1,2,3,4].map(i=>$("#l"+i).value.trim()); $("#lout").textContent = v[0]||v[1] ? `When ${v[0]||"…"} must ${v[1]||"…"}, but ${v[2]||"…"}${v[3]?`, or else ${v[3]}`:""}.` : ""; };
   [1,2,3,4].forEach(i => $("#l"+i).addEventListener("input", lb));
@@ -539,7 +579,7 @@ AFTER.beats = () => {
   const txt = () => { const beats=KK.structures[B.struct], v=B.data[B.struct]||[]; return `${B.title||"Untitled"} — ${B.struct}\n\n`+beats.map((b,i)=>`${i+1}. ${b}\n${v[i]||""}\n`).join("\n"); };
   $("#bexp").onclick = () => download(`beats-${(B.title||"untitled").replace(/\W+/g,"-")}.txt`, txt());
   $("#bprint").onclick = () => { const beats=KK.structures[B.struct], v=B.data[B.struct]||[];
-    $("#print").innerHTML = `<div class="printdoc"><h1 style="color:#c2410c;margin:0">${esc(B.title||"Untitled")}</h1><p>${esc(B.struct)} · Kathakaar Beat Board</p>${beats.map((b,i)=>`<div class="beatp"><b>${i+1}. ${esc(b)}</b><br>${esc(v[i]||"—")}</div>`).join("")}</div>`; window.print(); };
+    $("#print").innerHTML = `<div class="printdoc"><h1 style="color:#c2410c;margin:0">${esc(B.title||"Untitled")}</h1><p>${esc(B.struct)} · Kagaz Qalam Dawaat Beat Board</p>${beats.map((b,i)=>`<div class="beatp"><b>${i+1}. ${esc(b)}</b><br>${esc(v[i]||"—")}</div>`).join("")}</div>`; window.print(); };
 };
 
 /* ---- me ---- */
@@ -561,25 +601,28 @@ VIEWS.me = () => {
   <div class="grid g2" style="margin-top:12px">
    <div class="card"><h3>Profile</h3><label>Your name</label><input type="text" id="mname" value="${esc(S.name)}">
     <label>Theme</label><div class="tabs"><button data-th="light" class="${S.theme==="light"?"on":""}">☀️ Paper</button><button data-th="dark" class="${S.theme==="dark"?"on":""}">🌙 Ink</button></div>
+    <label>Language</label><div class="tabs"><button data-lang2="en" class="${S.lang==="en"?"on":""}">English</button><button data-lang2="hi" class="${S.lang==="hi"?"on":""}">हिन्दी</button></div>
     <h3 style="margin-top:14px">Backup (offline-safe)</h3><p class="small muted">Progress lives in this browser. Download a backup file to move to another device.</p>
     <div class="row"><button class="btn sm" id="mexp">⬇️ Export backup</button><label class="btn sm" style="margin:0;color:var(--ink)">⬆️ Import backup<input type="file" id="mimp" accept=".json" hidden></label><button class="btn sm" id="mreset">Reset all</button></div>
    </div>
    <div class="card"><h3>Badges</h3><div class="grid g2" style="gap:8px">${BADGES.map(b=>{const ok=b[3](); return `<div class="row" style="opacity:${ok?1:.4}"><span style="font-size:1.6rem">${b[0]}</span><div><b class="small">${b[1]}</b><div class="tiny muted">${b[2]}</div></div></div>`;}).join("")}</div></div>
   </div>
   <div class="section-title"><h2>My writing portfolio</h2><button class="btn sm" id="mport">⬇️ Download portfolio</button></div>
-  ${ex.length||S.sprints.length ? `<div class="grid auto">${ex.map(([k,v])=>{const [t,i]=k.split(":"); if(t==="m") return `<div class="card"><div class="tiny muted">🧭 Method · ${esc(k.slice(2))}</div><p class="small" style="white-space:pre-wrap">${esc(v.slice(0,280))}</p></div>`; return T[t]?`<div class="card"><div class="tiny muted">${T[t].icon} ${esc(T[t].lessons[+i].t)}</div><p class="small" style="white-space:pre-wrap">${esc(v.slice(0,280))}${v.length>280?"…":""}</p></div>`:"";}).join("")}
+  ${ex.length||S.sprints.length ? `<div class="grid auto">${ex.map(([k,v])=>{const [t,i]=k.split(":"); if(t==="f"&&KK.forms[+i]) return `<div class="card"><div class="tiny muted">🖋️ ${esc(tx(KK.forms[+i]).n)}</div><p class="small" style="white-space:pre-wrap">${esc(v.slice(0,280))}</p></div>`; if(t==="m") return `<div class="card"><div class="tiny muted">🧭 Method · ${esc(k.slice(2))}</div><p class="small" style="white-space:pre-wrap">${esc(v.slice(0,280))}</p></div>`; return T[t]?`<div class="card"><div class="tiny muted">${T[t].icon} ${esc(T[t].lessons[+i].t)}</div><p class="small" style="white-space:pre-wrap">${esc(v.slice(0,280))}${v.length>280?"…":""}</p></div>`:"";}).join("")}
    ${S.sprints.map(s=>`<div class="card"><div class="tiny muted">⏱️ Sprint · ${esc(s.d)} · ${s.s}/25</div><b class="small">${esc(s.p)}</b><p class="small" style="white-space:pre-wrap">${esc((s.text||"").slice(0,240))}</p></div>`).join("")}</div>`
    : `<div class="card empty">Your exercises and sprints will collect here.</div>`}
+  ${brandStory()}
   <div class="section-title"><h2>Recent XP</h2></div>
   <div class="card">${S.log.length?`<table>${S.log.slice(0,10).map(l=>`<tr><td>${esc(l.d)}</td><td>${esc(l.why)}</td><td>+${l.n}</td></tr>`).join("")}</table>`:`<span class="muted">Nothing yet.</span>`}</div>`;
 };
 AFTER.me = () => {
   $("#mname").oninput = e => { S.name=e.target.value; save(); };
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme=b.dataset.th; save(); go(); });
-  $("#mexp").onclick = () => download(`kathakaar-backup-${today()}.json`, JSON.stringify(S,null,1), "application/json");
-  $("#mimp").onchange = e => { const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ S=Object.assign(blank(), JSON.parse(t)); save(); toast("Backup restored"); go(); }catch(err){ toast("That file isn't a Kathakaar backup"); } }); };
+  $$("[data-lang2]").forEach(b => b.onclick = () => { if (b.dataset.lang2!==S.lang) setLang(b.dataset.lang2); });
+  $("#mexp").onclick = () => download(`kagaz-qalam-dawaat-backup-${today()}.json`, JSON.stringify(S,null,1), "application/json");
+  $("#mimp").onchange = e => { const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ S=Object.assign(blank(), JSON.parse(t)); save(); toast("Backup restored"); go(); }catch(err){ toast("That file isn't a backup from this app"); } }); };
   $("#mreset").onclick = () => { if (confirm("Erase ALL progress, writing and plan on this device?")) { S=blank(); save(); go(); } };
-  $("#mport").onclick = () => download(`kathakaar-portfolio-${today()}.txt`,
+  $("#mport").onclick = () => download(`kagaz-qalam-dawaat-portfolio-${today()}.txt`,
     Object.entries(S.ex).filter(([,v])=>v.trim()).map(([k,v])=>{const [t,i]=k.split(":"); return T[t]?`### ${T[t].name} — ${T[t].lessons[+i].t}\n${v}\n`:"";}).join("\n")
     + "\n" + S.sprints.map(s=>`### Sprint ${s.d} (${s.s}/25): ${s.p}\n${s.text||""}\n`).join("\n"));
 };
@@ -688,7 +731,76 @@ AFTER.writers = () => {
   run();
 };
 
+/* ---- brand story ---- */
+function brandStory(){
+  const en = `<p><b>Kagaz Qalam Dawaat</b> (کاغذ قلم دوات · काग़ज़ क़लम दवात) is Urdu for <i>paper, pen and ink</i>: the three things every story in history has needed. <b>Kagaz</b> holds the story, <b>qalam</b> shapes it, and <b>dawaat</b> gives it life.</p>
+   <p>The logo tells this story in three shapes. The folded <b>page</b> is the kagaz. The single tapered <b>stroke</b> is the qalam, a calligrapher's reed pen cut at an angle. It begins as a thin hairline and grows bold, the way a writer grows. The gold <b>ring with an ink centre</b> is the dawaat seen from above. It is also the <i>nukta</i>, the small dot that turns क into क़ and ग into ग़. One drop of ink changes the sound of a word, and one writer can change a story.</p>
+   <p>The stroke leaves the page because stories don't stay on paper: they become films, series, stages, podcasts and stand-up sets. Ink indigo stands for the classics, saffron for India, and rose for the new voices to come.</p>`;
+  const hi = `<p><b>काग़ज़ क़लम दवात</b> (کاغذ قلم دوات) उर्दू में <i>काग़ज़, क़लम और स्याही</i> है — वे तीन चीज़ें जिनकी इतिहास की हर कहानी को ज़रूरत पड़ी। <b>काग़ज़</b> कहानी को थामता है, <b>क़लम</b> उसे आकार देती है और <b>दवात</b> उसमें जान डालती है।</p>
+   <p>लोगो यही कहानी तीन आकारों में कहता है। मुड़ा हुआ <b>पन्ना</b> काग़ज़ है। पतली से मोटी होती एक <b>रेखा</b> क़लम है — ख़त्तात (सुलेखक) की तिरछी कटी सरकंडे की क़लम। वह बाल-सी पतली शुरू होती है और गहरी होती जाती है, जैसे लेखक बढ़ता है। स्याही भरे बीच वाला सुनहरा <b>घेरा</b> ऊपर से दिखती दवात है। यही <i>नुक़्ता</i> भी है — वह छोटा बिंदु जो क को क़ और ग को ग़ बनाता है। स्याही की एक बूँद शब्द की आवाज़ बदल देती है, और एक लेखक कहानी बदल सकता है।</p>
+   <p>रेखा पन्ने से बाहर निकलती है, क्योंकि कहानियाँ काग़ज़ पर नहीं रुकतीं: वे फ़िल्म, सीरीज़, मंच, पॉडकास्ट और स्टैंड-अप बन जाती हैं। गहरा नील क्लासिक्स का, केसरिया भारत का और गुलाबी आने वाली नई आवाज़ों का रंग है।</p>`;
+  return `<div class="card story-card" style="margin-top:16px"><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:nowrap">
+   <div style="flex:none;width:84px">${LOGO}</div><div><h3 style="margin-top:0">${HI?"हमारे नाम और लोगो की कहानी":"The story of our name & logo"}</h3>${HI?hi:en}</div></div></div>`;
+}
+const LOGO = (document.querySelector(".brand svg")||{outerHTML:""}).outerHTML;
+
+/* ---- grow: forms academy ---- */
+let FF = {c:"", q:""};
+VIEWS.forms = () => `
+  <h1>🖋️ ${HI?"लेखन-रूप अकादमी":"Forms Academy"}</h1><p class="muted">${HI?`${KK.forms.length} लेखन-रूपों के प्रशिक्षण मॉड्यूल, जो विश्वविद्यालयों, न्यूज़रूम, एजेंसियों और स्वतंत्र लेखकों में इस्तेमाल होते हैं। हर मॉड्यूल बताता है कि रूप क्या है, कैसे बनता है, कौन-से कौशल चाहिए, कहाँ कमाई होती है, और एक अभ्यास देता है।`:`Training modules for ${KK.forms.length} forms of writing used in universities, newsrooms, agencies and by independent writers. Each module covers what the form is, how it is built, the key skills, where it pays, and a practice exercise.`}</p>
+  <div class="card row" style="margin:14px 0"><input type="search" id="fq" placeholder="Search forms: essay, copywriting, lyrics…" value="${esc(FF.q)}" style="flex:2;min-width:200px">
+   <div class="tabs" style="margin:0" id="fc"><button data-c="" class="${FF.c?"":"on"}">${HI?"सभी":"All"}</button>${Object.entries(KK.formCats).map(([k,c])=>`<button data-c="${k}" class="${FF.c===k?"on":""}">${c.i} ${esc(c[S.lang]||c.en)}</button>`).join("")}</div></div>
+  <div class="small muted" id="fcount"></div><div class="grid auto" id="fres" style="margin-top:8px"></div>`;
+AFTER.forms = () => {
+  const run = () => { FF.q = $("#fq").value.toLowerCase();
+    const res = KK.forms.map((f,i)=>[f,i]).filter(([f]) => (!FF.c||f.c===FF.c) && (!FF.q||JSON.stringify([f.en,f.hi]).toLowerCase().includes(FF.q)));
+    $("#fcount").textContent = `${res.length} modules`;
+    $("#fres").innerHTML = res.map(([f,i])=>{ const x=tx(f), c=KK.formCats[f.c]; return `<div class="card click" data-f="${i}"><div><span class="chip">${c.i} ${esc(c[S.lang]||c.en)}</span>${S.ticks["f:"+i]?`<span class="chip free">✓</span>`:""}</div>
+      <h3 style="margin:8px 0 2px">${f.i} ${esc(x.n)}</h3><p class="small" style="margin:6px 0">${esc(x.what)}</p><div class="tiny muted"><b>💰</b> ${esc(x.earn)}</div></div>`; }).join("") || `<div class="empty">No match.</div>`;
+    $$("[data-f]").forEach(c => c.onclick = () => { const i=+c.dataset.f, f=KK.forms[i], x=tx(f);
+      modal(`<span class="chip">${KK.formCats[f.c].i} ${esc(KK.formCats[f.c][S.lang]||KK.formCats[f.c].en)}</span><h2>${f.i} ${esc(x.n)}</h2>
+      <p><b>${HI?"यह क्या है":"What it is"}:</b> ${esc(x.what)}</p><div class="lens"><b>${HI?"कैसे बनता है":"How it's built"}</b>${esc(x.how)}</div>
+      <p><b>${HI?"मुख्य कौशल":"Key skills"}:</b> ${esc(x.skills)}</p><p><b>${HI?"कहाँ कमाई होती है":"Where it pays"}:</b> ${esc(x.earn)}</p>
+      <div class="lens gl"><b>✏️ ${HI?"अभ्यास":"Exercise"}</b>${esc(x.ex)}</div><textarea id="ftext" placeholder="Write here…">${esc(S.ex["f:"+i]||"")}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="fsave">${HI?"पोर्टफ़ोलियो में सेव करें (+10 XP)":"Save to portfolio (+10 XP)"}</button></div>`);
+      $("#fsave").onclick = () => { const v=$("#ftext").value; if(!v.trim()) return toast(HI?"पहले कुछ लिखें":"Write something first");
+        S.ex["f:"+i]=v; if(!S.ticks["f:"+i]){ S.ticks["f:"+i]=true; addXP(10, HI?"लेखन-रूप अभ्यास":"Form practised"); } else save();
+        $("#modal").classList.remove("on"); run(); }; }); };
+  $("#fq").addEventListener("input", run);
+  $$("#fc button").forEach(b => b.onclick = () => { FF.c=b.dataset.c; $$("#fc button").forEach(x=>x.classList.toggle("on",x===b)); run(); });
+  run();
+};
+
+/* ---- grow: career & craft guides ---- */
+VIEWS.guides = () => {
+  const id = location.hash.split("?")[1] || sessionStorage.getItem("kk.guide") || KK.guides[0].id;
+  const g = KK.guides.find(x=>x.id===id) || KK.guides[0]; sessionStorage.setItem("kk.guide", g.id); const x = tx(g);
+  return `<h1>🗺️ ${HI?"करियर और शिल्प गाइड":"Career & Craft Guides"}</h1>
+  <div class="tabs" style="margin:12px 0">${KK.guides.map(o=>`<a class="btn sm ${o.id===g.id?"pri":""}" href="#/guides?${o.id}">${o.i} ${esc(tx(o).t)}</a>`).join("")}</div>
+  <section class="thead" style="background:linear-gradient(120deg,#1d2657,#5a1f4f)"><div class="big">${g.i}</div><h1>${esc(x.t)}</h1><p style="max-width:760px;margin:.3em 0 0">${esc(x.d)}</p></section>
+  <div class="grid g2">${x.s.map(([h,pts])=>`<div class="card"><h3>${esc(h)}</h3><ul class="small" style="margin:0;padding-left:1.1em">${pts.map(p=>`<li style="margin:4px 0">${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div>
+  ${["earn","clients","copyright"].includes(g.id)?`<p class="tiny muted" style="margin-top:14px">Notes: rates are approximate and change by city, client and experience. Legal and tax points are general information, not legal advice; confirm with SWA, a lawyer or a CA.</p>`:""}`;
+};
+
+/* ---- grow: conferences, lectures & podcasts ---- */
+let TF = {g:"", c:""};
+VIEWS.talks = () => `
+  <h1>🎙️ ${HI?"सम्मेलन, व्याख्यान और पॉडकास्ट":"Conferences, Lectures & Podcasts"}</h1><p class="muted">${HI?"SWA इंडिया के आयोजन, भारतीय और विश्व साहित्य महोत्सव, पटकथा-लेखन व्याख्यान, नोबेल व्याख्यान, लेखकों के वीडियो साक्षात्कार और लेखन पर मुफ़्त पॉडकास्ट — सबके लिंक के साथ।":"SWA India events, Indian and world literary festivals, screenwriting lectures, Nobel lectures, video interviews with writers, and free podcasts on writing, each with a link."}</p>
+  <div class="tabs" id="tg" style="margin-top:12px"><button data-g="" class="${TF.g?"":"on"}">${HI?"सभी":"All"}</button>${Object.entries(KK.talkGroups).map(([k,c])=>`<button data-g="${k}" class="${TF.g===k?"on":""}">${c.i} ${esc(c[S.lang]||c.en)}</button>`).join("")}</div>
+  <label class="small" style="cursor:pointer;color:var(--ink)"><input type="checkbox" id="tfree" ${TF.c?"checked":""}> Free only</label>
+  <div id="tres"></div><p class="tiny muted">Event dates, prices and online availability change every year; check each site before you plan.</p>`;
+AFTER.talks = () => {
+  const run = () => { TF.c = $("#tfree").checked ? "free" : "";
+    $("#tres").innerHTML = Object.entries(KK.talkGroups).filter(([k])=>!TF.g||TF.g===k).map(([k,c])=>{
+      const items = KK.talks.filter(t=>t.g===k && (!TF.c||t.c===TF.c)); if (!items.length) return "";
+      return `<div class="section-title"><h2>${c.i} ${esc(c[S.lang]||c.en)}</h2><span class="tiny muted">${items.length}</span></div>
+      <div class="grid auto">${items.map(t=>`<div class="card"><span class="chip ${t.c}">${t.c==="free"?"Free":"Paid"}</span><h3 style="margin:8px 0 2px">${esc(t.n)}</h3><p class="small" style="margin:6px 0">${esc(t[S.lang]||t.en)}</p><a class="btn sm" href="${esc(t.u)}" target="_blank" rel="noopener">Visit ↗</a></div>`).join("")}</div>`; }).join(""); };
+  $("#tfree").onchange = run;
+  $$("#tg button").forEach(b => b.onclick = () => { TF.g=b.dataset.g; $$("#tg button").forEach(x=>x.classList.toggle("on",x===b)); run(); });
+  run();
+};
+
 /* ---------------- boot ---------------- */
-go();
+go(); translate(document.body);
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();

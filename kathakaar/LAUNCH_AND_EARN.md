@@ -1,15 +1,15 @@
-# Kathakaar: how to launch it and how to earn from it
+# Kagaz Qalam Dawaat: how to launch it and how to earn from it
 
 ## 1. What makes it different (your positioning)
 
-Most writing apps are Western and cover one format (novel *or* screenplay). Kathakaar is:
+Most writing apps are Western and cover one format (novel *or* screenplay). Kagaz Qalam Dawaat is:
 
 - **India + global, commercial + art.** It has an "Indian lens" and a "Global lens" in every lesson. Rasa theory sits next to Save the Cat, and the masala interval sits next to the three-act structure.
 - **Every format in one place.** Fiction, feature film, TV and OTT series, audio series and micro-drama, documentary, short film and stand-up.
 - **Offline first.** No login, no data cost, and nothing is sent to a server. This suits Tier-2 and Tier-3 India, students and privacy-minded writers.
 - **A wall calendar.** The planner prints a PDF calendar with a must-study work for every week. It gives people something physical, and they share photos of it.
 
-One-line pitch: *"Kathakaar: the free, offline writing school for India's next storytellers. Story, screen, stage and stand-up."*
+One-line pitch: *"Kagaz Qalam Dawaat: the free, offline writing school for India's next storytellers. Story, screen, stage and stand-up."*
 
 ## 2. Launch plan
 
@@ -17,9 +17,9 @@ One-line pitch: *"Kathakaar: the free, offline writing school for India's next s
 | Step | Where | Cost |
 |---|---|---|
 | Host the `kathakaar/` folder as a website (PWA: installable and offline) | **Netlify**, **GitHub Pages** or **Cloudflare Pages** | Free |
-| Custom domain (check availability, e.g. kathakaar.in / .app) | Any registrar | about ₹800–1,500 a year |
-| Give out the single file `Kathakaar-offline.html` | WhatsApp, Telegram, email, USB for colleges | Free |
-| Check the name: search trademarks for "Kathakaar" before branding heavily | ipindia.gov.in (TM search) | Free |
+| Custom domain (check availability, e.g. kagazqalamdawaat.in / qalamdawaat.app) | Any registrar | about ₹800–1,500 a year |
+| Give out the single file `KagazQalamDawaat-offline.html` | WhatsApp, Telegram, email, USB for colleges | Free |
+| Check the name: search trademarks for "Kagaz Qalam Dawaat" before branding heavily | ipindia.gov.in (TM search) | Free |
 
 ### Week 2–4: app stores
 - **Android (Google Play):** wrap the PWA as a Trusted Web Activity using **PWABuilder** (pwabuilder.com) or Google's **Bubblewrap**. The Play Console has a one-time US$25 fee.
@@ -44,7 +44,7 @@ Plan-creation rate, calendars exported, 7-day and 30-day return rate, lessons co
 | 1 | **Affiliate links** | Amazon Associates India and other book affiliates on the paid books in the Library. Label them clearly. | 1–10% per sale |
 | 2 | **Templates store** | Pitch deck, series bible, documentary treatment, festival tracker and stand-up set-list templates (Notion, Docs, PDF). Sell on Gumroad, Instamojo or Topmate. | ₹99–499 |
 | 3 | **Printed products** | Print-on-demand wall calendars, writer's journals and Rasa Wheel posters. | ₹299–799 |
-| 4 | **Kathakaar Pro (freemium)** | Keep the core free. Pro adds cloud sync across devices, extra tracks (lyrics, ad copy, YouTube scripting, podcasts, Hindi/regional UI), certificates and AI feedback on exercises. | ₹149–199 a month / ₹999–1,499 a year |
+| 4 | **Kagaz Qalam Dawaat Pro (freemium)** | Keep the core free. Pro adds cloud sync across devices, extra tracks (lyrics, ad copy, YouTube scripting, podcasts, more regional-language UI), certificates and AI feedback on exercises. | ₹149–199 a month / ₹999–1,499 a year |
 | 5 | **Cohort challenges** | "30-Day Short Film Script", "Tight 5 in 21 days". App plan plus weekly live Zoom and peer review. | ₹999–4,999 per seat |
 | 6 | **Feedback marketplace** | Connect writers with verified readers and mentors for script coverage. You take a commission. | 15–25% commission |
 | 7 | **B2B and education licences** | Licence it to colleges, film schools, coaching institutes and NGOs. Offer white-label versions with their logo and dashboards. | ₹25k–2L a year per institution |
