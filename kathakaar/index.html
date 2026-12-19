@@ -337,6 +337,35 @@ main.turn{animation:kqTurn .5s cubic-bezier(.2,.7,.2,1)}
 #qsForm input{flex:1;padding:8px 10px}
 @media (max-width:700px){#qsBtn .qst{display:none}#qsBtn{padding:12px;bottom:14px;right:14px}#qsPanel{right:12px;bottom:70px}}
 @media print{#qsBtn,#qsPanel{display:none!important}}
+/* ---- levelled modules ---- */
+.lvtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+.lvtabs button{position:relative;overflow:hidden;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.lvtabs button .lvi{grid-row:span 2;font-size:1.6rem}
+.lvtabs button b{font-size:1rem}
+.lvtabs button i{position:absolute;left:0;bottom:0;height:3px;background:var(--accent)}
+.lvtabs button.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(212,175,55,.35) inset;background:linear-gradient(135deg,rgba(212,175,55,.14),transparent 60%),var(--card)}
+.lvintro{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;border-left:4px solid var(--accent)}
+.lesson.mod .body h4.mh{margin:18px 0 6px;font-size:.95rem;letter-spacing:.02em;color:var(--accent)}
+.mwhy{font-family:var(--serif);font-size:1.12rem;margin:4px 0 0}
+.msteps{margin:0;padding-left:1.3em}.msteps li{margin:6px 0;line-height:1.55}
+.mex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.mexc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2)}
+.mexc b{display:block;margin:6px 0 2px;font-size:.9rem}.mexc p{margin:0;font-size:.88rem;line-height:1.5}
+.mexc.india{border-top:3px solid #D4AF37}.mexc.global{border-top:3px solid #2E6F8E}.mexc.local{border-top:3px solid #5FBF8F}
+.chip.local{background:rgba(95,191,143,.14);border-color:rgba(95,191,143,.4)}
+.mfix{display:grid;gap:8px}
+.mfo{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.9rem;line-height:1.5}
+.mfo .tiny{font-weight:800;background:var(--bg2);border-radius:999px;width:22px;height:22px;display:grid;place-items:center}
+.mfo:hover{border-color:var(--accent)}
+.mfo.good{border-color:var(--good);background:rgba(95,191,143,.12)}.mfo.good::after{content:"✓ stronger";grid-column:2;font-size:.72rem;font-weight:800;color:var(--good)}
+.mfo.weak{opacity:.7;text-decoration:line-through;text-decoration-color:rgba(200,80,60,.6)}
+html[lang="hi"] .mfo.good::after{content:"✓ ज़्यादा मज़बूत"}
+.mfwhy{margin:2px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg2);font-size:.88rem}
+.mck{display:grid;gap:6px}.mck label{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.mck input{margin-top:4px;accent-color:var(--accent)}
+.mq .opt{font-size:.9rem}
+.mref{margin:0;padding-left:0;list-style:none}.mref li{margin:6px 0;font-size:.9rem}.mref a{color:var(--accent)}
+@media (max-width:700px){.lvtabs{grid-template-columns:1fr}.lvtabs button{grid-template-columns:auto 1fr auto}.lvtabs button .lvi{grid-row:auto}}
 </style>
 </head>
 <body>
@@ -362,6 +391,11 @@ main.turn{animation:kqTurn .5s cubic-bezier(.2,.7,.2,1)}
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script src="data3.js"></script>
+<script src="data-modules.js"></script>
+<script src="data-mod-story.js"></script>
+<script src="data-mod-novel.js"></script>
+<script src="data-mod-film.js"></script>
+<script src="data-mod-radio.js"></script>
 <script src="data-hi.js"></script>
 <script src="data-beats.js"></script>
 <script src="data-arabic.js"></script>

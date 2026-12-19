@@ -29,6 +29,14 @@ if (HI) {
   const LV = {"Shishya (Student)":"शिष्य","Lekhak (Writer)":"लेखक","Kathakaar (Storyteller)":"कथाकार","Patkatha Lekhak (Screenwriter)":"पटकथा लेखक","Ustad (Master)":"उस्ताद","Maha-Kathakaar (Legend)":"महा-कथाकार"};
   KK.levels = KK.levels.map(([x,n]) => [x, LV[n] || n]);
 }
+/* in-depth modules: tracks with KK.mods get their lessons and quiz from the modules */
+KK.tracks.forEach(t => { const M = (KK.mods||{})[t.id]; if (!M) return;
+  if (HI && t.hiName) { t.name = t.hiName; t.tag = t.hiTag; }
+  t.mods = M;
+  t.lessons = M.map(m => ({t: m.t[HI?1:0], core: m.w[HI?1:0], in:"", gl:"", ex: m.y[HI?1:0]}));
+  KK.quizzes[t.id] = M.map(m => [HI?m.q[1]:m.q[0], HI?m.q[3]:m.q[2], m.q[4]]); });
+if (S.modV !== 1) { ["story","film"].forEach(k => { delete S.done[k];
+  Object.keys(S.ex).forEach(x => { if (x.startsWith(k+":")) { S.ex["old-"+x] = S.ex[x]; delete S.ex[x]; } }); }); S.modV = 1; }
 document.documentElement.lang = HI ? "hi" : "en";
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 150); };
 
@@ -208,7 +216,7 @@ VIEWS.home = () => {
     <a class="card click" href="#/track/${t.id}" style="text-decoration:none;color:inherit">
       <div class="row between"><span style="font-size:2rem">${t.icon}</span><div class="ring" style="--p:${trackPct(t.id)};--c:${t.color}"><span>${trackPct(t.id)}%</span></div></div>
       <h3 style="margin-top:8px">${esc(t.name)}</h3><p class="small muted" style="margin:0">${esc(t.tag)}</p>
-      <div class="tiny muted" style="margin-top:8px">${t.lessons.length} lessons · quiz · references</div>
+      <div class="tiny muted" style="margin-top:8px">${t.mods?`${t.mods.length} ${HI?"गहन मॉड्यूल · 3 स्तर":"in-depth modules · 3 levels"}`:`${t.lessons.length} lessons · quiz · references`}</div>
     </a>`).join("")}
     <a class="card click" href="#/genres" style="text-decoration:none;color:inherit"><span style="font-size:2rem">🎭</span><h3 style="margin-top:8px">Genre Lab</h3><p class="small muted" style="margin:0">${KK.genres.length} genres with conventions, rasa, Indian & global examples and prompts.</p></a>
   </div>
@@ -228,6 +236,7 @@ VIEWS.home = () => {
 AFTER.home = () => { const h = $("#heroEmb"); if (h) h.onclick = () => { const e = $(".kq-emblem", h); e.classList.remove("play"); void e.getBoundingClientRect(); e.classList.add("play"); }; };
 /* ---- track ---- */
 function vTrack(id){
+  if (T[id].mods) return vModTrack(id);
   const t = T[id], done = S.done[id]||[];
   const refs = KK.library.filter(b=>b.t.includes(id));
   const works = KK.works.filter(w=>w.t===id).slice(0,12);
@@ -256,15 +265,16 @@ function vTrack(id){
   <div class="grid auto">${works.map(w=>`<div class="card"><span class="chip ${w.r==="india"?"india":"global"}">${w.r==="india"?"India":"Global"}</span><span class="chip">${esc(w.k)}</span><div style="margin-top:6px"><b>${esc(w.n)}</b></div></div>`).join("")}</div>`;
 }
 AFTER.track = r => {
-  const id = r.slice(6);
+  const id = r.slice(6); if (T[id].mods) modAfter(id);
   $$("textarea[data-ex]").forEach(ta => { const k=ta.dataset.ex; const wc=$(`[data-wc="${k}"]`);
     const upd=()=>{ wc.textContent = `${(ta.value.trim().match(/\S+/g)||[]).length} words`; }; upd();
     ta.addEventListener("input", ()=>{ S.ex[k]=ta.value; upd(); save(); }); });
   $$("[data-done]").forEach(b => b.onclick = () => {
     const i=+b.dataset.done; S.done[id]=S.done[id]||[];
     if (!S.done[id].includes(i)) { S.done[id].push(i); addXP(20, "Lesson complete");
-      if (S.done[id].length===T[id].lessons.length) setTimeout(()=>addXP(100, `${T[id].name} track complete! 🎉`), 800); }
-    const d=b.closest("details"); d.classList.add("done"); d.querySelector(".num").textContent="✓"; b.textContent="Completed ✓"; b.classList.remove("pri");
+      if (T[id].mods) { const lv=T[id].mods[i].lv, [a,b]=lvDone(id,lv); if (a===b) setTimeout(()=>addXP(60, `${lvName(lv)} ${HI?"स्तर पूरा":"level complete"}! 🎉`), 700); }
+      if (S.done[id].length===T[id].lessons.length) setTimeout(()=>addXP(100, `${T[id].name} track complete! 🎉`), 1400); }
+    const d=b.closest("details"); d.classList.add("done"); d.querySelector(".num").textContent="✓"; b.textContent=HI?"पूरा ✓":"Completed ✓"; b.classList.remove("pri");
   });
 };
 function cardRes(b){
@@ -897,6 +907,88 @@ function onXP(before){
   else setTimeout(openingScroll, 900);
 }
 
+
+
+/* ---------------- levelled, in-depth modules ---------------- */
+const LVK = ["b","a","p"];
+const lvName = k => `${KK.levelsMeta[k].i} ${KK.levelsMeta[k][HI?"hi":"en"]}`;
+const L2 = a => (a && (HI ? (a[1] || a[0]) : a[0])) || "";
+function lvDone(id, k){ const t=T[id], d=S.done[id]||[]; const ix=t.mods.map((m,i)=>m.lv===k?i:-1).filter(i=>i>=0); return [ix.filter(i=>d.includes(i)).length, ix.length]; }
+function curLevel(id){ const s=sessionStorage.getItem("kq.lv."+id); if (s && LVK.includes(s)) return s; if (S.lvPick && S.lvPick[id]) return S.lvPick[id];
+  for (const k of LVK){ const [a,b]=lvDone(id,k); if (a<b) return k; } return "b"; }
+const XK = {in:["🪔",HI?"भारत":"India","india"], gl:["🌍",HI?"विश्व":"Global","global"], lo:["🏘️",HI?"आपके आसपास":"Near you","local"]};
+function vModTrack(id){
+  const t=T[id], M=t.mods, done=S.done[id]||[], lv=curLevel(id), H=HI;
+  const meta = KK.levelsMeta[lv];
+  const mins = M.filter(m=>m.lv===lv).reduce((a,m)=>a+m.m,0);
+  return `
+  <section class="thead" style="background:linear-gradient(120deg,${t.color},#0B1430 75%)"><div class="big">${t.icon}</div>
+    <div class="small" style="opacity:.85">${H?"लर्निंग ट्रैक · 3 स्तर":"LEARNING TRACK · 3 LEVELS"}</div><h1>${esc(t.name)}</h1><p style="max-width:640px;margin:.3em 0 0">${esc(t.tag)}</p>
+    <div class="row" style="margin-top:14px"><div class="bar" style="width:220px;background:rgba(255,255,255,.25)"><i style="width:${trackPct(id)}%;background:#fff"></i></div><span class="small">${done.length}/${M.length} ${H?"मॉड्यूल":"modules"}</span>
+    <a class="btn sm" style="margin-left:auto" href="#/tests?${id}">${H?"ट्रैक क्विज़ दें":"Take the track quiz"}</a></div>
+  </section>
+  <div class="lvtabs">${LVK.map(k=>{const [a,b]=lvDone(id,k); return `<button data-lv="${k}" class="${k===lv?"on":""}"><span class="lvi">${KK.levelsMeta[k].i}</span><b>${KK.levelsMeta[k][H?"hi":"en"]}</b><span class="tiny">${a}/${b} ${H?"पूरे":"done"}</span><i style="width:${b?Math.round(a/b*100):0}%"></i></button>`;}).join("")}</div>
+  <div class="card lvintro"><div><b>${lvName(lv)}</b> · <span class="small">${esc(meta.sub[H?"hi":"en"])}</span><div class="tiny muted">${M.filter(m=>m.lv===lv).length} ${H?"मॉड्यूल":"modules"} · ~${Math.round(mins/6)/10} ${H?"घंटे":"hours"} · ${H?"हर मॉड्यूल: सीखें → उदाहरण → सुधारें → लिखें → जाँचें → क्विज़ → और पढ़ें":"each module: learn → examples → fix it → write → self-check → quiz → go deeper"}</div></div>
+   <button class="btn sm" id="lvcheck">🧭 ${H?"कहाँ से शुरू करूँ? 1 मिनट की जाँच":"Where should I start? 1-minute check"}</button></div>
+  ${M.map((m,i)=>m.lv!==lv?"":modCard(id,m,i,done.includes(i))).join("")}`;
+}
+function modCard(id,m,i,isDone){
+  const H=HI, k=id+":"+i, swap=i%2===1;
+  const opts = swap ? [[m.f[2],m.f[3],1],[m.f[0],m.f[1],0]] : [[m.f[0],m.f[1],0],[m.f[2],m.f[3],1]];
+  const ck = (L2([m.c[0],m.c[1]])||[]);
+  const ref = r => { const int=r[2].startsWith("#"); return `<li><span class="chip ${r[1]}">${r[1]==="free"?(H?"मुफ़्त":"Free"):(H?"सशुल्क":"Paid")}</span> <a href="${esc(r[2])}" ${int?"":'target="_blank" rel="noopener"'}>${esc(r[0])}${int?" →":" ↗"}</a></li>`; };
+  return `<details class="lesson mod ${isDone?"done":""}" data-i="${i}">
+   <summary><span class="num">${isDone?"✓":i+1}</span><div><b>${esc(L2(m.t))}</b><div class="tiny muted">⏱ ${m.m} ${H?"मिनट":"min"} · ${esc(L2(m.w).slice(0,96))}…</div></div></summary>
+   <div class="body">
+    <p class="mwhy">🎯 ${esc(L2(m.w))}</p>
+    <h4 class="mh">📘 ${H?"सीखें":"Learn"}</h4><ol class="msteps">${L2(m.l).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+    <h4 class="mh">👀 ${H?"उदाहरण देखें":"See it in action"}</h4>
+    <div class="mex">${m.x.map(e=>{const K=XK[e[0]]; return `<div class="mexc ${K[2]}"><span class="chip ${K[2]}">${K[0]} ${K[1]}</span><b>${esc(e[1])}</b><p>${esc(H?e[3]:e[2])}</p></div>`;}).join("")}</div>
+    <h4 class="mh">🔧 ${H?"सुधारें: कौन-सा बेहतर है?":"Fix it: which version is stronger?"}</h4>
+    <div class="mfix" data-fix="${k}">${opts.map((o,j)=>`<button class="mfo" data-good="${o[2]}"><span class="tiny">${j?"B":"A"}</span>${esc(H?o[1]:o[0])}</button>`).join("")}<p class="mfwhy" hidden>💡 ${esc(H?m.f[5]:m.f[4])}</p></div>
+    <h4 class="mh">✏️ ${H?"ख़ुद लिखें":"Try it"}</h4><p class="small">${esc(L2(m.y))}</p>
+    <textarea data-ex="${k}" class="write" placeholder="${H?"यहाँ लिखें — इसी डिवाइस पर अपने-आप सेव होता है।":"Write here — saved automatically on this device."}">${esc(S.ex[k]||"")}</textarea>
+    <div class="tiny muted" data-wc="${k}"></div>
+    <h4 class="mh">✅ ${H?"ख़ुद जाँचें":"Self-check"}</h4>
+    <div class="mck">${ck.map((c,j)=>`<label><input type="checkbox" data-ck="ck:${k}:${j}" ${S.ticks["ck:"+k+":"+j]?"checked":""}> ${esc(c)}</label>`).join("")}</div>
+    <h4 class="mh">🧠 ${H?"झटपट जाँच":"Quick check"}</h4>
+    <div class="mq" data-mq="${k}"><p class="small"><b>${esc(H?m.q[1]:m.q[0])}</b></p>${(H?m.q[3]:m.q[2]).map((o,j)=>`<button class="opt" data-qa="${j===m.q[4]?1:0}">${esc(o)}</button>`).join("")}</div>
+    <h4 class="mh">📚 ${H?"और गहराई में":"Go deeper"}</h4><ul class="mref">${m.r.map(ref).join("")}</ul>
+    <div class="row between" style="margin-top:12px"><span class="tiny muted">${H?"पूरा करने पर +20 XP":"+20 XP when complete"}</span>
+     <button class="btn ${isDone?"":"pri"}" data-done="${i}">${isDone?(H?"पूरा ✓":"Completed ✓"):(H?"पूरा करें (+20 XP)":"Mark complete (+20 XP)")}</button></div>
+   </div></details>`;
+}
+function modAfter(id){
+  $$("[data-lv]").forEach(b => b.onclick = () => { sessionStorage.setItem("kq.lv."+id, b.dataset.lv); go(); });
+  $$(".mfix").forEach(box => $$(".mfo", box).forEach(b => b.onclick = () => {
+    if (box.classList.contains("answered")) return; box.classList.add("answered");
+    $$(".mfo", box).forEach(x => x.classList.add(x.dataset.good==="1"?"good":"weak"));
+    $(".mfwhy", box).hidden = false;
+    const k="fix:"+box.dataset.fix; if (b.dataset.good==="1" && !S.ticks[k]) { S.ticks[k]=true; addXP(5, HI?"सही चुना":"Spotted the stronger version"); } else if (b.dataset.good!=="1") toast(HI?"दूसरा वाला ज़्यादा मज़बूत है — कारण पढ़ें":"The other one is stronger — read why"); }));
+  $$("[data-ck]").forEach(c => c.onchange = () => { S.ticks[c.dataset.ck] = c.checked; save(); });
+  $$(".mq").forEach(box => $$(".opt", box).forEach(b => b.onclick = () => {
+    if (box.classList.contains("answered")) return; box.classList.add("answered");
+    $$(".opt", box).forEach(x => { if (x.dataset.qa==="1") x.classList.add("right"); });
+    if (b.dataset.qa==="1") { const k="mq:"+box.dataset.mq; if (!S.ticks[k]) { S.ticks[k]=true; addXP(5, HI?"सही जवाब":"Correct answer"); } }
+    else { b.classList.add("wrong"); toast(HI?"ठीक है — सही जवाब हरे रंग में है":"Not quite — the right answer is in green"); } }));
+  const lc = $("#lvcheck"); if (lc) lc.onclick = () => placement(id);
+}
+const PLQ = [
+ ["I have finished at least one complete piece in this form (a story, script or episode).","मैंने इस विधा में कम-से-कम एक रचना पूरी की है (कहानी, पटकथा या एपिसोड)।"],
+ ["I can explain structure terms like inciting incident, midpoint or climax.","मैं प्रेरक घटना, मध्य-बिंदु या चरम जैसे ढाँचे के शब्द समझा सकता/सकती हूँ।"],
+ ["I have revised a draft using feedback from other readers.","मैंने दूसरे पाठकों के फ़ीडबैक से ड्राफ़्ट सुधारा है।"],
+ ["I have submitted, pitched or published my writing somewhere.","मैंने अपना लेखन कहीं भेजा, पिच या प्रकाशित किया है।"],
+ ["I want to earn from this form within the next year.","मैं अगले एक साल में इस विधा से कमाना चाहता/चाहती हूँ।"]];
+function placement(id){
+  modal(`<h2 style="margin-top:0">🧭 ${HI?"आपका स्तर":"Find your level"}</h2><p class="small muted">${HI?"जो सच हो उस पर निशान लगाएँ। कोई भी स्तर कभी भी खोल सकते हैं।":"Tick what is true for you. You can open any level at any time."}</p>
+   <div class="mck">${PLQ.map((q,i)=>`<label><input type="checkbox" data-pl="${i}"> ${esc(HI?q[1]:q[0])}</label>`).join("")}</div>
+   <button class="btn pri" id="plgo" style="margin-top:12px">${HI?"मेरा स्तर बताएँ":"Show my level"}</button><p id="plout" class="small"></p>`);
+  $("#plgo").onclick = () => { const v=$$("[data-pl]").map(c=>c.checked);
+    const n = v.slice(0,4).filter(Boolean).length; const k = n>=3 ? "p" : n>=1 && (v[0]||v[1]) ? "a" : "b";
+    S.lvPick = S.lvPick||{}; S.lvPick[id]=k; save(); sessionStorage.setItem("kq.lv."+id, k);
+    $("#plout").innerHTML = `${HI?"सुझाया स्तर":"Suggested level"}: <b>${lvName(k)}</b>. ${k==="b"?(HI?"बुनियाद पक्की करें — फिर आगे बढ़ना आसान होगा।":"Build strong basics first — everything after gets easier."):k==="a"?(HI?"आप बुनियाद जानते हैं; अब पूरा ड्राफ़्ट और गहरा शिल्प।":"You know the basics; now go deeper and finish a full draft."):(HI?"अब संशोधन, सुरक्षा, पिच और कमाई पर ध्यान दें।":"Focus on revision, protection, pitching and earning.")}${v[4]&&k==="b"?(HI?" कमाई के लिए 'प्रोफ़ेशनल' स्तर भी देखें।":" Since you want to earn, also skim the Professional level."):""}`;
+    setTimeout(()=>{ $("#modal").classList.remove("on"); go(); }, 1600); };
+}
 
 /* ---------------- fonts: writing & reading ---------------- */
 const FONTS = [
