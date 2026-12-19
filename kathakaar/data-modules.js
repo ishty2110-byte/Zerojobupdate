@@ -19,4 +19,20 @@ KK.levelsMeta = {
   add("tv", {id:"radio", name:"Radio & Audio Writing", hiName:"रेडियो और ऑडियो लेखन", icon:"📻", color:"#c9952b",
     tag:"Radio drama, ads, RJ scripts, podcasts and audio series: writing for the theatre of the mind.",
     hiTag:"रेडियो नाटक, विज्ञापन, RJ स्क्रिप्ट, पॉडकास्ट और ऑडियो सीरीज़: मन के रंगमंच के लिए लेखन।", lessons:[]});
+  add("novel", {id:"creative", name:"Creative Writing (Hindi & English)", hiName:"रचनात्मक लेखन (हिंदी और अंग्रेज़ी)", icon:"✍️", color:"#d9734e",
+    tag:"Freewriting, personal essays, memoir, satire, translation, workshops, submissions and prizes.",
+    hiTag:"मुक्त लेखन, निबंध, संस्मरण, व्यंग्य, अनुवाद, कार्यशालाएँ, प्रकाशन और पुरस्कार।", lessons:[]});
+  add("creative", {id:"poetry", name:"Prose & Poetry", hiName:"गद्य और कविता", icon:"🪶", color:"#b04a7a",
+    tag:"Image, free verse, chhand and metre, ghazal and nazm, song lyrics, spoken word, publishing and royalties.",
+    hiTag:"बिंब, मुक्त छंद, छंद और मात्रा, ग़ज़ल और नज़्म, गीत, स्पोकन वर्ड, प्रकाशन और रॉयल्टी।", lessons:[]});
+  KK.tracks.push(
+   {id:"copy", name:"Copywriting", hiName:"कॉपीराइटिंग", icon:"📣", color:"#e0533d", digital:true,
+    tag:"Headlines, AIDA/PAS, landing pages, ads, emails, brand voice, pricing and client work.",
+    hiTag:"हेडलाइन, AIDA/PAS, लैंडिंग पेज, विज्ञापन, ईमेल, ब्रांड की आवाज़, दाम और क्लाइंट का काम।", lessons:[]},
+   {id:"reels", name:"Reels & Shorts", hiName:"रील्स और शॉर्ट्स", icon:"📱", color:"#e2398c", digital:true,
+    tag:"Hooks, pacing, two-column scripts, trends, series, analytics, brand deals and monetisation.",
+    hiTag:"हुक, गति, दो-कॉलम स्क्रिप्ट, ट्रेंड, सीरीज़, एनालिटिक्स, ब्रांड डील और कमाई।", lessons:[]},
+   {id:"viral", name:"Viral Writing", hiName:"वायरल लेखन", icon:"🚀", color:"#f08a24", digital:true,
+    tag:"Why ideas spread: STEPPS, first lines, threads, newsletters, memes, ghostwriting and ethics.",
+    hiTag:"विचार क्यों फैलते हैं: STEPPS, पहली पंक्ति, थ्रेड, न्यूज़लेटर, मीम, घोस्ट-राइटिंग और नैतिकता।", lessons:[]});
 })();

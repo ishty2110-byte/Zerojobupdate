@@ -66,11 +66,12 @@ function doneLessons(){ return KK.tracks.reduce((a,t)=>a+(S.done[t.id]||[]).leng
 /* ---------------- navigation ---------------- */
 const NAV = [
  ["Start", [["home","🏠","Home"],["planner","🗓️","My Plan & Wall Calendar"],["weekly","✅","Weekly Tasks"]]],
- ["Learn", KK.tracks.map(t=>["track/"+t.id, t.icon, t.name]).concat([["genres","🎭","Genre Lab"]])],
+ ["Learn", KK.tracks.filter(t=>!t.digital).map(t=>["track/"+t.id, t.icon, t.name]).concat([["genres","🎭","Genre Lab"]])],
+ ["Digital & Brands", KK.tracks.filter(t=>t.digital).map(t=>["track/"+t.id, t.icon, t.name])],
  ["Practice", [["desk","✍️","Writing Desk"],["beats","🧩","Beat Board"],["tests","🏆","Tests & Sprints"]]],
  ["Explore", [["library","📚","Library: Books & Videos"],["works","⭐","Must-Study Works"]]],
  ["Research", [["methods","🧭","Methods Atlas"],["readroom","📖","Read & Watch Room"],["history","⏳","History of Storytelling"],["writers","🌏","Writers of the World"],["arabic","🌙","Arabic Storytelling"],["advice","💡","Do's & Don'ts"]]],
- ["Grow", [["forms","🖋️","Forms Academy"],["guides","🗺️","Career & Craft Guides"],["talks","🎙️","Conferences, Lectures & Podcasts"]]],
+ ["Grow", [["money","💰","Money Desk"],["forms","🖋️","Forms Academy"],["guides","🗺️","Career & Craft Guides"],["talks","🎙️","Conferences, Lectures & Podcasts"]]],
  ["You", [["me","👤","Portfolio & Settings"]]]
 ];
 function renderNav(){
@@ -665,28 +666,41 @@ AFTER.me = () => {
 };
 
 /* ---- research: methods atlas ---- */
-let MF = {k:"", q:""};
-VIEWS.methods = () => `
-  <h1>🧭 Methods Atlas</h1><p class="muted">${KK.methods.length} storytelling methods used professionally and artistically around the world, from the Natyashastra and Aristotle to K-drama, web novels and branching games. Each has a practice exercise.</p>
-  <div class="card row" style="margin:14px 0"><input type="search" id="mq" placeholder="Search: Japan, comedy, structure, Brecht…" value="${esc(MF.q)}" style="flex:2;min-width:200px">
-   <div class="tabs" style="margin:0" id="mk">${["","Structure","Craft","Form","Industry","Artistic"].map(k=>`<button data-k="${k}" class="${MF.k===k?"on":""}">${k||"All"}</button>`).join("")}</div></div>
+let MF = {k:"", q:"", l:""};
+const LVM = () => KK.levelsMeta;
+VIEWS.methods = () => {
+  const L = LVM(), cnt = l => KK.methods.filter(m=>!l||m.lv===l).length, done = l => KK.methods.filter(m=>(!l||m.lv===l)&&S.ticks["m:"+m.n]).length;
+  return `<h1>🧭 ${HI?"विधि एटलस":"Methods Atlas"}</h1><p class="muted">${HI?`दुनिया भर में पेशेवर और कलात्मक रूप से इस्तेमाल होने वाली ${KK.methods.length} कथा-विधियाँ, नाट्यशास्त्र और अरस्तू से लेकर K-ड्रामा, कॉपीराइटिंग फ़ॉर्मूले, वायरल लेखन और बीट पीढ़ी तक। हर विधि का स्तर, भारतीय और विश्व उदाहरण, आम ग़लती और अभ्यास है। (विधियों का विवरण अभी अंग्रेज़ी में है।)`:`${KK.methods.length} storytelling methods used professionally and artistically around the world, from the Natyashastra and Aristotle to K-drama, copywriting formulas, viral writing and the Beats. Each has a level, Indian and global examples, a common pitfall and a practice exercise.`}</p>
+  <div class="grid g3" style="margin:14px 0" id="ml">${["b","a","p"].map(l=>`<button class="card click lvpick ${MF.l===l?"on":""}" data-l="${l}" style="text-align:left;font:inherit;color:inherit"><b>${L[l].i} ${L[l][S.lang]||L[l].en}</b> <span class="tiny muted">${cnt(l)} ${HI?"विधियाँ":"methods"}</span>
+    <div class="tiny muted" style="margin:4px 0 6px">${esc(L[l].sub[S.lang]||L[l].sub.en)}</div><div class="bar"><i style="width:${Math.round(done(l)/cnt(l)*100)}%"></i></div><div class="tiny">${done(l)}/${cnt(l)} ${HI?"अभ्यास किए":"practised"}</div></button>`).join("")}</div>
+  <div class="card row" style="margin:0 0 14px"><input type="search" id="mq" placeholder="${HI?"खोजें: जापान, कॉमेडी, विज्ञापन, बीट…":"Search: Japan, comedy, ads, Beat, structure…"}" value="${esc(MF.q)}" style="flex:2;min-width:200px">
+   <div class="tabs" style="margin:0" id="mk">${["","Structure","Craft","Form","Industry","Artistic"].map(k=>`<button data-k="${k}" class="${MF.k===k?"on":""}">${k||(HI?"सभी":"All")}</button>`).join("")}</div>
+   ${MF.l?`<button class="btn sm" id="mlall">${HI?"सभी स्तर दिखाएँ":"Show all levels"}</button>`:""}</div>
   <div class="small muted" id="mcount"></div><div class="grid auto" id="mres" style="margin-top:8px"></div>`;
+};
 AFTER.methods = () => {
+  const L = LVM();
   const run = () => { MF.q=$("#mq").value.toLowerCase();
-    const res = KK.methods.filter(m => (!MF.k||m.k===MF.k) && (!MF.q||(m.n+" "+m.o+" "+m.how+" "+m.use).toLowerCase().includes(MF.q)));
-    $("#mcount").textContent = `${res.length} methods`;
-    $("#mres").innerHTML = res.map(m=>`<div class="card"><div><span class="chip">${esc(m.k)}</span>${S.ticks["m:"+m.n]?`<span class="chip free">Practised ✓</span>`:""}</div>
+    const ord={b:0,a:1,p:2};
+    const res = KK.methods.filter(m => (!MF.k||m.k===MF.k) && (!MF.l||m.lv===MF.l) && (!MF.q||(m.n+" "+m.o+" "+m.how+" "+m.use+" "+(m.eg||[]).join(" ")).toLowerCase().includes(MF.q))).sort((a,b)=>(ord[a.lv]||0)-(ord[b.lv]||0));
+    $("#mcount").textContent = `${res.length} ${HI?"विधियाँ":"methods"}`;
+    $("#mres").innerHTML = res.map(m=>`<div class="card"><div><span class="chip">${L[m.lv]?L[m.lv].i+" "+(L[m.lv][S.lang]||L[m.lv].en):""}</span><span class="chip">${esc(m.k)}</span>${S.ticks["m:"+m.n]?`<span class="chip free">${HI?"अभ्यास किया":"Practised"} ✓</span>`:""}</div>
       <h3 style="margin:8px 0 2px">${esc(m.n)}</h3><div class="tiny muted">${esc(m.o)}</div><p class="small">${esc(m.how)}</p>
-      <div class="tiny"><b>Used in:</b> ${esc(m.use)}</div><button class="btn sm" style="margin-top:10px" data-m="${esc(m.n)}">✏️ Practise it</button></div>`).join("") || `<div class="empty">No match.</div>`;
+      ${m.eg?`<div class="tiny"><b>🇮🇳</b> ${esc(m.eg[0])}</div>`:`<div class="tiny"><b>${HI?"कहाँ इस्तेमाल":"Used in"}:</b> ${esc(m.use)}</div>`}<button class="btn sm" style="margin-top:10px" data-m="${esc(m.n)}">📖 ${HI?"खोलें और अभ्यास करें":"Open & practise"}</button></div>`).join("") || `<div class="empty">${HI?"कुछ नहीं मिला।":"No match."}</div>`;
     $$("[data-m]").forEach(b => b.onclick = () => { const m = KK.methods.find(x=>x.n===b.dataset.m);
-      modal(`<span class="chip">${esc(m.k)}</span><h2>${esc(m.n)}</h2><p class="small muted">${esc(m.o)}</p><p>${esc(m.how)}</p>
-      <div class="lens"><b>Exercise</b>${esc(m.ex)}</div><textarea id="mtext" placeholder="Write here…">${esc(S.ex["m:"+m.n]||"")}</textarea>
-      <div class="row" style="margin-top:10px"><button class="btn pri" id="msave">Save to portfolio (+10 XP)</button></div>`);
-      $("#msave").onclick = () => { const v=$("#mtext").value; if(!v.trim()) return toast("Write something first");
-        S.ex["m:"+m.n]=v; if(!S.ticks["m:"+m.n]){ S.ticks["m:"+m.n]=true; addXP(10,"Method practised"); } else save();
-        $("#modal").classList.remove("on"); run(); }; }); };
+      modal(`<span class="chip">${L[m.lv]?L[m.lv].i+" "+(L[m.lv][S.lang]||L[m.lv].en):""}</span> <span class="chip">${esc(m.k)}</span><h2>${esc(m.n)}</h2><p class="small muted">${esc(m.o)}</p><p>${esc(m.how)}</p>
+      <p class="small"><b>${HI?"कहाँ इस्तेमाल":"Used in"}:</b> ${esc(m.use)}</p>
+      ${m.eg?`<div class="lens"><b>🇮🇳 ${HI?"भारतीय उदाहरण":"Indian example"}</b>${esc(m.eg[0])}</div><div class="lens gl"><b>🌍 ${HI?"विश्व उदाहरण":"Global example"}</b>${esc(m.eg[1])}</div>`:""}
+      ${m.pit?`<div class="lens" style="border-color:#e0533d"><b>⚠️ ${HI?"आम ग़लती":"Common pitfall"}</b>${esc(m.pit)}</div>`:""}
+      <div class="lens"><b>✏️ ${HI?"अभ्यास":"Exercise"}</b>${esc(m.ex)}</div><textarea id="mtext" placeholder="${HI?"यहाँ लिखें…":"Write here…"}">${esc(S.ex["m:"+m.n]||"")}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="msave">${HI?"पोर्टफ़ोलियो में सेव करें (+10 XP)":"Save to portfolio (+10 XP)"}</button>${m.go?`<a class="btn" href="#/${esc(m.go[0])}" data-close>${HI?"ऐप में गहराई से सीखें":"Learn it in depth"}: ${esc(m.go[1])} →</a>`:""}</div>`);
+      $("#msave").onclick = () => { const v=$("#mtext").value; if(!v.trim()) return toast(HI?"पहले कुछ लिखें":"Write something first");
+        S.ex["m:"+m.n]=v; if(!S.ticks["m:"+m.n]){ S.ticks["m:"+m.n]=true; addXP(10, HI?"विधि का अभ्यास":"Method practised"); } else save();
+        $("#modal").classList.remove("on"); go(); }; }); };
   $("#mq").addEventListener("input", run);
   $$("#mk button").forEach(b => b.onclick = () => { MF.k=b.dataset.k; $$("#mk button").forEach(x=>x.classList.toggle("on",x===b)); run(); });
+  $$("#ml [data-l]").forEach(b => b.onclick = () => { MF.l = MF.l===b.dataset.l ? "" : b.dataset.l; go(); });
+  if ($("#mlall")) $("#mlall").onclick = () => { MF.l=""; go(); };
   run();
 };
 
@@ -746,6 +760,7 @@ const INDIAN = ["Hindi","Hindi/Urdu","Urdu","Urdu/Hindi","Urdu/Persian","Bengali
 let WF = {q:"", g:""};
 const wgroup = w => w.g.split(" (")[0];
 VIEWS.writers = () => {
+  const pq = new URLSearchParams(location.hash.split("?")[1]||"").get("q"); if (pq) { WF.q = pq.toLowerCase(); WF.g = ""; }
   const groups=[...new Set(KK.writers.map(wgroup))];
   return `<h1>🌏 Writers of the World</h1><p class="muted">The life stories of ${KK.writers.length} great storytellers, from India's many languages to Urdu, Persian, Arabic, Russian, French, German, Spanish, Dutch, Japanese, Korean, Chinese, Thai, Malay, Indonesian, African and more. Each comes with their key works and one lesson for your own writing.</p>
   <div class="card" style="margin:14px 0"><div class="grid g3">
@@ -762,7 +777,9 @@ AFTER.writers = () => {
       <h3 style="margin:8px 0 4px">${esc(w.n)}</h3><p class="small" style="margin:0 0 6px">${esc(w.life.length>150?w.life.slice(0,148)+"…":w.life)}</p><div class="tiny"><b>Works:</b> ${esc(w.w)}</div></div>`).join("") || `<div class="empty">No match.</div>`;
     $$("[data-wr]").forEach(c => c.onclick = () => { const w = KK.writers.find(x=>x.n===c.dataset.wr);
       modal(`<span class="chip">${esc(w.g)}</span> <span class="tiny muted">${esc(w.y)}</span><h2>${esc(w.n)}</h2><p>${esc(w.life)}</p><p><b>Key works:</b> ${esc(w.w)}</p>
-      <div class="lens"><b>Lesson for your writing</b>${esc(w.k)}</div>`); }); };
+      <div class="lens"><b>${HI?"आपके लेखन के लिए सीख":"Lesson for your writing"}</b>${esc(w.k)}</div>
+      ${w.r&&w.r.length?`<h3 style="margin:14px 0 6px">${HI?"पढ़ें, देखें, सुनें":"Read, watch, listen"}</h3><div class="row">${w.r.map(r=>`<a class="btn sm" href="${esc(r[2])}" target="_blank" rel="noopener"><span class="chip ${r[1]}" style="margin:0 4px 0 0">${r[1]==="free"?(HI?"मुफ़्त":"Free"):(HI?"सशुल्क":"Paid")}</span>${esc(r[0])} ↗</a>`).join("")}</div>`:""}
+      ${w.m&&w.m.length?`<h3 style="margin:14px 0 6px">${HI?"ऐप में इनसे सीखें":"Learn from them in the app"}</h3><div class="row">${w.m.map(x=>`<a class="btn sm pri" href="#/${esc(x[0])}" data-close>${esc(x[1])} →</a>`).join("")}</div>`:""}`); }); };
   $("#wq").addEventListener("input", run); $("#wg").addEventListener("input", run);
   $$("[data-wq]").forEach(b => b.onclick = () => { $("#wg").value=b.dataset.wq; run(); });
   run();
@@ -816,7 +833,97 @@ VIEWS.guides = () => {
   <div class="tabs" style="margin:12px 0">${KK.guides.map(o=>`<a class="btn sm ${o.id===g.id?"pri":""}" href="#/guides?${o.id}">${o.i} ${esc(tx(o).t)}</a>`).join("")}</div>
   <section class="thead" style="background:linear-gradient(160deg,#0B1430,#14264A 60%,#1d3557)"><div class="big">${g.i}</div><h1>${esc(x.t)}</h1><p style="max-width:760px;margin:.3em 0 0">${esc(x.d)}</p></section>
   <div class="grid g2">${x.s.map(([h,pts])=>`<div class="card"><h3>${esc(h)}</h3><ul class="small" style="margin:0;padding-left:1.1em">${pts.map(p=>`<li style="margin:4px 0">${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div>
+  ${g.id==="earn"||g.id==="clients"?`<a class="card click" href="#/money" style="display:block;margin-top:14px;text-decoration:none;color:inherit;border-color:var(--gold,#F0A93B)"><b>💰 ${HI?"पैसे की मेज़ खोलें":"Open the Money Desk"} →</b><div class="small muted">${HI?"दर गाइड, दर कैलकुलेटर, बिल बनाने का टूल, अनुबंध की शर्तें, भुगतान वसूली के ईमेल, टैक्स की बुनियादी बातें।":"Rate guide, rate calculator, invoice maker, contract terms, payment-chasing emails and tax basics."}</div></a>`:""}
+  ${(KK.guideField&&KK.guideField[g.id])?`<div class="section-title"><h2>🎬 ${HI?"असली दुनिया से":"From the real world"}</h2><span class="tiny muted">${HI?"सच्ची कहानियाँ और उनसे सीख":"True stories and what they teach"}</span></div>
+  <div class="grid g3">${KK.guideField[g.id].map(f=>`<div class="card"><h3 style="margin-top:0">${esc(HI?f[1]:f[0])}</h3><p class="small">${esc(HI?f[3]:f[2])}</p><div class="lens gl" style="margin:0"><b>${HI?"सीख":"Takeaway"}</b>${esc(HI?f[5]:f[4])}</div></div>`).join("")}</div>`:""}
   ${["earn","clients","copyright"].includes(g.id)?`<p class="tiny muted" style="margin-top:14px">Notes: rates are approximate and change by city, client and experience. Legal and tax points are general information, not legal advice; confirm with SWA, a lawyer or a CA.</p>`:""}`;
+};
+
+/* ---- grow: money desk ---- */
+VIEWS.money = () => {
+  const M = KK.money, h = HI, L = KK.levelsMeta; S.money = S.money || {}; const v = S.money;
+  const sec = (t, sub) => `<div class="section-title"><h2>${t}</h2>${sub?`<span class="tiny muted">${sub}</span>`:""}</div>`;
+  return `<h1>💰 ${h?"पैसे की मेज़":"Money Desk"}</h1><p class="muted">${h?"लेखन से कमाने का व्यावहारिक हिस्सा: कितना माँगें, कैसे माँगें, लिखित में क्या लें, बिल कैसे बनाएँ, बकाया कैसे वसूलें और टैक्स की बुनियादी बातें।":"The practical side of earning from writing: what to charge, how to ask, what to get in writing, how to invoice, how to chase late payments, and tax basics."}</p>
+  <div class="tabs" style="margin:12px 0">${[["mrate","📊",h?"दरें":"Rates"],["mcalc","🧮",h?"कैलकुलेटर":"Calculator"],["mterm","📝",h?"अनुबंध":"Contract"],["minv","🧾",h?"बिल":"Invoice"],["mchase","📬",h?"वसूली":"Get paid"],["mtax","🏛️",h?"टैक्स":"Tax"],["mwhere","🔎",h?"काम कहाँ":"Find work"],["mstory","🎬",h?"सच्ची कहानियाँ":"Stories"]].map(([id,i,t])=>`<a class="btn sm" href="javascript:void 0" data-jump="${id}">${i} ${t}</a>`).join("")}</div>
+
+  <div id="mrate">${sec("📊 "+(h?"दर गाइड (लगभग, भारत 2026)":"Rate guide (approx., India 2026)"), h?"शहर, ग्राहक और अनुभव से बदलती हैं":"varies by city, client and experience")}
+  <div class="card" style="overflow-x:auto"><table class="mtable"><thead><tr><th>${h?"काम":"Work"}</th><th>${L.b.i} ${L.b[S.lang]||L.b.en}</th><th>${L.a.i} ${L.a[S.lang]||L.a.en}</th><th>${L.p.i} ${L.p[S.lang]||L.p.en}</th><th>${h?"आधार":"Basis"}</th></tr></thead>
+  <tbody>${M.rates.map(r=>`<tr><td><b>${esc(h?r[1]:r[0])}</b><div class="tiny muted">${esc(h?r[8]:r[7])}</div></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="tiny">${esc(h?r[6]:r[5])}</td></tr>`).join("")}</tbody></table>
+  <p class="tiny muted">${h?"ये शुरुआती अनुमान हैं, सर्वे नहीं: 2026 की भारतीय फ़्रीलांस दर-गाइड, एजेंसी दरों और प्रेस रिपोर्टों पर आधारित। विदेशी ग्राहक अक्सर 2–4 गुना देते हैं।":"These are starting estimates, not survey data: based on 2026 Indian freelance rate guides, agency rates and press reports. International clients often pay 2–4×."}</p></div></div>
+
+  <div id="mcalc">${sec("🧮 "+(h?"अपनी दर निकालें":"Work out your rate"))}
+  <div class="grid g2"><div class="card"><h3 style="margin-top:0">${h?"घंटे की दर":"Hourly rate"}</h3>
+   <label>${h?"महीने में कितना कमाना है (₹)":"Monthly income you need (₹)"}</label><input type="number" id="cInc" value="${v.inc||40000}">
+   <label>${h?"महीने के ख़र्च: इंटरनेट, सॉफ़्टवेयर, आदि (₹)":"Monthly work costs: internet, software, etc. (₹)"}</label><input type="number" id="cCost" value="${v.cost||3000}">
+   <label>${h?"हफ़्ते में भुगतान वाले घंटे (कुल समय का लगभग 60%)":"Paid hours a week (about 60% of your working time)"}</label><input type="number" id="cHrs" value="${v.hrs||20}">
+   <div class="lens" id="cOut" style="margin-top:10px"></div></div>
+   <div class="card"><h3 style="margin-top:0">${h?"प्रोजेक्ट का दाम":"Project quote"}</h3>
+   <label>${h?"अनुमानित घंटे (शोध + लेखन + संपादन)":"Estimated hours (research + writing + editing)"}</label><input type="number" id="pHrs" value="${v.phrs||10}">
+   <label>${h?"संशोधन और बैठकों के लिए बफ़र (%)":"Buffer for revisions and calls (%)"}</label><input type="number" id="pBuf" value="${v.pbuf||25}">
+   <label>${h?"अधिकार / उपयोग (विज्ञापन, फ़िल्म, बिना श्रेय)":"Rights / usage (ads, film, no credit)"}</label><select id="pUse"><option value="1">${h?"सामान्य":"Standard"}</option><option value="1.3">${h?"बिना श्रेय / घोस्ट (+30%)":"No credit / ghost (+30%)"}</option><option value="1.5">${h?"विज्ञापन / व्यापक उपयोग (+50%)":"Ads / wide usage (+50%)"}</option></select>
+   <div class="lens gl" id="pOut" style="margin-top:10px"></div></div></div></div>
+
+  <div id="mterm">${sec("📝 "+(h?"काम शुरू करने से पहले":"Before you start any job"))}
+  <div class="card"><ul class="small" style="margin:0;padding-left:1.1em">${M.terms[S.lang==="hi"?"hi":"en"].map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join("")}</ul></div></div>
+
+  <div id="minv">${sec("🧾 "+(h?"बिल बनाएँ (छापें या PDF में सेव करें)":"Make an invoice (print or save as PDF)"), h?"आपके डिवाइस पर ही सेव होता है":"saved only on this device")}
+  <div class="card"><div class="grid g2">
+   <div><label>${h?"आपका नाम / ब्रांड":"Your name / brand"}</label><input id="iMe" value="${esc(v.me||"")}"></div>
+   <div><label>PAN · GSTIN (${h?"अगर हो":"if any"})</label><input id="iTax" value="${esc(v.tax||"")}" placeholder="ABCDE1234F · 24ABCDE1234F1Z5"></div>
+   <div><label>${h?"ग्राहक का नाम और पता":"Client name and address"}</label><input id="iCl" value="${esc(v.cl||"")}"></div>
+   <div><label>${h?"बिल क्रमांक":"Invoice no."}</label><input id="iNo" value="${esc(v.no||"KQD-001")}"></div>
+   <div><label>${h?"भुगतान विवरण (बैंक, IFSC, UPI)":"Payment details (bank, IFSC, UPI)"}</label><input id="iPay" value="${esc(v.pay||"")}"></div>
+   <div><label>GST</label><select id="iGst"><option value="0">${h?"GST नहीं (पंजीकृत नहीं)":"No GST (not registered)"}</option><option value="c" ${v.gst==="c"?"selected":""}>CGST 9% + SGST 9% (${h?"उसी राज्य में":"same state"})</option><option value="i" ${v.gst==="i"?"selected":""}>IGST 18% (${h?"दूसरे राज्य में":"other state"})</option><option value="x" ${v.gst==="x"?"selected":""}>${h?"निर्यात, LUT के तहत 0%":"Export under LUT, 0%"}</option></select></div>
+  </div><label>${h?"काम (हर पंक्ति: विवरण | राशि)":"Items (one per line: description | amount)"}</label>
+  <textarea id="iItems" style="min-height:90px">${esc(v.items||(h?"वेबसाइट कॉपी, 5 पेज | 25000\nअतिरिक्त संशोधन दौर | 3000":"Website copy, 5 pages | 25000\nExtra revision round | 3000"))}</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="iPrint">🖨️ ${h?"बिल छापें / PDF":"Print / save PDF"}</button><span class="small" id="iTot"></span></div>
+  <p class="tiny muted">${h?"TDS: ग्राहक 10% काट सकता है; बिल पूरी राशि का बनाएँ और उनसे TDS प्रमाणपत्र (फ़ॉर्म 16A) माँगें।":"TDS: your client may deduct 10%; invoice the full amount and ask them for the TDS certificate (Form 16A)."}</p></div></div>
+
+  <div id="mchase">${sec("📬 "+(h?"भुगतान पाने के ईमेल और वसूली की सीढ़ी":"Emails that get you paid, and the escalation ladder"), h?"टैप करें, कॉपी करें, नाम बदलें":"tap to copy, then fill in the brackets")}
+  <div class="card"><ol class="small" style="margin:0 0 6px;padding-left:1.2em">${(h?["नियत तारीख़ पर विनम्र रिमाइंडर","7 दिन बाद: तारीख़ पूछें और देरी शुल्क याद दिलाएँ","15 दिन बाद: फ़ोन करें, लिखित में पुष्टि लें","30 दिन बाद: अंतिम सूचना","उद्यम में पंजीकृत हैं तो MSME समाधान पोर्टल पर शिकायत; फ़िल्म/टीवी लेखक SWA की विवाद निपटारा समिति से","आख़िर में: वकील से क़ानूनी नोटिस या उपभोक्ता/दीवानी अदालत"]:["Polite reminder on the due date","After 7 days: ask for a date and mention the late fee","After 15 days: call, then confirm in writing","After 30 days: final notice","If registered on Udyam, file on the MSME Samadhaan portal; film/TV writers can go to SWA's Dispute Settlement Committee","Last resort: a lawyer's legal notice, then civil court"]).map(x=>`<li style="margin:4px 0">${esc(x)}</li>`).join("")}</ol>
+  <div class="row"><a class="btn sm" href="https://samadhaan.msme.gov.in/" target="_blank" rel="noopener">MSME Samadhaan ↗</a><a class="btn sm" href="https://udyamregistration.gov.in/" target="_blank" rel="noopener">${h?"उद्यम पंजीकरण":"Udyam registration"} ↗</a><a class="btn sm" href="https://www.swaindia.org/" target="_blank" rel="noopener">SWA ↗</a></div></div>
+  <div class="grid auto" style="margin-top:10px">${M.scripts.map((x,i)=>{const t=h?x.hi:x.en;return `<div class="card"><h3 style="margin-top:0">${esc(t[0])}</h3><p class="small" style="white-space:pre-wrap">${esc(t[1])}</p><button class="btn sm" data-copy="${i}">📋 ${h?"कॉपी":"Copy"}</button></div>`;}).join("")}</div></div>
+
+  <div id="mtax">${sec("🏛️ "+(h?"भारत में टैक्स की बुनियादी बातें (2026)":"India tax basics (2026)"), h?"सामान्य जानकारी, टैक्स सलाह नहीं":"general information, not tax advice")}
+  <div class="grid g2">${M.tax[S.lang==="hi"?"hi":"en"].map(([t,d])=>`<div class="card"><h3 style="margin-top:0">${esc(t)}</h3><p class="small" style="margin:0">${esc(d)}</p></div>`).join("")}</div>
+  <p class="tiny muted">${h?"आयकर अधिनियम, 2025 1 अप्रैल 2026 से लागू है और धारा संख्याएँ बदल गई हैं। नियम हर बजट में बदलते हैं; किसी CA से पुष्टि करें।":"The Income-tax Act, 2025 applies from 1 April 2026, and section numbers have changed. Rules change every budget; confirm with a CA."} <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">incometax.gov.in ↗</a> · <a href="https://www.gst.gov.in/" target="_blank" rel="noopener">gst.gov.in ↗</a></p></div>
+
+  <div id="mwhere">${sec("🔎 "+(h?"भुगतान वाला काम कहाँ मिलता है":"Where paid work comes from"))}
+  <div class="grid auto">${M.where.map(w=>`<a class="card click" href="${esc(w[3])}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>${esc(h?w[1]:w[0])} ↗</b><div class="small muted">${esc(w[2])}</div></a>`).join("")}</div>
+  <div class="lens gl" style="margin-top:10px"><b>${h?"पहले 5 ग्राहकों का रास्ता":"The first-5-clients plan"}</b>${h?"1) एक ख़ास क्षेत्र चुनें (जैसे स्थानीय रेस्तराँ, एडटेक, रियल एस्टेट)। 2) 3 नमूने लिखें, भले ख़ुद के लिए। 3) हर हफ़्ते 10 व्यक्तिगत संदेश भेजें जिनमें उनके लिए एक ठोस सुधार सुझाया हो। 4) पहले ग्राहक से लिखित प्रशंसा और रेफ़रल माँगें। 5) हर तीसरे ग्राहक के बाद दर 10–20% बढ़ाएँ।":"1) Pick a niche (e.g. local restaurants, edtech, real estate). 2) Write 3 samples, even for yourself. 3) Send 10 personal messages a week, each suggesting one concrete improvement for them. 4) Ask your first client for a written testimonial and a referral. 5) Raise your rate 10–20% after every third client."}</div></div>
+
+  <div id="mstory">${sec("🎬 "+(h?"पैसे और लेखकों की सच्ची कहानियाँ":"True stories about writers and money"))}
+  <div class="grid g3">${M.stories.map(s=>`<div class="card"><h3 style="margin-top:0">${esc(h?s[1]:s[0])}</h3><p class="small">${esc(h?s[3]:s[2])}</p><div class="lens gl" style="margin:0"><b>${h?"सीख":"Takeaway"}</b>${esc(h?s[5]:s[4])}</div></div>`).join("")}</div></div>
+  <p class="tiny muted" style="margin-top:14px">${h?"दरें अनुमानित हैं। क़ानूनी और टैक्स बिंदु सामान्य जानकारी हैं, सलाह नहीं; SWA, वकील या CA से पुष्टि करें।":"Rates are approximate. Legal and tax points are general information, not advice; confirm with SWA, a lawyer or a CA."}</p>`;
+};
+AFTER.money = () => {
+  const v = S.money, h = HI, inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+  $$("[data-jump]").forEach(b => b.onclick = () => { const el = $("#"+b.dataset.jump); if (el) el.scrollIntoView({behavior:"smooth"}); });
+  const calc = () => { v.inc=+$("#cInc").value||0; v.cost=+$("#cCost").value||0; v.hrs=+$("#cHrs").value||1; v.phrs=+$("#pHrs").value||0; v.pbuf=+$("#pBuf").value||0;
+    const rate = (v.inc + v.cost) / (v.hrs * 4.3);
+    $("#cOut").innerHTML = `<b>${h?"आपकी न्यूनतम घंटे की दर":"Your minimum hourly rate"}: ${inr(rate)}</b>${h?`दिन (6 घंटे): ${inr(rate*6)} · इससे कम पर काम न लें; विदेशी ग्राहकों को ज़्यादा बताएँ।`:`Day (6 hours): ${inr(rate*6)} · don't go below this; quote higher to international clients.`}`;
+    const q = rate * v.phrs * (1 + v.pbuf/100) * +$("#pUse").value;
+    $("#pOut").innerHTML = `<b>${h?"सुझाया दाम":"Suggested quote"}: ${inr(Math.ceil(q/500)*500)}</b>${h?`50% अग्रिम: ${inr(Math.ceil(q/500)*250)}। राउंड नंबर बताएँ और संशोधन दौर लिखें।`:`50% advance: ${inr(Math.ceil(q/500)*250)}. Quote a round number and state the revision rounds.`}`;
+    save(); };
+  ["#cInc","#cCost","#cHrs","#pHrs","#pBuf","#pUse"].forEach(id => $(id).addEventListener("input", calc)); calc();
+  const items = () => $("#iItems").value.split("\n").map(l=>l.split("|")).filter(p=>p.length>1&&p[0].trim()).map(p=>[p[0].trim(), +p[1].replace(/[^\d.]/g,"")||0]);
+  const totals = () => { const sub = items().reduce((a,i)=>a+i[1],0), g=$("#iGst").value, tax = (g==="c"||g==="i") ? sub*0.18 : 0; return {sub, g, tax, tot: sub+tax}; };
+  const keep = () => { Object.assign(v, {me:$("#iMe").value, tax:$("#iTax").value, cl:$("#iCl").value, no:$("#iNo").value, pay:$("#iPay").value, gst:$("#iGst").value, items:$("#iItems").value});
+    const t = totals(); $("#iTot").textContent = (h?"कुल: ":"Total: ") + inr(t.tot); save(); };
+  ["#iMe","#iTax","#iCl","#iNo","#iPay","#iGst","#iItems"].forEach(id => $(id).addEventListener("input", keep)); keep();
+  $("#iPrint").onclick = () => { keep(); const t = totals(), it = items();
+    const rows = it.map(i=>`<tr><td>${esc(i[0])}</td><td style="text-align:right">${inr(i[1])}</td></tr>`).join("")
+      + (t.g==="c" ? `<tr><td>CGST 9%</td><td style="text-align:right">${inr(t.tax/2)}</td></tr><tr><td>SGST 9%</td><td style="text-align:right">${inr(t.tax/2)}</td></tr>` : t.g==="i" ? `<tr><td>IGST 18%</td><td style="text-align:right">${inr(t.tax)}</td></tr>` : "");
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(v.no)}</title><style>body{font-family:Georgia,serif;color:#0B1430;max-width:720px;margin:40px auto;padding:0 24px}h1{color:#0B1430;border-bottom:3px solid #F0A93B;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin:20px 0}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}.tot td{font-weight:bold;border-top:2px solid #0B1430}.muted{color:#666;font-size:.85em}</style></head><body>
+      <h1>${h?"बिल / INVOICE":"INVOICE"}</h1><p><b>${esc(v.me||"")}</b><br><span class="muted">${esc(v.tax||"")}</span></p>
+      <p>${h?"बिल क्रमांक":"Invoice no."}: <b>${esc(v.no)}</b> · ${h?"तारीख़":"Date"}: ${new Date().toLocaleDateString("en-IN")}</p><p>${h?"ग्राहक":"Bill to"}: <b>${esc(v.cl||"")}</b></p>
+      <table><tr><th>${h?"विवरण":"Description"}</th><th style="text-align:right">${h?"राशि":"Amount"}</th></tr>${rows}<tr class="tot"><td>${h?"कुल":"Total"}</td><td style="text-align:right">${inr(t.tot)}</td></tr></table>
+      ${t.g==="x"?`<p class="muted">${h?"सेवाओं का निर्यात, LUT के तहत बिना IGST भुगतान।":"Export of services under LUT without payment of IGST."}</p>`:""}
+      <p>${h?"भुगतान विवरण":"Payment details"}: ${esc(v.pay||"")}</p><p class="muted">${h?"कृपया 15 दिनों में भुगतान करें। धन्यवाद!":"Payment due within 15 days. Thank you!"}</p></body></html>`;
+    const w = window.open("", "_blank"); if (!w) return toast(h?"पॉप-अप की अनुमति दें":"Allow pop-ups to print"); w.document.write(html); w.document.close(); w.focus(); setTimeout(()=>w.print(), 300);
+    addXP(5, h?"बिल बनाया":"Invoice made"); };
+  $$("[data-copy]").forEach(b => b.onclick = () => { const x = KK.money.scripts[+b.dataset.copy], t = (h?x.hi:x.en)[1];
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast(h?"कॉपी हो गया":"Copied"), ()=>{ prompt(h?"कॉपी करें:":"Copy this:", t); }); });
 };
 
 /* ---- grow: conferences, lectures & podcasts ---- */
@@ -893,7 +1000,7 @@ function spark(){
   setTimeout(() => $$(".kq-emblem:not(.play)").forEach(e => { e.classList.remove("flash"); void e.getBoundingClientRect(); e.classList.add("flash"); }), 650);
 }
 function openingScroll(){
-  const now = Date.now(); if (REDUCED || now - lastScroll < 150000) return; lastScroll = now;
+  const now = Date.now(); if (REDUCED || now - lastScroll < 150000 || $("#modal").classList.contains("on")) return; lastScroll = now;
   const pool = HI ? OPENINGS : OPENINGS.filter(o => !/[\u0900-\u097F]/.test(o[0]));
   const [q, by] = pool[Math.floor(Math.random()*pool.length)];
   const el = document.createElement("div"); el.className = "kq-scroll";

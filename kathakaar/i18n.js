@@ -7,7 +7,7 @@ KK.ui = {
 "Writing Desk":"लेखन मेज़","Beat Board":"बीट बोर्ड","Tests & Sprints":"टेस्ट और स्प्रिंट","Library: Books & Videos":"लाइब्रेरी: किताबें और वीडियो",
 "Must-Study Works":"ज़रूर पढ़ें-देखें","Methods Atlas":"विधियों का एटलस","Read & Watch Room":"पढ़ें और देखें","History of Storytelling":"कथा-कथन का इतिहास",
 "Writers of the World":"दुनिया के लेखक","Do's & Don'ts":"क्या करें, क्या न करें","Portfolio & Settings":"पोर्टफ़ोलियो और सेटिंग्स",
-"Forms Academy":"लेखन-रूप अकादमी","Career & Craft Guides":"करियर और शिल्प गाइड","Conferences, Lectures & Podcasts":"सम्मेलन, व्याख्यान और पॉडकास्ट",
+"Forms Academy":"लेखन-रूप अकादमी","Money Desk":"पैसे की मेज़","Digital & Brands":"डिजिटल और ब्रांड","Career & Craft Guides":"करियर और शिल्प गाइड","Conferences, Lectures & Podcasts":"सम्मेलन, व्याख्यान और पॉडकास्ट",
 "Self-paced writers' school":"स्व-गति लेखक पाठशाला","Works 100% offline. Your progress is saved on this device only.":"100% ऑफ़लाइन चलता है। आपकी प्रगति सिर्फ़ इसी डिवाइस पर सेव होती है।",
 // home
 "Learn to write anything that moves people.":"ऐसा कुछ भी लिखना सीखें जो लोगों को छू जाए।",
