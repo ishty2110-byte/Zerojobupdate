@@ -36,3 +36,12 @@ KK.levelsMeta = {
     tag:"Why ideas spread: STEPPS, first lines, threads, newsletters, memes, ghostwriting and ethics.",
     hiTag:"विचार क्यों फैलते हैं: STEPPS, पहली पंक्ति, थ्रेड, न्यूज़लेटर, मीम, घोस्ट-राइटिंग और नैतिकता।", lessons:[]});
 })();
+
+/* levels for tracks that still use the shorter lesson format */
+KK.oldLevels = {
+  tv:     ["b","a","b","p","a","a","b","p"],
+  doc:    ["b","b","a","p","a","a","p"],
+  short:  ["b","b","b","a","p","p"],
+  standup:["b","b","a","b","a","a","p","p"],
+  indian: ["b","b","a","a","p","b","a","p"]
+};

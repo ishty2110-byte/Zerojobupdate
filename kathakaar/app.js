@@ -247,19 +247,21 @@ function vTrack(id){
     <div class="row" style="margin-top:14px"><div class="bar" style="width:220px;background:rgba(255,255,255,.25)"><i style="width:${trackPct(id)}%;background:#fff"></i></div><span class="small">${done.length}/${t.lessons.length} lessons</span>
     <a class="btn sm" style="margin-left:auto" href="#/tests?${id}">Take the ${esc(t.name)} quiz</a></div>
   </section>
-  ${t.lessons.map((L,i)=>`
+  ${["b","a","p"].map(lv=>{ const OL=(KK.oldLevels||{})[id]||[], idx=t.lessons.map((_,i)=>i).filter(i=>(OL[i]||"b")===lv); if(!idx.length) return ""; const me=KK.levelsMeta[lv];
+  return `<div class="card lvintro" style="margin-top:16px"><div><b>${me.i} ${me[HI?"hi":"en"]}</b> · <span class="small">${esc(me.sub[HI?"hi":"en"])}</span><div class="tiny muted">${idx.length} ${HI?"पाठ":"lessons"} · ${HI?"हर पाठ में भारतीय और विश्व की असली रचनाओं से उदाहरण":"each lesson has examples from real Indian and global works"}</div></div></div>`
+  + idx.map(i=>{const L=t.lessons[i]; return `
   <details class="lesson ${done.includes(i)?"done":""}" data-i="${i}">
-    <summary><span class="num">${done.includes(i)?"✓":i+1}</span><div><b>${esc(L.t)}</b><div class="tiny muted">${esc(L.core.slice(0,90))}…</div></div></summary>
+    <summary><span class="num">${done.includes(i)?"✓":i+1}</span><div><span class="lvbadge lv-${lv}">${me.i} ${me[HI?"hi":"en"]}</span><b>${esc(L.t)}</b><div class="tiny muted">${esc(L.core.slice(0,90))}…</div></div></summary>
     <div class="body">
       <p>${esc(L.core)}</p>
-      <div class="lens"><b>🪔 Indian lens</b>${esc(L.in)}</div>
-      <div class="lens gl"><b>🌍 Global lens</b>${esc(L.gl)}</div>
+      <div class="lens"><b>🪔 Indian example</b>${esc(L.in)}</div>
+      <div class="lens gl"><b>🌍 Global example</b>${esc(L.gl)}</div>
       <label>✏️ Try it: ${esc(L.ex)}</label>
       <textarea data-ex="${id}:${i}" placeholder="Write here — saved automatically on this device.">${esc(S.ex[id+":"+i]||"")}</textarea>
       <div class="row between" style="margin-top:10px"><span class="tiny muted" data-wc="${id}:${i}"></span>
         <button class="btn ${done.includes(i)?"":"pri"}" data-done="${i}">${done.includes(i)?"Completed ✓":"Mark complete (+20 XP)"}</button></div>
     </div>
-  </details>`).join("")}
+  </details>`;}).join(""); }).join("")}
   <div class="section-title"><h2>Best references</h2><a class="small" href="#/library">Full library →</a></div>
   <div class="grid auto">${refs.map(cardRes).join("")}</div>
   <div class="section-title"><h2>Study these works</h2><a class="small" href="#/works">All must-study works →</a></div>
@@ -1039,16 +1041,17 @@ function vModTrack(id){
    <button class="btn sm" id="lvcheck">🧭 ${H?"कहाँ से शुरू करूँ? 1 मिनट की जाँच":"Where should I start? 1-minute check"}</button></div>
   ${M.map((m,i)=>m.lv!==lv?"":modCard(id,m,i,done.includes(i))).join("")}`;
 }
+function t_modPos(id,i){ const M=T[id].mods, lv=M[i].lv, same=M.map((m,j)=>[m,j]).filter(([m])=>m.lv===lv); return (same.findIndex(([,j])=>j===i)+1)+"/"+same.length; }
 function modCard(id,m,i,isDone){
   const H=HI, k=id+":"+i, swap=i%2===1;
   const opts = swap ? [[m.f[2],m.f[3],1],[m.f[0],m.f[1],0]] : [[m.f[0],m.f[1],0],[m.f[2],m.f[3],1]];
   const ck = (L2([m.c[0],m.c[1]])||[]);
   const ref = r => { const int=r[2].startsWith("#"); return `<li><span class="chip ${r[1]}">${r[1]==="free"?(H?"मुफ़्त":"Free"):(H?"सशुल्क":"Paid")}</span> <a href="${esc(r[2])}" ${int?"":'target="_blank" rel="noopener"'}>${esc(r[0])}${int?" →":" ↗"}</a></li>`; };
   return `<details class="lesson mod ${isDone?"done":""}" data-i="${i}">
-   <summary><span class="num">${isDone?"✓":i+1}</span><div><b>${esc(L2(m.t))}</b><div class="tiny muted">⏱ ${m.m} ${H?"मिनट":"min"} · ${esc(L2(m.w).slice(0,96))}…</div></div></summary>
+   <summary><span class="num">${isDone?"✓":i+1}</span><div><span class="lvbadge lv-${m.lv}">${KK.levelsMeta[m.lv].i} ${KK.levelsMeta[m.lv][H?"hi":"en"]} · ${H?"मॉड्यूल":"Module"} ${t_modPos(id,i)}</span><b>${esc(L2(m.t))}</b><div class="tiny muted">⏱ ${m.m} ${H?"मिनट":"min"} · ${esc(L2(m.w).slice(0,96))}…</div></div></summary>
    <div class="body">
     <p class="mwhy">🎯 ${esc(L2(m.w))}</p>
-    <h4 class="mh">📘 ${H?"सीखें":"Learn"}</h4><ol class="msteps">${L2(m.l).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+    <h4 class="mh">📘 ${H?"सीखें — हर क़दम के साथ असली रचना से उदाहरण":"Learn — each step with an example from a real work"}</h4><ol class="msteps">${L2(m.l).map((s,j)=>{const e=((KK.stepEx||{})[id]||[])[i]; const x=e&&e[j]; return `<li>${esc(s)}${x?`<div class="stepex"><span class="sxw">🎬 ${esc(x[0])}</span>${esc(H?x[2]:x[1])}</div>`:""}</li>`;}).join("")}</ol>
     <h4 class="mh">👀 ${H?"उदाहरण देखें":"See it in action"}</h4>
     <div class="mex">${m.x.map(e=>{const K=XK[e[0]]; return `<div class="mexc ${K[2]}"><span class="chip ${K[2]}">${K[0]} ${K[1]}</span><b>${esc(e[1])}</b><p>${esc(H?e[3]:e[2])}</p></div>`;}).join("")}</div>
     <h4 class="mh">🔧 ${H?"सुधारें: कौन-सा बेहतर है?":"Fix it: which version is stronger?"}</h4>
@@ -1172,6 +1175,8 @@ function qsSearch(q){
 function qsAnswer(q){
   const ws = qsNorm(q);
   if (/path|route|रास्ता|राह|रोडमैप|roadmap/i.test(q)) return {paths:true};
+  if (/^\s*(hi+|hello+|hey+|hii+|namaste|namaskar|salaam|salam|good (morning|afternoon|evening)|नमस्ते|नमस्कार|हैलो|हेलो|हाय|सलाम|प्रणाम)\b[\s!.?🙏]*$/i.test(q) || /^\s*(नमस्ते|नमस्कार|हैलो|हेलो|हाय|सलाम|प्रणाम)/.test(q))
+    return {text: HI ? `नमस्ते${S.name?", "+S.name:""}! 🙏 हैलो! आज क्या लिखना चाहेंगे? किसी विधा का नाम लिखें (जैसे कविता, रील, उपन्यास) या पूछें "मेरे लिए रास्ता बनाओ"।` : `Hello${S.name?", "+S.name:""}! Namaste 🙏 What would you like to write today? Name a form (poetry, reels, a novel…) or ask me to "make me a path".`};
   let best=null, bs=0;
   QS.intents.forEach(it => { const ks = it.k.toLowerCase().split(/\s+/); let s=0; ws.forEach(w => { if (ks.includes(w)) s+=2; else if (w.length>3 && ks.some(k=>k.length>3 && (k.startsWith(w)||w.startsWith(k)))) s+=1; }); if (s>bs) { bs=s; best=it; } });
   if (best && bs>=2) return {text:AT(best), go:best.go};

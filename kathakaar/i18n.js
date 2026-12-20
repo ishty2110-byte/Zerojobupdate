@@ -20,7 +20,7 @@ KK.ui = {
 "Save this page (or install it from your browser menu → \"Install app\" / \"Add to Home screen\"). All lessons, tools, tests and your progress work without internet. Back up your progress anytime from":"यह पेज सेव करें (या ब्राउज़र मेनू → \"Install app\" / \"Add to Home screen\" से इंस्टॉल करें)। सभी पाठ, टूल, टेस्ट और आपकी प्रगति बिना इंटरनेट के चलते हैं। प्रगति का बैकअप कभी भी लें:",
 "The story of our name & logo":"हमारे नाम और लोगो की कहानी",
 // track
-"LEARNING TRACK":"सीखने का ट्रैक","🪔 Indian lens":"🪔 भारतीय दृष्टि","🌍 Global lens":"🌍 वैश्विक दृष्टि","Best references":"सर्वश्रेष्ठ संदर्भ","Full library →":"पूरी लाइब्रेरी →",
+"LEARNING TRACK":"सीखने का ट्रैक","🪔 Indian example":"🪔 भारतीय उदाहरण","🌍 Global example":"🌍 विश्व उदाहरण","Best references":"सर्वश्रेष्ठ संदर्भ","Full library →":"पूरी लाइब्रेरी →",
 "Study these works":"इन रचनाओं का अध्ययन करें","All must-study works →":"सभी ज़रूरी रचनाएँ →","Completed ✓":"पूरा ✓","Mark complete (+20 XP)":"पूरा करें (+20 XP)",
 "Write here — saved automatically on this device.":"यहाँ लिखें — इसी डिवाइस पर अपने-आप सेव होता है।","India":"भारत","Global":"वैश्विक","Free":"मुफ़्त","Paid":"सशुल्क","Open ↗":"खोलें ↗",
 "Find at your library / bookstore / e-book store":"लाइब्रेरी / किताब की दुकान / ई-बुक स्टोर पर खोजें",

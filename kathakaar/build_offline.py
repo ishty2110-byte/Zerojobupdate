@@ -2,7 +2,7 @@
 from pathlib import Path
 d = Path(__file__).parent
 html = (d / "index.html").read_text()
-for js in ("data.js", "data2.js", "data3.js", "data-modules.js", "data-mod-story.js", "data-mod-novel.js", "data-mod-film.js", "data-mod-radio.js", "data-methods2.js", "data-writers2.js", "data-mod-creative.js", "data-mod-poetry.js", "data-mod-copy.js", "data-mod-reels.js", "data-mod-viral.js", "data-money.js", "data-hi.js", "data-beats.js", "data-arabic.js", "data-saathi.js", "i18n.js", "logo.js", "app.js"):
+for js in ("data.js", "data2.js", "data3.js", "data-modules.js", "data-mod-story.js", "data-mod-novel.js", "data-mod-film.js", "data-mod-radio.js", "data-methods2.js", "data-writers2.js", "data-mod-creative.js", "data-mod-poetry.js", "data-mod-copy.js", "data-mod-reels.js", "data-mod-viral.js", "data-money.js", "ex-story.js", "ex-novel.js", "ex-film.js", "ex-radio.js", "ex-creative.js", "ex-poetry.js", "ex-copy.js", "ex-reels.js", "ex-viral.js", "data-hi.js", "data-beats.js", "data-arabic.js", "data-saathi.js", "i18n.js", "logo.js", "app.js"):
     html = html.replace(f'<script src="{js}"></script>', "<script>\n" + (d / js).read_text().replace("</script>", "<\\/script>") + "\n</script>")
 html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', "")
 html = html.replace('<link rel="stylesheet" href="fonts/fonts.css">\n', "")  # single file uses device fonts to stay small

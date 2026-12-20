@@ -1,8 +1,8 @@
 /* Qalam Saathi — the app's built-in guide. Works offline: it matches your question to topics and searches the app. */
 window.KK = window.KK || {};
 KK.saathi = {
-hello:{en:"Salaam! I'm Qalam Saathi, your guide to this app. Ask me anything about how it works, or tell me what you want to write and I'll make you a path.",
- hi:"सलाम! मैं क़लम साथी हूँ, इस ऐप में आपका गाइड। ऐप कैसे काम करता है, कुछ भी पूछें, या बताइए कि आप क्या लिखना चाहते हैं, मैं आपके लिए रास्ता बना दूँगा।"},
+hello:{en:"Hello! Namaste! 🙏 I'm Qalam Saathi, your guide to this app. Ask me anything about how it works, or tell me what you want to write and I'll make you a path.",
+ hi:"नमस्ते! हैलो! 🙏 मैं क़लम साथी हूँ, इस ऐप में आपका गाइड। ऐप कैसे काम करता है, कुछ भी पूछें, या बताइए कि आप क्या लिखना चाहते हैं, मैं आपके लिए रास्ता बना दूँगा।"},
 chips:{en:["What is this app?","What can I achieve?","How do I start?","Make me a path","How does it work offline?","How do I earn from writing?"],
  hi:["यह ऐप क्या है?","मैं क्या हासिल कर सकता हूँ?","शुरुआत कैसे करूँ?","मेरे लिए रास्ता बनाओ","ऑफ़लाइन कैसे चलता है?","लेखन से कमाई कैसे करूँ?"]},
 fallback:{en:"Here is what I found in the app for that. Tap a link to open it, or try a topic below.",
