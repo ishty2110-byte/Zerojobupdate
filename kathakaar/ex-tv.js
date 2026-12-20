@@ -48,7 +48,7 @@ KK.stepEx.tv = [
  ["Sarabhai vs Sarabhai","Maya's snobbery against Monisha's middle-class habits.","माया का नकचढ़ापन बनाम मोनिषा की मध्यवर्गीय आदतें।"],
  ["Flop Show (1989)","Each short episode takes a simple errand and lets red tape make it a disaster.","हर छोटा एपिसोड एक साधारण काम लेता है और लालफ़ीताशाही से उसे तबाही बना देता है।"],
  ["The Office (UK)","David Brent's awkward catchphrases grow from his need to be liked.","डेविड ब्रेंट के अटपटे तकिया-कलाम उसकी पसंद किए जाने की ज़रूरत से उगते हैं।"],
- ["Seinfeld (1989–98)","Its creators called it 'a show about nothing'; the jokes come from each character's petty obsessions.","इसके रचनाकारों ने इसे 'कुछ नहीं के बारे में शो' कहा; चुटकुले हर किरदार की छोटी सनक से आते हैं।"]],
+ ["Seinfeld (1989–98)","It is nicknamed 'a show about nothing', a joke from one of its own episodes; the jokes come from each character's petty obsessions.","इसे 'कुछ नहीं के बारे में शो' कहा जाता है, जो इसके ही एक एपिसोड का मज़ाक था; चुटकुले हर किरदार की छोटी सनक से आते हैं।"]],
 /* 9 True stories */
 [["Scam 1992","Built on a well-researched book by two financial journalists.","दो वित्तीय पत्रकारों की गहरे शोध वाली किताब पर बनी।"],
  ["Scam 1992","The series was adapted from The Scam by Debashis Basu and Sucheta Dalal.","सीरीज़ देबाशीष बसु और सुचेता दलाल की 'द स्कैम' से रूपांतरित है।"],

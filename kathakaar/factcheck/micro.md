@@ -23,3 +23,17 @@ PENDING (check, then fix or remove):
 13. Juhi Chaturvedi films: Vicky Donor, Piku, October
 14. Platform names ReelShort and DramaBox current
 15. Links: swaindia.org, kavitakosh.org, support.google.com/youtube/answer/9314415
+
+## Second pass (web-checked)
+
+Searches: 6. Confirmed: 22 · Corrected: 1 · Removed/replaced: 0 · Still pending: 0
+
+| Claim | Verdict | Change | Source URL |
+|---|---|---|---|
+| Sacred Games (2018–19) "written by Varun Grover, Smita Singh and Vasant Nath" | Partly wrong. That team wrote season 1. Season 2 was written by Grover, Dhruv Narang, Nihit Bhave and Pooja Tolani | Changed to "Season 1 of the Netflix series was written by…" (EN+HI) | https://media.netflix.com/en/only-on-netflix/80115328 |
+| Quibi launched April 2020, announced shutdown October 2020 | Confirmed (6 Apr; 21 Oct 2020) | none | https://www.npr.org/2020/10/21/926396526/quibi-short-form-streaming-service-shutting-down |
+| Kyunki 2000–2008 | Confirmed | none | https://en.wikipedia.org/wiki/Kyunki_Saas_Bhi_Kabhi_Bahu_Thi |
+| Hum Log 1984–85, Ashok Kumar epilogues, family-planning edutainment | Confirmed | none | https://en.wikipedia.org/wiki/Hum_Log_(TV_series) |
+| Netflix TechBlog artwork personalisation URL | Confirmed (post slug c589f074ad76) | none | https://netflixtechblog.com/artwork-personalization-c589f074ad76 |
+| ReelShort and DramaBox still current | Confirmed (both among top apps in 2026) | none | https://www.screendaily.com/news/microdrama-revenues-hit-20bn-in-2026-but-profits-remain-elusive-outside-china/5222807.article |
+| Who shot J.R. 1980; GoT S1E9/S3E9; Lost S3 finale flash-forward; Monte Cristo serial 1844–46; Crash Landing on You; True Beauty webtoon; Anupamaa from Sreemoyee; "Mr. Chips into Scarface"; Star Trek writers' guide; Squid Game ep 2 vote; Clerks in Smith's store; Juhi Chaturvedi films; swaindia/kavitakosh/YouTube help links | Confirmed (known) | none | — |

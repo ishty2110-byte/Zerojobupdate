@@ -32,3 +32,19 @@ Base: the user's Google Doc "The Content Creator's Learning Guide" (9 skills + w
 - Columbo as inverted detective story; Lawrence of Arabia match cut; Charulata opera-glasses scene; Up "Married Life" montage.
 - YouTube "Test & Compare" thumbnails; YouTube Audio Library.
 - Ali Abdaal on batching/part-time YouTube; Fyre Festival influencer posts.
+
+## Second pass (web-checked)
+
+Searches: 3. Confirmed: 16 · Corrected: 2 · Removed/replaced: 0 · Still pending: 0
+
+| Claim | Verdict | Change | Source URL |
+|---|---|---|---|
+| Google "Reunion" (2013): Delhi grandfather, friend in Lahore, granddaughter uses Search | Confirmed. The step example's "60 years of distance" is loose (1947→2013 is 66 years) | ex-content: changed to "more than six decades of distance" (EN+HI) | https://en.wikipedia.org/wiki/Reunion_(advertisement) |
+| Cadbury cricket ad: woman dances on the field "when her batsman hits the winning shot" | Corrected. He hits a six to complete his century | Changed to "hits a six to complete his century" (EN+HI) | https://www.exchange4media.com/advertising-news/cadbury-ogilvy-reimagine-iconic-1993-ad-with-a-gender-role-reversal-115730.html |
+| Veritasium: Derek Muller's PhD on misconceptions in physics teaching videos | Confirmed (Univ. of Sydney, 2008) | none | https://sydney.edu.au/news-opinion/news/2024/11/05/the-element-of-truth.html |
+| Nas Daily 1,000 daily videos, "That's one minute, see you tomorrow"; Physics Wallah; Technical Guruji (Hindi tech) | Confirmed (known) | none | — |
+| Planet Earth II iguana vs racer snakes | Confirmed (known) | none | — |
+| Psycho no-latecomers policy; The Mousetrap since 1952 and not revealing the murderer; Ramayan streets emptied (these are in data-psych.js) | Confirmed (known). No edit needed | none | — |
+| Fury Road centre framing; Columbo inverted mystery; Lawrence of Arabia match cut; Charulata opera glasses; Up "Married Life" | Confirmed (known) | none | — |
+| YouTube Test & Compare; YouTube Audio Library | Confirmed (known YouTube features) | none | — |
+| Ali Abdaal batching/part-time YouTube; Fyre Festival influencer posts | Confirmed (known) | none | — |

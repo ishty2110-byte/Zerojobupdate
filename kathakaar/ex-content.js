@@ -3,7 +3,7 @@ KK.stepEx = KK.stepEx || {};
 KK.stepEx.content = [
 /* 1 storytelling */
 [["Humans of Bombay","Each post centres on one person and what they wanted — a job, a marriage, a second chance — so a single photo becomes a story.","हर पोस्ट एक व्यक्ति और उसकी चाहत पर टिकी होती है — नौकरी, शादी, दूसरा मौक़ा — इसलिए एक फ़ोटो कहानी बन जाती है।"],
- ["Google Reunion ad (2013)","The obstacle is Partition and 60 years of distance; without it, two old friends meeting would be ordinary.","रुकावट है विभाजन और 60 साल की दूरी; उसके बिना दो पुराने दोस्तों का मिलना साधारण होता।"],
+ ["Google Reunion ad (2013)","The obstacle is Partition and more than six decades of distance; without it, two old friends meeting would be ordinary.","रुकावट है विभाजन और छह दशक से ज़्यादा की दूरी; उसके बिना दो पुराने दोस्तों का मिलना साधारण होता।"],
  ["Kurzgesagt","Many videos follow a clear arc: a situation, an escalating problem, and a hopeful or thought-provoking resolution.","कई वीडियो साफ़ ग्राफ़ पर चलते हैं: एक स्थिति, बढ़ती समस्या, और उम्मीद भरा या सोचने पर मजबूर करने वाला हल।"],
  ["The Lunchbox (2013)","Specific details — a misdelivered dabba, the smell of food, handwritten notes — make a quiet story feel real.","ठोस ब्योरे — ग़लत पहुँचा डब्बा, खाने की ख़ुशबू, हाथ से लिखी चिट्ठियाँ — एक शांत कहानी को असली बनाते हैं।"],
  ["Pixar's Up — 'Married Life' montage","A whole marriage is told in a few wordless minutes of images and music; it works with the sound of dialogue off.","पूरी शादी कुछ बिना शब्दों के मिनटों में तस्वीरों और संगीत से कही गई है; संवाद की आवाज़ के बिना भी काम करती है।"]],

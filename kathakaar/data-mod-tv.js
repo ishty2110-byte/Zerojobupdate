@@ -44,7 +44,7 @@ KK.mods.tv = [
  y:["Pick one episode of a show you like. Mark its cold open, each act-out and the final hook with timecodes. Then outline your pilot in the same act structure (cold open + 4 acts).","पसंद के किसी शो का एक एपिसोड चुनें। उसके कोल्ड ओपन, हर अंक-अंत और अंतिम हुक को टाइमकोड के साथ चिह्नित करें। फिर अपने पायलट की उसी अंक-ढाँचे (कोल्ड ओपन + 4 अंक) में रूपरेखा बनाएँ।"],
  c:[["My episode has a cold open that grabs attention.","Each act ends on a reveal, reversal or decision.","The episode's own story is resolved or clearly paused.","The last scene leads into the next episode."],["मेरे एपिसोड में ध्यान खींचने वाला कोल्ड ओपन है।","हर अंक ख़ुलासे, पलटाव या फ़ैसले पर ख़त्म होता है।","एपिसोड की अपनी कहानी सुलझी है या साफ़ तौर पर रुकी है।","आख़िरी दृश्य अगले एपिसोड में ले जाता है।"]],
  q:["What is a cold open?","कोल्ड ओपन क्या है?",["The end credits","A short scene before the titles that grabs attention","A recap of last season","The theme song"],["अंतिम क्रेडिट","शीर्षकों से पहले ध्यान खींचने वाला छोटा दृश्य","पिछले सीज़न का रीकैप","थीम गाना"],1],
- r:[["The Hollywood Reporter: Breaking Bad's misdirection openings","free","https://www.hollywoodreporter.com/tv/tv-news/misdirection-opening-scenes-breaking-bad-928678/"],["Beat Board","free","#/beats"],["Microdrama track: hooks and cliffs","free","#/track/micro"]]},
+ r:[["Breaking Bad cold opens and flash-forwards (search)","free","https://www.google.com/search?q=Breaking+Bad+cold+open+flash+forward+analysis"],["Beat Board","free","#/beats"],["Microdrama track: hooks and cliffs","free","#/track/micro"]]},
 
 {lv:"b", m:25,
  t:["TV script format: single-camera, multi-camera and Indian practice","टीवी स्क्रिप्ट फ़ॉर्मैट: सिंगल-कैमरा, मल्टी-कैमरा और भारतीय चलन"],

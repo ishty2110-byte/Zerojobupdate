@@ -59,7 +59,7 @@ KK.stepEx.doc = [
 [["Making a Murderer (Netflix, 2015)","Each episode ends on a new question about the case, like a drama series.","हर एपिसोड मामले पर नए सवाल पर ख़त्म होता है, ड्रामा सीरीज़ की तरह।"],
  ["Curry & Cyanide: The Jolly Joseph Case (Netflix, 2023)","Relies on police investigators, family members and court proceedings for its account.","अपने ब्योरे के लिए पुलिस जाँचकर्ताओं, परिवार के सदस्यों और अदालती कार्यवाही पर निर्भर है।"],
  ["Indian YouTube explainers","The best ones show charts, documents and sources on screen while explaining.","सबसे अच्छे वाले समझाते हुए स्क्रीन पर चार्ट, दस्तावेज़ और स्रोत दिखाते हैं।"],
- ["The Jinx (2015)","Its final reveal was based on real audio, not a misleading edit of the facts.","इसका अंतिम ख़ुलासा असली ऑडियो पर आधारित था, तथ्यों के भ्रामक एडिट पर नहीं।"],
+ ["The Jinx (2015)","Reporting in 2019 showed its final 'confession' lines were aired out of their original order, so even real audio can mislead when re-sequenced.","2019 की रिपोर्टों से पता चला कि इसके अंतिम 'कबूलनामे' वाले वाक्य अपने असली क्रम से हटाकर दिखाए गए थे, यानी असली ऑडियो भी क्रम बदलने पर गुमराह कर सकता है।"],
  ["House of Secrets: The Burari Deaths (2021)","Dealing with a real family's deaths required care with records, relatives and public claims.","एक असली परिवार की मौतों से जुड़े होने के कारण रिकॉर्ड, रिश्तेदारों और सार्वजनिक दावों में सावधानी ज़रूरी थी।"]],
 /* 11 Pitching and funding */
 [["PSBT","An Indian public-service trust that commissions documentaries through open calls.","एक भारतीय जन-सेवा ट्रस्ट जो खुली कॉल से डॉक्यूमेंट्री कमीशन करता है।"],
