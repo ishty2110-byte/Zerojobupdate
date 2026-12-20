@@ -42,7 +42,6 @@ KK.levelsMeta = {
 
 /* levels for tracks that still use the shorter lesson format */
 KK.oldLevels = {
-  doc:    ["b","b","a","p","a","a","p"],
   short:  ["b","b","b","a","p","p"],
   standup:["b","b","a","b","a","a","p","p"],
   indian: ["b","b","a","a","p","b","a","p"]

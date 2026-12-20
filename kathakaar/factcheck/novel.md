@@ -42,3 +42,59 @@ Summary: about 95 checkable claims listed / 0 web-confirmed / 18 corrected (soft
 | 2 (r) | Gutenberg search link for Devdas translation | REPLACED | archive.org search link | PENDING |
 
 Kept unchanged, all PENDING a web check: Godaan (Hori's cow); Jurassic Park; White Tiger (letters to the Chinese premier); ASOIAF chapter POVs; Midnight's Children, 1984 and Hobbit opening lines; Godfather restaurant scene; Elmore Leonard's "part readers skip" and "said" rules; Rowling's Order of the Phoenix plot grid; King's On Writing (discovery writing, six weeks in a drawer, about 2,000 words a day); Snowflake method (Ingermanson) and its URL; Dan Wells' seven-point structure; Tomb of Sand (International Booker 2022, tr. Daisy Rockwell); Gatsby (Gutenberg #64317, the green light, galley revisions); Hemingway's 39 endings of A Farewell to Arms; Twain's lightning-bug quote; Maxwell Perkins; Rowling's first book rejected by about 12 publishers before Bloomsbury; Murakami's 4 a.m. routine; agent commission of 10–15%; Indian print royalties of 7–10%; copyright arising on creation (India); Insta Millionaire (Pocket FM); all book titles and authors in the references (Story Genius, Creating Character Arcs, Scene & Structure, Hooked, Save the Cat! Writes a Novel, Emotional Craft of Fiction, Wonderbook, Self-Editing for Fiction Writers); the URLs for Hemingway Editor, Reedsy, Critique Circle, Jane Friedman, Pratilipi, Notion Press and copyright.gov.in.
+
+## Second pass (web-checked)
+
+45 web searches used (the full cap). Counts: **25 confirmed**, **19 corrected**, **3 removed and replaced**, about 40 minor items **still pending** (not searched because the cap was reached; listed below the table).
+
+| Claim | Verdict | Change | Source URL |
+|---|---|---|---|
+| Tomb of Sand, tr. Daisy Rockwell, International Booker 2022 | CONFIRMED | none | https://thebookerprizes.com/the-booker-library/prize-years/international/2022 |
+| Hemingway rewrote the Farewell to Arms ending 39 times | CORRECTED (more precise) | Added "1958 Paris Review interview" and that a 2012 edition printed 47 draft endings | https://www.npr.org/2012/07/22/156991302/new-edition-includes-39-different-farewells-to-arms |
+| Twain lightning-bug quote | CONFIRMED | none (letter to George Bainton, 1888) | https://quoteinvestigator.com/2019/09/02/lightning/ |
+| Rowling's first book rejected by "around a dozen" publishers | CORRECTED | "Rowling has said 12 publishers turned it down (some accounts give fewer)" | https://time.com/4996888/harry-potter-j-k-rowling-original-pitch |
+| Murakami's 4 a.m. routine | CORRECTED | Limited to novel-writing periods; added 10 km run or swim in the afternoon | https://theparisreview.org/interviews/2/the-art-of-fiction-no-182-haruki-murakami |
+| King: about 2,000 words a day; draft in a drawer at least six weeks | CONFIRMED | none | https://www.inc.com/emily-canal/stephen-king-it-movie-box-office.html |
+| Rowling's handwritten plot grid for Order of the Phoenix | CONFIRMED | none | https://openculture.com/2014/07/j-k-rowling-plotted-harry-potter-with-a-hand-drawn-spreadsheet.html |
+| Atwood: nothing in Handmaid's Tale that people had not already done | CONFIRMED | none | https://lithub.com/margaret-atwood-on-how-she-came-to-write-the-handmaids-tale |
+| Pride and Prejudice: "First Impressions", 1790s, published 1813 | CORRECTED (more precise) | Drafted 1796–97, heavily revised 1811–12, published 1813 | https://jasna.org/austen/works/pride-prejudice/ |
+| Gaiman's "almost always right / almost always wrong" rule | CONFIRMED (secondary sources only) | none; quote sites cite his 2010 Guardian "Ten rules for writing fiction"; Guardian page could not be opened | https://wist.info/gaiman-neil/26318/ |
+| Vonnegut: "Start as close to the end as possible" | CONFIRMED | none (rule 5, Bagombo Snuff Box preface) | https://www.themarginalian.org/2012/04/03/kurt-vonnegut-on-writing-stories/ |
+| Inklings met in Lewis's college rooms; Tolkien read LOTR chapters | CONFIRMED | none | https://www.ebsco.com/research-starters/history/lewis-convenes-inklings |
+| Tolkien "credited Lewis's encouragement" | CORRECTED (more precise) | Tolkien said he would never have finished LOTR without Lewis's encouragement | https://apilgriminnarnia.com/2013/11/26/the-unpayable-debt-of-writing-friends |
+| Anna Todd, After: Wattpad, then a book series | CONFIRMED | none | https://www.simonandschuster.com/books/After/Anna-Todd/After-series-The/9781476792545 |
+| The Martian: free chapters on website, then Kindle, then publisher and film | CONFIRMED | none | https://www.hollywoodreporter.com/news/how-a-99-cent-novel-842582 |
+| Fifty Shades: fan fiction, small press, then major publisher | CONFIRMED | none (The Writer's Coffee Shop, then Vintage) | https://en.wikipedia.org/wiki/Fifty_Shades_of_Grey |
+| Amish: Meluha turned down by many publishers; own money on marketing | CORRECTED (more precise) | "stopped counting after 20"; agent paid for printing, Amish for marketing | https://yourstory.com/2017/07/amish-tripathi-author-banker-rejection-publisher |
+| Writer's Side, founded by Kanishka Gupta | CONFIRMED | none | https://writersside.com/ |
+| Writer Beware, SFWA-backed, warns about vanity publishers | CONFIRMED | none | https://sfwa.org/other-resources/writer-beware/about/ |
+| Bhagat: 3 Idiots (loosely), Kai Po Che!, 2 States | CONFIRMED | none | https://en.wikipedia.org/wiki/Chetan_Bhagat |
+| KDP: Hindi and other Indian languages for ebooks only | CONFIRMED | none (paperback not available for these languages) | https://kdp.amazon.com/help/topic/G202124400 |
+| Indian print royalty often about 7–10% of cover price | CONFIRMED (approx; blog and publisher sources) | none | https://blog.ipleaders.in/negotiation-royalty-clause-contract-book-publishing/ |
+| Agent commission "often 10–15%" | CORRECTED | Usually about 15% on home deals, often 20% on foreign rights | https://scroll.in/article/822191/scroll_in |
+| Copyright arises on creation in India; registration optional but useful evidence | CONFIRMED | none | https://www.mondaq.com/india/copyright/1568868/is-registration-of-a-work-with-the-copyright-office-necessary |
+| Elmore Leonard: "I try to leave out the part that readers tend to skip" | CORRECTED | Exact rule 10 wording: "Try to leave out the part that readers tend to skip" (2001 rules) | https://www.themarginalian.org/2013/08/21/elmore-leonard-10-rules-of-writing/ |
+| Elmore Leonard: "famous for dialogue carried by 'said'" | CORRECTED | Now quotes his rule 3: "Never use a verb other than said to carry dialogue" | https://csmonitor.com/Books/2008/0115/p16s01-bogn.html |
+| Dan Wells, I Am Not a Serial Killer, seven-point structure lectures | CONFIRMED | none | https://writingexcuses.com/writing-excuses-7-41-seven-point-story-structure/ |
+| Gatsby: Fitzgerald "moved Gatsby's backstory around" in proofs | CORRECTED | After his editor asked for more of Gatsby's past, he rewrote and reordered chapters in the galleys | https://dpul.princeton.edu/gatsby100/feature/trimalchio-in-west-europe |
+| Maxwell Perkins helped Fitzgerald, Hemingway, Wolfe | CONFIRMED | none | https://en.wikipedia.org/wiki/Maxwell_Perkins |
+| Insta Millionaire is a Pocket FM series | CONFIRMED | none | https://www.mediainfoline.com/entertainment/pocket-fm-blockbuster-audio-series-insta-millionaire-storms-audio-entertainment |
+| Gatsby is Gutenberg #64317 | CONFIRMED | none | https://gutenberg.org/ebooks/64317 |
+| Snowflake method by Ingermanson; deep-link URL | CORRECTED (link) | Creator confirmed; the exact article path could not be confirmed, so the link is now the site homepage | https://www.thecreativepenn.com/2014/09/02/snowflake-method/ |
+| Hunger Games printed in three parts | CORRECTED (more precise) | Added the part titles: The Tributes, The Games, The Victor; first person, present tense confirmed | https://americanliterature.com/author/suzanne-collins/book/the-hunger-games |
+| White Tiger: letters to "a Chinese premier" | CORRECTED (more precise) | Premier Wen Jiabao, over seven nights | https://www.litcharts.com/lit/the-white-tiger/chapter-1-the-first-night |
+| A Suitable Boy "about 1,350 pages, first edition; Seth worked on it for years"; verse contents | CORRECTED | "1,349 pages in hardback, in 19 parts"; "worked on for years" removed (not checked); couplet contents confirmed | https://en.wikipedia.org/wiki/A_Suitable_Boy |
+| Tamas: Murad Ali pays Nathu to kill a pig "for a vet"; carcass at a mosque; riots | CONFIRMED | none | https://en.wikipedia.com/wiki/Tamas_(book) |
+| Maila Anchal: Purnea village; landmark of aanchalik fiction | CONFIRMED | none | https://thewire.in/books/the-novel-and-the-nation-revisiting-phanishwar-nath-renus-maila-aanchal-70-years-on |
+| Christie's notebooks: lists of suspects and clues | CORRECTED | 73 notebooks of plot ideas and variations; she tried different suspects as the murderer | https://www.kirkusreviews.com/book-reviews/john-curran/agatha-christie/print |
+| Nayi Kahani writers argued over each other's work in coffee houses | CORRECTED | Coffee-house claim not confirmed and dropped; now only that Rakesh, Kamleshwar and Yadav are the movement's three leading writers | https://www.tribuneindia.com/news/variety/mohan-rakeshs-nai-kahani |
+| Midnight's Children opening; born at the moment of independence | CONFIRMED | none | https://www.sparknotes.com/lit/midnightschildren/summary/ |
+| Godaan: Hori's wish for a cow; debt | CONFIRMED | none | https://en.wikipedia.org/wiki/Godaan |
+| Godfather: gun "hidden in the toilet" | CORRECTED (more precise) | Gun taped behind the toilet cistern | https://www.litcharts.com/lit/the-godfather/chapter-11 |
+| Raag Darbari: Rangnath "a city-educated student" | CORRECTED (more precise) | Vaidyaji's nephew, fresh from an M.A., visiting for a few months | https://en.wikipedia.org/wiki/Raag_Darbari_(novel) |
+| Girl on the Train hook (ex, step 5) | REMOVED | Not checked; replaced by the confirmed White Tiger opening (letter to Premier Wen Jiabao) | https://www.litcharts.com/lit/the-white-tiger/chapter-1-the-first-night |
+| Dune spice is addictive and drives the politics (ex, step 9) | REMOVED | Not checked; replaced by a clearly labelled craft illustration (no factual claim) | n/a |
+| Sea of Poppies: Ghosh's research into ships and pidgin (ex, step 9) | REMOVED | Not checked; replaced by Raag Darbari's college as a fully built small world (confirmed) | https://en.wikipedia.org/wiki/Raag_Darbari_(novel) |
+| Malgudi: station, river Sarayu, Market Road | CORRECTED (softened) | Landmark details not checked and dropped; now says Narayan returns to the town story after story | still pending a check |
+
+**Still pending (search cap reached, not checked):** 1984 and Hobbit opening lines; ASOIAF chapters named after the POV character; Five Point Someone stolen-paper plot; King as a discovery writer; the Great Gatsby green light; Train to Pakistan as personal for Singh; Malgudi as a recurring fictional town; Pratilipi subscription chapters; Westland / Juggernaut / HarperCollins India lists; general literary-reading examples (Catcher, Rebecca, Da Vinci Code prologue, Remains of the Day, Kite Runner, Hills Like White Elephants, The Road, Les Misérables, Catch-22, Mockingbird, Anna Karenina, God of Small Things, Gunahon Ka Devta, Jane Eyre, Devdas, One Hundred Years of Solitude, Sacred Games, Gone Girl); book titles in the reference lists; the URLs for Hemingway Editor, Reedsy, Critique Circle, Jane Friedman, Pratilipi, Notion Press, SWA and copyright.gov.in (direct fetches are blocked by this session's network settings).
