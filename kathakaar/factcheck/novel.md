@@ -98,3 +98,53 @@ Kept unchanged, all PENDING a web check: Godaan (Hori's cow); Jurassic Park; Whi
 | Malgudi: station, river Sarayu, Market Road | CORRECTED (softened) | Landmark details not checked and dropped; now says Narayan returns to the town story after story | still pending a check |
 
 **Still pending (search cap reached, not checked):** 1984 and Hobbit opening lines; ASOIAF chapters named after the POV character; Five Point Someone stolen-paper plot; King as a discovery writer; the Great Gatsby green light; Train to Pakistan as personal for Singh; Malgudi as a recurring fictional town; Pratilipi subscription chapters; Westland / Juggernaut / HarperCollins India lists; general literary-reading examples (Catcher, Rebecca, Da Vinci Code prologue, Remains of the Day, Kite Runner, Hills Like White Elephants, The Road, Les Misérables, Catch-22, Mockingbird, Anna Karenina, God of Small Things, Gunahon Ka Devta, Jane Eyre, Devdas, One Hundred Years of Solitude, Sacred Games, Gone Girl); book titles in the reference lists; the URLs for Hemingway Editor, Reedsy, Critique Circle, Jane Friedman, Pratilipi, Notion Press, SWA and copyright.gov.in (direct fetches are blocked by this session's network settings).
+
+## Third pass (web-checked)
+
+45 web searches used (the full cap). Counts: **36 confirmed**, **8 corrected (softened or made precise)**, **1 removed and replaced** (an unconfirmed claim replaced with softer, true wording), **10 low-risk items still pending** (not searched; see the end of this section).
+
+| Claim | Verdict | Change | Source URL |
+|---|---|---|---|
+| ASOIAF: "each chapter strictly one POV, named in the chapter title" (ex, step 3) | CORRECTED | One POV per chapter is right, but from A Feast for Crows some chapters have descriptive titles; now "most chapters are titled with that character's name" | https://iceandfire.fandom.com/wiki/POV_characters |
+| ASOIAF: close-third POV per chapter (x, module 3) | CONFIRMED | none | https://awoiaf.westeros.org/index.php/POV_character |
+| Jurassic Park: "Beginning: the park opens" (ex, step 1) | CORRECTED | The park has not opened: Hammond invites experts to tour it before opening; Nedry's sabotage cuts the power | https://en.wikipedia.org/wiki/Jurassic_Park_(novel) |
+| Westland / Juggernaut / HarperCollins India "genre fiction, mythology, literary" lists (ex, step 13) | REMOVED-REPLACED | Mapping not confirmed (and Westland was shut by Amazon in 2022 and now continues with Pratilipi); now "each publishes a different mix of books; read their recent titles" | https://en.wikipedia.org/wiki/Westland_Books |
+| Pratilipi: "some newer chapters behind a paid subscription" (ex, step 14) | CORRECTED (more precise) | First parts free, later parts locked; opened by Premium subscription, coins, or waiting a day per part | https://english.pratilipi.com/help/articles/34945280-can-i-read-the-locked-series-without-a-subscription |
+| Anna Karenina: Levin "sees Moscow differently; streets look radiant" (ex, step 9) | CORRECTED (more precise) | After Kitty accepts him, Levin wanders Moscow at dawn and everything seems wonderful (Part 4, ch. 15) | https://www.sparknotes.com/lit/anna/section8/ |
+| Tomb of Sand: "recurring borders and doors" (x, module 10) | CORRECTED | Borders confirmed as the central motif; "doors" not confirmed as a recurring motif and dropped; now borders between nations, genders and generations | https://rupkatha.com/v14n314/ |
+| Hunger Games: "nearly every chapter ends with an outcome that worsens Katniss's position" (x, module 4) | CORRECTED (softened) | Only commentary sources; now "many chapters end on a cliffhanger or a new danger" | https://www.goodreads.com/author_blog_posts/17770661-story-structure-analysis-the-hunger-games-novel |
+| The Road: "days of walking summarised in a few lines" (ex, step 7) | CORRECTED (softened) | Fragmentary structure confirmed, exact "few lines" not; now "moves in short fragments; key encounters become full scenes" | https://www.newsweek.com/id/44813 |
+| Five Point Someone: plan to steal an exam paper | CONFIRMED (academic paper; plot summaries partial) | none | https://anubooks.com/uploads/session_pdf/166263048515.pdf |
+| Stephen King starts from a situation and discovers the story | CONFIRMED | none | https://thewritepractice.com/stephen-king-situation/ |
+| Train to Pakistan: Partition personal for Khushwant Singh | CONFIRMED (he left Lahore in August 1947) | none | https://en.wikipedia.org/wiki/Train_to_Pakistan |
+| Malgudi: fictional South Indian town Narayan returns to story after story | CONFIRMED | none | https://en.wikipedia.org/wiki/Malgudi |
+| God of Small Things: "smell of old roses" recurs | CONFIRMED | none | https://www.nybooks.com/articles/1997/08/14/out-of-the-ruins/ |
+| Sacred Games: alternates Sartaj's chapters with Gaitonde's first-person account | CONFIRMED | none | https://en.wikipedia.org/wiki/Sacred_Games_(novel) |
+| Da Vinci Code: Louvre murder in the prologue | CONFIRMED | none | https://www.sparknotes.com/lit/davincicode/section1/ |
+| Da Vinci Code: very short chapters | CONFIRMED (105 chapters, about 1,300 words each) | none | https://www.literatureandlatte.com/blog/how-chapter-and-paragraph-length-affects-the-pacing-of-novels |
+| Kite Runner: alley scene; Amir watches and does nothing | CONFIRMED | none | https://en.wikipedia.org/wiki/The_Kite_Runner |
+| Rebecca: narrator and Rebecca's story revealed gradually | CONFIRMED | none | https://en.wikipedia.org/wiki/Rebecca_(novel) |
+| Remains of the Day: Stevens deflects Miss Kenton's feelings | CONFIRMED | none | https://shmoop.com/study-guides/remains-of-the-day/repression-theme.html |
+| Hills Like White Elephants: the operation (an abortion) never named | CONFIRMED (standard critical reading) | none | https://www.ebsco.com/research-starters/history/hills-white-elephants-ernest-hemingway |
+| Gunahon Ka Devta: love vs duty (Chander and Sudha) | CONFIRMED (themes of unspoken love and moral conflict) | none | https://en.wikipedia.org/wiki/Gunahon_Ka_Devta_(novel) |
+| One Hundred Years of Solitude: Macondo from founding to ruin, mirrors the continent | CONFIRMED | none | https://www.ebsco.com/research-starters/literature-and-writing/one-hundred-years-solitude-analysis-setting |
+| Devdas: father blocks marriage to Paro; drink | CONFIRMED | none | https://en.wikipedia.org/wiki/Devdas |
+| Harry Potter: close third on Harry with rare chapters from others | CONFIRMED | none | https://mugglenet.com/?p=1264666 |
+| 1984 and Hobbit opening lines | CONFIRMED | none | https://www.oxford-royale.com/articles/famous-opening-lines-novels/ |
+| Story Genius (Lisa Cron) | CONFIRMED | none | https://www.penguinrandomhouse.com/books/252747/story-genius-by-lisa-cron/ |
+| Creating Character Arcs (K. M. Weiland) | CONFIRMED | none | https://www.barnesandnoble.com/w/creating-character-arcs/km-weiland/1135902180 |
+| Scene & Structure (Jack M. Bickham) | CONFIRMED | none | https://penguinrandomhouse.com/books/632064/elements-of-fiction-writing---scene-and-structure-by-jack-bickham |
+| Hooked (Les Edgerton) | CONFIRMED | none | https://www.barnesandnoble.com/w/hooked-les-edgerton/1102418196 |
+| Save the Cat! Writes a Novel (Jessica Brody) | CONFIRMED | none | https://penguinrandomhouse.com/books/554039/save-the-cat-writes-a-novel-by-jessica-brody/ |
+| The Emotional Craft of Fiction (Donald Maass) | CONFIRMED | none | https://www.penguinrandomhouse.com/books/633863/the-emotional-craft-of-fiction-by-donald-maass/9781440348372/ |
+| Wonderbook (Jeff VanderMeer) | CONFIRMED | none | https://tor.com/2013/11/14/book-review-wonderbook-by-jeff-vandermeer |
+| Self-Editing for Fiction Writers (Browne & King) | CONFIRMED | none | https://www.goodreads.com/book/show/180467 |
+| Writing Fiction (Gotham Writers' Workshop) | CONFIRMED | none | https://www.writingclasses.com/resources/gotham-books/writing-fiction |
+| URLs: janefriedman.com/query-letters/, reedsy.com/blog/guide/editing/ | CONFIRMED (exact pages) | none | https://janefriedman.com/query-letters/ ; https://reedsy.com/blog/guide/editing/ |
+| URLs: hemingwayapp.com (free web version), critiquecircle.com, notionpress.com, pratilipi.com | CONFIRMED | none | https://blog.lulu.com/hemingway-editor-review/ ; https://winningwriters.com/resources/critique-circle ; https://en.wikipedia.org/wiki/Notion_Press ; https://english.pratilipi.com/help/premium-readers |
+| URLs: swaindia.org (SWA official site), copyright.gov.in (e-filing for literary works), advancedfictionwriting.com (Ingermanson's site) | CONFIRMED | none | https://en.wikipedia.org/wiki/Screenwriters_Association ; https://www.bananaip.com/intellepedia/copyright-registration-process-india-literary-works-writers-guide/ ; https://www.advancedfictionwriting.com/articles/snowflake-method/ |
+| Pocket FM / Kuku FM commission or license audio stories | CONFIRMED (Pocket FM pays writers a revenue share; Kuku FM has an in-house content team of writers) | none | https://openthemagazine.com/branding-marketing-and-advertising/how-pocket-fm-creators-are-making-money-platform-claims-to-payout-300-crore-as-ai-and-hindi-stories-drive-growth |
+
+Every English change above has a matching Hindi change. Validator: `check.js novel` prints "OK novel"; `node --check` passes for both files.
+
+**Still pending (low risk, not searched because the cap was reached):** the Great Gatsby green light as a motif; Holden's first-person voice (Catcher in the Rye); Valjean vs Javert, justice vs mercy (Les Misérables); Catch-22's circular logic; Scout's eyes and empathy (Mockingbird); Jane Eyre's "earn love" wound (an interpretation); Around the World in Eighty Days (the deadline is in the title); The Palace of Illusions as a myth retelling in a woman's voice; Harry Potter's dialogue voices; A Suitable Boy's Hindustani-flavoured dialogue. All are standard readings of very well-known books.
