@@ -247,6 +247,7 @@ function vTrack(id){
     <div class="row" style="margin-top:14px"><div class="bar" style="width:220px;background:rgba(255,255,255,.25)"><i style="width:${trackPct(id)}%;background:#fff"></i></div><span class="small">${done.length}/${t.lessons.length} lessons</span>
     <a class="btn sm" style="margin-left:auto" href="#/tests?${id}">Take the ${esc(t.name)} quiz</a></div>
   </section>
+  ${psychCard(id)}
   ${["b","a","p"].map(lv=>{ const OL=(KK.oldLevels||{})[id]||[], idx=t.lessons.map((_,i)=>i).filter(i=>(OL[i]||"b")===lv); if(!idx.length) return ""; const me=KK.levelsMeta[lv];
   return `<div class="card lvintro" style="margin-top:16px"><div><b>${me.i} ${me[HI?"hi":"en"]}</b> · <span class="small">${esc(me.sub[HI?"hi":"en"])}</span><div class="tiny muted">${idx.length} ${HI?"पाठ":"lessons"} · ${HI?"हर पाठ में भारतीय और विश्व की असली रचनाओं से उदाहरण":"each lesson has examples from real Indian and global works"}</div></div></div>`
   + idx.map(i=>{const L=t.lessons[i]; return `
@@ -1026,6 +1027,12 @@ function lvDone(id, k){ const t=T[id], d=S.done[id]||[]; const ix=t.mods.map((m,
 function curLevel(id){ const s=sessionStorage.getItem("kq.lv."+id); if (s && LVK.includes(s)) return s; if (S.lvPick && S.lvPick[id]) return S.lvPick[id];
   for (const k of LVK){ const [a,b]=lvDone(id,k); if (a<b) return k; } return "b"; }
 const XK = {in:["🪔",HI?"भारत":"India","india"], gl:["🌍",HI?"विश्व":"Global","global"], lo:["🏘️",HI?"आपके आसपास":"Near you","local"]};
+function psychCard(id){
+  const P=(KK.psych||{})[id]; if(!P) return ""; const H=HI, pts=H?P[1]:P[0];
+  return `<details class="card psychcard" style="margin-top:14px;border-color:var(--gold,#F0A93B)"><summary style="cursor:pointer"><b>🧠 ${H?"पाठक मनोविज्ञान: इस विधा में जुड़ाव कैसे बनाएँ":"Reader psychology: how engagement works in this form"}</b> <span class="tiny muted">${H?"शोध पर आधारित":"research-based"}</span></summary>
+  <ul class="small" style="margin:8px 0 6px;padding-left:1.1em">${pts.map(p=>`<li style="margin:4px 0">${esc(p)}</li>`).join("")}</ul>
+  <a class="btn sm" href="#/guides?psych">${H?"पूरी मनोविज्ञान गाइड पढ़ें →":"Read the full psychology guide →"}</a></details>`;
+}
 function vModTrack(id){
   const t=T[id], M=t.mods, done=S.done[id]||[], lv=curLevel(id), H=HI;
   const meta = KK.levelsMeta[lv];
@@ -1039,6 +1046,7 @@ function vModTrack(id){
   <div class="lvtabs">${LVK.map(k=>{const [a,b]=lvDone(id,k); return `<button data-lv="${k}" class="${k===lv?"on":""}"><span class="lvi">${KK.levelsMeta[k].i}</span><b>${KK.levelsMeta[k][H?"hi":"en"]}</b><span class="tiny">${a}/${b} ${H?"पूरे":"done"}</span><i style="width:${b?Math.round(a/b*100):0}%"></i></button>`;}).join("")}</div>
   <div class="card lvintro"><div><b>${lvName(lv)}</b> · <span class="small">${esc(meta.sub[H?"hi":"en"])}</span><div class="tiny muted">${M.filter(m=>m.lv===lv).length} ${H?"मॉड्यूल":"modules"} · ~${Math.round(mins/6)/10} ${H?"घंटे":"hours"} · ${H?"हर मॉड्यूल: सीखें → उदाहरण → सुधारें → लिखें → जाँचें → क्विज़ → और पढ़ें":"each module: learn → examples → fix it → write → self-check → quiz → go deeper"}</div></div>
    <button class="btn sm" id="lvcheck">🧭 ${H?"कहाँ से शुरू करूँ? 1 मिनट की जाँच":"Where should I start? 1-minute check"}</button></div>
+  ${psychCard(id)}
   ${M.map((m,i)=>m.lv!==lv?"":modCard(id,m,i,done.includes(i))).join("")}`;
 }
 function t_modPos(id,i){ const M=T[id].mods, lv=M[i].lv, same=M.map((m,j)=>[m,j]).filter(([m])=>m.lv===lv); return (same.findIndex(([,j])=>j===i)+1)+"/"+same.length; }

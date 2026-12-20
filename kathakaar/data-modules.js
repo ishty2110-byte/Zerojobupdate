@@ -37,7 +37,10 @@ KK.levelsMeta = {
     hiTag:"हुक, गति, दो-कॉलम स्क्रिप्ट, ट्रेंड, सीरीज़, एनालिटिक्स, ब्रांड डील और कमाई।", lessons:[]},
    {id:"viral", name:"Viral Writing", hiName:"वायरल लेखन", icon:"🚀", color:"#f08a24", digital:true,
     tag:"Why ideas spread: STEPPS, first lines, threads, newsletters, memes, ghostwriting and ethics.",
-    hiTag:"विचार क्यों फैलते हैं: STEPPS, पहली पंक्ति, थ्रेड, न्यूज़लेटर, मीम, घोस्ट-राइटिंग और नैतिकता।", lessons:[]});
+    hiTag:"विचार क्यों फैलते हैं: STEPPS, पहली पंक्ति, थ्रेड, न्यूज़लेटर, मीम, घोस्ट-राइटिंग और नैतिकता।", lessons:[]},
+   {id:"content", name:"Content Creator", hiName:"कंटेंट क्रिएटर", icon:"🎥", color:"#2f9e8f", digital:true,
+    tag:"The 9 creator skills: story, hook psychology, editing rhythm, pattern interrupts, curiosity, emotion, retention, captions, audience research and analytics.",
+    hiTag:"क्रिएटर के 9 हुनर: कहानी, हुक का मनोविज्ञान, एडिटिंग की लय, पैटर्न इंटरप्ट, जिज्ञासा, भावना, रिटेंशन, कैप्शन, दर्शक शोध और एनालिटिक्स।", lessons:[]});
 })();
 
 /* levels for tracks that still use the shorter lesson format */

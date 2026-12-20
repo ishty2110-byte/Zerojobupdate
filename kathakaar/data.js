@@ -543,7 +543,8 @@ KK.challenges = [
  "Interview a grandparent for 15 minutes. Write a 3-minute documentary narration from it.",
  "Write an audio-series episode 1 (800 words) ending on a shocking cliffhanger.",
  "Write a song-situation brief and 8 lines of lyrics for your film's turning point.",
- "Adapt a Shakespeare scene into your city, your language, today."
+ "Adapt a Shakespeare scene into your city, your language, today.",
+ "Creator routine: study one engagement concept (e.g. a curiosity gap), break down three successful posts that use it, then apply it to your next piece and compare the result."
 ];
 
 KK.prompts = [
