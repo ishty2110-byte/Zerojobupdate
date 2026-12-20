@@ -19,6 +19,9 @@ KK.levelsMeta = {
   add("tv", {id:"radio", name:"Radio & Audio Writing", hiName:"रेडियो और ऑडियो लेखन", icon:"📻", color:"#c9952b",
     tag:"Radio drama, ads, RJ scripts, podcasts and audio series: writing for the theatre of the mind.",
     hiTag:"रेडियो नाटक, विज्ञापन, RJ स्क्रिप्ट, पॉडकास्ट और ऑडियो सीरीज़: मन के रंगमंच के लिए लेखन।", lessons:[]});
+  add("radio", {id:"micro", name:"Microdrama & Vertical Series", hiName:"माइक्रोड्रामा और वर्टिकल सीरीज़", icon:"🎞️", color:"#d23c5a",
+    tag:"One-to-three-minute vertical episodes: hooks, cliffs, tropes, season arcs, budgets, pitching and fair contracts.",
+    hiTag:"एक से तीन मिनट के वर्टिकल एपिसोड: हुक, चट्टान, ट्रोप, सीज़न आर्क, बजट, पिच और उचित कॉन्ट्रैक्ट।", lessons:[]});
   add("novel", {id:"creative", name:"Creative Writing (Hindi & English)", hiName:"रचनात्मक लेखन (हिंदी और अंग्रेज़ी)", icon:"✍️", color:"#d9734e",
     tag:"Freewriting, personal essays, memoir, satire, translation, workshops, submissions and prizes.",
     hiTag:"मुक्त लेखन, निबंध, संस्मरण, व्यंग्य, अनुवाद, कार्यशालाएँ, प्रकाशन और पुरस्कार।", lessons:[]});
