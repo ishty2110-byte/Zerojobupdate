@@ -104,3 +104,43 @@ Note: the shared web-search budget ran out several times during this pass. Items
 | 14 | Audacity is free and open source | CONFIRMED | GPL; Windows, macOS, Linux | https://www.audacityteam.org/faq/ |
 
 Not changed (craft advice, no source needed): steps, weak and strong pairs, try-its, self-checks and the "Everyday India" illustrations.
+
+## Second pass (web-checked)
+Searches used: 22 of 45 (WebSearch, standard mode). Reference URLs could not be fetched directly (blocked by the session's network), so links were checked through search results only.
+Scope: claims not already marked CONFIRMED/CORRECTED above, mainly the `ex-radio.js` step examples and the newer named facts in `data-mod-radio.js`. Craft advice left alone. Every English change has a matching Hindi change. Validator: `OK radio`; `node --check` passes on both files.
+
+| Verdict | Count |
+|---|---|
+| CONFIRMED (kept) | 19 |
+| CORRECTED | 2 |
+| SOFTENED / REPLACED (could not confirm a detail) | 3 |
+| Still pending | 0 |
+
+| Claim | Verdict | Change | Source URL |
+|---|---|---|---|
+| ex 12.2: Tinka Tinka Sukh, "104 episodes over two years" | CORRECTED | Now "104 episodes, aired twice a week for about a year" (Feb 1996 to Feb 1997) | https://global.comminit.com/node/1690 |
+| ex 10.1 + module 10: Tinka Tinka Sukh carried messages "about family and health" | CORRECTED (made precise) | Now "family planning, gender equality and dowry"; AIR + PCI, 104 episodes confirmed | https://global.comminit.com/node/1690 ; https://thebetterindia.com/4821/soap-operas-changing-the-world-one-episode-at-a-time |
+| ex 12.3: Radiophonic Workshop added Hitchhiker's effects "with early synthesizers" | SOFTENED | Search did not confirm the synthesizer detail for the effects; now "built the effects around them" | https://www.musicradar.com/news/tech/the-radiophonic-workshops-paddy-kingsland-discusses-life-the-universe-and-everything-610298 |
+| ex 2.4: Cabin Pressure "set mostly in the cockpit and cabin" | SOFTENED | Cockpit setting not confirmed; now "one-plane charter airline with a crew of four" (confirmed) | https://en.wikipedia.org/wiki/Cabin_Pressure_(radio_series) |
+| module 13: Yaad Sheher books "reported as the first time Indian radio content became a book series" | SOFTENED | "First" not confirmed independently; now "published by Westland as 'Yaad Sheher' books (2013)" | https://bestmediainfo.com/2013/01/big-fms-show-yaadon-ka-idiot-box-with-neelesh-misra-captured-in-books/ |
+| ex 12.0: Godfrey Baseley edited The Archers 1950–1967 | CONFIRMED | Kept (some sources say he stayed involved as script editor until 1972) | https://en.wikipedia.org/wiki/Godfrey_Baseley |
+| ex 10.2 + module 10: Mason and Webb wove Ministry of Agriculture material into scripts; ministry input ended 1970 | CONFIRMED | — | https://en.wikipedia.org/wiki/Edward_J._Mason ; https://www.pressreader.com/uk/gloucestershire-echo/20190725/281986084152614 |
+| ex 10.0: Gaon Connection, late 2012, Kunaura (UP), Neelesh Misra and Karan Dalal | CONFIRMED | — | https://www.newslaundry.com/2012/12/07/it-takes-a-village ; https://en.wikipedia.org/wiki/Neelesh_Misra |
+| ex 11.0: Sunday Suspense format copied, e.g. Red FM's Ek Kahani Aisi Bhi | CONFIRMED | — | https://scroll.in/magazine/901983/this-bengali-radio-shows-storytelling-skills-could-put-even-netflix-in-the-shade |
+| ex 11.1 + ex 13.0: Kuku Kalakaar, year-round, five languages, "up to ₹10 lakh" | CONFIRMED | — | https://indiantelevision.com/iworld/kuku-opens-year-round-creator-programmes-for-writers-actors-and-filmmakers/ ; https://www.medianews4u.com/kuku-launches-nationwide-creator-programmes-across-five-languages-to-expand-content-ecosystem/ |
+| ex 13.4 + module 12: Content Project produced Yaadon Ka Idiot Box for Big FM's parent (Reliance Broadcast Network) | CONFIRMED | — | https://bestmediainfo.com/2013/9/big-fm-is-back-with-yaadon-ka-idiot-box |
+| ex 7.0: Farooqui moved dastangoi from one narrator to two | CONFIRMED | — | https://gulfnews.com/entertainment/arts-culture/dastangoi-the-art-of-urdu-storytelling-1.60782132 |
+| ex 4.3: Chhaya Geet the idea of Bhubaneswar Mishra, who joined Vividh Bharati in 1973 | CONFIRMED (single source; kept with "reportedly") | — | https://scroll.in/magazine/1002623/scroll_in |
+| ex 4.4: Red FM built identity around everyday common-man issues | CONFIRMED | — | https://www.exchange4media.com/advertising-news/red-fm-emerges-as-the-station-of-expression-for-the-common-man-32090.html |
+| ex 3.0: APM, 2.5 words a second, about 75 words per 30 s | CONFIRMED | — | https://www.americanpublicmedia.org/writespots |
+| module 6: Mir voices narrator, Taranath and the ashram superintendent in Sunday Suspense's 'Taranath Tantrik' | CONFIRMED | — | https://chartable.com/podcasts/sunday-suspense-1528341867/episodes |
+| module 14: Mir Afsar Ali runs 'Goppo Mir er Thek' on YouTube | CONFIRMED | — | https://en.wikipedia.org/wiki/Mir_Afsar_Ali |
+| ex 13.3: SWA members can register scripts, screenplays and lyrics and get help in disputes | CONFIRMED | — (SWA runs a Dispute Settlement Committee) | https://www.mondaq.com/india/copyright/910166/screenwriters-association-the-most-efficient-copyright-protection-for-script-writers |
+| ex 0.1 / 4.1 / module 2: Yaadon Ka Idiot Box on 92.7 Big FM, launched Jan 2011, 35 cities, 2011–2020 | CONFIRMED | — (the 2020 end date rests on Wikipedia) | https://en.wikipedia.org/wiki/Yaadon_Ka_Idiot_Box ; https://www.afaqs.com/media-briefs/47659_927-big-fm-and-neelesh-misras-yaadon-ka-idiot-box---a-rage-among-audiences |
+| module 9: This American Life since 1995; prologue then acts | CONFIRMED | — | https://en.wikipedia.org/wiki/This_American_Life |
+| module 0: Hawa Mahal a nightly Vividh Bharati programme | CONFIRMED | — | https://en.wikipedia.org/wiki/Hawa_Mahal_(radio_program) |
+| module 13: Yaad Sheher books by Westland | CONFIRMED | Kept (see the softened row above) | https://www.buybooksindia.com/yaad-shehar-vol-2-hindi--9789382618386-33102.htm |
+| module 8: Kuku FM about 30,000 creators | CONFIRMED | — | https://www.indiainfoline.com/news/markets/kuku-fm-now-has-30000-content-creators-13-lakh-premium-listeners |
+| module 10 / ex 1.1: The Archers, Baseley, Ministry of Agriculture origin | CONFIRMED | — | https://www.countrylife.co.uk/news/the-legacy-godfred-baseley-the-man-who-invented-the-archers-272270 |
+
+Still pending: none. Not re-checked in this pass (already CONFIRMED in the first pass, so left as they are): War of the Worlds, Sorry, Wrong Number, Under Milk Wood, Serial, Night Vale, Binaca Geetmala, the Amul and Bajaj jingles, Audacity, Freesound.
