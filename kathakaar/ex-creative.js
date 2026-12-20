@@ -36,7 +36,7 @@ KK.stepEx.creative = [
  ["Sharad Joshi, 'Lapataganj'","Government schemes, files and slogans become the comedy.","सरकारी योजनाएँ, फ़ाइलें और नारे ही हास्य बनते हैं।"],
  ["Jaspal Bhatti, 'Flop Show'","Laughs that leave you angry at the system.","ऐसा हास्य जो व्यवस्था पर ग़ुस्सा छोड़ जाता है।"]],
 [["Benjamin Franklin","He rewrote Spectator essays from memory to learn style.","उन्होंने शैली सीखने को 'स्पेक्टेटर' के निबंध याद से दोबारा लिखे।"],
- ["Hunter S. Thompson","He typed out 'The Great Gatsby' to feel what writing it was like.","उन्होंने 'द ग्रेट गैट्सबी' टाइप की ताकि लिखने का एहसास हो।"],
+ ["Hunter S. Thompson","He typed out pages of 'The Great Gatsby' to feel the rhythm of writing that well.","उन्होंने 'द ग्रेट गैट्सबी' के पन्ने टाइप किए ताकि वैसे लिखने की लय महसूस हो।"],
  ["Exercises in Style — Raymond Queneau","One tiny bus incident retold in 99 styles.","बस की एक छोटी घटना 99 शैलियों में।"],
  ["Nirmal Verma","His long, quiet, inward sentences are instantly recognisable.","उनके लंबे, शांत, अंतर्मुखी वाक्य तुरंत पहचाने जाते हैं।"],
  ["Kurt Vonnegut","He kept the short sentences of journalism and added his own dark jokes.","उन्होंने पत्रकारिता के छोटे वाक्य रखे और अपने काले मज़ाक जोड़े।"]],

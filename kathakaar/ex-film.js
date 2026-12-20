@@ -60,7 +60,7 @@ KK.stepEx.film = [
  ["Art Buchwald v. Paramount","Written records proved 'Coming to America' came from Buchwald's treatment.","लिखित रिकॉर्ड ने साबित किया कि 'कमिंग टू अमेरिका' बुकवाल्ड के ट्रीटमेंट से आई।"],
  ["R. G. Anand v. Delux Films (1978)","The Supreme Court ruled ideas are free; only expression is protected.","सर्वोच्च न्यायालय ने कहा विचार मुक्त हैं; सिर्फ़ अभिव्यक्ति संरक्षित है।"],
  ["Studio release forms","Many studios ask you to waive claims before reading unsolicited work; read before you sign.","कई स्टूडियो बिना माँगे काम पढ़ने से पहले दावा छोड़ने को कहते हैं; हस्ताक्षर से पहले पढ़ें।"]],
-[["The Lunchbox (2013)","Ritesh Batra developed the script through screenwriting labs, including the Sundance lab, before it was made.","रितेश बत्रा ने बनने से पहले पटकथा स्क्रीनराइटिंग लैब (सनडांस लैब समेत) में विकसित की।"],
+[["The Lunchbox (2013)","Ritesh Batra developed the script at the 2011 Binger-NFDC Screenwriters' Lab; it then won a mention at Rotterdam's CineMart.","रितेश बत्रा ने 2011 की बिंजर-NFDC स्क्रीनराइटर्स लैब में पटकथा विकसित की; फिर रॉटरडैम के सिनेमार्ट में उसे सराहना मिली।"],
  ["Academy Nicholl Fellowship","A free-to-read list of past winners shows the level expected.","पिछले विजेताओं की सूची अपेक्षित स्तर दिखाती है।"],
  ["Juhi Chaturvedi & Shoojit Sircar","They knew each other from advertising before 'Vicky Donor'; a work relationship became a film partnership.","'विकी डोनर' से पहले वे विज्ञापन की दुनिया से परिचित थे; कामकाजी रिश्ता फ़िल्मी साझेदारी बना।"],
  ["OTT originals","Shows like 'Kota Factory' (TVF) reached Netflix through a production house.","'कोटा फ़ैक्ट्री' (TVF) जैसे शो एक प्रोडक्शन हाउस के ज़रिए नेटफ़्लिक्स तक पहुँचे।"],
