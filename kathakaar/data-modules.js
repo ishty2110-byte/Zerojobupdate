@@ -44,6 +44,4 @@ KK.levelsMeta = {
 })();
 
 /* levels for tracks that still use the shorter lesson format */
-KK.oldLevels = {
-  indian: ["b","b","a","a","p","b","a","p"]
-};
+KK.oldLevels = {};

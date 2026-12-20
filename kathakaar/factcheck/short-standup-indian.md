@@ -24,3 +24,18 @@
 - Comedian (2002 documentary) follows Seinfeld building a new act.
 - R. K. Laxman's Common Man; Kaka Hathrasi hasya kavita; Surendra Sharma hasya kavi.
 - Johnny Lever's mimicry beginnings; Rahul Subramanian engineer-turned-comic.
+
+## Indian Story Craft (new details, PENDING second pass)
+- PENDING: Brook's Mahabharata — stage 1985, film 1989
+- PENDING: Vikram aur Betaal (Doordarshan, 1985), Ramanand Sagar
+- PENDING: Ray saw Bicycle Thieves in London in 1950
+- PENDING: Court (2014) award at Venice; Kumbalangi Nights written by Syam Pushkaran
+- PENDING: Delhi Crime won the International Emmy for Best Drama Series (2020)
+- PENDING: Naatu Naatu and The Elephant Whisperers Oscars (2023)
+- PENDING: R. K. Narayan publicly disliked the film Guide
+- PENDING: Neelesh Misra's radio show "Yaadon ka Idiot Box"
+- PENDING: The Lunchbox — Film Bazaar / labs development, Cannes premiere, India–France–Germany co-production
+- PENDING: Kyunki Saas Bhi Kabhi Bahu Thi ran 2000–08
+- PENDING: Aha (Telugu/Tamil), Hoichoi (Bengali) language platforms
+- PENDING: SWA Dispute Settlement Committee; 2012 Copyright amendment royalty right
+- PENDING: Writing With Fire (2021) about Khabar Lahariya
