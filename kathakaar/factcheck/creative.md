@@ -39,3 +39,62 @@
 | 14 | Jashn-e-Rekhta a "sold-out festival" | CORRECTED | The festival was long free to enter, so "sold-out" was wrong. Now "has drawn crowds far beyond what organisers expected" (about 85,000 against an expected 2,500). | https://www.business-standard.com/s/2UTNrfq , https://archive.jashnerekhta.org/edition-2 |
 | 14 | Kevin Kelly essay "shaped the newsletter and creator economy" | SOFTENED | Now "still widely cited by newsletter writers and independent creators" | https://kk.org/thetechnium/1000-true-fans/ |
 | all | Other examples, for example: Chekhov letter to his brother (already labelled a paraphrase), Proust's madeleine, Maila Anchal (1954), Midnight's Children (Booker 1981), Bhaktin in Smriti ki Rekhayen, Didion (1967), Nehru letters (1929), Rilke (1929), In Cold Blood (1966), Alexievich Nobel 2015, Raag Darbari (1968, Sahitya Akademi), A Modest Proposal (1729), Queneau (1947, 99 styles), Grossman (2010), Progressive Writers' Association (1936, Premchand presided), Yuva Puraskar (age 35 and under, 24 languages), Carver/Lish, Moehringer (Open, Spare), tatsam/tadbhav (agni/aag), हँस vs हंस | WELL-DOCUMENTED, not re-searched (search limit) | Kept unchanged | Recheck in a second pass |
+
+## Second pass (web-checked)
+- Web searches used: 43 of 45
+- CONFIRMED (no change needed): 29
+- CORRECTED or made more precise: 13
+- REMOVED or REPLACED (unverifiable wording softened): 1
+- STILL PENDING: 1 open question (Out of Print's current status), plus the very well-documented items listed below, which were not re-searched
+- Files changed: ex-creative.js (15 string replacements, English and Hindi together). data-mod-creative.js: every claim checked in this pass held up, so it is unchanged.
+- Validation: `node check.js creative` prints OK creative. `node --check` passes on both files.
+
+| Claim | Verdict | Change | Source URL |
+|---|---|---|---|
+| Step 0.0: Goldberg's 'keep your hand moving' practice "made freewriting famous" | CORRECTED | 'Keep your hand moving' is confirmed. "Made famous" was an overclaim because Elbow (1973) popularised freewriting first. Now "brought freewriting to a wide audience of writers". | https://dus.psu.edu/node/866 , https://en.wikipedia.org/wiki/Peter_Elbow |
+| Step 0.1: Elbow, Writing Without Teachers: non-stop writing without editing | CONFIRMED / made precise | Added 1973 and Elbow's own framing (separate producing from revising) | https://www.research.ucsb.edu/sites/default/files/RD/docs/FREEWRITING-by-Peter-Elbow.pdf |
+| Step 0.2: Joe Brainard, I Remember: every entry begins "I remember" | CONFIRMED | None | https://en.wikipedia.org/wiki/I_Remember_(book) |
+| Step 0.4: Morning pages: "three daily pages, then mine them for ideas" | CORRECTED | Cameron advises not rereading the pages for the first weeks. Now "three longhand pages every morning, kept private; she advises not rereading them for the first weeks". | https://time.com/4358877/morning-writing-routine/ , https://juliacameronlive.com/ |
+| Step 1.0: Ruskin Bond, Rain in the Mountains = Mussoorie essays | CONFIRMED | None | https://www.penguin.co.in/book/rain-in-the-mountains/ |
+| Step 1.3: Bond names deodars, rhododendrons, cicadas | CONFIRMED | None | https://www.natureinfocus.in/story/bond-with-me , https://roundglasssustain.com/books/rhododendrons-in-the-mist |
+| Step 1.4: Chekhov letter to his brother: broken bottle glinting in moonlight | CONFIRMED / made precise | Added 1886 and the actual image (bottle glass shining like a star on a mill dam) | https://gutenberg.org/files/6408/6408-h/6408-h.htm |
+| Step 3.0: Mahadevi Varma, 'Gaura': one cow, one tragedy | CONFIRMED | None (the cow dies after a jealous milkman puts a pin in her feed) | https://thebetterindia.com/70667/mahadevi-verma-prolific-writer-animal-lover |
+| Step 3.3: Ismat Chughtai, Kaghazi Hai Pairahan = memoir | CONFIRMED / CORRECTED | Added "unfinished" | https://en.wikipedia.org/wiki/List_of_works_by_Ismat_Chughtai , https://www.penguin.co.in/book/a-life-in-words/ |
+| Step 4.2: Ghalib's letters touch on the 1857 upheaval | CONFIRMED | None | https://www.sahapedia.org/how-ghalib-mourned-loss-delhi-during-1857-revolt |
+| Step 4.4: Dracula "told entirely in letters, diaries and newspaper clippings" | CORRECTED | The list was incomplete. Now also names the ship's log and phonograph records. | https://en.wikisource.org/wiki/Dracula |
+| Step 5.2: Katherine Boo: years of observation in a Mumbai slum | CONFIRMED | None (more than three years in Annawadi) | https://www.npr.org/2012/02/08/146575908/finding-life-death-and-hope-in-a-mumbai-slum |
+| Step 5.3 and module 5: Voices from Chernobyl; Alexievich Nobel 2015 | CONFIRMED | None | https://www.nobelprize.org/prizes/literature/2015/bio-bibliography/ |
+| Step 5.4: New Yorker fact-checkers verify quotes and details | CONFIRMED | None | https://www.cjr.org/critical_eye/fact-checking_at_the_new_yorker.php |
+| Step 6.0: Parsai, 'Inspector Matadeen Chand Par': inspector "exports corrupt policing to the moon" | CORRECTED | Now matches the premise: he is sent to reform the moon's police and brings Indian methods with him, with absurd results | https://scroll.in/article/936594/an-indian-on-the-moon-inspector-matadeen-was-there-before-anyone-else-in-this-satirical-short-story |
+| Step 6.3: "Sharad Joshi, 'Lapataganj'" | CORRECTED | Lapataganj is a SAB TV sitcom (2009–2014) based on Joshi's writing, made long after his death in 1991. Relabelled. | https://en.wikipedia.org/wiki/Lapataganj , https://www.afaqs.com/news/media/25276_humour-and-satire-find-a-new-meaning-with-sab-tvs-lapataganj |
+| Step 7.1: Hunter S. Thompson typed out pages of Gatsby | CONFIRMED (wording "pages" fits the dispute over how much he typed) | None | https://www.openculture.com/2017/06/hunter-s-thompson-typed-out-the-great-gatsby-farewell-to-arms.html |
+| Step 7.4: Vonnegut, former news reporter, plain sentences | CONFIRMED | None (City News Bureau of Chicago) | https://www.editorandpublisher.com/stories/vonnegut-on-his-days-as-a-police-reporter-in-chicago,123209 |
+| Step 8.3: 'Thanda Matlab Coca-Cola' was "transcreated, not translated" | CORRECTED | The 2003 McCann campaign built the line on the generic Hindi word 'thanda'. It did not adapt an English slogan. Reworded. | https://scalar.usc.edu/works/counter-cola/cold-drink-means-coca-cola , https://www.tribuneindia.com/2003/20030518/spectrum/main6.htm |
+| Step 9.0 and ref: Iowa workshop model spread to other programmes | CONFIRMED | None (prototype for 300+ programmes) | https://writersworkshop.uiowa.edu/about |
+| Step 9.2: Pixar Braintrust: notes on the film, not the filmmaker | CONFIRMED | None | https://medium.com/great-business-stories/lessons-from-pixar-1-the-braintrust-e306843a5153 |
+| Step 9.3: Clarion: writer stays silent during critique | CORRECTED | True of the Milford method used at Clarion. Clarion West has since dropped it, so the step now says so. | https://tor.com/2011/06/27/clarion-workshop-alumni-interviews-kenneth-schneyer , https://www.clarionwest.org/resources/workshop-methods/ |
+| Step 9.4: Neil Gaiman: readers right about the problem, wrong about the fix | CONFIRMED | None (from his rules for writing) | https://www.themarginalian.org/2012/09/28/neil-gaiman-8-rules-of-writing/ |
+| Step 10.0: Out of Print (Indian short-fiction magazine) | CONFIRMED exists; current status PENDING | None | https://outofprintmagazine.co.in/submission-guidelines/ |
+| Step 10.4: Kim Liao's essay "started" #100rejections | CORRECTED | The idea came from a writer friend. The essay went viral and set off the challenge. | https://lithub.com/why-you-should-aim-for-100-rejections-a-year/ , https://advicetowriters.com/interviews/kim-liao |
+| Step 11.3: Writer Beware warns about fee-driven contests | CONFIRMED | None | https://sfwa.org/other-resources/writer-beware/contests/ |
+| Module 11 and step 11.0: Yuva Puraskar: age 35 and under, 24 languages, annual | CONFIRMED | None | https://sahitya-akademi.gov.in/pdf/YP-2025_ApplicationFormat.pdf |
+| Step 12.4: Flaubert's gueuloir: shouted sentences to test rhythm | CONFIRMED | None | https://assets.cambridge.org/052181/5517/excerpt/0521815517_excerpt.htm |
+| Step 13.3: Moehringer ghostwrote Open and Spare; "credit went to them" | CONFIRMED / CORRECTED | He is thanked in both books' acknowledgments. Now "the covers carry only their names; he is thanked inside". | https://en.wikipedia.org/wiki/J._R._Moehringer |
+| Step 14.1: Rupi Kaur: Instagram poetry led to bestsellers | CONFIRMED / made precise | Added Tumblr/Instagram, milk and honey, self-published 2014 | https://en.wikipedia.org/wiki/Rupi_Kaur |
+| Step 14.4: "Most newsletters grow slowly for a year before one piece breaks out" | UNVERIFIABLE generalisation, REPLACED | Now "Many newsletters grow slowly for months; one widely shared piece can then bring a jump in readers" | n/a |
+| Module 1: Maila Anchal (1954), Purnea, 'aanchalik' novel | CONFIRMED | None | https://en.wikipedia.org/wiki/Maila_Anchal |
+| Module 3: Bhaktin is in Smriti ki Rekhayen | CONFIRMED | None | https://www.drishtiias.com/hindi/mains-practice-question/question-2182/pnt |
+| Module 3: Didion, Goodbye to All That (1967) | CONFIRMED | None | https://en.wikipedia.org/wiki/Slouching_Towards_Bethlehem |
+| Module 4: Nehru letters (written 1928 to ten-year-old Indira, published 1929) | CONFIRMED | None | https://en.wikipedia.org/wiki/Letters_from_a_Father_to_His_Daughter |
+| Module 4: Rilke, ten letters to a cadet, published 1929, "go into yourself" | CONFIRMED | None | https://en.wikipedia.org/wiki/Letters_to_a_Young_Poet |
+| Module 5: Sainath (1996), poorest districts | CONFIRMED | None | https://en.wikipedia.org/wiki/Everybody_Loves_a_Good_Drought |
+| Module 6: Raag Darbari (1968), Sahitya Akademi Award (1969) | CONFIRMED | None | https://en.wikipedia.org/wiki/Shrilal_Shukla |
+| Module 7: Franklin rewrote Spectator essays from notes and compared | CONFIRMED | None | https://www.gutenberg.org/files/148/148-h/148-h.htm |
+| Module 8: Grossman, Why Translation Matters (2010); translator of García Márquez and Don Quixote | CONFIRMED | None | https://yalebooks.yale.edu/9780300171303/why-translation-matters |
+| Module 9: PWA 1936, Premchand presided, Lucknow | CONFIRMED | None | https://www5.open.ac.uk/research-projects/making-britain/content/progressive-writers-association |
+| Module 12: Lish cut some Carver stories by around half | CONFIRMED (about 50% overall, more for some stories) | None | https://www.nybooks.com/articles/2010/05/27/two-raymond-carvers/ |
+| Module 14: Kevin Kelly, 1,000 True Fans (2008) | CONFIRMED | None | https://kk.org/thetechnium/1000-true-fans/ |
+
+### Still pending
+- Out of Print: the magazine and its guidelines page exist, but no 2025–26 issue turned up. Whether it still publishes is unconfirmed. The step only advises reading an issue before submitting, so it was left as is.
+- Not re-searched because the search cap was reached and these are standard reference facts: Midnight's Children (Booker 1981), In Cold Blood (1966), Queneau's Exercises in Style (1947, 99 versions), A Modest Proposal (1729), The Artist's Way (1992), Madhushala, Mohan Rakesh's Aashadh ka Ek Din, Premchand writing first in Urdu, Proust's madeleine, Orwell's Shooting an Elephant, E. B. White's Once More to the Lake, Tagore's English Gitanjali, Jaspal Bhatti's Flop Show, Gulzar, Manto, Godaan translations.
