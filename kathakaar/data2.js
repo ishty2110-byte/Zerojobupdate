@@ -213,7 +213,7 @@ KK.freeLibs = [
  ["Standard Ebooks","Beautifully formatted public-domain books","https://standardebooks.org/"],
  ["Internet Archive & Open Library","Borrow books, films, old radio","https://archive.org/"],
  ["LibriVox","Free public-domain audiobooks","https://librivox.org/"],
- ["Wikisource","Original texts in 70+ languages","https://wikisource.org/"],
+ ["Wikisource","Original texts in dozens of languages","https://wikisource.org/"],
  ["National Digital Library of India","Indian academic & literary resources","https://ndl.iitkgp.ac.in/"],
  ["Hindi Samay","Hindi literature (prose, plays, poetry)","https://www.hindisamay.com/"],
  ["Kavita Kosh & Gadya Kosh","Hindi poetry & prose encyclopedia","https://kavitakosh.org/"],
@@ -240,7 +240,7 @@ KK.freeLibs = [
 /* ================= HISTORY ================= */
 /* e: era, d: date, t: title, x: text, r: india|global|future */
 KK.history = [
- {e:"Before writing",d:"45,000+ years ago",t:"Stories on cave walls",x:"Cave paintings in Sulawesi, Indonesia, dated to over 45,000 years, show figures and animals, perhaps the oldest surviving narrative scenes. Lascaux (France) is about 17,000 years old.",r:"global"},
+ {e:"Before writing",d:"51,000+ years ago",t:"Stories on cave walls",x:"A cave painting at Leang Karampuang in Sulawesi, Indonesia, dated in 2024 to at least 51,200 years old, shows human-like figures with a wild pig: the oldest known narrative scene. Lascaux (France) is about 17,000 years old.",r:"global"},
  {e:"Before writing",d:"Thousands of years ago",t:"Bhimbetka rock shelters",x:"In Madhya Pradesh, India, rock paintings of hunts, dances and processions span thousands of years. They are a UNESCO World Heritage Site and among the earliest records of Indian storytelling.",r:"india"},
  {e:"Before writing",d:"Always",t:"Oral tradition",x:"For most of human history stories lived in memory: myths, lullabies, genealogies, epics. Griots in West Africa, bards in Greece and Vedic reciters in India kept them alive with rhythm and repetition.",r:"global"},
  {e:"Ancient",d:"c. 3200 BCE",t:"Writing is invented",x:"Cuneiform in Mesopotamia and hieroglyphs in Egypt. The Indus Valley script (c. 2600 BCE) remains undeciphered.",r:"global"},
@@ -265,9 +265,9 @@ KK.history = [
  {e:"Screen",d:"1895",t:"Cinema is born",x:"The Lumière brothers screen films in Paris. A year later their films are shown in Bombay (1896).",r:"global"},
  {e:"Screen",d:"1913 / 1931",t:"Indian cinema begins",x:"Dadasaheb Phalke's Raja Harishchandra (1913), the first full-length Indian feature. Alam Ara (1931), the first Indian talkie, sets the song-filled template.",r:"india"},
  {e:"Screen",d:"1920s–1950s",t:"Radio drama & the studio era",x:"Radio brings serial drama into homes (All India Radio named 1936). Hollywood's studio system codifies three-act screenwriting.",r:"global"},
- {e:"Screen",d:"1950s–1960s",t:"Golden age of Indian cinema",x:"Satyajit Ray, Guru Dutt, Raj Kapoor, Bimal Roy, Ritwik Ghatak and Mehboob Khan. Pather Panchali (1955) wins at Cannes.",r:"india"},
+ {e:"Screen",d:"1950s–1960s",t:"Golden age of Indian cinema",x:"Satyajit Ray, Guru Dutt, Raj Kapoor, Bimal Roy, Ritwik Ghatak and Mehboob Khan. Pather Panchali (1955) wins a special prize at Cannes in 1956.",r:"india"},
  {e:"Screen",d:"1959–1990",t:"Doordarshan & Indian TV",x:"Doordarshan starts in 1959. Hum Log (1984), Buniyaad, Malgudi Days, Ramayan (1987) and Mahabharat (1988) gather the whole nation at once.",r:"india"},
- {e:"Screen",d:"1970s",t:"Writers as stars",x:"Salim–Javed become the first Indian screenwriters to be star names, and their names appear on posters.",r:"india"},
+ {e:"Screen",d:"1970s",t:"Writers as stars",x:"Salim–Javed are often called the first Indian screenwriters to become star names, and they push writers' credits onto film posters.",r:"india"},
  {e:"Digital",d:"1990s–2000s",t:"Cable, satellite & the 'Golden Age of TV'",x:"Indian private channels and daily soaps. In the US, The Sopranos (1999) and The Wire make TV writing prestigious.",r:"global"},
  {e:"Digital",d:"2005–2016",t:"YouTube, streaming & smartphones",x:"YouTube (2005) and Netflix streaming (2007) arrive. Indian web series (TVF Permanent Roommates, 2014) appear, Netflix launches in India (2016) and Jio's cheap data (2016) puts video in every pocket.",r:"india"},
  {e:"Digital",d:"2018–2020s",t:"The OTT boom",x:"Sacred Games (2018), Netflix's first Indian original series, followed by Scam 1992, Panchayat and Paatal Lok. Squid Game, Money Heist and Dark prove non-English stories travel globally.",r:"global"},

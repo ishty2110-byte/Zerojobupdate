@@ -57,3 +57,19 @@ This section has no Hindi text, so no Hindi changes were needed.
 - Paid book publishers for the other modern titles, and OTT platforms for current series and films (these use JustWatch search links, which show current availability by country).
 - The other freeLibs URLs and descriptions (Gutenberg's 75,000+ count, Wikisource's 70+ languages, NDLI, FEB, Vajirayana, DBNL and others) were not searched individually.
 - Anandamath (Internet Archive), Ganjoor, Biblioteca Virtual Cervantes, Gallica, Projekt Gutenberg-DE: not searched.
+
+## Follow-up pass
+
+7 web searches used (shared cap with the Language Lens pass). 6 confirmed, 1 softened.
+
+| Claim | Verdict | Change | Source URL |
+|---|---|---|---|
+| Project Gutenberg: 75,000+ e-books | CONFIRMED (live count is now near 80,000) | none | https://dev4.gutenberg.org/about |
+| Wikisource: "Original texts in 70+ languages" | SOFTENED | Count not confirmed in search; now "Original texts in dozens of languages" | https://meta.wikimedia.org/wiki/List_of_Wikisources |
+| Pratilipi: 12 Indian languages | CONFIRMED | none | https://en.wikipedia.org/wiki/Pratilipi |
+| WAVES (Prasar Bharati): Doordarshan & Akashvani archives | CONFIRMED (free, ad-supported OTT launched Nov 2024) | none | https://prasarbharati.gov.in/waves/ |
+| LTI Korea Digital Library: Korean literature in translation | CONFIRMED (e-books need a member login) | none | https://library.ltikorea.or.kr/aboutLibrary |
+| FEB: Russian literature (and folklore) | CONFIRMED | none | https://feb-web.ru/indexen.htm |
+| Vajirayana Digital Library: Thai texts | CONFIRMED (exists; used by Chulalongkorn corpus projects) | none | https://www.arts.chula.ac.th/chulaseal/?p=4662 |
+
+Still pending: NDLI, DBNL, Ganjoor, Gallica, Projekt Gutenberg-DE, Biblioteca Virtual Cervantes, Anandamath on Internet Archive (all low risk).

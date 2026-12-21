@@ -55,3 +55,14 @@ These were treated as low-risk:
 - Interpretive Indian film examples, such as which film follows which structure (Sholay, Dangal, Panchayat, Andhadhun and others). These are judgement calls, not facts, and were left alone.
 - The Yuva replacement and the 16-episode count for Crash Landing on You come from my own knowledge and were not searched.
 - Craft explanations ("how", "pit", "ex") were not edited.
+
+## Follow-up pass
+
+2 web searches used (in the Language Lens second pass, shared cap). Both items from "Not checked" now confirmed; no changes.
+
+| Claim | Verdict | Change | Source URL |
+|---|---|---|---|
+| Yuva (2004): linked stories (three men, one bridge incident) | CONFIRMED | none | https://en.wikipedia.org/wiki/Yuva |
+| Crash Landing on You: 16 episodes | CONFIRMED | none | https://en.wikipedia.com/wiki/Crash_Landing_on_You |
+
+Still pending: the low-risk standard titles and interpretive film examples listed above.

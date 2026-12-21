@@ -148,3 +148,7 @@ Kept unchanged, all PENDING a web check: Godaan (Hori's cow); Jurassic Park; Whi
 Every English change above has a matching Hindi change. Validator: `check.js novel` prints "OK novel"; `node --check` passes for both files.
 
 **Still pending (low risk, not searched because the cap was reached):** the Great Gatsby green light as a motif; Holden's first-person voice (Catcher in the Rye); Valjean vs Javert, justice vs mercy (Les Misérables); Catch-22's circular logic; Scout's eyes and empathy (Mockingbird); Jane Eyre's "earn love" wound (an interpretation); Around the World in Eighty Days (the deadline is in the title); The Palace of Illusions as a myth retelling in a woman's voice; Harry Potter's dialogue voices; A Suitable Boy's Hindustani-flavoured dialogue. All are standard readings of very well-known books.
+
+## Follow-up pass
+
+0 searches spent on this track (the shared cap went to the higher-risk Language Lens items). The ten items in "Still pending" above are standard readings of very well-known books and remain pending; no changes.
