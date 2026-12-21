@@ -49,11 +49,16 @@
     "All Tagore books on Gutenberg",
     "https://www.gutenberg.org/ebooks/author/942",
     "free"
+   ],
+   [
+    "Aatmatraan and other poems in Hindi (Hindwi, free)",
+    "https://www.hindwi.org/kavita/atmatran-rabindranath-tagore-kavita",
+    "free"
    ]
   ],
   "mod": "poetry",
   "wid": 40,
-  "v": "src"
+  "v": "known"
  },
  {
   "rank": 2,
@@ -91,6 +96,11 @@
    [
     "Bhagavad Gita, chapter-wise (sacred-texts)",
     "https://sacred-texts.com/hin/gita/bg01.htm",
+    "free"
+   ],
+   [
+    "Bhagavad Gita with Hindi translations (IIT Kanpur Gita Supersite, free)",
+    "https://gitasupersite.iitk.ac.in/srimad",
     "free"
    ]
   ],
@@ -131,6 +141,16 @@
     "Indian fables note (sacred-texts)",
     "https://sacred-texts.com/hin/ift/ift31.htm",
     "free"
+   ],
+   [
+    "Panchatantra stories in Hindi (Hindwi, free)",
+    "https://www.hindwi.org/authors/vishnu-sharma/all",
+    "free"
+   ],
+   [
+    "Panchatantra in Hindi (Gadya Kosh, free)",
+    "https://gadyakosh.org/gk/%E0%A4%AA%E0%A4%82%E0%A4%9A%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0_%E0%A4%95%E0%A5%80_%E0%A4%B0%E0%A4%9A%E0%A4%A8%E0%A4%BE_%E0%A4%95%E0%A4%BE_%E0%A4%87%E0%A4%A4%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B8_/_%E0%A4%AA%E0%A4%82%E0%A4%9A%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0",
+    "free"
    ]
   ],
   "mod": "story",
@@ -154,7 +174,7 @@
    ]
   ],
   "tr": "50+",
-  "trs": "Estimate. Retold across all South and Southeast Asian languages and most European languages; no single count found. Griffith's English verse translation is on Gutenberg #24869.",
+  "trs": "Estimate. A. K. Ramanujan's essay 'Three Hundred Ramayanas' (citing Camille Bulcke's count of about 300 tellings) lists tellings in 20+ Asian languages plus Western ones; these are retellings, not a count of translations of Valmiki's text (huffingtonpost.in/entry/how-many-ramayanas-ak-ramanujam_in_5d9b6261e4b099389803fd29). Griffith's English verse translation is on Gutenberg #24869.",
   "hon": "Called Adi Kavi (the first poet)",
   "why": [
    "A clear hero's journey, a hard choice, and exile: the bones of countless later stories.",
@@ -193,12 +213,17 @@
   "hon": "",
   "why": [
    "1,330 two-line couplets: say one complete idea in the fewest words.",
-   "1330 दो-पंक्ति के दोहे: एक पूरी बात कम से कम शब्दों में कहो।"
+   "1330 छोटे पद, हर एक सिर्फ़ दो पंक्ति का: पूरी बात कम से कम शब्दों में कहो।"
   ],
   "read": [
    [
     "Tirukkural translations list (Wikipedia)",
     "https://en.wikipedia.org/wiki/Tirukkural_translations",
+    "free"
+   ],
+   [
+    "Tirukkural chapters in Hindi (Hindwi, free)",
+    "https://www.hindwi.org/kavita/atithi-satkar-thiruvalluvar-kavita",
     "free"
    ]
   ],
@@ -231,8 +256,8 @@
     "c. 400 CE"
    ]
   ],
-  "tr": "50+",
-  "trs": "Estimate. Shakuntala has been in European languages since William Jones (1789) and Goethe's praise; Gutenberg #16659 has Ryder's English. No single count found.",
+  "tr": "12+",
+  "trs": "Shakuntala alone: 46 translations in 12 European languages in the century after William Jones's 1789 English version (vedantany.org/articles/blog-post-title-one-rp3gp; hansrajcollege.ac.in 'Impact of Kalidasa on the West'), plus most Indian languages. Documented floor; the true number is much higher but uncounted.",
   "hon": "Considered the greatest classical Sanskrit poet",
   "why": [
    "Nature can mirror feeling: let clouds, rivers and seasons speak for your characters.",
@@ -247,6 +272,11 @@
    [
     "Kalidasa on Gutenberg",
     "https://www.gutenberg.org/ebooks/author/4247",
+    "free"
+   ],
+   [
+    "Meghdoot in Hindi (Kavita Kosh, free)",
+    "https://kavitakosh.org/kk/%E0%A4%AE%E0%A5%87%E0%A4%98%E0%A4%A6%E0%A5%82%E0%A4%A4_/_%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%A6%E0%A4%BE%E0%A4%B8",
     "free"
    ]
   ],
@@ -292,6 +322,11 @@
     "Autobiography online (mkgandhi.org)",
     "https://mkgandhi.org/linktoautobio.php",
     "free"
+   ],
+   [
+    "Satya ke Prayog, full Hindi autobiography (mkgandhi.org PDF, free)",
+    "https://www.mkgandhi.org/ebks/hindi/gandhi-autobiography-hindi.pdf",
+    "free"
    ]
   ],
   "mod": "creative",
@@ -319,8 +354,8 @@
     "15th century"
    ]
   ],
-  "tr": "20+",
-  "trs": "Estimate. Tagore's 'Songs of Kabir' (1915) spread him into European languages; Kabir verses appear in the Guru Granth Sahib. No single count found.",
+  "tr": "10+",
+  "trs": "Kabir's poems exist in French, German, Spanish, Italian, Hungarian, Russian and Bulgarian (Heidelberg study, hasp.ub.uni-heidelberg.de/catalog/view/387/552/84769); Tagore's 'Songs of Kabir' also in Persian and Kurdish (en.wikipedia.org/wiki/Songs_of_Kabir); plus English and Indian languages.",
   "hon": "",
   "why": [
    "Two lines, everyday words, a sharp turn at the end: the perfect short form.",
@@ -368,7 +403,7 @@
    ]
   ],
   "tr": "20+",
-  "trs": "Estimate. Translated into all major Indian languages plus Russian, Chinese, German, French, Spanish and more (litgloss.buffalo.edu/premchand; Routledge 'Premchand in World Languages', ed. M. Asaduddin). No total count found.",
+  "trs": "Estimate. Translated into all major Indian languages plus Russian, Chinese and other foreign languages (litgloss.buffalo.edu/premchand/about.php; Routledge 'Premchand in World Languages', ed. M. Asaduddin). No total count found.",
   "hon": "Called Upanyas Samrat (emperor of the novel)",
   "why": [
    "Write ordinary village life with full respect; small events can hold huge truths.",
@@ -393,7 +428,7 @@
   ],
   "mod": "short",
   "wid": 18,
-  "v": "src"
+  "v": "known"
  },
  {
   "rank": 10,
@@ -416,8 +451,8 @@
     "1868–1869"
    ]
   ],
-  "tr": "30+",
-  "trs": "Estimate. Rekhta's 'Urdu Poetry in English Translation' bibliography lists many Ghalib translations; also in Russian, German, French and all major Indian languages. No single count found.",
+  "tr": "20+",
+  "trs": "Estimate. Many English versions (Russell, Pritchett & Cornwall, Ahmad's 'Ghazals of Ghalib') and versions in Indian and European languages; no count found (dawn.com/news/1413093).",
   "hon": "",
   "why": [
    "Pack a lifetime into two lines; and write letters as if talking to a friend.",
@@ -432,6 +467,11 @@
    [
     "Ghalib profile (Rekhta)",
     "https://www.rekhta.org/poets/mirza-ghalib/profile",
+    "free"
+   ],
+   [
+    "A Ghalib ghazal in Hindi script (Rekhta, free)",
+    "https://www.rekhta.org/ghazals/dard-minnat-kash-e-davaa-na-huaa-mirza-ghalib-ghazals?lang=hi",
     "free"
    ]
   ],
@@ -464,8 +504,8 @@
     "1935"
    ]
   ],
-  "tr": "30+",
-  "trs": "Estimate. Translated into English, German, Arabic, Turkish, Persian, Russian and many Indian languages. No single count found.",
+  "tr": "40+",
+  "trs": "Iqbal's Urdu and Persian works translated into 41 languages, per Rafiuddin Hashmi's bibliography (Dawn, dawn.com/news/1828942); Asrar-o-Rumooz alone into 13 languages.",
   "hon": "",
   "why": [
    "Poetry can wake a people: write lines that give readers courage and self-respect.",
@@ -473,19 +513,19 @@
   ],
   "read": [
    [
-    "Iqbal and other Sialkot poets on Rekhta (free)",
-    "https://www.rekhta.org/domicile/pakistan/punjab/other-57/sialkot/poets",
+    "All writings of Iqbal on Rekhta (Urdu/Hindi/English, free)",
+    "https://www.rekhta.org/poets/allama-iqbal/all",
     "free"
    ],
    [
-    "Rekhta most-read poets (incl. Iqbal)",
-    "https://www.rekhta.org/poets/top-read-poets",
+    "Iqbal's ghazals in Hindi script (Rekhta, free)",
+    "https://www.rekhta.org/poets/allama-iqbal/ghazals?lang=hi",
     "free"
    ]
   ],
   "mod": "poetry",
   "wid": 34,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 12,
@@ -517,7 +557,7 @@
   "hon": "Booker Prize 1981; Booker of Bookers 1993 and Best of the Booker 2008",
   "why": [
    "Let a big, playful narrator talk straight to the reader and mix history with magic.",
-   "बोलने वाला कथावाचक रखो, पाठक से सीधे बात करो, इतिहास में जादू मिलाओ।"
+   "बातूनी कथावाचक रखो, पाठक से सीधे बात करो, इतिहास में जादू मिलाओ।"
   ],
   "read": [
    [
@@ -563,6 +603,11 @@
     "The God of Small Things (Penguin India)",
     "https://penguin.co.in/?p=75013",
     "paid"
+   ],
+   [
+    "Mamuli Cheezon ka Devta, Hindi edition (Rajkamal; bookshop listing)",
+    "https://www.exoticindiaart.com/book/details/god-of-small-things-haa270/",
+    "paid"
    ]
   ],
   "mod": "novel",
@@ -582,7 +627,7 @@
   "w": [
    [
     "Naqsh-e-Faryadi",
-    "1943"
+    "1941"
    ],
    [
     "Dast-e-Saba",
@@ -609,6 +654,11 @@
    [
     "Faiz poems with translations (SOAS MULOSIGE)",
     "https://mulosige.soas.ac.uk/poems-by-author/faiz-ahmed-faiz/",
+    "free"
+   ],
+   [
+    "Faiz on Kavita Kosh (Hindi script, free)",
+    "https://kavitakosh.org/kk/%E0%A4%AB%E0%A4%BC%E0%A5%88%E0%A4%9C%E0%A4%BC_%E0%A4%85%E0%A4%B9%E0%A4%AE%E0%A4%A6_%E0%A4%AB%E0%A4%BC%E0%A5%88%E0%A4%9C%E0%A4%BC",
     "free"
    ]
   ],
@@ -654,6 +704,11 @@
     "All writings of Manto on Rekhta (Urdu/Hindi, free)",
     "https://www.rekhta.org/authors/saadat-hasan-manto/all",
     "free"
+   ],
+   [
+    "Toba Tek Singh in Hindi (Gadya Kosh, free)",
+    "https://gadyakosh.org/gk/%E0%A4%9F%E0%A5%8B%E0%A4%AC%E0%A4%BE_%E0%A4%9F%E0%A5%87%E0%A4%95_%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9_/_%E0%A4%B8%E0%A4%86%E0%A4%A6%E0%A4%A4_%E0%A4%B9%E0%A4%B8%E0%A4%A8_%E0%A4%AE%E0%A4%82%E0%A4%9F%E0%A5%8B",
+    "free"
    ]
   ],
   "mod": "short",
@@ -685,8 +740,8 @@
     "1976"
    ]
   ],
-  "tr": "20+",
-  "trs": "Estimate. Works rendered into English, French, Danish, Japanese, Mandarin and other languages (en.wikipedia.org/wiki/Amrita_Pritam); Pinjar in English and French.",
+  "tr": "30+",
+  "trs": "Works translated into 34 languages, incl. Hindi and English (Tribune India, quoting Amia Kunwar: tribuneindia.com/news/remembering-amrita-and-her-legacy); Wikipedia names English, French, Danish, Japanese, Mandarin.",
   "hon": "Jnanpith Award 1982; Sahitya Akademi Award 1956; Padma Vibhushan 2004",
   "why": [
    "Write the pain of women in history in a voice that is personal and fearless.",
@@ -696,6 +751,11 @@
    [
     "Amrita Pritam on Rekhta (free)",
     "https://www.rekhta.org/authors/amrita-pritam/profile",
+    "free"
+   ],
+   [
+    "Amrita Pritam on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%85%E0%A4%AE%E0%A5%83%E0%A4%A4%E0%A4%BE_%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A4%E0%A4%AE",
     "free"
    ]
   ],
@@ -729,7 +789,7 @@
    ]
   ],
   "tr": "20+",
-  "trs": "Estimate. Translated into several European and Indian languages (Wikipedia on R. K. Narayan); Malgudi Days in Hindi, Malayalam, Marathi, Turkish etc. (LibraryThing). No single count found.",
+  "trs": "Estimate. LibraryThing lists editions of Narayan's works in 20 languages (librarything.com/a/1619); 'translated into several European and Indian languages'. No publisher count.",
   "hon": "Sahitya Akademi Award 1960; Padma Vibhushan 2000",
   "why": [
    "Invent one small town and keep returning to it; gentle humour makes readers stay.",
@@ -738,7 +798,7 @@
   "read": [
    [
     "Malgudi Days (Penguin Classics)",
-    "https://www.penguin.co.uk/articles/2020/may/rk-narayan-malgudi-escape-fiction.html",
+    "https://www.penguinrandomhouse.com/books/322341/malgudi-days-by-r-k-narayan/",
     "paid"
    ]
   ],
@@ -771,8 +831,8 @@
     "1999"
    ]
   ],
-  "tr": "30+",
-  "trs": "Estimate. A Suitable Boy said to be in 'over thirty languages' (retail listing; not confirmed by publisher); 'translated in many languages' (encyclopedia.com).",
+  "tr": "10+",
+  "trs": "Estimate. Retail copy claims A Suitable Boy is in 'over thirty languages' (unconfirmed); SCMP at launch listed French, German, Spanish, Italian, Hebrew, Korean, Czech, Hungarian, Danish editions (scmp.com/article/92250/everything-you-wanted-know-about-seth); Norwegian 1994 (snl.no/Vikram_Seth).",
   "hon": "Commonwealth Writers' Prize 1994; Sahitya Akademi Award 1988; Padma Shri 2007",
   "why": [
    "A long novel can still read easily: clear sentences, many lives, one simple question.",
@@ -815,8 +875,8 @@
    ]
   ],
   "tr": "30+",
-  "trs": "Estimate. Works translated into more than 30 languages per publisher biographies (not individually verified here).",
-  "hon": "Jnanpith Award 2018 (first English-language writer); Sahitya Akademi Award 1989",
+  "trs": "'His work has been translated into more than thirty languages' (University of Chicago Graham School bio, graham.uchicago.edu/bio/amitav-ghosh/; same in Penn and York University bios).",
+  "hon": "Jnanpith Award 2018 (first English-language writer); Sahitya Akademi Award 1989; Padma Shri 2007; Erasmus Prize 2024",
   "why": [
    "Do deep research and turn it into living characters: history, climate and memory become story.",
    "गहरी खोजबीन करो और उसे ज़िंदा किरदारों में बदलो: इतिहास, मौसम और यादें कहानी बनती हैं।"
@@ -830,7 +890,7 @@
   ],
   "mod": "novel",
   "wid": 17,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 20,
@@ -858,9 +918,9 @@
     "1978"
    ]
   ],
-  "tr": "15+",
-  "trs": "Estimate. Translated into English, Japanese, Italian, French and nearly every Indian language incl. Hindi, Assamese, Gujarati, Malayalam, Marathi (scholarblogs.emory.edu; parabaas.com). No total count found.",
-  "hon": "Jnanpith Award 1996; Ramon Magsaysay Award 1997; Padma Vibhushan 2006",
+  "tr": "10+",
+  "trs": "Translated into English, Japanese, Italian, French and Indian languages incl. Assamese, Gujarati, Hindi, Malayalam, Marathi, Odia, Punjabi, Telugu, plus tribal languages (talkinghumanities.blogs.sas.ac.uk/2017/08/31/remembering-mahasweta-devi-a-saga-of-writing-on-subalterns/; journals.eltai.in JTREL100202).",
+  "hon": "Jnanpith Award 1996; Sahitya Akademi Award 1979; Ramon Magsaysay Award 1997; Padma Vibhushan 2006",
   "why": [
    "Go to the people you write about, listen, and give the unheard a voice.",
    "जिनके बारे में लिखो उनके पास जाओ, सुनो, और अनसुने लोगों को आवाज़ दो।"
@@ -874,6 +934,11 @@
    [
     "Mahasweta Devi in translation (Parabaas)",
     "https://www.parabaas.com/translation/database/authors/texts/mahasweta.html",
+    "free"
+   ],
+   [
+    "Mahasweta Devi's stories in Hindi (Gadya Kosh, free)",
+    "https://gadyakosh.org/gk/%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A4%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80",
     "free"
    ]
   ],
@@ -949,8 +1014,8 @@
     "1965"
    ]
   ],
-  "tr": "15+",
-  "trs": "Estimate. Translated into English, many Indian languages and several European languages; no count found.",
+  "tr": "18+",
+  "trs": "Stories translated into more than 18 languages (The Week, 12 July 2018: theweek.in/leisure/society/2018/07/12/vaikom-muhammad-basheer-when-brevity-becomes-soul-wit.amp.html).",
   "hon": "Padma Shri 1982; Sahitya Akademi Fellowship 1970",
   "why": [
    "Write like you speak: short sentences, home words, and humour even in sad stories.",
@@ -970,7 +1035,7 @@
   ],
   "mod": "short",
   "wid": 50,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 23,
@@ -1009,6 +1074,11 @@
     "Saratchandra Omnibus Vol. 1 (Penguin India)",
     "https://www.penguin.co.in/book/saratchandra-omnibus-volume-1/",
     "paid"
+   ],
+   [
+    "Sarat Chandra in Hindi (Gadya Kosh, free)",
+    "https://gadyakosh.org/gk/%E0%A4%B6%E0%A4%B0%E0%A4%A4%E0%A4%9A%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%8D%E0%A4%B0_%E0%A4%9A%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF",
+    "free"
    ]
   ],
   "mod": "novel",
@@ -1039,12 +1109,12 @@
     "2025"
    ]
   ],
-  "tr": "30+",
-  "trs": "Estimate. The Inheritance of Loss was widely translated after the Booker; no verified count found.",
-  "hon": "Booker Prize 2006; National Book Critics Circle Award 2006",
+  "tr": "40+",
+  "trs": "The Inheritance of Loss 'translated into over forty languages' (Dublin Literary Award library page, dublinliteraryaward.ie/the-library/books/the-inheritance-of-loss/); older bios say 35+.",
+  "hon": "Booker Prize 2006; National Book Critics Circle Award 2006; Booker shortlist 2025",
   "why": [
    "Move between two worlds in one book to show how migration changes people.",
-   "एक किताब में दो दुनिया दिखाओ ताकि पता चले कि घर छोड़ना इंसान को कैसे बदलता है।"
+   "एक किताब में दो दुनियाएँ दिखाओ, ताकि पता चले कि घर छोड़ना इंसान को कैसे बदलता है।"
   ],
   "read": [
    [
@@ -1055,7 +1125,7 @@
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 25,
@@ -1082,8 +1152,8 @@
     "1999"
    ]
   ],
-  "tr": "20+",
-  "trs": "Estimate. Three-time Booker shortlistee widely translated in Europe; no verified count found.",
+  "tr": "10+",
+  "trs": "Estimate. Editions in German, Turkish and other languages listed on LibraryThing; no verified count found (librarything.com/a/3232).",
   "hon": "Sahitya Akademi Award 1978; Padma Bhushan 2014; Booker shortlist (3 times)",
   "why": [
    "Inner life is a story too: quiet rooms, small silences, family memory.",
@@ -1121,8 +1191,8 @@
     "2018"
    ]
   ],
-  "tr": "10+",
-  "trs": "Estimate. Tomb of Sand in English (Daisy Rockwell) and French (Annie Montaut); her novels also in Urdu, German, Serbian, Japanese, Gujarati, Korean (Asymptote interview). Further rights sold after the Booker.",
+  "tr": "12+",
+  "trs": "Tomb of Sand: translation rights sold in a dozen languages within about a year of the 2022 International Booker (thebookerprizes.com feature 'The International Booker Prize effect'); her earlier novels also in French, German, Serbian, Urdu and more (Asymptote; dawn.com/news/1699017).",
   "hon": "International Booker Prize 2022 (first for a Hindi book)",
   "why": [
    "Let language play and wander; an old woman's second life can be an epic.",
@@ -1231,6 +1301,11 @@
     "Bankim on Gutenberg",
     "https://www.gutenberg.org/ebooks/author/7399",
     "free"
+   ],
+   [
+    "Anandmath in Hindi (Gadya Kosh, free)",
+    "https://gadyakosh.org/gk/%E0%A4%86%E0%A4%A8%E0%A4%82%E0%A4%A6%E0%A4%AE%E0%A4%A0_/_%E0%A4%AC%E0%A4%82%E0%A4%95%E0%A4%BF%E0%A4%AE_%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A5%8D%E0%A4%B0_%E0%A4%9A%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF",
+    "free"
    ]
   ],
   "mod": "novel",
@@ -1263,8 +1338,8 @@
     "1920s–1940s"
    ]
   ],
-  "tr": "15+",
-  "trs": "Estimate. Translated into English, Hindi, Urdu, Russian and other languages; no count found.",
+  "tr": "30+",
+  "trs": "'Bidrohi' alone: 33 languages so far in the centenary project of Kazi Nazrul University and Delhi University, which aims at 100 (Words Without Borders: wordswithoutborders.org/dispatches/article/celebrating-kazi-nazrul-islam-rebel-poet-of-bengal-liesl-schwabe).",
   "hon": "National Poet of Bangladesh; Padma Bhushan 1960",
   "why": [
    "Let rhythm and anger fire your lines; a poem can sound like a drumbeat.",
@@ -1275,11 +1350,16 @@
     "Bidrohi, annotated English translation (Anuvada)",
     "https://anuvada.substack.com/p/an-annotated-translation",
     "free"
+   ],
+   [
+    "Nazrul's poems in Hindi (Kavita Kosh, free)",
+    "https://kavitakosh.org/kk/%E0%A4%95%E0%A4%BE%E0%A4%9C%E0%A5%80_%E0%A4%A8%E0%A4%9C%E0%A4%BC%E0%A4%B0%E0%A5%81%E0%A4%B2_%E0%A4%87%E0%A4%B8%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%AE",
+    "free"
    ]
   ],
   "mod": "poetry",
   "wid": 43,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 30,
@@ -1308,7 +1388,7 @@
    ]
   ],
   "tr": "10+",
-  "trs": "Estimate. Feluda and Shonku stories translated into English (Gopa Majumdar, Penguin) and many Indian languages; films carry his writing worldwide. No count found.",
+  "trs": "Feluda stories translated into English, French, Italian, Swedish, German, Japanese and four Indian languages (The Hans India, 2015: thehansindia.com/posts/index/Cinema/2015-04-23/Satyajit-Rays-Feluda-turns-50/146295).",
   "hon": "Honorary Academy Award 1992; Bharat Ratna 1992",
   "why": [
    "Write mysteries that young readers can solve alongside the detective; clarity is a craft.",
@@ -1319,11 +1399,16 @@
     "The Complete Adventures of Feluda Vol. 1 (Penguin India)",
     "https://www.penguin.co.in/book/the-complete-adventures-of-feluda-vol-1/",
     "paid"
+   ],
+   [
+    "Satyajit Ray in Hindi: Feluda and Shonku books (Rajkamal Prakashan)",
+    "https://rajkamalprakashan.com/author/satyajit-ray",
+    "paid"
    ]
   ],
   "mod": "film",
   "wid": 44,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 31,
@@ -1351,7 +1436,7 @@
    ]
   ],
   "tr": "10+",
-  "trs": "Estimate. Poems translated into English, Hindi and most Indian languages; no count found.",
+  "trs": "Works translated into all major Indian languages and into French, German, Russian and Czech (The News Minute: thenewsminute.com/features/subramania-bharati-s-death-anniversary-remembering-india-s-national-poet-68234).",
   "hon": "Called Mahakavi; works nationalised by Tamil Nadu (public domain)",
   "why": [
    "Mix freedom, love and simple music; write so ordinary people can sing your poem.",
@@ -1367,11 +1452,16 @@
     "Poems of Subramania Bharati, Tamil + English (Internet Archive)",
     "https://archive.org/stream/in.ernet.dli.2015.231768/2015.231768.Poems-Subramania_djvu.txt",
     "free"
+   ],
+   [
+    "Bharati's poems in Hindi (Kavita Kosh, free)",
+    "https://kavitakosh.org/kk/%E0%A4%B8%E0%A5%81%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A4%AE_%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80",
+    "free"
    ]
   ],
   "mod": "poetry",
   "wid": 47,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 32,
@@ -1411,6 +1501,11 @@
    [
     "All writings of Gulzar on Rekhta (free)",
     "https://www.rekhta.org/poets/gulzar/all",
+    "free"
+   ],
+   [
+    "Gulzar on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A4%9C%E0%A4%BC%E0%A4%BE%E0%A4%B0",
     "free"
    ]
   ],
@@ -1490,6 +1585,11 @@
     "Tulsidas on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%A4%E0%A5%81%E0%A4%B2%E0%A4%B8%E0%A5%80%E0%A4%A6%E0%A4%BE%E0%A4%B8",
     "free"
+   ],
+   [
+    "Tulsidas's dohe (Hindwi, free)",
+    "https://www.hindwi.org/poets/tulsidas/dohe",
+    "free"
    ]
   ],
   "mod": "indian",
@@ -1568,6 +1668,11 @@
     "All writings of Meer Taqi Meer on Rekhta (free)",
     "https://www.rekhta.org/poets/meer-taqi-meer/all",
     "free"
+   ],
+   [
+    "Meer in Hindi script (Rekhta, free)",
+    "https://www.rekhta.org/poets/meer-taqi-meer/all?lang=hi",
+    "free"
    ]
   ],
   "mod": "poetry",
@@ -1610,6 +1715,11 @@
    [
     "Ismat Chughtai on Rekhta (free)",
     "https://www.rekhta.org/authors/ismat-chughtai/profile",
+    "free"
+   ],
+   [
+    "Ismat Chughtai in Hindi script (Rekhta, free)",
+    "https://www.rekhta.org/authors/ismat-chughtai/profile?lang=hi",
     "free"
    ]
   ],
@@ -1654,6 +1764,11 @@
     "All writings of Qurratulain Hyder on Rekhta (free)",
     "https://www.rekhta.org/authors/qurratulain-hyder/all",
     "free"
+   ],
+   [
+    "Qurratulain Hyder in Hindi script (Rekhta, free)",
+    "https://www.rekhta.org/authors/qurratulain-hyder/all?lang=hi",
+    "free"
    ]
   ],
   "mod": "novel",
@@ -1687,7 +1802,7 @@
    ]
   ],
   "tr": "10+",
-  "trs": "Estimate. Tamas translated into English, many Indian languages and several foreign languages; Sahni was a Russian-to-Hindi translator himself. No count found.",
+  "trs": "Tamas translated into English, French, German, Japanese and Indian languages incl. Tamil, Gujarati, Malayalam, Kashmiri, Marathi, Manipuri (en.wikipedia.org/wiki/Bhisham_Sahni).",
   "hon": "Sahitya Akademi Award 1975; Padma Bhushan 1998",
   "why": [
    "Write about riots and hatred through ordinary people, without taking easy sides.",
@@ -1702,7 +1817,7 @@
   ],
   "mod": "novel",
   "wid": 23,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 40,
@@ -1773,8 +1888,8 @@
     "1937"
    ]
   ],
-  "tr": "20+",
-  "trs": "Estimate. Untouchable and Coolie translated into 20+ languages per commonly cited biographies; not individually verified.",
+  "tr": "12+",
+  "trs": "Untouchable 'translated into more than a dozen languages' (Modernist Archives, modernistarchives.com/node/7504); a retail listing says 20+.",
   "hon": "Sahitya Akademi Award 1971; Padma Bhushan 1968",
   "why": [
    "Follow one person through one day and the whole unfair system becomes visible.",
@@ -1789,7 +1904,7 @@
   ],
   "mod": "novel",
   "wid": 13,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 42,
@@ -1818,7 +1933,7 @@
    ]
   ],
   "tr": "10+",
-  "trs": "Estimate. Translated into Hindi and many Indian languages, plus French and others (bookmandee/vowelor summaries); no official count found.",
+  "trs": "Estimate. A bookseller page says his early novels are in 'over a dozen languages' (not a publisher figure); Hindi, Gujarati and French (Cherche Midi, 2010) editions confirmed (en.wikipedia.org/wiki/The_3_Mistakes_of_My_Life).",
   "hon": "",
   "why": [
    "Write in the voice your readers actually speak; simple plots sell to millions.",
@@ -1859,8 +1974,8 @@
     "2020"
    ]
   ],
-  "tr": "30+",
-  "trs": "Estimate. The White Tiger was widely translated after the Booker; no verified count found.",
+  "tr": "20+",
+  "trs": "Estimate. LibraryThing lists Adiga's works in 22 languages (author page, librarything.com/author/adigaaravind); no publisher count for The White Tiger.",
   "hon": "Booker Prize 2008",
   "why": [
    "A sharp, funny first-person voice can expose a whole society.",
@@ -1868,9 +1983,9 @@
   ],
   "read": [
    [
-    "Booker Prize 2008 (Booker Library)",
-    "https://thebookerprizes.com/the-booker-library/prize-years/2008",
-    "free"
+    "Aravind Adiga (Penguin Random House author page)",
+    "https://penguinrandomhouse.com/authors/119893/aravind-adiga",
+    "paid"
    ]
   ],
   "mod": "novel",
@@ -1904,7 +2019,7 @@
    ]
   ],
   "tr": "10+",
-  "trs": "Estimate. Samskara translated into English by A. K. Ramanujan (1976) and into many Indian and some European languages; no count found.",
+  "trs": "Estimate. Samskara is in English, French, Russian, Hungarian and many Indian languages (penguinrandomhouse.com/books/539753 blurb and others); no total found.",
   "hon": "Jnanpith Award 1994; Padma Bhushan 1998; Man Booker International shortlist 2013",
   "why": [
    "Put a moral crisis at the centre; one dead body can shake a whole village's beliefs.",
@@ -1949,7 +2064,7 @@
   ],
   "tr": "10+",
   "trs": "Estimate. English (Penguin 5-book deal), plus several European and Indian languages; Pyre longlisted for International Booker 2023. No count found.",
-  "hon": "International Booker longlist 2023; JCB Prize shortlist",
+  "hon": "JCB Prize for Literature 2023 (Fire Bird); International Booker longlist 2023 (Pyre)",
   "why": [
    "Write your own region's people honestly, even when it costs you; animals can tell human stories.",
    "अपने इलाक़े के लोगों को सच्चाई से लिखो; जानवर भी इंसानी कहानी कह सकते हैं।"
@@ -1996,8 +2111,8 @@
     "1993"
    ]
   ],
-  "tr": "15+",
-  "trs": "Estimate. My Story translated into 15 languages per commonly cited sources; not individually verified.",
+  "tr": "14+",
+  "trs": "My Story translated into 14 (thesis) or 15 (purplepencilproject.com/my-story-by-kamala-das/) languages; sources disagree slightly.",
   "hon": "Sahitya Akademi Award 1985; Vayalar Award",
   "why": [
    "Write the self without shame; a confessional voice can open doors for others.",
@@ -2013,11 +2128,16 @@
     "My Story, study chapter (INFLIBNET e-PG Pathshala, free)",
     "https://ebooks.inflibnet.ac.in/engp14/chapter/kamala-das-my-story",
     "free"
+   ],
+   [
+    "Kamala Das's poems in Hindi (Kavita Kosh, free)",
+    "https://kavitakosh.org/kk/%E0%A4%95%E0%A4%AE%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A4%BE%E0%A4%B8",
+    "free"
    ]
   ],
   "mod": "creative",
   "wid": 52,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 47,
@@ -2146,6 +2266,11 @@
     "An excerpt from Pather Panchali (Penguin India, free)",
     "https://www.penguin.co.in/an-excerpt-from-the-timeless-pather-panchali/",
     "free"
+   ],
+   [
+    "Pather Panchali in Hindi (bookshop listing)",
+    "https://www.exoticindiaart.com/book/details/pather-panchali-bab316/",
+    "paid"
    ]
   ],
   "mod": "novel",
@@ -2179,7 +2304,7 @@
    ]
   ],
   "tr": "16+",
-  "trs": "Estimate. Translated into 16+ Indian languages and several foreign ones incl. Russian (Google Play author blurb; openthemagazine.com on Russian translations). Promotional source.",
+  "trs": "Works translated into over sixteen languages (Out of Print, outofprintmagazine.co.in/author/krishan-chander/); The Daily Star says Ek Gadhe ki Sarguzasht alone is in 20+ (thedailystar.net/node/4390).",
   "hon": "Padma Bhushan 1969",
   "why": [
    "Satire can be gentle and still bite; a donkey's story can mock a whole government.",
@@ -2190,11 +2315,16 @@
     "All writings of Krishn Chander on Rekhta (free)",
     "https://www.rekhta.org/authors/krishn-chander/all",
     "free"
+   ],
+   [
+    "Krishan Chander in Hindi script (Rekhta, free)",
+    "https://www.rekhta.org/authors/krishn-chander/all?lang=hi",
+    "free"
    ]
   ],
   "mod": "short",
   "wid": null,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 51,
@@ -2233,6 +2363,11 @@
    [
     "All writings of Rajinder Singh Bedi on Rekhta (free)",
     "https://www.rekhta.org/authors/rajinder-singh-bedi/all",
+    "free"
+   ],
+   [
+    "Bedi in Hindi script (Rekhta, free)",
+    "https://www.rekhta.org/authors/rajinder-singh-bedi/all?lang=hi",
     "free"
    ]
   ],
@@ -2277,6 +2412,11 @@
     "All writings of Sahir Ludhianvi on Rekhta (free)",
     "https://www.rekhta.org/poets/sahir-ludhianvi/all",
     "free"
+   ],
+   [
+    "Sahir in Hindi script (Rekhta, free)",
+    "https://www.rekhta.org/poets/sahir-ludhianvi/all?lang=hi",
+    "free"
    ]
   ],
   "mod": "poetry",
@@ -2310,10 +2450,10 @@
   ],
   "tr": "10+",
   "trs": "Estimate. No count found; translated into English, Hindi and other Indian languages.",
-  "hon": "Jnanpith Award 1969 (first for Urdu); Sahitya Akademi Award 1961",
+  "hon": "Jnanpith Award 1969 (first for Urdu); Sahitya Akademi Award 1960; Padma Bhushan 1968",
   "why": [
    "Bring Indian imagery into a Persian-rooted form and make it your own.",
-   "फ़ारसी जड़ वाली विधा में भारतीय तस्वीरें लाओ और उसे अपना बना लो।"
+   "ग़ज़ल फ़ारसी से आई, पर उसमें हिंदुस्तानी रंग और तस्वीरें भरकर उसे अपना बना लो।"
   ],
   "read": [
    [
@@ -2353,12 +2493,17 @@
   "hon": "",
   "why": [
    "Let a character tell her own life to the writer; a frame of 'told to me' builds trust.",
-   "किरदार को अपनी कहानी ख़ुद लेखक को सुनाने दो; 'मुझे सुनाई गई' वाला ढाँचा भरोसा बनाता है।"
+   "किरदार को अपनी कहानी ख़ुद लेखक को सुनाने दो; सुनाई गई कहानी पर पाठक जल्दी भरोसा करता है।"
   ],
   "read": [
    [
     "All writings of Mirza Hadi Ruswa on Rekhta (free)",
     "https://www.rekhta.org/poets/mirza-hadi-ruswa/all",
+    "free"
+   ],
+   [
+    "Ruswa in Hindi script (Rekhta, free)",
+    "https://www.rekhta.org/poets/mirza-hadi-ruswa/all?lang=hi",
     "free"
    ]
   ],
@@ -2435,9 +2580,9 @@
     "2000"
    ]
   ],
-  "tr": "10+",
-  "trs": "Estimate. Translated into English, Czech, German, Russian and other languages; Verma himself translated Czech literature. No count found.",
-  "hon": "Jnanpith Award 1999; Sahitya Akademi Award 1985",
+  "tr": "7+",
+  "trs": "Books translated into English, Russian, German, Icelandic, Polish, Italian and French (en.wikipedia.org/wiki/Nirmal_Verma), plus Indian languages (not counted).",
+  "hon": "Jnanpith Award 1999; Sahitya Akademi Award 1985; Padma Bhushan 2002",
   "why": [
    "Silence, weather and memory can carry a story; write the inner life slowly.",
    "ख़ामोशी, मौसम और यादें भी कहानी चलाती हैं; मन की दुनिया धीरे-धीरे लिखो।"
@@ -2456,7 +2601,7 @@
   ],
   "mod": "short",
   "wid": 29,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 57,
@@ -2484,12 +2629,12 @@
     "1969"
    ]
   ],
-  "tr": "10+",
-  "trs": "Estimate. Madhushala translated into English (Marjorie Boulton, Amitabh Bachchan et al.) and several Indian and European languages; no count found.",
+  "tr": "5+",
+  "trs": "Madhushala in English, Bengali, Marathi, Malayalam (en.wikipedia.org/wiki/Madhushala), German (Draupadi Verlag 2009) and Santhali (2013, business-standard.com PTI story 'Besra releases Santhali Madhushala'). Documented floor.",
   "hon": "Sahitya Akademi Award 1968; Padma Bhushan 1976; Saraswati Samman 1991",
   "why": [
    "One repeated image (the tavern) can carry a whole philosophy; rhyme helps memory.",
-   "एक दोहराई गई तस्वीर (मधुशाला) पूरी सोच उठा सकती है; तुक याद रखने में मदद करती है।"
+   "एक ही तस्वीर (मधुशाला) को बार-बार लौटाकर पूरी ज़िंदगी की बात कह दो; तुक कविता को याद रखने लायक बनाती है।"
   ],
   "read": [
    [
@@ -2505,7 +2650,7 @@
   ],
   "mod": "poetry",
   "wid": 19,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 58,
@@ -2679,7 +2824,7 @@
   "hon": "Jnanpith Award 1978; Sahitya Akademi Award 1964",
   "why": [
    "Experiment boldly with form; every new subject may need a new shape.",
-   "रूप के साथ बेझिझक प्रयोग करो; हर नए विषय को नया ढाँचा चाहिए हो सकता है।"
+   "लिखने के ढंग में बेझिझक नए प्रयोग करो; हर नई बात को नया ढाँचा चाहिए होता है।"
   ],
   "read": [
    [
@@ -2717,8 +2862,8 @@
     "1998"
    ]
   ],
-  "tr": "10+",
-  "trs": "Estimate. Raag Darbari translated into English (Gillian Wright) and 15+ Indian languages per commonly cited sources; not verified.",
+  "tr": "15+",
+  "trs": "Raag Darbari: English (Gillian Wright, Penguin 1993) plus 15 Indian languages via National Book Trust (en.wikipedia.org/wiki/Shrilal_Shukla).",
   "hon": "Jnanpith Award 2009 (shared); Sahitya Akademi Award 1970",
   "why": [
    "Satire works best with a straight face; let corrupt people describe themselves.",
@@ -2733,7 +2878,7 @@
   ],
   "mod": "novel",
   "wid": 28,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 63,
@@ -2940,7 +3085,7 @@
    ]
   ],
   "tr": "10+",
-  "trs": "Estimate. Plays translated into English (by himself), Hindi and most Indian languages and performed abroad; no count found.",
+  "trs": "Tughlaq and Hayavadana are in every major Indian language and in Hungarian, Spanish, Polish and German (e-PG Pathshala: ebooks.inflibnet.ac.in/engp14/chapter/recreating-the-past-girish-karnads-tughlaq/; academic sources).",
   "hon": "Jnanpith Award 1998; Padma Bhushan 1992",
   "why": [
    "Take an old myth or history and ask a modern question with it.",
@@ -2951,11 +3096,16 @@
     "Hayavadana (Oxford University Press India)",
     "https://www.india.oup.com/product/hayavadana-9780195603828",
     "paid"
+   ],
+   [
+    "Girish Karnad's plays in Hindi (Rajkamal Prakashan)",
+    "https://www.rajkamalprakashan.com/authors/girish-karnad",
+    "paid"
    ]
   ],
   "mod": "film",
   "wid": 54,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 68,
@@ -3080,6 +3230,11 @@
     "Sri Ramayana Darshanam, English (Open Library record)",
     "https://openlibrary.org/books/OL1369812M",
     "free"
+   ],
+   [
+    "Kuvempu's poems in Hindi (Hindwi, free)",
+    "https://www.hindwi.org/poets/kuvempu/kavita",
+    "free"
    ]
   ],
   "mod": "poetry",
@@ -3114,7 +3269,7 @@
   ],
   "tr": "10+",
   "trs": "Estimate. Novels translated into English and most Indian languages; no count found.",
-  "hon": "Jnanpith Award 1995; Padma Bhushan 2005; National Film Awards for screenplay",
+  "hon": "Jnanpith Award 1995; Padma Vibhushan 2025 (posthumous); Padma Bhushan 2005; National Film Awards for screenplay",
   "why": [
    "Retell an epic from the second son's view; write screen and page with equal care.",
    "महाकाव्य को दूसरे बेटे की नज़र से कहो; पर्दे और पन्ने दोनों को बराबर मेहनत दो।"
@@ -3194,12 +3349,12 @@
     "2008"
    ],
    [
-    "Manjaveyil Maranangal (Jasmine Days)",
+    "Mullappoo Niramulla Pakalukal (Jasmine Days)",
     "2014"
    ]
   ],
-  "tr": "10+",
-  "trs": "Estimate. Goat Days 'translated into many languages' (publisher blurb); English, Hindi, Tamil, Arabic, Nepali, Thai among others; film 2024. No verified count.",
+  "tr": "9+",
+  "trs": "Goat Days translated into nine languages (BQ Prime: bqprime.com/opinion/what-you-dont-know-about-aadujeevitham); a 2024 film-promotion piece says 12 (bollywoodhungama.com).",
   "hon": "Kerala Sahitya Akademi Award 2009; JCB Prize 2018 (Jasmine Days)",
   "why": [
    "A migrant worker's true-to-life suffering, told plainly, can reach millions.",
@@ -3214,7 +3369,7 @@
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 74,
@@ -3321,6 +3476,11 @@
     "Gita Govinda in Arnold's 'Indian Poetry' (English, free)",
     "https://www.gutenberg.org/ebooks/25965",
     "free"
+   ],
+   [
+    "Jayadeva on Hindwi (free)",
+    "https://www.hindwi.org/poets/jayadeva/all",
+    "free"
    ]
   ],
   "mod": "poetry",
@@ -3360,6 +3520,11 @@
    [
     "Lalla-vakyani, Grierson & Barnett 1920 (HathiTrust record)",
     "https://catalog.hathitrust.org/Record/100324960",
+    "free"
+   ],
+   [
+    "Lal Ded's vakhs in Hindi (Hindwi, free)",
+    "https://www.hindwi.org/poets/lalleshwari/all",
     "free"
    ]
   ],
@@ -3445,6 +3610,11 @@
     "Maha Prasthanam (about the book)",
     "https://en.wikipedia.org/wiki/Maha_Prasthanam",
     "free"
+   ],
+   [
+    "Sri Sri on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80",
+    "free"
    ]
   ],
   "mod": "poetry",
@@ -3528,7 +3698,12 @@
    ],
    [
     "Four poems by Bulleh Shah, new translations (free)",
-    "https://razarumi.com/?p=15434",
+    "https://razarumi.com/four-poems-by-bulleh-shah-new-translations/",
+    "free"
+   ],
+   [
+    "Bulleh Shah on Kavita Kosh (Devanagari + Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%87_%E0%A4%B6%E0%A4%BE%E0%A4%B9",
     "free"
    ]
   ],
@@ -3558,12 +3733,17 @@
   "hon": "",
   "why": [
    "Write short devotional songs in your own village language; honesty beats ornament.",
-   "अपनी गाँव की बोली में छोटे भक्ति-गीत लिखो; सच्चाई सजावट से बड़ी है।"
+   "अपने गाँव की बोली में छोटे भक्ति-गीत लिखो; सच्चाई सजावट से बड़ी है।"
   ],
   "read": [
    [
-    "Tukaram's verses in English (sacred-texts, free)",
-    "https://sacred-texts.com/book/hindu-mysticism/lecture-vi-popular-devotional-mysticism",
+    "Psalms of the Marathas: Tukaram in English (Macnicol 1919, Internet Archive, free)",
+    "https://archive.org/download/psalmsofmarathas00macnrich/psalmsofmarathas00macnrich_bw.pdf",
+    "free"
+   ],
+   [
+    "Tukaram on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/poets/sant-tukaram/all",
     "free"
    ]
   ],
@@ -3605,6 +3785,11 @@
     "Sufi poetry of Shah Latif now in English (Scroll, free)",
     "https://scroll.in/article/887759/sufi-poetry-is-luminous-in-sindhi-poet-shah-abdul-latifs-works-now-translated-into-english",
     "free"
+   ],
+   [
+    "Shah Latif on Hindwi (Hindi, free)",
+    "https://hindwi.org/poets/shah-abdul-lateef-bhitai",
+    "free"
    ]
   ],
   "mod": "poetry",
@@ -3644,6 +3829,11 @@
    [
     "Akka Mahadevi (Wikipedia)",
     "https://en.wikipedia.org/wiki/Akka_Mahadevi",
+    "free"
+   ],
+   [
+    "Akka Mahadevi in Hindi (Hindwi, free)",
+    "https://www.hindwi.org/poets/aakkmahadevi/all",
     "free"
    ]
   ],
@@ -3765,7 +3955,7 @@
    ]
   ],
   "tr": "10+",
-  "trs": "Estimate. Yayati translated into Hindi, Gujarati, Kannada, Tamil, Telugu, Malayalam, English and others; no count found.",
+  "trs": "Yayati said to be in 14 Indian and 10+ foreign languages (opinion piece, kartavyasadhana.in/view-article/yayati-a-new-perspective-by-maxwel-lopes); English, Hindi, Malayalam, Kannada editions confirmed (en.wikipedia.org/wiki/Yayati_(novel)). Weak source.",
   "hon": "Jnanpith Award 1974 (first for Marathi); Padma Bhushan 1968",
   "why": [
    "Retell a myth to question modern desire and greed.",
@@ -3780,7 +3970,7 @@
   ],
   "mod": "novel",
   "wid": 59,
-  "v": "known"
+  "v": "src"
  },
  {
   "rank": 88,
@@ -3956,7 +4146,7 @@
  {
   "rank": 92,
   "n": "Gopinath Mohanty",
-  "nh": "गोपीनाथ महांति",
+  "nh": "गोपीनाथ मोहंती",
   "y": "1914–1991",
   "lang": "Odia",
   "region": "Cuttack / Koraput, Odisha",
@@ -4017,8 +4207,8 @@
    ]
   ],
   "tr": "10+",
-  "trs": "Yajnaseni translated into English, Hindi, Malayalam, Marathi, Assamese, Bengali, Gujarati, Hungarian and more (sanskrit.nic.in author page; Wikipedia). Band is an estimate.",
-  "hon": "Jnanpith Award 2011; Moortidevi Award 1991; Padma Shri 2007",
+  "trs": "Yajnaseni in English, Hindi, Malayalam, Kannada, Marathi, Assamese, Bengali, Nepali, Hungarian, Russian and Sanskrit (en.wikipedia.org/wiki/Yajnaseni_(novel); sanskrit.nic.in/ASSP/writer/PratibhaR.html).",
+  "hon": "Jnanpith Award 2011; Moortidevi Award 1991; Padma Shri 2007; Padma Bhushan 2022",
   "why": [
    "Give an epic heroine her own voice and let her question the men around her.",
    "महाकाव्य की नायिका को अपनी आवाज़ दो और उसे आस-पास के आदमियों से सवाल करने दो।"
@@ -4065,7 +4255,7 @@
    ]
   ],
   "tr": "5+",
-  "trs": "Estimate. Translated into English (Zubaan, Niyogi Books, Katha), Hindi and other Indian languages; no count found.",
+  "trs": "Estimate. Library of Congress holds 13 titles incl. translations; English (Zubaan, Katha, Niyogi) and Indian languages; no count found.",
   "hon": "Jnanpith Award 2000; Principal Prince Claus Award 2008",
   "why": [
    "Write widows, outcasts and violence with courage; and act for peace off the page too.",

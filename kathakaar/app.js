@@ -115,6 +115,7 @@ function srch(hay, q){ q=(q||"").trim(); if (!q) return true; const h=fold(hay);
   const ws = fold(q).split(/[\s,]+/).filter(Boolean);
   return ws.every(w => h.includes(w) || (typeof QS_ALIAS!=="undefined" && QS_ALIAS[w] && h.includes(QS_ALIAS[w])) || (typeof QS_ALIAS!=="undefined" && QS_ALIAS[w.normalize("NFC")] && h.includes(QS_ALIAS[w.normalize("NFC")]))); }
 const route = () => (location.hash.replace(/^#\/?/,"").split("?")[0] || "home");
+go._n = 0;
 function go(){
   document.documentElement.dataset.theme = S.theme;
   const r = route(); const v = $("#view");
@@ -126,6 +127,7 @@ function go(){
   else v.innerHTML = (VIEWS[r] || VIEWS.home)();
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
   if (!REDUCED) { v.classList.remove("turn"); void v.offsetWidth; v.classList.add("turn"); }
+  if (go._n++) sfx("page");
   $$(".card.click,[data-jump]", v).forEach(c => { if (!c.hasAttribute("tabindex") && c.tagName!=="BUTTON" && c.tagName!=="A") { c.tabIndex=0; c.setAttribute("role","button"); } });
   renderSide(); window.scrollTo(0,0);
   if (r.startsWith("track/") && mq!=null) { const d=$(`details.lesson[data-i="${mq}"]`); if (d) { d.open=true; setTimeout(()=>d.scrollIntoView({block:"start"}),60); } }
@@ -536,7 +538,7 @@ AFTER.tests = () => {
       + `<p class="small muted" id="qres">Best score: ${S.quiz[id]??"–"}/${qs.length}</p>`;
     $$("#quiz .opt").forEach(b => b.onclick = () => {
       const i=+b.dataset.q, j=+b.dataset.o, q=qs[i]; const grp=$$(`#quiz .opt[data-q="${i}"]`); if (grp.some(x=>x.disabled)) return;
-      grp.forEach((x,k)=>{ x.disabled=true; if(k===q[2]) x.classList.add("right"); }); if (j!==q[2]) b.classList.add("wrong"); else right++;
+      grp.forEach((x,k)=>{ x.disabled=true; if(k===q[2]) x.classList.add("right"); }); if (j!==q[2]) { b.classList.add("wrong"); sfx("no"); } else { right++; sfx("ok"); }
       if (++ans === qs.length) { const prev=S.quiz[id]||0; $("#qres").innerHTML = `<b>${Lh("You scored","आपका स्कोर")} ${right}/${qs.length}</b> ${right===qs.length?Lh("— perfect! 🌟","— एकदम सही! 🌟"):""}`;
         if (right>prev) { S.quiz[id]=right; addXP((right-prev)*10, "Quiz personal best"); } }
     });
@@ -698,6 +700,12 @@ VIEWS.me = () => {
     <label>${HI?"ऐप पढ़ने का फ़ॉन्ट":"App reading font"}</label><select id="mread"><option value="default" ${S.font.read==="default"?"selected":""}>${HI?"डिफ़ॉल्ट (ऐप का अपना)":"Default (app style)"}</option>${FONTS.filter(f=>!RTL_FONTS.includes(f[0])&&f[0]!=="kalam"&&f[0]!=="courier").map(f=>`<option value="${f[0]}" ${S.font.read===f[0]?"selected":""}>${esc(f[1])} — ${esc(fnote(f))}</option>`).join("")}</select>
     <label>${HI?"लेखन-ख़ानों का फ़ॉन्ट (अभ्यास, बीट बोर्ड, स्प्रिंट)":"Font for writing boxes (exercises, Beat Board, sprints)"}</label><select id="mwrap">${fontOptions(S.font.wrap||"lora")}</select>
     <p class="tiny muted" style="margin:6px 0 0">${HI?"लेखन मेज़ में हर मोड (कहानी, पटकथा, स्टैंड-अप) का अपना फ़ॉन्ट, आकार और पंक्ति-अंतर चुनें। सभी फ़ॉन्ट मुफ़्त (SIL OFL) और ऑफ़लाइन हैं।":"In the Writing Desk, each mode (prose, screenplay, stand-up) has its own font, size and line spacing. All fonts are free (SIL OFL) and work offline."}</p>
+    <h3 style="margin-top:14px">${Lh("Sound & vibration","आवाज़ और कंपन")}</h3>
+    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxs" ${FX().sound?"checked":""}> ${Lh("Soft sounds (logo opening, taps, XP, level-up)","हल्की आवाज़ें (लोगो खुलना, टैप, XP, नया लेवल)")}</label>
+    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxh" ${FX().haptic?"checked":""}> ${Lh("Vibration on taps (Android phones)","टैप पर कंपन (Android फ़ोन)")}</label>
+    <label>${Lh("Volume","आवाज़ का स्तर")}</label><input type="range" id="fxv" min="0.1" max="1" step="0.1" value="${FX().vol}" style="width:100%;accent-color:var(--gold)">
+    <button class="btn sm" id="fxt" type="button">🔔 ${Lh("Try it","सुनकर देखें")}</button>
+    <p class="tiny muted" style="margin:6px 0 0">${Lh("iPhones don't allow websites to vibrate. Sounds play only after your first tap — browsers block sound before that.","iPhone पर वेबसाइटें कंपन नहीं कर सकतीं। आवाज़ आपके पहले टैप के बाद ही चलती है — ब्राउज़र उससे पहले आवाज़ रोकते हैं।")}</p>
     <h3 style="margin-top:14px">Backup (offline-safe)</h3><p class="small muted">Progress lives in this browser. Download a backup file to move to another device.</p>
     <div class="row"><button class="btn sm" id="mexp">⬇️ Export backup</button><label class="btn sm" style="margin:0;color:var(--ink)">⬆️ Import backup<input type="file" id="mimp" accept=".json" hidden></label><button class="btn sm" id="mreset">Reset all</button></div>
    </div>
@@ -714,6 +722,11 @@ VIEWS.me = () => {
 };
 AFTER.me = () => {
   $("#mname").oninput = e => { S.name=e.target.value; save(); }; notifWire();
+  $("#fxs").onchange = e => { FX().sound = e.target.checked; save(); if (FX().sound) sfx("ok"); };
+  $("#fxh").onchange = e => { FX().haptic = e.target.checked; save(); buzz(20); };
+  $("#fxv").oninput = e => { FX().vol = +e.target.value; save(); };
+  $("#fxv").onchange = () => sfx("xp");
+  $("#fxt").onclick = () => { sfx("intro"); setTimeout(()=>buzz([20,60,20]), 300); };
   const mc = $("#mcmp"); if (mc && S.compass) mc.onclick = e => { e.preventDefault(); CP = {i:0, a:{why:S.compass.why.slice(), what:S.compass.what.slice(), stage:S.compass.stage, time:S.compass.time, lang:S.compass.lang}}; location.hash = "#/compass"; };
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme=b.dataset.th; save(); go(); });
   $("#mread").onchange = e => { S.font.read=e.target.value; save(); applyFonts(); };
@@ -1027,6 +1040,32 @@ AFTER.talks = () => {
 };
 
 /* ---------------- living logo: the story opens with every action ---------------- */
+/* ---- Sound & touch feedback (soft, made in the browser, no audio files; both can be switched off in Settings) ---- */
+const FX = () => (S.fx = S.fx || {sound:true, haptic:true, vol:0.5});
+FX();
+let AC = null;
+function ac(){ if (!FX().sound) return null; try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch(e){ return null; } return AC; }
+function tone(f, t0, dur, type, g, f2){ const c = ac(); if (!c || c.state !== "running") return; const o = c.createOscillator(), v = c.createGain(), t = c.currentTime + t0;
+  o.type = type||"sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t+dur);
+  const peak = (g||0.12) * FX().vol; v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(peak, t+0.012); v.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(v).connect(c.destination); o.start(t); o.stop(t+dur+0.02); }
+function rustle(t0, dur, g){ const c = ac(); if (!c || c.state !== "running") return; const n = Math.floor(c.sampleRate*dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/n, 2);
+  const src = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(), t = c.currentTime + t0; src.buffer = b; f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = 0.7;
+  v.gain.value = (g||0.08) * FX().vol; src.connect(f).connect(v).connect(c.destination); src.start(t); }
+function buzz(p){ if (FX().haptic && navigator.vibrate) try { navigator.vibrate(p); } catch(e){} }
+const SFX = {
+  tap:   () => { tone(1320, 0, 0.09, "sine", 0.05, 760); buzz(8); },                       /* a nib touching ink: tiny "plip" */
+  page:  () => { rustle(0, 0.22, 0.05); },                                                   /* a page turning */
+  xp:    () => { tone(988, 0, 0.16, "triangle", 0.07); tone(1480, 0.09, 0.26, "sine", 0.06); buzz([10,40,14]); },  /* Sitara twinkles */
+  intro: () => { rustle(0, 0.45, 0.06); [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f, 0.5+i*0.16, 1.4, "sine", 0.05)); }, /* the book opens, a soft chime rises */
+  level: () => { [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f, i*0.11, 0.9, "triangle", 0.06)); buzz([20,60,20,60,40]); },
+  ok:    () => { tone(784, 0, 0.12, "sine", 0.06); tone(1175, 0.08, 0.2, "sine", 0.06); buzz(12); },
+  no:    () => { tone(330, 0, 0.18, "sine", 0.06, 262); buzz([30,50,30]); }
+};
+function sfx(k){ try { SFX[k] && SFX[k](); } catch(e){} }
+/* browsers only allow sound after the first tap or key: unlock then */
+["pointerdown","keydown"].forEach(ev => document.addEventListener(ev, () => { if (FX().sound) ac(); }, {once:true, passive:true}));
 const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const OPENINGS = [
  ["Call me Ishmael.","Herman Melville, Moby-Dick (1851)"],
@@ -1057,7 +1096,7 @@ function showIntro(opt){
   el.onclick = close; document.addEventListener("keydown", close, {once:true});
   /* hold the story until the picture has arrived, so the rise is never played on an empty frame (slow first visits) */
   let started = false;
-  const start = () => { if (started || !el.classList.contains("on")) return; started = true; el.classList.remove("wait");
+  const start = () => { if (started || !el.classList.contains("on")) return; started = true; el.classList.remove("wait"); sfx(opt.levelUp ? "level" : "intro");
     typer = setTimeout(function step(){ if (i <= once.length) { o.textContent = once.slice(0, i++); el._t = setTimeout(step, 45); } }, 1900);
     el._c = setTimeout(close, opt.levelUp ? 4200 : 3600); };
   const img = $(".kq-emblem img", el);
@@ -1076,7 +1115,7 @@ function inkDrop(x, y){
 document.addEventListener("pointerdown", e => {
   lastPt = [e.clientX, e.clientY];
   if (!e.target.closest("a,button,.card.click,summary,label,input[type=checkbox],.opt")) return;
-  const now = Date.now(); if (now - lastDrop < 140) return; lastDrop = now; inkDrop(e.clientX, e.clientY);
+  const now = Date.now(); if (now - lastDrop < 140) return; lastDrop = now; sfx("tap"); inkDrop(e.clientX, e.clientY);
 }, {passive:true});
 function spark(){
   if (REDUCED) return;
@@ -1096,7 +1135,7 @@ function openingScroll(){
   document.body.append(el); setTimeout(()=>el.remove(), 4300);
 }
 function onXP(before){
-  spark();
+  sfx("xp"); spark();
   const after = level().cur;
   if (after[0] !== before[0]) setTimeout(() => showIntro({force:true, levelUp:`${before[1].split(" ")[0]} → ${after[1]}`, line: HI?"आपकी कहानी का नया अध्याय…":"A new chapter of your story…"}), 900);
   else setTimeout(openingScroll, 900);
@@ -1225,6 +1264,7 @@ function modAfter(id){
     if (box.classList.contains("answered")) return; box.classList.add("answered");
     $$(".opt", box).forEach(x => { if (x.dataset.qa==="1") x.classList.add("right"); });
     S.ticks["mqa:"+box.dataset.mq]=$$(".opt", box).indexOf(b); save();
+    sfx(b.dataset.qa==="1" ? "ok" : "no");
     if (b.dataset.qa==="1") { const k="mq:"+box.dataset.mq; if (!S.ticks[k]) { S.ticks[k]=true; addXP(5, HI?"सही जवाब":"Correct answer"); } }
     else { b.classList.add("wrong"); toast(HI?"ठीक है — सही जवाब हरे रंग में है":"Not quite — the right answer is in green"); } }));
   const lc = $("#lvcheck"); if (lc) lc.onclick = () => placement(id);
@@ -1579,7 +1619,7 @@ VIEWS.top100 = () => {
    <div><label>&nbsp;</label><label class="small" style="cursor:pointer;color:var(--ink);margin:6px 0 0"><input type="checkbox" id="tpf" ${TP.free?"checked":""}> ${Lh("Only writers with a free read","सिर्फ़ जिनकी रचना मुफ़्त पढ़ सकें")}</label></div>
   </div></div>
   <div class="small muted" id="tpc"></div><div class="grid auto" id="tpr" style="margin-top:8px"></div>
-  <p class="tiny muted" style="margin-top:14px">${Lh("How we ranked: no single list counts translations reliably, so each writer was scored on how many languages their work is translated into (publishers, national academies, UNESCO's Index Translationum, which stops around 2010), major prizes, and lasting readership. Language counts are approximate. Links go to legal sources only.","हमने क्रम कैसे तय किया: अनुवादों की गिनती का कोई एक भरोसेमंद स्रोत नहीं है, इसलिए हर लेखक को इन बातों पर आँका गया — उनकी रचनाएँ कितनी भाषाओं में अनूदित हुईं (प्रकाशक, राष्ट्रीय अकादमियाँ, यूनेस्को का इंडेक्स ट्रांसलेशनम, जो लगभग 2010 तक का है), बड़े पुरस्कार, और लंबे समय तक पाठकों में लोकप्रियता। भाषाओं की गिनती अनुमानित है। लिंक सिर्फ़ क़ानूनी स्रोतों के हैं।")}</p>`;
+  <p class="tiny muted" style="margin-top:14px">${Lh("How we ranked: no single list counts translations reliably, so each writer was scored on how many languages their work is translated into (publishers, national academies, UNESCO's Index Translationum, which stops around 2010), major prizes, and lasting readership. “Source checked” means a reliable source gives at least that many languages — the real total is often higher, especially for classics; “estimate” means no source gives a count. Links go to legal sources only.","हमने क्रम कैसे तय किया: अनुवादों की गिनती का कोई एक भरोसेमंद स्रोत नहीं है, इसलिए हर लेखक को इन बातों पर आँका गया — उनकी रचनाएँ कितनी भाषाओं में अनूदित हुईं (प्रकाशक, राष्ट्रीय अकादमियाँ, यूनेस्को का इंडेक्स ट्रांसलेशनम, जो लगभग 2010 तक का है), बड़े पुरस्कार, और लंबे समय तक पाठकों में लोकप्रियता। “स्रोत से जाँचा” का मतलब है कि किसी भरोसेमंद स्रोत में कम से कम इतनी भाषाएँ दर्ज हैं — असली गिनती अक्सर ज़्यादा होती है, ख़ासकर पुराने क्लासिक्स की; “अनुमान” का मतलब है कि किसी स्रोत में गिनती नहीं मिली। लिंक सिर्फ़ क़ानूनी स्रोतों के हैं।")}</p>`;
 };
 AFTER.top100 = () => {
   const run = () => { TP.q = $("#tpq").value; TP.g = $("#tpg").value; TP.free = $("#tpf").checked;
@@ -1591,7 +1631,7 @@ AFTER.top100 = () => {
       const tr = T[w.mod];
       return `<div class="card"><div class="row between"><span class="chip ${TP.l==="india"?"india":"global"}">#${w.rank} · ${esc(w.lang)}</span><span class="tiny muted">${esc(w.y||"")}</span></div>
        <h3 style="margin:8px 0 0">${esc(HI ? (w.nh||w.n) : w.n)}</h3><div class="tiny muted">${esc(HI ? w.n : (w.nh||""))}${w.region?` · ${esc(w.region)}`:""}</div>
-       ${w.tr?`<div class="small" style="margin:6px 0 2px">🌐 ${Lh(`Translated into about <b>${esc(w.tr)}</b> languages`,`लगभग <b>${esc(w.tr)}</b> भाषाओं में अनूदित`)}</div>`:""}
+       ${w.tr?`<div class="small" style="margin:6px 0 2px">🌐 ${w.v==="src"?Lh(`Translated into at least <b>${esc(w.tr)}</b> languages <span class="tiny muted">(source checked)</span>`,`कम से कम <b>${esc(w.tr)}</b> भाषाओं में अनूदित <span class="tiny muted">(स्रोत से जाँचा)</span>`):Lh(`Translated into about <b>${esc(w.tr)}</b> languages <span class="tiny muted">(estimate)</span>`,`लगभग <b>${esc(w.tr)}</b> भाषाओं में अनूदित <span class="tiny muted">(अनुमान)</span>`)}</div>`:""}
        ${w.hon?`<div class="tiny muted">🏅 ${esc(w.hon)}</div>`:""}
        <div class="small" style="margin:6px 0"><b>${Lh("Read","पढ़ें")}:</b> ${(w.w||[]).map(x=>`<i>${esc(x[0])}</i>${x[1]?` (${esc(x[1])})`:""}`).join(", ")}</div>
        ${w.why?`<p class="small" style="margin:6px 0">💡 ${esc(w.why[HI?1:0]||w.why[0])}</p>`:""}
