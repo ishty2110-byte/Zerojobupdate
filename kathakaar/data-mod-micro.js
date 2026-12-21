@@ -97,7 +97,7 @@ KK.mods.micro = [
  y:["Rewrite one dialogue scene from your episode three ways: in standard Hindi, in Hinglish and in your home language or dialect. Keep each line under ten words and read all three aloud.","अपने एपिसोड का एक संवाद-दृश्य तीन तरह से दोबारा लिखें: मानक हिंदी में, हिंग्लिश में और अपनी घर की भाषा या बोली में। हर पंक्ति दस शब्दों से कम रखें और तीनों ज़ोर से पढ़ें।"],
  c:[["Most lines are under ten words.","The punch word comes at the end of the line.","At least one key feeling is in subtext, not spoken.","The dialogue sounds like my target audience."],["ज़्यादातर पंक्तियाँ दस शब्दों से कम हैं।","चोट वाला शब्द पंक्ति के अंत में है।","कम से कम एक मुख्य भावना सबटेक्स्ट में है, बोली नहीं गई।","संवाद मेरे लक्षित दर्शकों जैसा लगता है।"]],
  q:["Why keep microdrama dialogue short?","माइक्रोड्रामा संवाद छोटे क्यों रखें?",["Actors are paid per word","Many viewers read subtitles on small screens","Long lines are illegal","Platforms ban long lines"],["कलाकारों को प्रति शब्द भुगतान होता है","कई दर्शक छोटी स्क्रीन पर सबटाइटल पढ़ते हैं","लंबी पंक्तियाँ ग़ैरक़ानूनी हैं","प्लेटफ़ॉर्म लंबी पंक्तियों पर रोक लगाते हैं"],1],
- r:[["Kavita Kosh / Hindi idiom reading","free","http://kavitakosh.org/"],["Screenplay track: dialogue modules","free","#/track/film"],["Writing Desk","free","#/desk"]]},
+ r:[["Kavita Kosh / Hindi idiom reading","free","https://kavitakosh.org/"],["Screenplay track: dialogue modules","free","#/track/film"],["Writing Desk","free","#/desk"]]},
 
 {lv:"a",
  m:30,

@@ -6,18 +6,25 @@ const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY = "kathakaar.v1"; // storage key kept from the first version so existing progress survives the rename
 const T = Object.fromEntries(KK.tracks.map(t => [t.id, t]));
-const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+let DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+let MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
 /* ---------------- state ---------------- */
 const blank = () => ({name:"", theme:"dark", themeV:2, xp:0, done:{}, ex:{}, quiz:{}, streak:{last:"",count:0}, plan:null, ticks:{},
   desk:{mode:"prose", docs:{prose:"", screen:"", standup:""}}, beats:{struct:"Three-Act", title:"", data:{}}, sprints:[], log:[]});
 let S;
+let FRESH = false; try { FRESH = !localStorage.getItem(KEY); } catch(e) {}
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){ S = blank(); }
 let saveT;
 if (S.themeV !== 2) { S.theme = "dark"; S.themeV = 2; } // new night theme becomes the default once
 if (S.lang !== "hi") S.lang = "en";
+if (S.streak && S.streak.last && S.streak.last < ymd(addDays(new Date(), -1))) S.streak.count = 0; // streak broken while away
 const HI = S.lang === "hi" && !!KK.hi;
+if (HI) document.documentElement.lang = "hi";
+const Lh = (en, hi) => HI ? hi : en;
+if (HI) { DAYS = ["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"]; MONTHS = ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"]; }
+const QT = q => (HI && KK.quotesHi && KK.quotesHi[q[0]]) || q[0];
+const UIT = m => (HI && KK.ui && KK.ui[m]) || m;
 const tx = o => (o && (o[S.lang] || o.en)) || {};
 if (HI) {
   const H = KK.hi;
@@ -38,7 +45,9 @@ KK.tracks.forEach(t => { const M = (KK.mods||{})[t.id]; if (!M) return;
 if (S.modV !== 1) { ["story","film"].forEach(k => { delete S.done[k];
   Object.keys(S.ex).forEach(x => { if (x.startsWith(k+":")) { S.ex["old-"+x] = S.ex[x]; delete S.ex[x]; } }); }); S.modV = 1; }
 document.documentElement.lang = HI ? "hi" : "en";
-const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 150); };
+const saveNow = () => { clearTimeout(saveT); try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 150); };
+addEventListener("pagehide", saveNow); document.addEventListener("visibilitychange", () => { if (document.visibilityState==="hidden") saveNow(); });
 
 /* ---------------- dates ---------------- */
 const pad = n => String(n).padStart(2,"0");
@@ -48,16 +57,16 @@ const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); retu
 const dow = d => (d.getDay()+6)%7; // Mon=0
 const monday = d => addDays(d, -dow(d));
 const today = () => ymd(new Date());
-const nice = d => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`;
+const nice = d => `${d.getDate()} ${HI?MONTHS[d.getMonth()]:MONTHS[d.getMonth()].slice(0,3)}`;
 
 /* ---------------- xp, streak, toast ---------------- */
-function toast(msg){ const t=$("#toast"); t.textContent=msg; if (typeof HI!=="undefined" && HI) translate(t); t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2400); }
+function toast(msg){ const t=$("#toast"); t.textContent=UIT(msg); if (typeof HI!=="undefined" && HI) translate(t); t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2400); }
 function touchStreak(){
   const t = today(); if (S.streak.last === t) return;
   const y = ymd(addDays(new Date(), -1));
   S.streak.count = (S.streak.last === y) ? S.streak.count + 1 : 1; S.streak.last = t;
 }
-function addXP(n, why){ if(n<=0) return; const lvBefore = level().cur; S.xp += n; touchStreak(); S.log.unshift({d:today(), n, why}); S.log = S.log.slice(0,60); save(); toast(`+${n} XP · ${why}`); renderSide(); onXP(lvBefore); }
+function addXP(n, why){ if(n<=0) return; const lvBefore = level().cur; S.xp += n; touchStreak(); why = UIT(why); S.log.unshift({d:today(), n, why}); S.log = S.log.slice(0,60); save(); toast(`+${n} XP · ${why}`); renderSide(); onXP(lvBefore); }
 function level(){ let cur=KK.levels[0], next=null; for(const l of KK.levels){ if(S.xp>=l[0]) cur=l; else { next=l; break; } } return {cur,next}; }
 function trackPct(id){ const n=T[id].lessons.length; return Math.round(((S.done[id]||[]).length/n)*100); }
 function totalLessons(){ return KK.tracks.reduce((a,t)=>a+t.lessons.length,0); }
@@ -90,17 +99,27 @@ function renderSide(){
   $("#topXp").textContent = `${S.xp} XP · 🔥${S.streak.count||0}`;
   renderNav();
 }
+/* search: case/diacritic-insensitive, understands Hindi names via the Saathi alias list */
+const fold = t => (t||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function srch(hay, q){ q=(q||"").trim(); if (!q) return true; const h=fold(hay);
+  if (h.includes(fold(q))) return true;
+  const ws = fold(q).split(/[\s,]+/).filter(Boolean);
+  return ws.every(w => h.includes(w) || (typeof QS_ALIAS!=="undefined" && QS_ALIAS[w] && h.includes(QS_ALIAS[w])) || (typeof QS_ALIAS!=="undefined" && QS_ALIAS[w.normalize("NFC")] && h.includes(QS_ALIAS[w.normalize("NFC")]))); }
 const route = () => (location.hash.replace(/^#\/?/,"").split("?")[0] || "home");
 function go(){
   document.documentElement.dataset.theme = S.theme;
   const r = route(); const v = $("#view");
   $("#side").classList.remove("open");
   stopSprint();
+  const mq = (location.hash.match(/[?&]m=(\d+)/)||[])[1];
+  if (r.startsWith("track/") && mq!=null && T[r.slice(6)] && T[r.slice(6)].mods && T[r.slice(6)].mods[+mq]) sessionStorage.setItem("kq.lv."+r.slice(6), T[r.slice(6)].mods[+mq].lv);
   if (r.startsWith("track/") && T[r.slice(6)]) v.innerHTML = vTrack(r.slice(6));
   else v.innerHTML = (VIEWS[r] || VIEWS.home)();
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
   if (!REDUCED) { v.classList.remove("turn"); void v.offsetWidth; v.classList.add("turn"); }
+  $$(".card.click,[data-jump]", v).forEach(c => { if (!c.hasAttribute("tabindex") && c.tagName!=="BUTTON" && c.tagName!=="A") { c.tabIndex=0; c.setAttribute("role","button"); } });
   renderSide(); window.scrollTo(0,0);
+  if (r.startsWith("track/") && mq!=null) { const d=$(`details.lesson[data-i="${mq}"]`); if (d) { d.open=true; setTimeout(()=>d.scrollIntoView({block:"start"}),60); } }
 }
 /* ---- Hindi interface: translate visible English UI strings after every render ---- */
 const LEAD = /^([^A-Za-z0-9"'(“←+.,]*)(.*?)(\s*)$/s;
@@ -126,9 +145,12 @@ function setLang(l){ S.lang = l; try{ localStorage.setItem(KEY, JSON.stringify(S
 $$("[data-lang]").forEach(b => { b.classList.toggle("on", b.dataset.lang===S.lang); b.onclick = () => { if (b.dataset.lang!==S.lang) setLang(b.dataset.lang); }; });
 window.addEventListener("hashchange", go);
 $("#menuBtn").onclick = () => $("#side").classList.toggle("open");
+$("#scrim").onclick = () => $("#side").classList.remove("open");
+document.addEventListener("keydown", e => { if (e.key==="Escape") { $("#side").classList.remove("open"); const qp=$("#qsPanel"); if (qp && qp.classList.contains("on")) { qp.classList.remove("on"); const qb=$("#qsBtn"); if (qb) qb.focus(); } } });
 function modal(html){ $("#modalBody").innerHTML = html + `<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Close</button></div>`; $("#modal").classList.add("on"); }
 $("#modal").addEventListener("click", e => { if (e.target.id==="modal" || e.target.hasAttribute("data-close")) $("#modal").classList.remove("on"); });
-document.addEventListener("keydown", e => { if (e.key==="Escape") $("#modal").classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key==="Escape") $("#modal").classList.remove("on");
+  if ((e.key==="Enter"||e.key===" ") && e.target.getAttribute && e.target.getAttribute("role")==="button" && e.target.tagName!=="BUTTON") { e.preventDefault(); e.target.click(); } });
 function download(name, text, type="text/plain"){
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type})); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
@@ -149,7 +171,7 @@ function worksFor(track){
   return out.length?out:KK.works;
 }
 function buildPlan(p){
-  const seq = lessonSeq(p.tracks), start = parse(p.start), w0 = monday(start);
+  const seq = lessonSeq(p.tracks), start = parse(p.start), w0 = start;
   const words = Math.max(150, Math.round(p.minutes*12/50)*50);
   const weeks=[], days=[], used={};
   for(let i=0;i<p.weeks;i++){
@@ -158,19 +180,20 @@ function buildPlan(p){
     const w1 = pool[used[tid]++ % pool.length], w2 = pool[used[tid]++ % pool.length];
     const ch = KK.challenges[i % KK.challenges.length];
     weeks.push({i, start:ymd(addDays(w0,i*7)), tid, li, title:L.t, w1, w2, ch});
+    const WK = k => HI ? ({Read:"पढ़ें",Watch:"देखें",Binge:"सीरीज़ देखें",Listen:"सुनें"}[k]||k) : k;
     const tasks = [
-      ["📖","Learn",`${T[tid].icon} ${L.t}`],
-      ["🔍","Study",`${w1.k}: ${w1.n}`],
-      ["✏️","Exercise",L.ex],
-      ["📝","Write",`${words} words / 2 pages on your project`],
-      ["🏆","Creative test",ch],
-      ["🎬","Watch/Read",`${w2.k}: ${w2.n}`],
-      ["🪷","Reflect","Journal 1 page · take the quiz · plan next week"]
+      ["📖",Lh("Learn","सीखें"),`${T[tid].icon} ${L.t}`],
+      ["🔍",Lh("Study","अध्ययन"),`${WK(w1.k)}: ${w1.n}`],
+      ["✏️",Lh("Exercise","अभ्यास"),L.ex],
+      ["📝",Lh("Write","लिखें"),Lh(`${words} words / 2 pages on your project`,`अपने प्रोजेक्ट पर ${words} शब्द / 2 पेज`)],
+      ["🏆",Lh("Creative test","रचनात्मक टेस्ट"),ch],
+      ["🎬",Lh("Watch/Read","देखें/पढ़ें"),`${WK(w2.k)}: ${w2.n}`],
+      ["🪷",Lh("Reflect","चिंतन"),Lh("Journal 1 page · take the quiz · plan next week","1 पेज डायरी · क्विज़ दें · अगले हफ़्ते की योजना")]
     ];
     for(let d=0; d<7; d++){
-      const date = addDays(w0, i*7+d); if (date < start) continue;
+      const date = addDays(w0, i*7+d);
       const active = d < p.days; const [ic,lab,txt] = tasks[d];
-      days.push({date:ymd(date), week:i, ic: active?ic:"☕", lab: active?lab:"Rest", txt: active?txt:`Free day — optional: ${tasks[5][2]}`, rest:!active});
+      days.push({date:ymd(date), week:i, ic: active?ic:"☕", lab: active?lab:Lh("Rest","आराम"), txt: active?txt:Lh(`Free day — optional: ${tasks[5][2]}`,`छुट्टी — चाहें तो: ${tasks[5][2]}`), rest:!active});
     }
   }
   return {weeks, days};
@@ -196,12 +219,12 @@ VIEWS.home = () => {
       <a class="btn ghost" href="#/desk">Start writing</a>
     </div></div>
     <div><div class="emb" id="heroEmb" title="${HI?"फिर से खोलें":"Open the story again"}">${emblemNow()}</div>
-    <div class="emb-cap">${HI?`${doneLessons()}/${totalLessons()} पाठ · आसमान में ${Math.min(KK.emblemStars,2+(S.streak.count||0))} तारे · टैप करके कहानी फिर खोलें`:`${doneLessons()}/${totalLessons()} lessons · ${Math.min(KK.emblemStars,2+(S.streak.count||0))} stars in your sky · tap to reopen the story`}</div></div>
+    <div class="emb-cap">${HI?`${doneLessons()}/${totalLessons()} पाठ · आसमान में ${Math.min(KK.emblemStars,2+(S.streak.count||0))} तारे · टैप करके कहानी फिर खोलें`:`${doneLessons()}/${totalLessons()} modules · ${Math.min(KK.emblemStars,2+(S.streak.count||0))} stars in your sky · tap to reopen the story`}</div></div>
   </section>
   <div class="grid g4" style="margin-top:16px">
     <div class="card"><div class="muted small">XP</div><div class="stat">${S.xp}</div></div>
     <div class="card"><div class="muted small">Day streak</div><div class="stat">🔥 ${S.streak.count||0}</div></div>
-    <div class="card"><div class="muted small">Lessons done</div><div class="stat">${doneLessons()}<span class="muted" style="font-size:1rem">/${totalLessons()}</span></div></div>
+    <div class="card"><div class="muted small">Modules done</div><div class="stat">${doneLessons()}<span class="muted" style="font-size:1rem">/${totalLessons()}</span></div></div>
     <div class="card"><div class="muted small">Writing sprints</div><div class="stat">${S.sprints.length}</div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
@@ -210,7 +233,7 @@ VIEWS.home = () => {
       ${td ? `<h3>${td.ic} ${esc(td.lab)}</h3><p>${esc(td.txt)}</p><a class="btn sm" href="#/weekly">Go to weekly tasks →</a>`
            : `<h3>Continue: ${next[0].icon} ${esc(next[0].lessons[Math.max(0,next[1])].t)}</h3><p class="muted small">${esc(next[0].name)}</p><a class="btn sm pri" href="#/track/${next[0].id}">Open lesson →</a>`}
     </div>
-    <div class="card"><div class="muted small">QUOTE OF THE DAY</div><p class="quote">“${esc(q[0])}”</p><div class="small muted">— ${esc(q[1])}</div></div>
+    <div class="card"><div class="muted small">QUOTE OF THE DAY</div><p class="quote">“${esc(QT(q))}”</p><div class="small muted">— ${esc(q[1])}</div></div>
   </div>
   <div class="section-title"><h2>Learning tracks</h2><span class="muted small">Pick any. Mix freely.</span></div>
   <div class="grid auto">${KK.tracks.map(t=>`
@@ -270,7 +293,7 @@ function vTrack(id){
   <div class="grid auto">${works.map(w=>`<div class="card"><span class="chip ${w.r==="india"?"india":"global"}">${w.r==="india"?"India":"Global"}</span><span class="chip">${esc(w.k)}</span><div style="margin-top:6px"><b>${esc(w.n)}</b></div></div>`).join("")}</div>`;
 }
 AFTER.track = r => {
-  const id = r.slice(6); if (T[id].mods) modAfter(id);
+  const id = r.slice(6); if (!T[id]) return; if (T[id].mods) modAfter(id);
   $$("textarea[data-ex]").forEach(ta => { const k=ta.dataset.ex; const wc=$(`[data-wc="${k}"]`);
     const upd=()=>{ wc.textContent = `${(ta.value.trim().match(/\S+/g)||[]).length} words`; }; upd();
     ta.addEventListener("input", ()=>{ S.ex[k]=ta.value; upd(); save(); }); });
@@ -278,10 +301,20 @@ AFTER.track = r => {
     const i=+b.dataset.done; S.done[id]=S.done[id]||[];
     if (!S.done[id].includes(i)) { S.done[id].push(i); addXP(20, "Lesson complete");
       if (T[id].mods) { const lv=T[id].mods[i].lv, [a,b]=lvDone(id,lv); if (a===b) setTimeout(()=>addXP(60, `${lvName(lv)} ${HI?"स्तर पूरा":"level complete"}! 🎉`), 700); }
-      if (S.done[id].length===T[id].lessons.length) setTimeout(()=>addXP(100, `${T[id].name} track complete! 🎉`), 1400); }
+      if (S.done[id].length===T[id].lessons.length) setTimeout(()=>addXP(100, `${T[id].name} ${HI?"ट्रैक पूरा! 🎉":"track complete! 🎉"}`), 1400); }
     const d=b.closest("details"); d.classList.add("done"); d.querySelector(".num").textContent="✓"; b.textContent=HI?"पूरा ✓":"Completed ✓"; b.classList.remove("pri");
+    refreshTrackHead(id);
   });
 };
+function refreshTrackHead(id){
+  const t=T[id], n=(S.done[id]||[]).length, tot=t.mods?t.mods.length:t.lessons.length;
+  const bar=$(".thead .bar i"); if (bar) bar.style.width=trackPct(id)+"%";
+  const sp=$(".thead .bar + .small"); if (sp) sp.textContent = `${n}/${tot} ${t.mods?(HI?"मॉड्यूल":"modules"):"lessons"}`;
+  if (t.mods) $$(".lvtabs [data-lv]").forEach(btn=>{ const [a,b2]=lvDone(id,btn.dataset.lv); btn.querySelector(".tiny").textContent=`${a}/${b2} ${HI?"पूरे":"done"}`; btn.querySelector("i").style.width=(b2?Math.round(a/b2*100):0)+"%";
+    if (btn.dataset.lv===curLevel(id) && a===b2) { const nx=LVK[LVK.indexOf(btn.dataset.lv)+1]; if (nx && !$("#lvnext")) { const c=document.createElement("div"); c.className="card"; c.id="lvnext"; c.style.marginTop="12px";
+      c.innerHTML=`🎉 <b>${lvName(btn.dataset.lv)} ${HI?"पूरा!":"complete!"}</b> <button class="btn sm pri" style="margin-left:8px">${HI?"अगला स्तर":"Go to"} ${lvName(nx)} →</button>`;
+      c.querySelector("button").onclick=()=>{ sessionStorage.setItem("kq.lv."+id, nx); go(); }; $(".lvtabs").after(c); } } });
+}
 function cardRes(b){
   return `<div class="card"><div><span class="chip ${b.c}">${b.c==="free"?"Free":"Paid"}</span><span class="chip ${b.r}">${b.r==="india"?"India":"Global"}</span><span class="chip">${esc(b.ty)}</span></div>
   <h3 style="margin:8px 0 2px">${esc(b.n)}</h3>${b.by?`<div class="small muted">${esc(b.by)}</div>`:""}<p class="small" style="margin:6px 0">${esc(b.d)}</p>
@@ -298,7 +331,7 @@ AFTER.genres = () => $$("[data-g]").forEach(c => c.onclick = () => {
   const g = KK.genres[+c.dataset.g]; const p = pick(KK.prompts);
   modal(`<h2>${esc(g.n)}</h2><p><b>Core rasa:</b> ${esc(g.r)}</p><p><b>Conventions:</b> ${esc(g.c)}</p>
   <p><b>Study (India):</b> ${esc(g.in)}<br><b>Study (Global):</b> ${esc(g.gl)}</p>
-  <div class="lens"><b>Genre prompt</b>Write "${esc(p)}" as a <b>${esc(g.n)}</b>. Deliver its core emotion in the first page.</div>
+  <div class="lens"><b>${Lh("Genre prompt","विधा का अभ्यास")}</b>${HI?`"${esc(p)}" को <b>${esc(g.n)}</b> की तरह लिखें। पहले ही पेज में उसकी मूल भावना दें।`:`Write "${esc(p)}" as a <b>${esc(g.n)}</b>. Deliver its core emotion in the first page.`}</div>
   <a class="btn pri" href="#/desk" data-close>Write it in the Desk</a>`);
 });
 
@@ -318,7 +351,7 @@ AFTER.library = () => {
   const run = () => {
     LF = {q:$("#lq").value.toLowerCase(), t:$("#lt").value, ty:$("#lty").value, c:$("#lc").value, r:$("#lr").value};
     const res = KK.library.filter(b => (!LF.t||b.t.includes(LF.t)) && (!LF.ty||b.ty===LF.ty) && (!LF.c||b.c===LF.c) && (!LF.r||b.r===LF.r) &&
-      (!LF.q || (b.n+" "+b.by+" "+b.d).toLowerCase().includes(LF.q)));
+      srch(b.n+" "+b.by+" "+b.d+" "+b.ty+" "+b.t, LF.q));
     $("#lcount").textContent = `${res.length} resources`; $("#lres").innerHTML = res.map(cardRes).join("") || `<div class="empty">Nothing matches — try fewer filters.</div>`;
   };
   ["lq","lt","lty","lc","lr"].forEach(id => $("#"+id).addEventListener("input", run)); run();
@@ -330,7 +363,7 @@ VIEWS.works = () => {
   <div class="grid auto">${ws.map(w=>`<label class="card row" style="margin:0;color:var(--ink);font-weight:500;cursor:pointer"><input type="checkbox" data-w="${esc(w.n)}" ${S.ticks["w:"+w.n]?"checked":""} style="width:20px;height:20px;accent-color:var(--good)">
   <span><b>${esc(w.n)}</b><br><span class="chip ${w.r==="india"?"india":"global"}">${w.r==="india"?"India":"Global"}</span><span class="chip">${esc(w.k)}</span></span></label>`).join("")}</div>`).join("")}`;
 };
-AFTER.works = () => $$("[data-w]").forEach(c => c.onchange = () => { S.ticks["w:"+c.dataset.w] = c.checked; if (c.checked) addXP(15, "Studied a great work"); else save(); });
+AFTER.works = () => $$("[data-w]").forEach(c => c.onchange = () => { S.ticks["w:"+c.dataset.w] = c.checked; if (c.checked && !S.ticks["xp:w:"+c.dataset.w]) { S.ticks["xp:w:"+c.dataset.w]=true; addXP(15, "Studied a great work"); } else save(); });
 
 /* ---- planner ---- */
 VIEWS.planner = () => {
@@ -349,7 +382,7 @@ VIEWS.planner = () => {
     <h3 style="margin-top:18px">3 · Your rhythm</h3>
     <div class="grid g2">
      <div><label>Start date</label><input type="date" id="pstart" value="${p.start}"></div>
-     <div><label>Length</label><select id="pweeks">${[4,8,12,16,24,36,52].map(w=>`<option value="${w}" ${p.weeks==w?"selected":""}>${w} weeks${w===52?" (1 year)":""}</option>`).join("")}</select></div>
+     <div><label>Length</label><select id="pweeks">${[4,8,12,16,24,36,52].map(w=>`<option value="${w}" ${p.weeks==w?"selected":""}>${w} ${Lh("weeks","हफ़्ते")}${w===52?Lh(" (1 year)"," (1 साल)"):""}</option>`).join("")}</select></div>
      <div><label>Days per week</label><select id="pdays">${[3,4,5,6,7].map(d=>`<option ${p.days==d?"selected":""}>${d}</option>`).join("")}</select></div>
      <div><label>Minutes per day</label><select id="pmin">${[20,30,45,60,90,120].map(m=>`<option ${p.minutes==m?"selected":""}>${m}</option>`).join("")}</select></div>
     </div>
@@ -357,7 +390,7 @@ VIEWS.planner = () => {
    </div>
    <div class="card">
     <h3>4 · Export</h3>
-    ${pd?`<p class="small">Your plan: <b>${pd.weeks.length} weeks</b>, ${pd.days.filter(d=>!d.rest).length} learning days, ${new Set(pd.weeks.flatMap(w=>[w.w1.n,w.w2.n])).size} great works to study.</p>
+    ${pd?`<p class="small">${Lh(`Your plan: <b>${pd.weeks.length} weeks</b>, ${pd.days.filter(d=>!d.rest).length} learning days, ${new Set(pd.weeks.flatMap(w=>[w.w1.n,w.w2.n])).size} great works to study.`,`आपकी योजना: <b>${pd.weeks.length} हफ़्ते</b>, सीखने के ${pd.days.filter(d=>!d.rest).length} दिन, पढ़ने-देखने लायक़ ${new Set(pd.weeks.flatMap(w=>[w.w1.n,w.w2.n])).size} बेहतरीन रचनाएँ।`)}</p>
     <div class="grid" style="gap:10px">
      <button class="btn pri" id="pprint">🖨️ Wall calendar → PDF</button>
      <button class="btn" id="pics">📅 Add to phone/Google calendar (.ics)</button>
@@ -368,7 +401,7 @@ VIEWS.planner = () => {
    </div>
   </div>
   ${pd?`<div class="section-title"><h2>Your weeks</h2></div><div class="grid auto">${pd.weeks.map(w=>`
-    <div class="card wk" style="border-left-color:${T[w.tid].color}"><div class="tiny muted">WEEK ${w.i+1} · from ${nice(parse(w.start))}</div>
+    <div class="card wk" style="border-left-color:${T[w.tid].color}"><div class="tiny muted">${Lh(`WEEK ${w.i+1} · from ${nice(parse(w.start))}`,`हफ़्ता ${w.i+1} · ${nice(parse(w.start))} से`)}</div>
     <b>${T[w.tid].icon} ${esc(w.title)}</b><div class="small" style="margin-top:6px">⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}</div><div class="tiny muted" style="margin-top:6px">🏆 ${esc(w.ch)}</div></div>`).join("")}</div>`:""}`;
 };
 AFTER.planner = () => {
@@ -378,11 +411,11 @@ AFTER.planner = () => {
     if (!tracks.length) return toast("Pick at least one track");
     if (!$("#pstart").value) return toast("Pick a start date");
     const first = !S.plan;
-    S.plan = {name:$("#pname").value.trim(), goal:$("#pgoal").value.trim()||"Become a better writer", tracks, start:$("#pstart").value, weeks:+$("#pweeks").value, days:+$("#pdays").value, minutes:+$("#pmin").value};
+    S.plan = {name:$("#pname").value.trim(), goal:$("#pgoal").value.trim()||Lh("Become a better writer","बेहतर लेखक बनना"), tracks, start:$("#pstart").value, weeks:+$("#pweeks").value, days:+$("#pdays").value, minutes:+$("#pmin").value};
     if (S.plan.name) S.name = S.plan.name;
     save(); if (first) addXP(50, "Plan created"); else toast("Plan updated"); go();
   };
-  const del = $("#pdel"); if (del) del.onclick = () => { if (confirm("Delete your plan? (Your progress stays.)")) { S.plan=null; save(); go(); } };
+  const del = $("#pdel"); if (del) del.onclick = () => { if (confirm(UIT("Delete your plan? (Your progress stays.)"))) { S.plan=null; save(); go(); } };
   const pr = $("#pprint"); if (!pr) return;
   pr.onclick = printCalendar;
   $("#pics").onclick = () => {
@@ -394,18 +427,18 @@ AFTER.planner = () => {
   };
   $("#ptxt").onclick = () => {
     const pd = buildPlan(S.plan);
-    download("kagaz-qalam-dawaat-plan.txt", `KAGAZ QALAM DAWAAT · LEARNING PLAN\nGoal: ${S.plan.goal}\n\n` + pd.weeks.map(w=>
-      `WEEK ${w.i+1} (${w.start}) — ${T[w.tid].name}: ${w.title}\n` + pd.days.filter(d=>d.week===w.i).map(d=>`  ${DAYS[dow(parse(d.date))]} ${d.date}  ${d.lab}: ${d.txt}`).join("\n")).join("\n\n"));
+    download("kagaz-qalam-dawaat-plan.txt", `${Lh("KAGAZ QALAM DAWAAT · LEARNING PLAN","काग़ज़ क़लम दवात · सीखने की योजना")}\n${Lh("Goal","लक्ष्य")}: ${S.plan.goal}\n\n` + pd.weeks.map(w=>
+      `${Lh("WEEK","हफ़्ता")} ${w.i+1} (${w.start}) — ${T[w.tid].name}: ${w.title}\n` + pd.days.filter(d=>d.week===w.i).map(d=>`  ${DAYS[dow(parse(d.date))]} ${d.date}  ${d.lab}: ${d.txt}`).join("\n")).join("\n\n"));
   };
 };
 function printCalendar(){
   const p = S.plan, pd = buildPlan(p), map = Object.fromEntries(pd.days.map(d=>[d.date,d]));
   const q = KK.quotes; const start = parse(pd.days[0].date), end = parse(pd.days[pd.days.length-1].date);
-  let html = `<section class="pp"><div class="pp-head"><div><div style="font-size:9pt;color:#777;letter-spacing:2px">KAGAZ QALAM DAWAAT · काग़ज़ क़लम दवात · SELF-PACED WRITERS' SCHOOL</div>
-    <h1>${esc(p.name?p.name+"'s":"My")} Creative Learning Calendar</h1></div>
-    <div class="g"><b>Goal:</b> ${esc(p.goal)}<br>${p.weeks} weeks · ${p.days} days/week · ${p.minutes} min/day<br>${p.tracks.map(t=>T[t].icon+" "+esc(T[t].name)).join(" · ")}</div></div>
+  let html = `<section class="pp"><div class="pp-head"><div><div style="font-size:9pt;color:#777;letter-spacing:2px">KAGAZ QALAM DAWAAT · काग़ज़ क़लम दवात · ${Lh("SELF-PACED WRITERS' SCHOOL","अपनी रफ़्तार से सीखने वाला लेखन स्कूल")}</div>
+    <h1>${HI?(p.name?esc(p.name)+" का रचनात्मक लर्निंग कैलेंडर":"मेरा रचनात्मक लर्निंग कैलेंडर"):esc(p.name?p.name+"'s":"My")+" Creative Learning Calendar"}</h1></div>
+    <div class="g"><b>${Lh("Goal","लक्ष्य")}:</b> ${esc(p.goal)}<br>${Lh(`${p.weeks} weeks · ${p.days} days/week · ${p.minutes} min/day`,`${p.weeks} हफ़्ते · हफ़्ते में ${p.days} दिन · रोज़ ${p.minutes} मिनट`)}<br>${p.tracks.map(t=>T[t].icon+" "+esc(T[t].name)).join(" · ")}</div></div>
     <div class="poster-weeks">${pd.weeks.map(w=>`<div><b>W${w.i+1} · ${nice(parse(w.start))}</b><br>${T[w.tid].icon} ${esc(w.title)}<br>⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}</div>`).join("")}</div>
-    <div class="pp-quote">“${esc(q[0][0])}” — ${esc(q[0][1])}</div></section>`;
+    <div class="pp-quote">“${esc(QT(q[0]))}” — ${esc(q[0][1])}</div></section>`;
   let m = new Date(start.getFullYear(), start.getMonth(), 1), qi = 1;
   while (m <= end) {
     const y=m.getFullYear(), mo=m.getMonth(), dim=new Date(y,mo+1,0).getDate(), lead=dow(m);
@@ -416,14 +449,14 @@ function printCalendar(){
       cells += `<div class="${t&&t.rest?"rest":""}"><span class="n">${d}</span> ${t?`${t.ic} <b>${esc(t.lab)}</b><br>${esc(t.txt.length>80?t.txt.slice(0,78)+"…":t.txt)}`:""}</div>`; }
     const tail = (7 - (lead+dim)%7)%7; cells += Array(tail).fill(`<div class="x"></div>`).join("");
     const qq = q[qi++ % q.length];
-    html += `<section class="pp"><div class="pp-head"><h1>${MONTHS[mo]} ${y}</h1><div class="g"><b>Goal:</b> ${esc(p.goal)}</div></div>
+    html += `<section class="pp"><div class="pp-head"><h1>${MONTHS[mo]} ${y}</h1><div class="g"><b>${Lh("Goal","लक्ष्य")}:</b> ${esc(p.goal)}</div></div>
       <div class="cal">${cells}</div>
-      <div class="pp-foot"><div class="b"><b>This month I learn</b><br>${wk.map(w=>`${T[w.tid].icon} ${esc(w.title)}`).join("<br>")}</div>
-      <div class="b"><b>Must read / watch</b><br>${wk.map(w=>`⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}`).join("<br>")}</div>
-      <div class="b"><b>Creative tests</b><br>${wk.map(w=>`🏆 ${esc(w.ch.length>70?w.ch.slice(0,68)+"…":w.ch)}`).join("<br>")}<br><i>“${esc(qq[0])}” — ${esc(qq[1])}</i></div></div></section>`;
+      <div class="pp-foot"><div class="b"><b>${Lh("This month I learn","इस महीने मैं सीखूँगा/सीखूँगी")}</b><br>${wk.map(w=>`${T[w.tid].icon} ${esc(w.title)}`).join("<br>")}</div>
+      <div class="b"><b>${Lh("Must read / watch","ज़रूर पढ़ें / देखें")}</b><br>${wk.map(w=>`⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}`).join("<br>")}</div>
+      <div class="b"><b>${Lh("Creative tests","रचनात्मक टेस्ट")}</b><br>${wk.map(w=>`🏆 ${esc(w.ch.length>70?w.ch.slice(0,68)+"…":w.ch)}`).join("<br>")}<br><i>“${esc(QT(qq))}” — ${esc(qq[1])}</i></div></div></section>`;
     m = new Date(y, mo+1, 1);
   }
-  $("#print").innerHTML = html; addXP(10, "Calendar exported"); setTimeout(()=>window.print(), 200);
+  $("#print").innerHTML = html; if (!S.ticks["xp:cal:"+today()]) { S.ticks["xp:cal:"+today()]=true; addXP(10, "Calendar exported"); } setTimeout(()=>window.print(), 200);
 }
 
 /* ---- weekly ---- */
@@ -434,14 +467,14 @@ VIEWS.weekly = () => {
   const doneN = days.filter(d=>S.ticks[d.date]).length;
   return `<h1>✅ Weekly Tasks</h1>
   <div class="row between card" style="margin:12px 0"><button class="btn sm" id="wprev" ${wi?"":"disabled"}>← Prev</button>
-   <div style="text-align:center"><div class="tiny muted">WEEK ${wi+1} OF ${pd.weeks.length} · from ${nice(parse(w.start))}</div><b>${T[w.tid].icon} ${esc(w.title)}</b></div>
+   <div style="text-align:center"><div class="tiny muted">${Lh(`WEEK ${wi+1} OF ${pd.weeks.length} · from ${nice(parse(w.start))}`,`हफ़्ता ${wi+1} / ${pd.weeks.length} · ${nice(parse(w.start))} से`)}</div><b>${T[w.tid].icon} ${esc(w.title)}</b></div>
    <button class="btn sm" id="wnext" ${wi<pd.weeks.length-1?"":"disabled"}>Next →</button></div>
   <div class="grid g2">
-   <div><div class="row between"><h3>Daily tasks</h3><span class="small muted">${doneN}/${days.length} done</span></div>
+   <div><div class="row between"><h3>Daily tasks</h3><span class="small muted" id="wdone">${doneN}/${days.length} ${Lh("done","पूरे")}</span></div>
    ${days.map(d=>`<label class="day ${d.date===today()?"today":""} ${S.ticks[d.date]?"ok":""}"><input type="checkbox" data-day="${d.date}" ${S.ticks[d.date]?"checked":""}>
-     <div><div class="tiny muted">${DAYS[dow(parse(d.date))]} · ${nice(parse(d.date))}${d.date===today()?" · TODAY":""}</div><div class="txt"><b>${d.ic} ${esc(d.lab)}:</b> ${esc(d.txt)}</div></div></label>`).join("")}</div>
+     <div><div class="tiny muted">${DAYS[dow(parse(d.date))]} · ${nice(parse(d.date))}${d.date===today()?Lh(" · TODAY"," · आज"):""}</div><div class="txt"><b>${d.ic} ${esc(d.lab)}:</b> ${esc(d.txt)}</div></div></label>`).join("")}</div>
    <div>
-    <div class="card"><h3>This week's lesson</h3><p class="small">${esc(T[w.tid].lessons[w.li].core)}</p><a class="btn sm pri" href="#/track/${w.tid}">Open lesson →</a></div>
+    <div class="card"><h3>This week's lesson</h3><p class="small">${esc(T[w.tid].lessons[w.li].core)}</p><a class="btn sm pri" href="#/track/${w.tid}?m=${w.li}">Open lesson →</a></div>
     <div class="card" style="margin-top:12px"><h3>🏆 Weekly creative challenge</h3><p>${esc(w.ch)}</p><button class="btn sm" id="wsprint">Do it as a timed sprint</button></div>
     <div class="card" style="margin-top:12px"><h3>⭐ Works of the week</h3><p>${esc(w.w1.k)}: <b>${esc(w.w1.n)}</b><br>${esc(w.w2.k)}: <b>${esc(w.w2.n)}</b></p>
     <p class="tiny muted">Study tip: watch/read once for pleasure, then a second time with a notebook — mark the inciting incident, midpoint, climax and your favourite line.</p></div>
@@ -455,14 +488,16 @@ AFTER.weekly = () => {
   if (p) p.onclick = () => { sessionStorage.setItem("kk.wk", cur()-1); go(); };
   if (n) n.onclick = () => { sessionStorage.setItem("kk.wk", cur()+1); go(); };
   $$("[data-day]").forEach(c => c.onchange = () => { S.ticks[c.dataset.day]=c.checked; c.closest(".day").classList.toggle("ok", c.checked);
-    if (c.checked) { addXP(15, "Daily task done"); const wk = pd.days.find(d=>d.date===c.dataset.day).week;
-      if (pd.days.filter(d=>d.week===wk).every(d=>S.ticks[d.date])) setTimeout(()=>addXP(50,"Perfect week! 🌟"),900); } else save(); });
+    const wkN = pd.days.find(d=>d.date===c.dataset.day).week, wkDays = pd.days.filter(d=>d.week===wkN);
+    const cn=$("#wdone"); if (cn) cn.textContent = `${wkDays.filter(d=>S.ticks[d.date]).length}/${wkDays.length} ${Lh("done","पूरे")}`;
+    if (c.checked && !S.ticks["xp:d:"+c.dataset.day]) { S.ticks["xp:d:"+c.dataset.day]=true; addXP(15, "Daily task done");
+      const pk="xp:pw:"+S.plan.start+":"+wkN; if (!S.ticks[pk] && wkDays.every(d=>S.ticks[d.date])) { S.ticks[pk]=true; setTimeout(()=>addXP(50,"Perfect week! 🌟"),900); } } else save(); });
   $("#wsprint").onclick = () => { sessionStorage.setItem("kk.sprint", pd.weeks[cur()].ch); location.hash = "#/tests"; };
 };
 
 /* ---- tests ---- */
 let sprintT = null;
-function stopSprint(){ if (sprintT) { clearInterval(sprintT); sprintT=null; } }
+function stopSprint(){ if (sprintT) { clearInterval(sprintT); sprintT=null; const ta=$("#stext"); if (ta && ta.value.trim()) { sessionStorage.setItem("kk.sdraft", ta.value); toast("Sprint paused — your text is kept"); } } }
 VIEWS.tests = () => {
   const sel = (location.hash.split("?")[1]) || sessionStorage.getItem("kk.qt") || "story";
   return `<h1>🏆 Tests & Sprints</h1><p class="muted">Knowledge quizzes for every track, plus timed creative sprints you score with a professional rubric.</p>
@@ -473,7 +508,7 @@ VIEWS.tests = () => {
     <label>Prompt</label><div class="row"><input type="text" id="sprompt" value="${esc(sessionStorage.getItem("kk.sprint") || pick(KK.prompts))}" style="flex:1"><button class="btn sm" id="snew" title="New prompt">🎲</button></div>
     <div class="row" style="margin-top:10px"><select id="smin" style="width:auto">${[5,10,15,25].map(m=>`<option value="${m}" ${m===10?"selected":""}>${m} min</option>`).join("")}</select>
     <button class="btn pri" id="sgo">Start sprint</button><span class="timer" id="stime" style="margin-left:auto">10:00</span></div>
-    <textarea id="stext" style="min-height:220px;margin-top:10px" placeholder="Press Start, then write without stopping…" disabled></textarea>
+    <textarea id="stext" style="min-height:220px;margin-top:10px" placeholder="Press Start, then write without stopping…" disabled>${esc(sessionStorage.getItem("kk.sdraft")||"")}</textarea>
     <div id="srubric"></div>
    </div>
   </div>
@@ -490,7 +525,7 @@ AFTER.tests = () => {
     $$("#quiz .opt").forEach(b => b.onclick = () => {
       const i=+b.dataset.q, j=+b.dataset.o, q=qs[i]; const grp=$$(`#quiz .opt[data-q="${i}"]`); if (grp.some(x=>x.disabled)) return;
       grp.forEach((x,k)=>{ x.disabled=true; if(k===q[2]) x.classList.add("right"); }); if (j!==q[2]) b.classList.add("wrong"); else right++;
-      if (++ans === qs.length) { const prev=S.quiz[id]||0; $("#qres").innerHTML = `<b>You scored ${right}/${qs.length}</b> ${right===qs.length?"— perfect! 🌟":""}`;
+      if (++ans === qs.length) { const prev=S.quiz[id]||0; $("#qres").innerHTML = `<b>${Lh("You scored","आपका स्कोर")} ${right}/${qs.length}</b> ${right===qs.length?Lh("— perfect! 🌟","— एकदम सही! 🌟"):""}`;
         if (right>prev) { S.quiz[id]=right; addXP((right-prev)*10, "Quiz personal best"); } }
     });
   };
@@ -501,16 +536,16 @@ AFTER.tests = () => {
   $("#smin").onchange = () => { $("#stime").textContent = fmt(+$("#smin").value*60); };
   $("#sgo").onclick = () => {
     if (sprintT) return finish();
-    let left = +$("#smin").value*60; const ta=$("#stext"); ta.disabled=false; ta.focus(); $("#sgo").textContent="Finish now"; $("#srubric").innerHTML="";
+    let left = +$("#smin").value*60; const ta=$("#stext"); ta.disabled=false; ta.focus(); $("#sgo").textContent=Lh("Finish now","अभी ख़त्म करें"); $("#srubric").innerHTML="";
     sprintT = setInterval(()=>{ left--; $("#stime").textContent=fmt(Math.max(0,left)); if (left<=0) finish(); }, 1000);
   };
   function finish(){
-    stopSprint(); const ta=$("#stext"); ta.disabled=true; $("#sgo").textContent="Start sprint";
+    stopSprint(); const ta=$("#stext"); ta.disabled=true; $("#sgo").textContent=Lh("Start sprint","स्प्रिंट शुरू करें");
     const words=(ta.value.match(/\S+/g)||[]).length;
-    const crit=["Hook — does the opening grab?","Character — do we know who wants what?","Conflict — is there resistance?","Voice — does it sound like you?","Ending/turn — does something change?"];
-    $("#srubric").innerHTML = `<p><b>${words} words.</b> Rate 1–5:</p>` + crit.map((c,i)=>`<label>${c}</label><input type="range" min="1" max="5" value="3" data-r="${i}" style="width:100%">`).join("")
-      + `<button class="btn pri" id="ssave" style="margin-top:10px">Save to portfolio (+30 XP)</button>`;
-    $("#ssave").onclick = () => { const s=$$("[data-r]").reduce((a,r)=>a+ +r.value,0);
+    const crit=HI?["हुक — क्या शुरुआत पकड़ती है?","किरदार — क्या पता है कि कौन क्या चाहता है?","टकराव — क्या कोई रुकावट है?","आवाज़ — क्या यह आप जैसा लगता है?","अंत/मोड़ — क्या कुछ बदलता है?"]:["Hook — does the opening grab?","Character — do we know who wants what?","Conflict — is there resistance?","Voice — does it sound like you?","Ending/turn — does something change?"];
+    $("#srubric").innerHTML = `<p><b>${words} ${Lh("words","शब्द")}.</b> ${Lh("Rate 1–5:","1–5 में अंक दें:")}</p>` + crit.map((c,i)=>`<label>${c}</label><input type="range" min="1" max="5" value="3" data-r="${i}" style="width:100%">`).join("")
+      + `<button class="btn pri" id="ssave" style="margin-top:10px">${Lh("Save to portfolio (+30 XP)","पोर्टफ़ोलियो में सेव करें (+30 XP)")}</button>`;
+    $("#ssave").onclick = () => { if (words < 10) return toast("Write at least 10 words to save a sprint"); sessionStorage.removeItem("kk.sdraft"); const s=$$("[data-r]").reduce((a,r)=>a+ +r.value,0);
       S.sprints.unshift({d:today(), p:$("#sprompt").value, w:words, s, text:ta.value}); addXP(30, "Sprint saved"); go(); };
   }
 };
@@ -541,7 +576,7 @@ VIEWS.desk = () => {
      <p class="quote" style="font-size:1rem" id="lout"></p><button class="btn sm" id="lins">Insert into desk</button></div>
     <div class="card" style="margin-top:12px"><h3>🎲 Idea spark</h3><p id="spark" class="small">${esc(pick(KK.prompts))}</p><div class="row"><button class="btn sm" id="sparkb">New idea</button><button class="btn sm" id="sparkg">+ random genre</button></div></div>
     <div class="card" style="margin-top:12px"><h3>🪔 Rasa wheel</h3><p class="tiny muted">Pick the emotion your scene must create.</p>
-     <div class="wheel">${KK.rasas.map((r,i)=>`<button data-rasa="${i}" style="background:${r[2]}">${r[0]}<br><span style="font-weight:400">${r[1]}</span></button>`).join("")}</div><p class="small" id="rasaOut" style="margin-bottom:0"></p></div>
+     <div class="wheel">${KK.rasas.map((r,i)=>`<button data-rasa="${i}" class="${lumDark(r[2])?"dk":""}" style="background:${r[2]}">${r[0]}<br><span style="font-weight:400">${r[1]}</span></button>`).join("")}</div><p class="small" id="rasaOut" style="margin-bottom:0"></p></div>
    </div>
   </div>`;
 };
@@ -562,8 +597,11 @@ function fountain(src){
 }
 AFTER.desk = () => {
   const m=S.desk.mode, ta=$("#dtext");
-  $("#lensGo").onclick = () => { $("#lensOut").innerHTML = lensAnalyse(ta.value, $("#lensFmt").value); };
+  const lf=$("#lensFmt"); lf.value = {screen:"dialogue", standup:"standup"}[S.desk.mode] || "prose";
+  $("#lensGo").onclick = () => { $("#lensOut").innerHTML = lensAnalyse(ta.value, lf.value); };
+  lf.onchange = () => { if ($("#lensOut").innerHTML) $("#lensGo").onclick(); };
   const stat = () => { const w=(ta.value.match(/\S+/g)||[]).length, lines=ta.value.split("\n").length;
+    if (!w) { $("#dstat").textContent = Lh("0 words","0 शब्द"); return; }
     $("#dstat").textContent = m==="screen" ? `${w} words · ~${Math.max(1,Math.round(lines/55))} page(s) ≈ ${Math.max(1,Math.round(lines/55))} min screen time`
       : m==="standup" ? `${w} words · ~${(w/150).toFixed(1)} min on stage` : `${w} words · ~${Math.max(1,Math.ceil(w/250))} page(s) · ${Math.ceil(w/200)} min read`; };
   let xpGiven = false;
@@ -579,16 +617,19 @@ AFTER.desk = () => {
   const pv=$("#dprev"); if (pv) pv.onclick = () => { const el=$("#dpv"); el.innerHTML = el.innerHTML ? "" : `<div class="card sp" style="margin-top:12px">${fountain(ta.value)||"<span class='muted'>Nothing yet.</span>"}</div>`; };
   const bit=$("#dbit"); if (bit) bit.onclick = () => { ta.value += `${ta.value?"\n\n":""}PREMISE:\nSETUP:\nPUNCH:\nTAG 1:\nTAG 2:\nACT-OUT:\nCALLBACK IDEA:`; ta.dispatchEvent(new Event("input")); ta.focus(); };
   $("#ddl").onclick = () => download(`kqd-${m}-${today()}.${m==="screen"?"fountain":"txt"}`, ta.value);
-  $("#dclear").onclick = () => { if (confirm("Clear this page? Download it first if you want to keep it.")) { ta.value=""; ta.dispatchEvent(new Event("input")); } };
+  $("#dclear").onclick = () => { if (confirm(UIT("Clear this page? Download it first if you want to keep it."))) { ta.value=""; ta.dispatchEvent(new Event("input")); } };
   const lb = () => { const v=[1,2,3,4].map(i=>$("#l"+i).value.trim()); $("#lout").textContent = v[0]||v[1] ? `When ${v[0]||"…"} must ${v[1]||"…"}, but ${v[2]||"…"}${v[3]?`, or else ${v[3]}`:""}.` : ""; };
   [1,2,3,4].forEach(i => $("#l"+i).addEventListener("input", lb));
   $("#lins").onclick = () => { if (!$("#lout").textContent) return toast("Fill the logline fields first"); ta.value = `LOGLINE: ${$("#lout").textContent}\n\n` + ta.value; ta.dispatchEvent(new Event("input")); addXP(5,"Logline written"); };
   $("#sparkb").onclick = () => { $("#spark").textContent = pick(KK.prompts); };
-  $("#sparkg").onclick = () => { $("#spark").textContent = `${pick(KK.prompts)} — as a ${pick(KK.genres).n.toUpperCase()}.`; };
-  $$("[data-rasa]").forEach(b => b.onclick = () => { const r=KK.rasas[+b.dataset.rasa]; $("#rasaOut").innerHTML = `<b>${r[0]} (${r[1]})</b> — scene seed: ${esc(r[3])}`; });
+  $("#sparkg").onclick = () => { $("#spark").textContent = HI?`${pick(KK.prompts)} — ${pick(KK.genres).n} की तरह।`:`${pick(KK.prompts)} — as a ${pick(KK.genres).n.toUpperCase()}.`; };
+  $$("[data-rasa]").forEach(b => b.onclick = () => { const r=KK.rasas[+b.dataset.rasa]; $("#rasaOut").innerHTML = `<b>${r[0]} (${r[1]})</b> — ${Lh("scene seed","दृश्य का बीज")}: ${esc(r[3])}`; });
 };
 
 /* ---- beat board ---- */
+function lumDark(hex){ const m=(hex||"").match(/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i); if(!m) return false; const L=[1,2,3].map(i=>{let c=parseInt(m[i],16)/255; return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}); const Y=0.2126*L[0]+0.7152*L[1]+0.0722*L[2]; return (1.05)/(Y+0.05) < (Y+0.05)/0.05; }
+const bName = n => (HI && KK.beatsHi && KK.beatsHi[n]) ? KK.beatsHi[n][0] : n;
+const bBeat = (n,i) => (HI && KK.beatsHi && KK.beatsHi[n]) ? KK.beatsHi[n][1][i] : KK.structures[n][i];
 VIEWS.beats = () => {
   const B=S.beats, names=Object.keys(KK.structures), beats=KK.structures[B.struct]||KK.structures["Three-Act"];
   const vals = B.data[B.struct]||[]; const filled = beats.filter((_,i)=>(vals[i]||"").trim()).length;
@@ -597,13 +638,13 @@ VIEWS.beats = () => {
   return `<h1>🧩 Beat Board</h1><p class="muted">Plan any story on proven structures — Hollywood, Japanese, Indian masala, documentary, stand-up. Each structure keeps its own cards.</p>
   <div class="card row" style="margin:14px 0">
    <div style="flex:2;min-width:200px"><label>Project title</label><input type="text" id="btitle" value="${esc(B.title)}" placeholder="My film / story / set"></div>
-   <div style="flex:2;min-width:200px"><label>Structure</label><select id="bstruct">${names.map(n=>`<option ${n===B.struct?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
-   <div style="flex:1;min-width:150px"><label>Progress</label><div class="bar"><i style="width:${Math.round(filled/beats.length*100)}%"></i></div><div class="tiny muted">${filled}/${beats.length} beats</div></div>
+   <div style="flex:2;min-width:200px"><label>Structure</label><select id="bstruct">${names.map(n=>`<option value="${esc(n)}" ${n===B.struct?"selected":""}>${esc(bName(n))}</option>`).join("")}</select></div>
+   <div style="flex:1;min-width:150px"><label>Progress</label><div class="bar"><i style="width:${Math.round(filled/beats.length*100)}%"></i></div><div class="tiny muted" id="bcount">${filled}/${beats.length} ${HI?"बीट":"beats"}</div></div>
    <div class="row" style="align-self:end"><button class="btn sm" id="bexp">⬇️ Text</button><button class="btn sm" id="bprint">🖨️ PDF</button></div>
   </div>
   ${exs.length?`<div class="card exbar"><div><b>💡 ${HI?"उदाहरण से सीखें":"Learn from an example"}</b><div class="tiny muted">${HI?"हर बीट में देखें कि किसी मशहूर कृति ने उसे कैसे भरा।":"See how a famous work fills each beat, then write your own."}</div></div>
    <div class="tabs">${exs.map((e,i)=>`<button data-ex="${i}" class="${ei===i?"on":""}">${esc(e.w)}${e.r?` <span class="tiny">· ${esc(HI?({india:"भारत",global:"विश्व"}[e.r]||e.r):e.r)}</span>`:""}</button>`).join("")}<button data-ex="-1" class="${ei===-1?"on":""}">${HI?"छिपाएँ":"Hide"}</button></div></div>`:""}
-  <div class="beats">${beats.map((b,i)=>`<div class="beat ${(vals[i]||"").trim()?"filled":""} ${/INTERVAL/.test(b)?"interval":""}"><div class="bn">${i+1} · ${esc(b)}</div><textarea data-b="${i}" placeholder="What happens here?">${esc(vals[i]||"")}</textarea>${exLine(i)}</div>`).join("")}</div>`;
+  <div class="beats">${beats.map((b,i)=>`<div class="beat ${(vals[i]||"").trim()?"filled":""} ${/INTERVAL/.test(b)?"interval":""}"><div class="bn">${i+1} · ${esc(bBeat(B.struct,i)||b)}</div><textarea data-b="${i}" placeholder="What happens here?">${esc(vals[i]||"")}</textarea>${exLine(i)}</div>`).join("")}</div>`;
 };
 AFTER.beats = () => {
   const B=S.beats;
@@ -611,14 +652,15 @@ AFTER.beats = () => {
   $("#bstruct").onchange = e => { B.struct=e.target.value; save(); go(); };
   $$("[data-ex]").forEach(b => b.onclick = () => { B.ex=B.ex||{}; B.ex[B.struct]=+b.dataset.ex; save(); go(); });
   $$("[data-use]").forEach(b => b.onclick = () => { const i=+b.dataset.use, ex=KK.beatEx[B.struct][B.ex[B.struct]||0], ta=$(`[data-b="${i}"]`);
-    ta.value = (HI?"मेरी कहानी में: ":"In my story: ") ; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); b.remove(); });
+    ta.value = (HI?"मेरी कहानी में: ":"In my story: ") ; ta.dispatchEvent(new Event("input")); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); b.remove(); });
   $$("[data-b]").forEach(t => t.oninput = () => { B.data[B.struct]=B.data[B.struct]||[]; const was=(B.data[B.struct][+t.dataset.b]||"").trim();
     B.data[B.struct][+t.dataset.b]=t.value; t.closest(".beat").classList.toggle("filled", !!t.value.trim()); save();
+    const bs=KK.structures[B.struct], fl=bs.filter((_,i)=>(B.data[B.struct][i]||"").trim()).length; $("#bcount").textContent=`${fl}/${bs.length} ${HI?"बीट":"beats"}`; $(".beats").parentNode.querySelector(".card .bar i").style.width=Math.round(fl/bs.length*100)+"%";
     if (!was && t.value.trim().length>20 && !S.ticks[`beat:${B.struct}:${t.dataset.b}`]) { S.ticks[`beat:${B.struct}:${t.dataset.b}`]=true; addXP(5,"Beat planned"); } });
-  const txt = () => { const beats=KK.structures[B.struct], v=B.data[B.struct]||[]; return `${B.title||"Untitled"} — ${B.struct}\n\n`+beats.map((b,i)=>`${i+1}. ${b}\n${v[i]||""}\n`).join("\n"); };
-  $("#bexp").onclick = () => download(`beats-${(B.title||"untitled").replace(/\W+/g,"-")}.txt`, txt());
+  const txt = () => { const beats=KK.structures[B.struct], v=B.data[B.struct]||[]; return `${B.title||(HI?"बिना शीर्षक":"Untitled")} — ${bName(B.struct)}\n\n`+beats.map((b,i)=>`${i+1}. ${bBeat(B.struct,i)}\n${v[i]||""}\n`).join("\n"); };
+  $("#bexp").onclick = () => download(`beats-${(B.title||"untitled").replace(/[^\p{L}\p{M}\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"untitled"}.txt`, txt());
   $("#bprint").onclick = () => { const beats=KK.structures[B.struct], v=B.data[B.struct]||[];
-    $("#print").innerHTML = `<div class="printdoc"><h1 style="color:#0B1430;margin:0">${esc(B.title||"Untitled")}</h1><p>${esc(B.struct)} · Kagaz Qalam Dawaat Beat Board</p>${beats.map((b,i)=>`<div class="beatp"><b>${i+1}. ${esc(b)}</b><br>${esc(v[i]||"—")}</div>`).join("")}</div>`; window.print(); };
+    $("#print").innerHTML = `<div class="printdoc"><h1 style="color:#0B1430;margin:0">${esc(B.title||(HI?"बिना शीर्षक":"Untitled"))}</h1><p>${esc(bName(B.struct))} · ${HI?"काग़ज़ क़लम दवात बीट बोर्ड":"Kagaz Qalam Dawaat Beat Board"}</p>${beats.map((b,i)=>`<div class="beatp"><b>${i+1}. ${esc(bBeat(B.struct,i))}</b><br>${esc(v[i]||"—")}</div>`).join("")}</div>`; window.print(); };
 };
 
 /* ---- me ---- */
@@ -664,10 +706,15 @@ AFTER.me = () => {
   $("#mwrap").onchange = e => { S.font.wrap=e.target.value; save(); applyFonts(); };
   $$("[data-lang2]").forEach(b => b.onclick = () => { if (b.dataset.lang2!==S.lang) setLang(b.dataset.lang2); });
   $("#mexp").onclick = () => download(`kagaz-qalam-dawaat-backup-${today()}.json`, JSON.stringify(S,null,1), "application/json");
-  $("#mimp").onchange = e => { const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ S=Object.assign(blank(), JSON.parse(t)); save(); toast("Backup restored"); go(); }catch(err){ toast("That file isn't a backup from this app"); } }); };
-  $("#mreset").onclick = () => { if (confirm("Erase ALL progress, writing and plan on this device?")) { S=blank(); save(); go(); } };
+  $("#mimp").onchange = e => { const f=e.target.files[0]; if(!f) return; e.target.value=""; f.text().then(t=>{ let d;
+    try { d = JSON.parse(t); } catch(err){ d = null; }
+    const ok = d && typeof d==="object" && !Array.isArray(d) && typeof d.xp==="number" && d.done && typeof d.done==="object" && !Array.isArray(d.done) && (d.ex==null || typeof d.ex==="object");
+    if (!ok) return toast("That file isn't a backup from this app");
+    if (!confirm(UIT("Replace everything on this device with this backup?"))) return;
+    const lang=S.lang; S=Object.assign(blank(), d); if (!S.lang) S.lang=lang; ensureFont(); save(); toast("Backup restored"); go(); }); };
+  $("#mreset").onclick = () => { if (confirm(UIT("Erase ALL progress, writing and plan on this device?"))) { const lang=S.lang; S=blank(); S.lang=lang; ensureFont(); save(); applyFonts(); go(); } };
   $("#mport").onclick = () => download(`kagaz-qalam-dawaat-portfolio-${today()}.txt`,
-    Object.entries(S.ex).filter(([,v])=>v.trim()).map(([k,v])=>{const [t,i]=k.split(":"); return T[t]?`### ${T[t].name} — ${T[t].lessons[+i].t}\n${v}\n`:"";}).join("\n")
+    Object.entries(S.ex).filter(([,v])=>v.trim()).map(([k,v])=>{const [t,i]=k.split(":"); return (T[t]&&T[t].lessons[+i])?`### ${T[t].name} — ${T[t].lessons[+i].t}\n${v}\n`:`### ${k.replace(/^m:/,"Method — ").replace(/^f:/,"Form — ")}\n${v}\n`;}).join("\n")
     + "\n" + S.sprints.map(s=>`### Sprint ${s.d} (${s.s}/25): ${s.p}\n${s.text||""}\n`).join("\n"));
 };
 
@@ -688,7 +735,7 @@ AFTER.methods = () => {
   const L = LVM();
   const run = () => { MF.q=$("#mq").value.toLowerCase();
     const ord={b:0,a:1,p:2};
-    const res = KK.methods.filter(m => (!MF.k||m.k===MF.k) && (!MF.l||m.lv===MF.l) && (!MF.q||(m.n+" "+m.o+" "+m.how+" "+m.use+" "+(m.eg||[]).join(" ")).toLowerCase().includes(MF.q))).sort((a,b)=>(ord[a.lv]||0)-(ord[b.lv]||0));
+    const res = KK.methods.filter(m => (!MF.k||m.k===MF.k) && (!MF.l||m.lv===MF.l) && srch(m.n+" "+m.o+" "+m.k+" "+m.how+" "+m.use+" "+(m.eg||[]).join(" ")+" "+JSON.stringify(m.hi||""), MF.q)).sort((a,b)=>(ord[a.lv]||0)-(ord[b.lv]||0));
     $("#mcount").textContent = `${res.length} ${HI?"विधियाँ":"methods"}`;
     $("#mres").innerHTML = res.map(m=>`<div class="card"><div><span class="chip">${L[m.lv]?L[m.lv].i+" "+(L[m.lv][S.lang]||L[m.lv].en):""}</span><span class="chip">${esc(m.k)}</span>${S.ticks["m:"+m.n]?`<span class="chip free">${HI?"अभ्यास किया":"Practised"} ✓</span>`:""}</div>
       <h3 style="margin:8px 0 2px">${esc(m.n)}</h3><div class="tiny muted">${esc(m.o)}</div><p class="small">${esc(m.how)}</p>
@@ -727,13 +774,13 @@ VIEWS.readroom = () => {
 };
 AFTER.readroom = () => {
   const run = () => { RF={q:$("#rq").value.toLowerCase(), f:$("#rf").value, l:$("#rl").value, c:$("#rc").value};
-    const res = KK.read.filter(r => (!RF.f||r.f===RF.f) && (!RF.l||r.l.startsWith(RF.l)) && (!RF.c||r.c===RF.c) && (!RF.q||(r.n+" "+r.by+" "+r.l+" "+r.f+" "+r.w).toLowerCase().includes(RF.q)));
+    const res = KK.read.filter(r => (!RF.f||r.f===RF.f) && (!RF.l||r.l.startsWith(RF.l)) && (!RF.c||r.c===RF.c) && srch(r.n+" "+r.by+" "+r.l+" "+r.f+" "+r.w, RF.q));
     $("#rcount").textContent = `${res.length} works · ${res.filter(r=>S.ticks["r:"+r.n]).length} done`;
     $("#rres").innerHTML = res.map(r=>`<div class="card"><div><span class="chip ${r.c}">${r.c==="free"?"Free":"Paid"}</span><span class="chip">${esc(r.f)}</span><span class="chip">${esc(r.l)}</span></div>
       <h3 style="margin:8px 0 2px">${esc(r.n)}</h3>${r.by?`<div class="small muted">${esc(r.by)}</div>`:""}<p class="small" style="margin:6px 0">📍 ${esc(r.w)}</p>
       <div class="row between">${r.u?`<a class="btn sm" href="${esc(r.u)}" target="_blank" rel="noopener">${/justwatch/.test(r.u)?"Find where to watch ↗":"Open ↗"}</a>`:`<span class="tiny muted">Bookstores · Kindle · libraries</span>`}
       <label class="small" style="margin:0;color:var(--ink);cursor:pointer"><input type="checkbox" data-r="${esc(r.n)}" ${S.ticks["r:"+r.n]?"checked":""}> Done</label></div></div>`).join("") || `<div class="empty">No match.</div>`;
-    $$("[data-r]").forEach(c => c.onchange = () => { S.ticks["r:"+c.dataset.r]=c.checked; if (c.checked) addXP(15,"Read/watched a classic"); else save(); }); };
+    $$("[data-r]").forEach(c => c.onchange = () => { S.ticks["r:"+c.dataset.r]=c.checked; if (c.checked && !S.ticks["xp:r:"+c.dataset.r]) { S.ticks["xp:r:"+c.dataset.r]=true; addXP(15,"Read/watched a classic"); } else save(); }); };
   ["rq","rf","rl","rc"].forEach(id => $("#"+id).addEventListener("input", run)); run();
 };
 
@@ -777,7 +824,7 @@ VIEWS.writers = () => {
 };
 AFTER.writers = () => {
   const run = () => { WF={q:$("#wq").value.toLowerCase(), g:$("#wg").value};
-    const res = KK.writers.filter(w => (!WF.g || (WF.g==="@india" ? INDIAN.includes(wgroup(w)) : wgroup(w)===WF.g)) && (!WF.q||(w.n+" "+w.g+" "+w.w+" "+w.life).toLowerCase().includes(WF.q)));
+    const res = KK.writers.filter(w => (!WF.g || (WF.g==="@india" ? INDIAN.includes(wgroup(w)) : wgroup(w)===WF.g)) && srch(w.n+" "+w.g+" "+w.w+" "+w.life+" "+JSON.stringify(w.hi||""), WF.q));
     $("#wcount").textContent = `${res.length} writers`;
     $("#wres").innerHTML = res.map(w=>`<div class="card click" data-wr="${esc(w.n)}"><div class="row between"><span class="chip ${INDIAN.includes(wgroup(w))?"india":"global"}">${esc(w.g)}</span><span class="tiny muted">${esc(w.y)}</span></div>
       <h3 style="margin:8px 0 4px">${esc(w.n)}</h3><p class="small" style="margin:0 0 6px">${esc(w.life.length>150?w.life.slice(0,148)+"…":w.life)}</p><div class="tiny"><b>Works:</b> ${esc(w.w)}</div></div>`).join("") || `<div class="empty">No match.</div>`;
@@ -813,7 +860,7 @@ VIEWS.forms = () => `
   <div class="small muted" id="fcount"></div><div class="grid auto" id="fres" style="margin-top:8px"></div>`;
 AFTER.forms = () => {
   const run = () => { FF.q = $("#fq").value.toLowerCase();
-    const res = KK.forms.map((f,i)=>[f,i]).filter(([f]) => (!FF.c||f.c===FF.c) && (!FF.q||JSON.stringify([f.en,f.hi]).toLowerCase().includes(FF.q)));
+    const res = KK.forms.map((f,i)=>[f,i]).filter(([f]) => (!FF.c||f.c===FF.c) && srch(JSON.stringify([f.en,f.hi]), FF.q));
     $("#fcount").textContent = `${res.length} modules`;
     $("#fres").innerHTML = res.map(([f,i])=>{ const x=tx(f), c=KK.formCats[f.c]; return `<div class="card click" data-f="${i}"><div><span class="chip">${c.i} ${esc(c[S.lang]||c.en)}</span>${S.ticks["f:"+i]?`<span class="chip free">✓</span>`:""}</div>
       <h3 style="margin:8px 0 2px">${f.i} ${esc(x.n)}</h3><p class="small" style="margin:6px 0">${esc(x.what)}</p><div class="tiny muted"><b>💰</b> ${esc(x.earn)}</div></div>`; }).join("") || `<div class="empty">No match.</div>`;
@@ -905,7 +952,9 @@ VIEWS.money = () => {
 AFTER.money = () => {
   const v = S.money, h = HI, inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
   $$("[data-jump]").forEach(b => b.onclick = () => { const el = $("#"+b.dataset.jump); if (el) el.scrollIntoView({behavior:"smooth"}); });
-  const calc = () => { v.inc=+$("#cInc").value||0; v.cost=+$("#cCost").value||0; v.hrs=+$("#cHrs").value||1; v.phrs=+$("#pHrs").value||0; v.pbuf=+$("#pBuf").value||0;
+  const calc = () => { const nn = id => Math.max(0, +$("#"+id).value||0);
+    v.inc=nn("cInc"); v.cost=nn("cCost"); v.hrs=nn("cHrs"); v.phrs=nn("pHrs"); v.pbuf=nn("pBuf");
+    if (!v.hrs) { $("#cOut").innerHTML = h?"<b>पहले हफ़्ते में काम के घंटे भरें (0 से ज़्यादा)।</b>":"<b>Enter your working hours per week (more than 0).</b>"; $("#pOut").innerHTML=""; save(); return; }
     const rate = (v.inc + v.cost) / (v.hrs * 4.3);
     $("#cOut").innerHTML = `<b>${h?"आपकी न्यूनतम घंटे की दर":"Your minimum hourly rate"}: ${inr(rate)}</b>${h?`दिन (6 घंटे): ${inr(rate*6)} · इससे कम पर काम न लें; विदेशी ग्राहकों को ज़्यादा बताएँ।`:`Day (6 hours): ${inr(rate*6)} · don't go below this; quote higher to international clients.`}`;
     const q = rate * v.phrs * (1 + v.pbuf/100) * +$("#pUse").value;
@@ -1027,7 +1076,7 @@ const LVK = ["b","a","p"];
 const lvName = k => `${KK.levelsMeta[k].i} ${KK.levelsMeta[k][HI?"hi":"en"]}`;
 const L2 = a => (a && (HI ? (a[1] || a[0]) : a[0])) || "";
 function lvDone(id, k){ const t=T[id], d=S.done[id]||[]; const ix=t.mods.map((m,i)=>m.lv===k?i:-1).filter(i=>i>=0); return [ix.filter(i=>d.includes(i)).length, ix.length]; }
-function curLevel(id){ const s=sessionStorage.getItem("kq.lv."+id); if (s && LVK.includes(s)) return s; if (S.lvPick && S.lvPick[id]) return S.lvPick[id];
+function curLevel(id){ const s=sessionStorage.getItem("kq.lv."+id); if (s && LVK.includes(s)) return s; if (S.lvPick && S.lvPick[id]) { const [a,b]=lvDone(id,S.lvPick[id]); if (a<b) return S.lvPick[id]; }
   for (const k of LVK){ const [a,b]=lvDone(id,k); if (a<b) return k; } return "b"; }
 const XK = {in:["🪔",HI?"भारत":"India","india"], gl:["🌍",HI?"विश्व":"Global","global"], lo:["🏘️",HI?"आपके आसपास":"Near you","local"]};
 /* Language lens: per-track card + a small client-side analyser for the Writing Desk */
@@ -1049,7 +1098,8 @@ function lensPanel(){
 }
 function lensAnalyse(text, fmt){
   const H=HI, F=LENS_FMT[fmt]||LENS_FMT.prose, max=F[0];
-  const t=(text||"").trim(); if(!t) return `<p class="muted">${H?"पहले डेस्क पर कुछ लिखें।":"Write something on the desk first."}</p>`;
+  let t=(text||"").trim(); if (fmt==="dialogue") t=t.split("\n").filter(l=>!/^\s*(INT|EXT|INT\/EXT|I\/E)[\s.]/.test(l) && !/^\s*[A-Z][A-Z0-9 .'()-]{1,30}\s*$/.test(l) && !/^\s*\(.*\)\s*$/.test(l)).join("\n").trim();
+  if(!t) return `<p class="muted">${H?"पहले डेस्क पर कुछ लिखें।":"Write something on the desk first."}</p>`;
   const words=t.match(/[\p{L}\p{M}\p{N}'’-]+/gu)||[];
   const sents=t.split(/(?<=[.!?।॥])\s+|\n{2,}|\n(?=[A-Z\u0900-\u097F"'(])/u).map(x=>x.trim()).filter(x=>/[\p{L}]/u.test(x));
   const wc=x=>(x.match(/[\p{L}\p{M}\p{N}'’-]+/gu)||[]).length;
@@ -1059,17 +1109,18 @@ function lensAnalyse(text, fmt){
   const STOP=new Set("the a an and or but of to in on at for with is are was were be been it this that he she they i you we my your his her their as by from not no so if then than there here have has had do did will would can could just very also है हैं था थे थी और का के की को में से पर ने भी तो कि यह वह एक नहीं ही हो कर रहा रही रहे गया गई लिए साथ जो अब मैं तुम आप हम वो ये".split(" "));
   const freq={}; words.forEach(w=>{const k=w.toLowerCase(); if(k.length>2&&!STOP.has(k)) freq[k]=(freq[k]||0)+1;});
   const reps=Object.entries(freq).filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const neg=(t.match(/\b(no|not|never|don't|doesn't|didn't|won't|can't|nothing|without)\b|नहीं|मत\b|ना\b|बिना/giu)||[]).length;
+  const neg=(t.match(/(?<![\p{L}\p{M}])(no|not|never|don't|doesn't|didn't|won't|can't|nothing|without|नहीं|मत|ना|न|बिना)(?![\p{L}\p{M}])/giu)||[]).length;
   const STOCK=["delve","tapestry","fast-paced world","unlock","showcase","underscore","testament to","elevate","seamless","leverage","in today's","navigate the","realm","embark","a journey of","game-changer","bustling","vibrant tapestry"];
   const stock=STOCK.filter(p=>t.toLowerCase().includes(p));
-  const passive=(t.match(/\b(was|were|is|are|been|being|be)\s+(\w+(ed|en)\b|\w+\s+by\b)/gi)||[]).length;
-  const ends=sents.slice(0,8).map(x=>{const w=x.match(/[\p{L}\p{M}\p{N}'’-]+/gu)||[]; return w[w.length-1]||"";});
+  const NOTPP=new Set("often seven eleven even open garden heaven kitchen children chicken women men ten then when hidden golden wooden sudden listen happen dozen token oxygen citizen screen green queen seen keen between red bed need speed indeed hundred shed weed seed feed breed greed sacred naked wicked kindred".split(" "));
+  const passive=(t.match(/\b(was|were|is|are|been|being|be)\s+(\w+(ed|en)\b|\w+\s+by\b)/gi)||[]).filter(m=>{const w=m.split(/\s+/)[1].toLowerCase(); return !NOTPP.has(w);}).length;
+  const ends=sents.slice(0,12).map(x=>{const w=x.match(/[\p{L}\p{M}\p{N}'’-]+/gu)||[]; return w[w.length-1]||"";});
   const mins=(words.length/F[3]);
   const li=(ok,msg)=>`<li style="margin:5px 0">${ok?"✅":"💡"} ${msg}</li>`;
   let out=`<ul style="padding-left:1em;margin:0">`;
   out+=li(true, H?`${words.length} शब्द · ${sents.length} वाक्य · बोलने/पढ़ने में ~${mins<1?Math.round(mins*60)+" सेकंड":mins.toFixed(1)+" मिनट"} (अनुमान)`:`${words.length} words · ${sents.length} sentences · ~${mins<1?Math.round(mins*60)+" sec":mins.toFixed(1)+" min"} to read/speak (approx.)`);
   out+=li(longN===0, H?`औसत वाक्य ${avg.toFixed(1)} शब्द। इस रूप के लिए ${max} शब्द से लंबे वाक्य: ${longN}.${longN?` सबसे लंबा: “${esc(longest.slice(0,80))}${longest.length>80?"…":""}”`:""}`:`Average sentence ${avg.toFixed(1)} words. Sentences over ${max} words for this format: ${longN}.${longN?` Longest: “${esc(longest.slice(0,80))}${longest.length>80?"…":""}”`:""}`);
-  out+=li(true, (H?"वाक्यों के आख़िरी शब्द (अंत पर ज़ोर — क्या ये वही शब्द हैं जो याद रहने चाहिए?): ":"Sentence-final words (end-focus — are these the words you want remembered?): ")+`<b>${ends.map(esc).join(" · ")}</b>`);
+  out+=li(true, (H?"वाक्यों के आख़िरी शब्द (अंत पर ज़ोर — क्या ये वही शब्द हैं जो याद रहने चाहिए?): ":`Sentence-final words${sents.length>12?" (first 12 sentences)":""} (end-focus — are these the words you want remembered?): `)+`<b>${ends.map(esc).join(" · ")}</b>`);
   out+=li(!reps.length, reps.length?(H?"बार-बार आए शब्द: ":"Repeated words: ")+reps.map(([w,n])=>`${esc(w)} ×${n}`).join(", ")+(H?" — जानबूझकर दोहराव (समानता) अच्छा है; अनजाने में हो तो बदलें।":" — deliberate repetition (parallelism) is fine; vary it if accidental."):(H?"कोई शब्द बहुत ज़्यादा नहीं दोहराया गया।":"No word is overused."));
   if(dev&&lat) out+=li(true, H?`हिंदी–अंग्रेज़ी मिश्रण: देवनागरी ${Math.round(dev*100/(dev+lat))}%, रोमन ${Math.round(lat*100/(dev+lat))}%. क्या हर बदलाव की वजह है? (मॉड्यूल 9)`:`Hindi–English mix: Devanagari ${Math.round(dev*100/(dev+lat))}%, Roman ${Math.round(lat*100/(dev+lat))}%. Is every switch motivated? (module 9)`);
   out+=li(neg<=2, H?`नकार: ${neg}. ${neg>2?"विज्ञापन और हुक में नकार पाठक के मन में वही तस्वीर बो सकता है जिससे बचना है (मॉड्यूल 12)।":""}`:`Negations: ${neg}. ${neg>2?"In ads and hooks, negations can plant the very picture you want to avoid (module 12).":""}`);
@@ -1108,7 +1159,7 @@ function modCard(id,m,i,isDone){
   const ck = (L2([m.c[0],m.c[1]])||[]);
   const ref = r => { const int=r[2].startsWith("#"); return `<li><span class="chip ${r[1]}">${r[1]==="free"?(H?"मुफ़्त":"Free"):(H?"सशुल्क":"Paid")}</span> <a href="${esc(r[2])}" ${int?"":'target="_blank" rel="noopener"'}>${esc(r[0])}${int?" →":" ↗"}</a></li>`; };
   return `<details class="lesson mod ${isDone?"done":""}" data-i="${i}">
-   <summary><span class="num">${isDone?"✓":i+1}</span><div><span class="lvbadge lv-${m.lv}">${KK.levelsMeta[m.lv].i} ${KK.levelsMeta[m.lv][H?"hi":"en"]} · ${H?"मॉड्यूल":"Module"} ${t_modPos(id,i)}</span><b>${esc(L2(m.t))}</b><div class="tiny muted">⏱ ${m.m} ${H?"मिनट":"min"} · ${esc(L2(m.w).slice(0,96))}…</div></div></summary>
+   <summary><span class="num">${isDone?"✓":t_modPos(id,i).split("/")[0]}</span><div><span class="lvbadge lv-${m.lv}">${KK.levelsMeta[m.lv].i} ${KK.levelsMeta[m.lv][H?"hi":"en"]} · ${H?"मॉड्यूल":"Module"} ${t_modPos(id,i)}</span><b>${esc(L2(m.t))}</b><div class="tiny muted">⏱ ${m.m} ${H?"मिनट":"min"} · ${esc(L2(m.w).slice(0,96))}…</div></div></summary>
    <div class="body">
     <p class="mwhy">🎯 ${esc(L2(m.w))}</p>
     <h4 class="mh">📘 ${H?"सीखें — हर क़दम के साथ असली रचना से उदाहरण":"Learn — each step with an example from a real work"}</h4><ol class="msteps">${L2(m.l).map((s,j)=>{const e=((KK.stepEx||{})[id]||[])[i]; const x=e&&e[j]; return `<li>${esc(s)}${x?`<div class="stepex"><span class="sxw">🎬 ${esc(x[0])}</span>${esc(H?x[2]:x[1])}</div>`:""}</li>`;}).join("")}</ol>
@@ -1134,14 +1185,21 @@ function modAfter(id){
     if (box.classList.contains("answered")) return; box.classList.add("answered");
     $$(".mfo", box).forEach(x => x.classList.add(x.dataset.good==="1"?"good":"weak"));
     $(".mfwhy", box).hidden = false;
+    S.ticks["fixa:"+box.dataset.fix]=b.dataset.good; save();
     const k="fix:"+box.dataset.fix; if (b.dataset.good==="1" && !S.ticks[k]) { S.ticks[k]=true; addXP(5, HI?"सही चुना":"Spotted the stronger version"); } else if (b.dataset.good!=="1") toast(HI?"दूसरा वाला ज़्यादा मज़बूत है — कारण पढ़ें":"The other one is stronger — read why"); }));
   $$("[data-ck]").forEach(c => c.onchange = () => { S.ticks[c.dataset.ck] = c.checked; save(); });
   $$(".mq").forEach(box => $$(".opt", box).forEach(b => b.onclick = () => {
     if (box.classList.contains("answered")) return; box.classList.add("answered");
     $$(".opt", box).forEach(x => { if (x.dataset.qa==="1") x.classList.add("right"); });
+    S.ticks["mqa:"+box.dataset.mq]=$$(".opt", box).indexOf(b); save();
     if (b.dataset.qa==="1") { const k="mq:"+box.dataset.mq; if (!S.ticks[k]) { S.ticks[k]=true; addXP(5, HI?"सही जवाब":"Correct answer"); } }
     else { b.classList.add("wrong"); toast(HI?"ठीक है — सही जवाब हरे रंग में है":"Not quite — the right answer is in green"); } }));
   const lc = $("#lvcheck"); if (lc) lc.onclick = () => placement(id);
+  // show answers given earlier
+  $$(".mfix").forEach(box => { const a=S.ticks["fixa:"+box.dataset.fix]; if (a==null) return; box.classList.add("answered");
+    $$(".mfo", box).forEach(x => x.classList.add(x.dataset.good==="1"?"good":"weak")); $(".mfwhy", box).hidden=false; });
+  $$(".mq").forEach(box => { const a=S.ticks["mqa:"+box.dataset.mq]; if (a==null) return; box.classList.add("answered");
+    $$(".opt", box).forEach((x,j) => { if (x.dataset.qa==="1") x.classList.add("right"); else if (j===a) x.classList.add("wrong"); }); });
 }
 const PLQ = [
  ["I have finished at least one complete piece in this form (a story, script or episode).","मैंने इस विधा में कम-से-कम एक रचना पूरी की है (कहानी, पटकथा या एपिसोड)।"],
@@ -1157,7 +1215,8 @@ function placement(id){
     const n = v.slice(0,4).filter(Boolean).length; const k = n>=3 ? "p" : n>=1 && (v[0]||v[1]) ? "a" : "b";
     S.lvPick = S.lvPick||{}; S.lvPick[id]=k; save(); sessionStorage.setItem("kq.lv."+id, k);
     $("#plout").innerHTML = `${HI?"सुझाया स्तर":"Suggested level"}: <b>${lvName(k)}</b>. ${k==="b"?(HI?"बुनियाद पक्की करें — फिर आगे बढ़ना आसान होगा।":"Build strong basics first — everything after gets easier."):k==="a"?(HI?"आप बुनियाद जानते हैं; अब पूरा ड्राफ़्ट और गहरा शिल्प।":"You know the basics; now go deeper and finish a full draft."):(HI?"अब संशोधन, सुरक्षा, पिच और कमाई पर ध्यान दें।":"Focus on revision, protection, pitching and earning.")}${v[4]&&k==="b"?(HI?" कमाई के लिए 'प्रोफ़ेशनल' स्तर भी देखें।":" Since you want to earn, also skim the Professional level."):""}`;
-    setTimeout(()=>{ $("#modal").classList.remove("on"); go(); }, 1600); };
+    $("#plout").insertAdjacentHTML("beforeend", `<br><button class="btn pri sm" id="plok" style="margin-top:10px">${HI?"इस स्तर पर जाएँ":"Go to this level"} →</button>`);
+    $("#plok").onclick = () => { $("#modal").classList.remove("on"); go(); }; };
 }
 
 /* ---------------- fonts: writing & reading ---------------- */
@@ -1176,7 +1235,8 @@ const FONTS = [
 ];
 const FONT = id => (FONTS.find(f=>f[0]===id)||FONTS[0]);
 const RTL_FONTS = ["nastaliq","amiri"];
-if (!S.font) S.font = {desk:{prose: HI?"tiro":"lora", screen:"courier", standup: HI?"mukta":"atkinson"}, size:18, lh:1.7, read:"default", wrap:"lora"};
+function ensureFont(){ if (!S.font || !S.font.desk) S.font = {desk:{prose: HI?"tiro":"lora", screen:"courier", standup: HI?"mukta":"atkinson"}, size:18, lh:1.7, read:"default", wrap: HI?"tiro":"lora"}; }
+ensureFont();
 function applyFonts(){
   const r = document.documentElement.style, f = S.font;
   r.setProperty("--wsize", f.size+"px"); r.setProperty("--wlh", f.lh);
@@ -1213,8 +1273,8 @@ AFTER.arabic = () => $$("[data-jump]").forEach(b => b.onclick = () => { const t=
 
 /* ---------------- Qalam Saathi: built-in offline guide ---------------- */
 const QS = KK.saathi;
-const QS_STOP = ["the","and","how","what","is","are","a","an","to","in","of","for","me","my","do","does","i","can","it","this","about","kya","hai","kaise","है","का","की","के","में","कैसे","क्या","करें","करूँ","करूं","मैं","मुझे","मेरा","मेरी","को","से","और","यह","हैं"];
-const QS_ALIAS = {"प्रेमचंद":"premchand","ग़ालिब":"ghalib","गालिब":"ghalib","मंटो":"manto","टैगोर":"tagore","गुलज़ार":"gulzar","गुलजार":"gulzar","शेक्सपियर":"shakespeare","इस्मत":"ismat","फ़ैज़":"faiz","फैज":"faiz","कबीर":"kabir","निराला":"nirala","रेणु":"renu","महफ़ूज़":"mahfouz","नजीब":"naguib","रूमी":"rumi","हाफ़िज़":"hafez","तोल्स्तोय":"tolstoy","चेख़व":"chekhov","चेखव":"chekhov","सत्यजीत":"satyajit","पटकथा":"screenplay","स्क्रिप्ट":"script","फ़िल्म":"film","फिल्म":"film","कहानी":"story","उपन्यास":"novel","कविता":"poetry","ग़ज़ल":"ghazal","गजल":"ghazal","गीत":"lyrics","कॉमेडी":"comedy","डॉक्यूमेंट्री":"documentary","वृत्तचित्र":"documentary","अरबी":"arabic","नाटक":"play","रंगमंच":"theatre","शोध":"research","पत्रकारिता":"journalism","कॉपीराइट":"copyright","कमाई":"earn","विज्ञापन":"copywriting","ब्लॉग":"blog","मसाला":"masala","शोले":"sholay","लगान":"lagaan"};
+const QS_STOP = ["who","which","where","when","why","should","much","many","would","could","want","need","tell","please","you","your","कौन","कब","क्यों","कहाँ","the","and","how","what","is","are","a","an","to","in","of","for","me","my","do","does","i","can","it","this","about","kya","hai","kaise","है","का","की","के","में","कैसे","क्या","करें","करूँ","करूं","मैं","मुझे","मेरा","मेरी","को","से","और","यह","हैं"];
+const QS_ALIAS = {"प्रेमचंद":"premchand","ग़ालिब":"ghalib","गालिब":"ghalib","मंटो":"manto","टैगोर":"tagore","गुलज़ार":"gulzar","गुलजार":"gulzar","शेक्सपियर":"shakespeare","इस्मत":"ismat","फ़ैज़":"faiz","फैज":"faiz","कबीर":"kabir","निराला":"nirala","रेणु":"renu","महफ़ूज़":"mahfouz","नजीब":"naguib","रूमी":"rumi","हाफ़िज़":"hafez","तोल्स्तोय":"tolstoy","चेख़व":"chekhov","चेखव":"chekhov","सत्यजीत":"satyajit","पटकथा":"screenplay","स्क्रिप्ट":"script","फ़िल्म":"film","फिल्म":"film","कहानी":"story","उपन्यास":"novel","कविता":"poetry","ग़ज़ल":"ghazal","गजल":"ghazal","गीत":"lyrics","कॉमेडी":"comedy","डॉक्यूमेंट्री":"documentary","वृत्तचित्र":"documentary","अरबी":"arabic","नाटक":"play","रंगमंच":"theatre","शोध":"research","पत्रकारिता":"journalism","कॉपीराइट":"copyright","कमाई":"earn","विज्ञापन":"copywriting","ब्लॉग":"blog","मसाला":"masala","शोले":"sholay","लगान":"lagaan","kahani":"story","kahaani":"story","kavita":"poetry","kavitayen":"poetry","shayari":"poetry","शायरी":"poetry","gazal":"ghazal","upanyas":"novel","upanyaas":"novel","likhu":"write","likhna":"write","likhun":"write","लिखूँ":"write","लिखूं":"write","लिखना":"write","paisa":"money","paise":"money","kamai":"earn","kamana":"earn","पैसे":"money","फ़ीस":"fee","फीस":"fee","रेट":"rate","कितना":"rate","kitna":"rate","natak":"play","geet":"lyrics","patkatha":"screenplay","reel":"reels","रील":"reels","रील्स":"reels","radio":"radio","रेडियो":"radio","podcast":"podcast","पॉडकास्ट":"podcast","कॉपीराइटिंग":"copywriting","भाषाविज्ञान":"linguistics","बच्चन":"bachchan","अज्ञेय":"agyeya","दिनकर":"dinkar","महादेवी":"mahadevi","अमृता":"amrita","प्रीतम":"pritam","भीष्म":"bhisham","साहनी":"sahni","कमलेश्वर":"kamleshwar","मोहन":"mohan","राकेश":"rakesh","निर्मल":"nirmal","सोबती":"sobti","साहिर":"sahir","जावेद":"javed","सलीम":"salim","मुक्तिबोध":"muktibodh","धूमिल":"dhoomil","दुष्यंत":"dushyant","परसाई":"parsai","शरद":"sharad","बुकोव्स्की":"bukowski","काफ़्का":"kafka","काफ्का":"kafka","मार्केज़":"marquez","मुराकामी":"murakami","ओरहान":"orhan","इक़बाल":"iqbal","इकबाल":"iqbal","मीर":"mir","बंकिम":"bankim","शरतचंद्र":"sarat","रस्किन":"ruskin","नारायण":"narayan","अरुंधति":"arundhati","विक्रम":"vikram","सेठ":"seth","रश्दी":"rushdie","चेतन":"chetan","अमीश":"amish","देवकी":"devaki","बालमणि":"balamani","सुब्रमण्य":"subramania","भारती":"bharati","महाश्वेता":"mahasweta","इस्मत":"ismat","कृष्ण":"krishan","चंदर":"chander","अमृतलाल":"amritlal","नागर":"nagar","यशपाल":"yashpal","उपेंद्रनाथ":"upendranath","अश्क":"ashk","फणीश्वरनाथ":"phanishwar","हरिशंकर":"harishankar"};
 function qsNorm(s){ return (s||"").toLowerCase().replace(/[?!.,'"()।:;]/g," ").split(/\s+/).filter(w=>w.length>1 && !QS_STOP.includes(w)).flatMap(w=>QS_ALIAS[w]?[w,QS_ALIAS[w]]:[w]); }
 function qsSearch(q){
   const ws = qsNorm(q); if (!ws.length) return [];
@@ -1232,13 +1292,20 @@ function qsSearch(q){
   Object.keys(KK.structures).forEach(n => C.push([hit(n+" structure beat"), "beats", `🧩 ${n}`]));
   return C.filter(c=>c[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,6);
 }
+let _qsDF=null;
+function qsDF(){ if (_qsDF) return _qsDF; _qsDF={}; QS.intents.forEach(it => new Set(it.k.toLowerCase().split(/\s+/)).forEach(k => _qsDF[k]=(_qsDF[k]||0)+1)); return _qsDF; }
 function qsAnswer(q){
   const ws = qsNorm(q);
   if (/path|route|रास्ता|राह|रोडमैप|roadmap/i.test(q)) return {paths:true};
   if (/^\s*(hi+|hello+|hey+|hii+|namaste|namaskar|salaam|salam|good (morning|afternoon|evening)|नमस्ते|नमस्कार|हैलो|हेलो|हाय|सलाम|प्रणाम)\b[\s!.?🙏]*$/i.test(q) || /^\s*(नमस्ते|नमस्कार|हैलो|हेलो|हाय|सलाम|प्रणाम)/.test(q))
     return {text: HI ? `नमस्ते${S.name?", "+S.name:""}! 🙏 हैलो! आज क्या लिखना चाहेंगे? किसी विधा का नाम लिखें (जैसे कविता, रील, उपन्यास) या पूछें "मेरे लिए रास्ता बनाओ"।` : `Hello${S.name?", "+S.name:""}! Namaste 🙏 What would you like to write today? Name a form (poetry, reels, a novel…) or ask me to "make me a path".`};
   let best=null, bs=0;
-  QS.intents.forEach(it => { const ks = it.k.toLowerCase().split(/\s+/); let s=0; ws.forEach(w => { if (ks.includes(w)) s+=2; else if (w.length>3 && ks.some(k=>k.length>3 && (k.startsWith(w)||w.startsWith(k)))) s+=1; }); if (s>bs) { bs=s; best=it; } });
+  const MONEYQ = /(how much|charge|pricing|price|rate card|\brates?\b|\bfees?\b|quote|invoice|kitna|paisa|पैसा|पैसे|फ़ीस|फीस|रेट|कितना|दाम)/i.test(q);
+  const DF = qsDF(); const trk = KK.tracks.filter(t => ws.includes(t.id) || ws.some(w=>w.length>3 && t.name.toLowerCase().split(/\W+/).includes(w))).map(t=>"track/"+t.id);
+  QS.intents.forEach(it => { const ks = it.k.toLowerCase().split(/\s+/); let s=0;
+    if (trk.length && (it.go||[]).some(g=>trk.includes(g[0]))) s+=3;
+    if (MONEYQ && (it.go||[]).some(g=>g[0]==="money")) s+=3;
+    ws.forEach(w => { if (ks.includes(w)) s+= (DF[w]||0)<=2 ? 3 : 2; else if (w.length>3 && ks.some(k=>k.length>3 && (k.startsWith(w)||w.startsWith(k)))) s+=1; }); if (s>bs) { bs=s; best=it; } });
   if (best && bs>=2) return {text:AT(best), go:best.go};
   const r = qsSearch(q);
   return r.length ? {text:AT(QS.fallback), go:r.map(x=>[x[1],x[2],x[2]])} : {text:AT(QS.none)};
@@ -1284,6 +1351,23 @@ function saathiInit(){
 /* ---------------- boot ---------------- */
 $("#brandIcon").outerHTML = KK.icon;
 go(); saathiInit(); translate(document.body);
-try { if (!sessionStorage.getItem("kq.intro")) { sessionStorage.setItem("kq.intro","1"); showIntro(); } } catch(e) {}
+let introShown = false;
+try { if (!sessionStorage.getItem("kq.intro")) { sessionStorage.setItem("kq.intro","1"); introShown = !REDUCED; showIntro(); } } catch(e) {}
+/* first visit: choose language and name */
+function welcome(){
+  const hiGuess = /^hi\b/i.test(navigator.language||"") || HI;
+  modal(`<h2 style="margin-top:0">🪶 Welcome · स्वागत है</h2>
+   <p class="small">${HI?"काग़ज़ क़लम दवात में आपका स्वागत है — अपनी रफ़्तार से लिखना सीखें।":"Kagaz Qalam Dawaat is a self-paced writing school. Two quick choices and you're in."}</p>
+   <label>Language · भाषा</label><div class="row"><button class="btn ${hiGuess?"":"pri"}" data-wl="en">English</button><button class="btn ${hiGuess?"pri":""}" data-wl="hi">हिन्दी</button></div>
+   <label for="wname" style="margin-top:12px">Your name · आपका नाम (optional · वैकल्पिक)</label><input type="text" id="wname" value="${esc(S.name)}" placeholder="${HI?"जैसे सीमा":"e.g. Seema"}">
+   <div class="row" style="margin-top:14px"><button class="btn pri" id="wplan">${HI?"मेरी योजना बनाएँ →":"Make my learning plan →"}</button><button class="btn" id="wgo">${HI?"बस घूमकर देखूँ":"Just explore"}</button></div>`);
+  let lang = hiGuess ? "hi" : "en";
+  $$("[data-wl]").forEach(b => b.onclick = () => { lang=b.dataset.wl; $$("[data-wl]").forEach(x=>x.classList.toggle("pri", x===b)); });
+  const done = dest => { S.name = $("#wname").value.trim() || S.name; S.welcomed = true; $("#modal").classList.remove("on");
+    if (dest) location.hash = dest; if (lang !== S.lang) setLang(lang); else { saveNow(); go(); } };
+  $("#wplan").onclick = () => done("#/planner"); $("#wgo").onclick = () => done("");
+}
+if (FRESH && !S.welcomed) setTimeout(welcome, introShown ? 3900 : 300);
+$("#skip").onclick = e => { e.preventDefault(); const v=$("#view"); v.focus(); v.scrollIntoView(); };
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();

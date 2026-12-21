@@ -109,3 +109,32 @@ KK.uiPat = [
  [/^(\d+) works \+ (\d+) free libraries$/, "$1 रचनाएँ + $2 मुफ़्त पुस्तकालय"],
  [/^(\d+) life stories, 30\+ languages$/, "$1 जीवन-कथाएँ, 30+ भाषाएँ"]
 ];
+
+/* added after the Hindi-mobile test: toasts, XP reasons, confirms, headings */
+Object.assign(KK.ui, {
+"Arabic Storytelling":"अरबी क़िस्सागोई","Hakawati, 1001 Nights, maqama, Mahfouz → today":"हकवाती, अलिफ़ लैला, मक़ामा, महफ़ूज़ → आज तक",
+"📚 Library":"📚 लाइब्रेरी","Library":"लाइब्रेरी","Do's & Don'ts for Beginner Writers":"नए लेखकों के लिए क्या करें, क्या न करें",
+"Calendar exported":"कैलेंडर एक्सपोर्ट हुआ","Daily task done":"आज का काम पूरा","Studied a great work":"एक महान रचना पढ़ी/देखी","Read/watched a classic":"एक क्लासिक पढ़ी/देखी",
+"Lesson complete":"पाठ पूरा","300 words today":"आज 300 शब्द","Sprint saved":"स्प्रिंट सेव हुआ","Beat planned":"बीट तय हुई","Logline written":"लॉगलाइन लिखी",
+"Plan created":"योजना बनी","Perfect week! 🌟":"परफ़ेक्ट हफ़्ता! 🌟","Quiz personal best":"क्विज़ में अब तक का सबसे अच्छा स्कोर",
+"Clear this page? Download it first if you want to keep it.":"यह पेज साफ़ करें? रखना हो तो पहले डाउनलोड कर लें।",
+"Delete your plan? (Your progress stays.)":"अपनी योजना हटाएँ? (आपकी प्रगति बनी रहेगी।)",
+"Erase ALL progress, writing and plan on this device?":"इस डिवाइस से सारी प्रगति, लेखन और योजना मिटा दें?",
+"Replace everything on this device with this backup?":"इस डिवाइस पर सब कुछ इस बैकअप से बदल दें?",
+"Backup restored":"बैकअप वापस आ गया","Fill the logline fields first":"पहले लॉगलाइन के खाने भरें","Pick a start date":"शुरुआत की तारीख़ चुनें",
+"Pick at least one track":"कम-से-कम एक ट्रैक चुनें","Plan updated":"योजना अपडेट हुई","Sprint paused — your text is kept":"स्प्रिंट रुका — आपका लिखा सुरक्षित है",
+"That file isn't a backup from this app":"यह फ़ाइल इस ऐप का बैकअप नहीं है","Write at least 10 words to save a sprint":"स्प्रिंट सेव करने के लिए कम-से-कम 10 शब्द लिखें",
+"Spotted the stronger version":"मज़बूत संस्करण पहचाना","Skip to content":"सामग्री पर जाएँ"
+});
+KK.quotesHi = {
+"There is no greater agony than bearing an untold story inside you.":"अपने भीतर एक अनकही कहानी लिए फिरने से बड़ी कोई पीड़ा नहीं।",
+"You can't wait for inspiration. You have to go after it with a club.":"प्रेरणा का इंतज़ार मत करो। डंडा लेकर उसके पीछे जाना पड़ता है।",
+"Drama is life with the dull bits cut out.":"नाटक ज़िंदगी ही है, बस उबाऊ हिस्से काटकर।",
+"Amateurs sit and wait for inspiration, the rest of us just get up and go to work.":"नौसिखिए बैठकर प्रेरणा का इंतज़ार करते हैं; बाक़ी हम बस उठकर काम पर लग जाते हैं।",
+"Be so good they can't ignore you.":"इतने अच्छे बनो कि लोग तुम्हें अनदेखा न कर सकें।",
+"Start writing, no matter what. The water does not flow until the faucet is turned on.":"कुछ भी हो, लिखना शुरू करो। नल खोले बिना पानी नहीं बहता।",
+"Write what should not be forgotten.":"वह लिखो जिसे भुलाया नहीं जाना चाहिए।",
+"Story is about principles, not rules.":"कहानी नियमों की नहीं, सिद्धांतों की बात है।",
+"Cinema is a matter of what's in the frame and what's out.":"सिनेमा इस बात का खेल है कि फ़्रेम के अंदर क्या है और बाहर क्या।",
+"The scariest moment is always just before you start.":"सबसे डरावना पल हमेशा शुरू करने से ठीक पहले का होता है।"
+};
