@@ -1,0 +1,695 @@
+[
+ {
+  "i": 0,
+  "n": "William Shakespeare",
+  "g": "English",
+  "life": "A glove-maker's son from Stratford-upon-Avon, married at 18, he went to London as an actor and became a shareholder in the Lord Chamberlain's Men (later the King's Men). He wrote about 37 plays and 154 sonnets, often reworking older stories.",
+  "k": "Borrow plots freely; make the characters and language your own."
+ },
+ {
+  "i": 1,
+  "n": "Jane Austen",
+  "g": "English",
+  "life": "A clergyman's daughter in rural Hampshire, she published anonymously ('By a Lady'), wrote at a small table in a shared sitting room, never married, and died at 41.",
+  "k": "Small worlds, sharp irony and precise social observation are enough for timeless stories."
+ },
+ {
+  "i": 2,
+  "n": "Charles Dickens",
+  "g": "English",
+  "life": "At 12 he worked in a blacking (shoe-polish) factory while his father was in debtors' prison. He became a court reporter and journalist, then a superstar novelist who published in monthly instalments and gave public readings.",
+  "k": "Turn your own pain into social stories, and end every instalment with a hook."
+ },
+ {
+  "i": 3,
+  "n": "Virginia Woolf",
+  "g": "English",
+  "life": "A central figure of the Bloomsbury Group, she founded the Hogarth Press with her husband Leonard and pioneered stream of consciousness. She lived with severe mental illness and drowned herself in 1941.",
+  "k": "A single day inside a mind can hold a whole life."
+ },
+ {
+  "i": 4,
+  "n": "George Orwell",
+  "g": "English",
+  "life": "Born Eric Blair in Motihari, Bihar (India), he served in the Imperial Police in Burma, lived among the poor in Paris and London, and was shot in the throat in the Spanish Civil War. He died of tuberculosis soon after 1984 was published.",
+  "k": "Clear, plain prose is a political act."
+ },
+ {
+  "i": 5,
+  "n": "Agatha Christie",
+  "g": "English",
+  "life": "She learned about poisons while working in a hospital dispensary during World War I, and famously disappeared for 11 days in 1926. Guinness lists her as the best-selling fiction writer of all time, and her play The Mousetrap has run since 1952.",
+  "k": "Master the rules of a genre, then twist them."
+ },
+ {
+  "i": 6,
+  "n": "Ernest Hemingway",
+  "g": "English",
+  "life": "An ambulance driver wounded in World War I, he became a journalist and an expatriate in Paris, covered wars, won the Nobel Prize (1954) and took his own life in 1961.",
+  "k": "Omit what doesn't matter; the unsaid carries the weight."
+ },
+ {
+  "i": 7,
+  "n": "Toni Morrison",
+  "g": "English",
+  "life": "A single mother who wrote before dawn while working as a senior editor at Random House, where she championed Black writers. In 1993 she became the first Black woman to win the Nobel Prize in Literature.",
+  "k": "Write the book you want to read that doesn't exist yet."
+ },
+ {
+  "i": 8,
+  "n": "Maya Angelou",
+  "g": "English",
+  "life": "After childhood trauma she stopped speaking for about five years. She became a dancer, singer, journalist in Africa and civil-rights activist, then wrote one of the most celebrated memoir series.",
+  "k": "Your life story, told honestly, can be literature."
+ },
+ {
+  "i": 9,
+  "n": "Chinua Achebe",
+  "g": "English (Nigeria)",
+  "life": "A Nigerian broadcaster who wrote Things Fall Apart (1958) to tell African history from the inside, answering colonial novels. It became one of the most read African novels in the world.",
+  "k": "If you don't like the story told about your people, write your own."
+ },
+ {
+  "i": 10,
+  "n": "Stephen King",
+  "g": "English",
+  "life": "A schoolteacher who worked in an industrial laundry, he threw the first pages of Carrie in the bin; his wife Tabitha rescued them. In 1999 he was badly injured when a van hit him, and he finished On Writing during his recovery.",
+  "k": "Write daily, read a lot, and let the story lead."
+ },
+ {
+  "i": 11,
+  "n": "J. K. Rowling",
+  "g": "English",
+  "life": "A single mother in Edinburgh, she wrote parts of the first Harry Potter book in cafés. A dozen publishers rejected it before Bloomsbury accepted it.",
+  "k": "Detailed world-building and long planning pay off; rejections are part of the process."
+ },
+ {
+  "i": 12,
+  "n": "R. K. Narayan",
+  "g": "Indian English",
+  "life": "He failed exams, tried teaching and wrote reviews. His friend showed the manuscript of Swami and Friends to Graham Greene, who helped get it published. He spent a lifetime chronicling the fictional town of Malgudi.",
+  "k": "Invent one place and know it completely."
+ },
+ {
+  "i": 13,
+  "n": "Mulk Raj Anand",
+  "g": "Indian English",
+  "life": "His aunt's ostracism and his studies in London shaped his social conscience. Untouchable (1935), published with a preface by E. M. Forster, gave voice to a Dalit sweeper boy.",
+  "k": "Literature can force a society to see who it ignores."
+ },
+ {
+  "i": 14,
+  "n": "Ruskin Bond",
+  "g": "Indian English",
+  "life": "Born in Kasauli, he lost his father as a child. At 17 in London he wrote The Room on the Roof, which won the John Llewellyn Rhys Prize. He returned to India and has lived for decades in Landour, Mussoorie, writing hundreds of stories.",
+  "k": "Simplicity, nature and memory never go out of style."
+ },
+ {
+  "i": 15,
+  "n": "Salman Rushdie",
+  "g": "Indian English",
+  "life": "Born in Bombay, he worked as an advertising copywriter. Midnight's Children won the Booker (1981). The 1989 fatwa over The Satanic Verses forced him into hiding for years; in 2022 he was stabbed on stage and lost an eye, which he wrote about in Knife (2024).",
+  "k": "Mix myth, history and the personal; language can be playful and political at once."
+ },
+ {
+  "i": 16,
+  "n": "Arundhati Roy",
+  "g": "Indian English",
+  "life": "She trained as an architect, acted in and wrote screenplays (In Which Annie Gives It Those Ones), then spent years writing her debut novel, which won the Booker Prize in 1997. She later became a prominent essayist and activist.",
+  "k": "Bend language to show how characters feel the world."
+ },
+ {
+  "i": 17,
+  "n": "Amitav Ghosh",
+  "g": "Indian English",
+  "life": "Trained as an anthropologist (Oxford DPhil), he did fieldwork in an Egyptian village and writes deeply researched historical and climate fiction. In 2018 he became the first English-language writer to receive the Jnanpith Award.",
+  "k": "Research is a superpower; history is full of untold stories."
+ },
+ {
+  "i": 18,
+  "n": "Premchand",
+  "g": "Hindi",
+  "life": "Born Dhanpat Rai Srivastava in Lamhi near Varanasi, he lost his mother young and struggled with poverty. He first wrote in Urdu as Nawab Rai, but British officials burned copies of his story collection Soz-e-Watan, so he took the name Premchand. He was a schoolteacher, quit government service in support of non-cooperation, ran the magazine Hans and briefly wrote for films in Bombay.",
+  "k": "Write the village, the poor and the ordinary with dignity and truth."
+ },
+ {
+  "i": 19,
+  "n": "Harivansh Rai Bachchan",
+  "g": "Hindi",
+  "life": "From Allahabad, he wrote Madhushala (1935), whose 'tavern' became a metaphor for life and was recited across India. He earned a PhD at Cambridge on W. B. Yeats, served in the Ministry of External Affairs, and was the father of actor Amitabh Bachchan.",
+  "k": "A single strong metaphor, repeated with variation, can carry a whole work."
+ },
+ {
+  "i": 20,
+  "n": "Mahadevi Varma",
+  "g": "Hindi",
+  "life": "A pillar of the Chhayavaad poetry movement, she was also an educator who led the Prayag Mahila Vidyapeeth and championed women's education. Her prose sketches of people and animals are classics. She received the Jnanpith in 1982.",
+  "k": "Memoir sketches of ordinary lives are powerful literature."
+ },
+ {
+  "i": 21,
+  "n": "Suryakant Tripathi 'Nirala'",
+  "g": "Hindi",
+  "life": "A rebel of Hindi poetry who championed free verse. His life was marked by poverty and grief; his elegy Saroj Smriti mourns his daughter.",
+  "k": "Break the forms that cage your feeling."
+ },
+ {
+  "i": 22,
+  "n": "Phanishwar Nath 'Renu'",
+  "g": "Hindi",
+  "life": "He took part in the Quit India movement and the Nepali revolution, and later the Bihar movement. Maila Anchal (1954) created the aanchalik (regional) novel. His story Mare Gaye Gulfam became the film Teesri Kasam (1966).",
+  "k": "Regional dialect and local texture are strengths, not limits."
+ },
+ {
+  "i": 23,
+  "n": "Bhisham Sahni",
+  "g": "Hindi",
+  "life": "Born in Rawalpindi, he witnessed the Partition riots, worked as a translator in Moscow, and taught at Delhi University. Tamas won the Sahitya Akademi Award and was adapted for TV by Govind Nihalani (1988). He was the brother of actor Balraj Sahni.",
+  "k": "Write history through ordinary people caught in it."
+ },
+ {
+  "i": 24,
+  "n": "Dharamvir Bharati",
+  "g": "Hindi",
+  "life": "From Allahabad, he wrote the romantic bestseller Gunahon Ka Devta and the verse play Andha Yug, set on the last day of the Mahabharata war and one of the most performed Indian plays. He edited the magazine Dharmayug for decades.",
+  "k": "Myth can speak about modern war and ethics."
+ },
+ {
+  "i": 25,
+  "n": "Mohan Rakesh",
+  "g": "Hindi",
+  "life": "A leader of the Nai Kahani (New Story) movement. His play Ashadh Ka Ek Din imagines the poet Kalidasa's abandoned lover, and Aadhe Adhure portrays a crumbling middle-class family.",
+  "k": "Retell the famous story from the forgotten person's side."
+ },
+ {
+  "i": 26,
+  "n": "Mannu Bhandari",
+  "g": "Hindi",
+  "life": "A teacher at Delhi University and a Nai Kahani voice on women's inner lives. Her story Yahi Sach Hai became Basu Chatterjee's film Rajnigandha (1974), and Aapka Bunty sees divorce through a child's eyes.",
+  "k": "Choosing an unexpected point of view (like a child's) can renew a familiar theme."
+ },
+ {
+  "i": 27,
+  "n": "Krishna Sobti",
+  "g": "Hindi",
+  "life": "Born in Gujrat (now Pakistan), she wrote fearlessly about women's desire and Punjabi village life in a bold mix of Hindi, Urdu and Punjabi. She received the Jnanpith in 2017.",
+  "k": "A character's voice can break social and linguistic rules."
+ },
+ {
+  "i": 28,
+  "n": "Shrilal Shukla",
+  "g": "Hindi",
+  "life": "A senior officer in the UP civil service, he used his inside knowledge of bureaucracy to write Raag Darbari (1968), a savage satire of village politics and education. He received the Jnanpith in 2011.",
+  "k": "Your day job can be your richest material."
+ },
+ {
+  "i": 29,
+  "n": "Nirmal Verma",
+  "g": "Hindi",
+  "life": "He lived for years in Prague and translated Czech writers into Hindi. His quiet, lyrical stories of loneliness reshaped modern Hindi prose. He received the Jnanpith in 1999.",
+  "k": "Mood and silence can be the story."
+ },
+ {
+  "i": 30,
+  "n": "Geetanjali Shree",
+  "g": "Hindi",
+  "life": "A historian by training, she writes playful, experimental fiction. Ret Samadhi, translated as Tomb of Sand by Daisy Rockwell, won the International Booker Prize in 2022, the first book translated from any Indian language to win it.",
+  "k": "An 80-year-old widow's journey can be an epic; translators are co-creators."
+ },
+ {
+  "i": 31,
+  "n": "Gulzar",
+  "g": "Hindi/Urdu",
+  "life": "Born Sampooran Singh Kalra in Dina (now Pakistan), he moved to Bombay after Partition and worked in a garage while writing poetry. Bimal Roy hired him; his first song was 'Mora Gora Ang Lai Le' (Bandini). He became a lyricist, screenwriter and director (Aandhi, Mausam, Ijaazat), won an Oscar for 'Jai Ho' (2009) and received the Jnanpith in 2023.",
+  "k": "Poetry, cinema and prose can be one craft; everyday images make lyrics immortal."
+ },
+ {
+  "i": 32,
+  "n": "Mir Taqi Mir",
+  "g": "Urdu",
+  "life": "He lived through the decline of Mughal Delhi and moved to Lucknow. Called Khuda-e-Sukhan (god of poetry), he shaped the Urdu ghazal; even Ghalib admired him.",
+  "k": "Personal grief, written simply, outlives empires."
+ },
+ {
+  "i": 33,
+  "n": "Mirza Ghalib",
+  "g": "Urdu",
+  "life": "Born in Agra, he lived in Delhi as the Mughal court faded. He lost all seven of his children in infancy and witnessed the 1857 uprising, which he recorded in Dastanbuy. His letters reinvented Urdu prose as conversation.",
+  "k": "Wit and philosophy can live in two lines."
+ },
+ {
+  "i": 34,
+  "n": "Allama Muhammad Iqbal",
+  "g": "Urdu/Persian",
+  "life": "A philosopher-poet educated at Cambridge, Munich and Lahore, he wrote 'Saare Jahan Se Accha' and major Persian works. He is honoured as the national poet of Pakistan.",
+  "k": "Poetry can shape a people's self-image."
+ },
+ {
+  "i": 35,
+  "n": "Saadat Hasan Manto",
+  "g": "Urdu",
+  "life": "From Samrala near Ludhiana, he wrote radio plays for All India Radio and scripts in Bombay's film industry, then reluctantly moved to Lahore after Partition. He faced obscenity trials, poverty and alcoholism, and died at 42. Nandita Das's film Manto (2018) tells his story.",
+  "k": "Tell the ugly truth plainly; let the reader judge."
+ },
+ {
+  "i": 36,
+  "n": "Ismat Chughtai",
+  "g": "Urdu",
+  "life": "A rebellious, educated woman from a Muslim family in Badayun. She was tried for obscenity in Lahore over Lihaaf (1942) and won. She wrote for films, including the story for Garm Hawa (1973).",
+  "k": "Courage to write the forbidden is a craft skill."
+ },
+ {
+  "i": 37,
+  "n": "Faiz Ahmad Faiz",
+  "g": "Urdu",
+  "life": "A lecturer, army officer in World War II and editor, he was imprisoned in Pakistan (Rawalpindi Conspiracy case, 1951) and wrote some of his finest poetry in jail. He received the Lenin Peace Prize in 1962.",
+  "k": "Love poetry and protest poetry can be the same poem."
+ },
+ {
+  "i": 38,
+  "n": "Qurratulain Hyder",
+  "g": "Urdu",
+  "life": "She migrated to Pakistan after Partition and returned to India in 1961. Aag Ka Darya spans 2,500 years of Indian history through recurring characters. She received the Jnanpith in 1989.",
+  "k": "Structure can stretch across millennia if the themes echo."
+ },
+ {
+  "i": 39,
+  "n": "Sahir Ludhianvi",
+  "g": "Urdu/Hindi",
+  "life": "Raised by his mother after she left an abusive father, he became a Progressive poet and then one of Hindi cinema's greatest lyricists. He fought for lyricists' credit and royalties.",
+  "k": "Bring social conscience into popular art, and fight for writers' rights."
+ },
+ {
+  "i": 40,
+  "n": "Rabindranath Tagore",
+  "g": "Bengali",
+  "life": "The youngest son of a wealthy Calcutta family, he largely educated himself. In 1913 he became the first non-European Nobel laureate, for Gitanjali. He founded Visva-Bharati at Santiniketan, wrote the national anthems of India and Bangladesh, renounced his knighthood after the Jallianwala Bagh massacre, and began painting in his sixties.",
+  "k": "Be curious across every art form."
+ },
+ {
+  "i": 41,
+  "n": "Bankim Chandra Chattopadhyay",
+  "g": "Bengali",
+  "life": "One of the first graduates of Calcutta University, he served as a deputy magistrate under the British. He wrote the first major Bengali novels; Anandamath contains 'Vande Mataram'.",
+  "k": "A new language needs pioneers; be one."
+ },
+ {
+  "i": 42,
+  "n": "Sarat Chandra Chattopadhyay",
+  "g": "Bengali",
+  "life": "He grew up poor, wandered as a sannyasi, worked as a clerk in Rangoon for years and became the most popular Bengali novelist. His stories of women and the rural poor are among the most adapted in Indian cinema.",
+  "k": "Melodrama with empathy for the oppressed reaches millions."
+ },
+ {
+  "i": 43,
+  "n": "Kazi Nazrul Islam",
+  "g": "Bengali",
+  "life": "An orphaned boy who worked in a bakery, sang in folk troupes and served as a soldier in World War I. His poem 'Bidrohi' (The Rebel) made him famous, and the British jailed him. He composed nearly 4,000 songs. Illness silenced him in 1942; he is the national poet of Bangladesh.",
+  "k": "Rhythm and rebellion make words unforgettable."
+ },
+ {
+  "i": 44,
+  "n": "Satyajit Ray (as writer)",
+  "g": "Bengali",
+  "life": "Beyond directing, he revived his family's children's magazine Sandesh and wrote detective Feluda and scientist Professor Shonku stories. He also wrote screenplays and essays on cinema.",
+  "k": "A complete storyteller writes, draws, composes and directs."
+ },
+ {
+  "i": 45,
+  "n": "Mahasweta Devi",
+  "g": "Bengali",
+  "life": "A teacher and journalist who spent decades among Adivasi communities in Bengal, Bihar and Jharkhand, she turned her activism into fiction. She received the Jnanpith (1996) and the Magsaysay Award (1997).",
+  "k": "Field research and activism give fiction authority."
+ },
+ {
+  "i": 46,
+  "n": "Kalidasa",
+  "g": "Sanskrit",
+  "life": "Little is certain about his life. Legends call him a simple man turned genius by the goddess Kali, and he is linked to the Gupta court. His play Shakuntala moved Goethe in translation.",
+  "k": "Nature imagery can carry emotion; a cloud can be a messenger."
+ },
+ {
+  "i": 47,
+  "n": "Subramania Bharati",
+  "g": "Tamil",
+  "life": "A poet, journalist and freedom fighter who fled to French-ruled Pondicherry to escape British arrest. He championed women's rights and opposed caste. He died at 38, months after being struck by a temple elephant.",
+  "k": "Poetry can modernise a classical language."
+ },
+ {
+  "i": 48,
+  "n": "Kalki Krishnamurthy",
+  "g": "Tamil",
+  "life": "A freedom fighter and journalist who founded the weekly Kalki. His historical epic Ponniyin Selvan was serialised there from 1950 to 1954 and adapted by Mani Ratnam into two films (2022–23).",
+  "k": "Serial cliffhangers plus history make addictive reading."
+ },
+ {
+  "i": 49,
+  "n": "Perumal Murugan",
+  "g": "Tamil",
+  "life": "A Tamil professor from Namakkal. After protests over One Part Woman in 2015 he declared himself 'dead' as a writer. The Madras High Court upheld his right to write, and he returned.",
+  "k": "Write your land and caste realities with honesty, even when it's hard."
+ },
+ {
+  "i": 50,
+  "n": "Vaikom Muhammad Basheer",
+  "g": "Malayalam",
+  "life": "He ran away from home to join the freedom struggle and was jailed. He wandered India for years as a cook, Sufi seeker and palmist, then wrote funny, humane stories in everyday spoken Malayalam. His prison love story Mathilukal was filmed by Adoor Gopalakrishnan (1990).",
+  "k": "Live widely; write simply; humour and pathos together."
+ },
+ {
+  "i": 51,
+  "n": "M. T. Vasudevan Nair",
+  "g": "Malayalam",
+  "life": "A novelist, editor of Mathrubhumi weekly and screenwriter of more than 50 films (Oru Vadakkan Veeragatha, Nirmalyam, which he also directed). Randamoozham retells the Mahabharata through Bhima. He received the Jnanpith in 1995.",
+  "k": "Literature and screenwriting can feed each other."
+ },
+ {
+  "i": 52,
+  "n": "Kamala Das (Madhavikutty)",
+  "g": "Malayalam/English",
+  "life": "Married at 15, she wrote bold confessional poetry in English and stories in Malayalam. Her memoir My Story (Ente Katha) shocked readers with its frankness. She embraced Islam in 1999 as Kamala Surayya.",
+  "k": "Female desire and inner life deserve honest language."
+ },
+ {
+  "i": 53,
+  "n": "Kuvempu",
+  "g": "Kannada",
+  "life": "Born K. V. Puttappa, he was a professor and later vice-chancellor of Mysore University. He received the first Jnanpith for a Kannada writer (1967) for Sri Ramayana Darshanam, and wrote Karnataka's state song.",
+  "k": "Reimagine epics with a humanist vision."
+ },
+ {
+  "i": 54,
+  "n": "Girish Karnad",
+  "g": "Kannada/English",
+  "life": "A Rhodes Scholar at Oxford, he wrote plays that mined history and folklore (Tughlaq, Hayavadana, Nagamandala), and was also a celebrated actor and director in Kannada and Hindi cinema. He received the Jnanpith in 1998.",
+  "k": "Folk tales and history are endless stages for modern questions."
+ },
+ {
+  "i": 55,
+  "n": "Banu Mushtaq",
+  "g": "Kannada",
+  "life": "A lawyer, journalist and activist from Hassan, Karnataka, she writes about the lives of Muslim women. Her collection Heart Lamp, translated by Deepa Bhasthi, won the International Booker Prize in 2025, the first Kannada book to do so.",
+  "k": "Stories from a specific community can reach the whole world."
+ },
+ {
+  "i": 56,
+  "n": "Gurajada Apparao",
+  "g": "Telugu",
+  "life": "A reformer in the court of Vizianagaram, his play Kanyasulkam (1892) satirised child marriage and bride-price in spoken Telugu and became a landmark of modern Telugu literature.",
+  "k": "Satire in everyday speech can reform society."
+ },
+ {
+  "i": 57,
+  "n": "Vijay Tendulkar",
+  "g": "Marathi",
+  "life": "He left school young, became a journalist and wrote plays on violence and power (Ghashiram Kotwal, Sakharam Binder) that faced bans and protests. He wrote screenplays for Nishant, Manthan and Ardh Satya.",
+  "k": "Theatre should disturb; violence and power are worthy subjects."
+ },
+ {
+  "i": 58,
+  "n": "P. L. Deshpande",
+  "g": "Marathi",
+  "life": "'Pu La' was a humorist, playwright, actor, musician and broadcaster, Maharashtra's most loved entertainer. His character sketches remain bestsellers.",
+  "k": "Affectionate humour about ordinary people builds lifelong readers."
+ },
+ {
+  "i": 59,
+  "n": "V. S. Khandekar",
+  "g": "Marathi",
+  "life": "A schoolteacher in the Konkan who became a prolific novelist. Yayati reinterpreted the myth for modern readers and earned the first Jnanpith for Marathi (1974).",
+  "k": "Myths can explore modern desire and restraint."
+ },
+ {
+  "i": 60,
+  "n": "Zaverchand Meghani",
+  "g": "Gujarati",
+  "life": "He worked in Calcutta, then returned to Saurashtra to collect folk songs and tales on foot. Gandhi called him 'Rashtriya Shayar' (national poet), and he was jailed for his patriotic songs.",
+  "k": "Collect your region's oral stories before they vanish."
+ },
+ {
+  "i": 61,
+  "n": "K. M. Munshi",
+  "g": "Gujarati",
+  "life": "A lawyer, freedom fighter and member of the Constituent Assembly, he founded Bharatiya Vidya Bhavan and wrote vivid historical novels about ancient Gujarat.",
+  "k": "Historical fiction can build a regional identity."
+ },
+ {
+  "i": 62,
+  "n": "Pannalal Patel",
+  "g": "Gujarati",
+  "life": "With little formal schooling, from a farming village near the Rajasthan border, he wrote the great Gujarati rural novel Manvi ni Bhavai, set during a famine. He received the Jnanpith in 1985.",
+  "k": "You don't need a degree; you need deep knowledge of life."
+ },
+ {
+  "i": 63,
+  "n": "Amrita Pritam",
+  "g": "Punjabi",
+  "life": "Born in Gujranwala, she fled to India at Partition and wrote 'Ajj Aakhaan Waris Shah Nu', an elegy for Punjab's women. She was the first woman to win the Sahitya Akademi Award (1956) and received the Jnanpith in 1981.",
+  "k": "One poem written from collective pain can speak for millions."
+ },
+ {
+  "i": 64,
+  "n": "Shiv Kumar Batalvi",
+  "g": "Punjabi",
+  "life": "A poet of separation (birha), he became the youngest Sahitya Akademi Award winner (1967) for the verse play Loona, which retells a legend from the stepmother's side. He died at 36.",
+  "k": "Retelling legends from the 'villain's' view creates new art."
+ },
+ {
+  "i": 65,
+  "n": "Fakir Mohan Senapati",
+  "g": "Odia",
+  "life": "Largely self-taught, he worked as a printer, teacher and administrator in princely states. His novel Chha Mana Atha Guntha satirises colonial land greed and founded modern Odia fiction.",
+  "k": "Satire of greed is timeless."
+ },
+ {
+  "i": 66,
+  "n": "Alexander Pushkin",
+  "g": "Russian",
+  "life": "His great-grandfather Abram Gannibal was an African taken to Russia who became a general. Pushkin was exiled for his political verse and created modern Russian literary language. He died in a duel at 37.",
+  "k": "A national literature can be built by one bold voice."
+ },
+ {
+  "i": 67,
+  "n": "Nikolai Gogol",
+  "g": "Russian",
+  "life": "A Ukrainian-born satirist who mixed the grotesque and the comic. Dostoevsky's circle reportedly said 'We all came out of Gogol's Overcoat.' Near the end of his life he burned the second part of Dead Souls.",
+  "k": "Absurdity can reveal bureaucratic cruelty."
+ },
+ {
+  "i": 68,
+  "n": "Fyodor Dostoevsky",
+  "g": "Russian",
+  "life": "Arrested for belonging to a radical circle, he faced a mock execution in 1849 and then served four years in a Siberian labour camp. Epilepsy and gambling debts drove him to write fast: he dictated The Gambler to stenographer Anna Snitkina, later his wife, in about a month.",
+  "k": "Extreme psychological states make gripping drama."
+ },
+ {
+  "i": 69,
+  "n": "Leo Tolstoy",
+  "g": "Russian",
+  "life": "An aristocrat who served as a soldier in the Crimean War, he wrote the two great novels, then had a spiritual crisis and preached non-violence. His correspondence influenced Gandhi, who named his Tolstoy Farm in South Africa after him. At 82 he left home and died at a railway station.",
+  "k": "Huge canvases still need intimate, specific moments."
+ },
+ {
+  "i": 70,
+  "n": "Anton Chekhov",
+  "g": "Russian",
+  "life": "A doctor who supported his family by writing comic sketches, he said 'Medicine is my lawful wife and literature my mistress.' He reinvented the short story and modern drama, and died of tuberculosis at 44.",
+  "k": "Ordinary life, no villains, deep subtext."
+ },
+ {
+  "i": 71,
+  "n": "Mikhail Bulgakov",
+  "g": "Russian",
+  "life": "A doctor turned writer whose work was censored under Stalin. He wrote The Master and Margarita in secret; it was published in censored form only in 1966–67, decades after his death.",
+  "k": "'Manuscripts don't burn': write the book even if it can't be published now."
+ },
+ {
+  "i": 72,
+  "n": "Aleksandr Solzhenitsyn",
+  "g": "Russian",
+  "life": "An artillery officer arrested in 1945 for criticising Stalin in letters, he spent eight years in the Gulag. One Day in the Life of Ivan Denisovich (1962) exposed the camps. He won the Nobel in 1970, was expelled in 1974 and returned to Russia in 1994.",
+  "k": "Witness literature can change history."
+ },
+ {
+  "i": 73,
+  "n": "Molière",
+  "g": "French",
+  "life": "Born Jean-Baptiste Poquelin, he gave up his father's royal upholstery business for a touring theatre troupe, was jailed for the troupe's debts, and became France's comic genius. He collapsed while performing The Imaginary Invalid and died hours later.",
+  "k": "Comedy is the sharpest weapon against hypocrisy."
+ },
+ {
+  "i": 74,
+  "n": "Victor Hugo",
+  "g": "French",
+  "life": "A poet, novelist and politician who opposed Napoleon III and spent about 19 years in exile, mostly on Guernsey, where he finished Les Misérables. About two million people attended his funeral in Paris.",
+  "k": "Big social novels can move nations."
+ },
+ {
+  "i": 75,
+  "n": "Alexandre Dumas",
+  "g": "French",
+  "life": "The grandson of a French nobleman and an enslaved Afro-Caribbean woman, he wrote adventure novels at industrial speed with collaborators such as Auguste Maquet, serialised in newspapers.",
+  "k": "Revenge and friendship plus cliffhangers make timeless page-turners."
+ },
+ {
+  "i": 76,
+  "n": "Gustave Flaubert",
+  "g": "French",
+  "life": "He spent five years on Madame Bovary, hunting for le mot juste (the exact word). He was tried for offending public morals in 1857 and acquitted.",
+  "k": "Revise sentence by sentence; precision is style."
+ },
+ {
+  "i": 77,
+  "n": "Albert Camus",
+  "g": "French",
+  "life": "Born into poverty in French Algeria, he was a goalkeeper, journalist and Resistance editor. He won the Nobel Prize in 1957 at 44 and died in a car crash at 46.",
+  "k": "A cool, flat voice can express existential shock."
+ },
+ {
+  "i": 78,
+  "n": "Antoine de Saint-Exupéry",
+  "g": "French",
+  "life": "A pioneering airmail pilot who crashed in the Sahara in 1935 and survived. He wrote The Little Prince in exile in New York (published 1943) and disappeared on a reconnaissance flight in 1944.",
+  "k": "A children's fable can hold adult philosophy."
+ },
+ {
+  "i": 79,
+  "n": "Annie Ernaux",
+  "g": "French",
+  "life": "Born into a working-class grocery-café family in Normandy, she became a teacher and wrote clinical, autobiographical books about class, shame and memory. She won the Nobel in 2022.",
+  "k": "Your own life, analysed without vanity, is universal."
+ },
+ {
+  "i": 80,
+  "n": "Johann Wolfgang von Goethe",
+  "g": "German",
+  "life": "His first novel, The Sorrows of Young Werther (1774), made him famous overnight. He served as a minister at the Weimar court, studied colour theory and botany, and worked on Faust for about 60 years.",
+  "k": "A life's masterpiece can grow over decades."
+ },
+ {
+  "i": 81,
+  "n": "Brothers Grimm",
+  "g": "German",
+  "life": "Scholars of language and law who collected folktales from storytellers and published Children's and Household Tales (1812). Their versions shaped how the world tells fairy tales.",
+  "k": "Collect, then retell for your audience."
+ },
+ {
+  "i": 82,
+  "n": "Franz Kafka",
+  "g": "German",
+  "life": "A Jewish insurance lawyer in Prague who wrote at night, he published little in his lifetime and asked his friend Max Brod to burn his manuscripts. Brod refused. He died of tuberculosis at 40.",
+  "k": "Dreamlike logic can describe modern anxiety precisely."
+ },
+ {
+  "i": 83,
+  "n": "Thomas Mann",
+  "g": "German",
+  "life": "Buddenbrooks, about his own merchant family's decline, made him famous. He won the Nobel in 1929 and fled the Nazis, living in Switzerland and the USA.",
+  "k": "Family sagas mirror the decline of a society."
+ },
+ {
+  "i": 84,
+  "n": "Hermann Hesse",
+  "g": "German",
+  "life": "His mother was born in India to missionary parents, and India shaped his imagination. After a troubled youth he wrote novels of spiritual search. He won the Nobel in 1946.",
+  "k": "Inner journeys can be as dramatic as outer ones."
+ },
+ {
+  "i": 85,
+  "n": "Bertolt Brecht",
+  "g": "German",
+  "life": "A playwright-poet and Marxist who invented 'epic theatre'. He fled the Nazis, lived in exile in Scandinavia and the US, testified before the House Un-American Activities Committee in 1947, then founded the Berliner Ensemble in East Berlin.",
+  "k": "Make the audience think, not just feel."
+ },
+ {
+  "i": 86,
+  "n": "Miguel de Cervantes",
+  "g": "Spanish",
+  "life": "He lost the use of his left hand at the Battle of Lepanto, was captured by pirates and held for five years in Algiers, and was later jailed while working as a tax collector. He wrote Don Quixote late in life.",
+  "k": "Parody a popular genre and you can invent a new one."
+ },
+ {
+  "i": 87,
+  "n": "Federico García Lorca",
+  "g": "Spanish",
+  "life": "A poet and dramatist who ran a travelling student theatre (La Barraca) and drew on Andalusian folk song. He was murdered by Nationalist forces at the start of the Spanish Civil War.",
+  "k": "Folk rhythms and tragedy make powerful theatre."
+ },
+ {
+  "i": 88,
+  "n": "Jorge Luis Borges",
+  "g": "Spanish (Argentina)",
+  "life": "A librarian who went blind in middle age and later became director of Argentina's National Library. His short fictions about labyrinths, mirrors and infinite books influenced writers worldwide.",
+  "k": "Big ideas can fit in a few pages."
+ },
+ {
+  "i": 89,
+  "n": "Pablo Neruda",
+  "g": "Spanish (Chile)",
+  "life": "A poet who served as a diplomat (including a consulship in Burma, Ceylon and Java), a senator and a Communist in exile. He won the Nobel in 1971.",
+  "k": "Love and politics both deserve passionate language."
+ },
+ {
+  "i": 90,
+  "n": "Octavio Paz",
+  "g": "Spanish (Mexico)",
+  "life": "A poet and essayist who served as Mexico's ambassador to India (1962–68) and resigned in protest after the 1968 Tlatelolco massacre. He wrote about India in In Light of India and won the Nobel in 1990.",
+  "k": "Living in another culture deepens your own vision."
+ },
+ {
+  "i": 91,
+  "n": "Gabriel García Márquez",
+  "g": "Spanish (Colombia)",
+  "life": "Raised by his grandparents in Aracataca, whose stories told with a straight face inspired magical realism. A journalist and screenwriter, he wrote One Hundred Years of Solitude (1967) and won the Nobel in 1982. He co-founded a film school in Cuba (EICTV).",
+  "k": "Tell the impossible with the calm of a grandmother."
+ },
+ {
+  "i": 92,
+  "n": "Isabel Allende",
+  "g": "Spanish (Chile)",
+  "life": "A journalist whose family went into exile after the 1973 coup that toppled President Salvador Allende, her father's cousin. The House of the Spirits began as a letter to her dying grandfather.",
+  "k": "Begin by writing to one person you love."
+ },
+ {
+  "i": 93,
+  "n": "Paulo Coelho",
+  "g": "Portuguese (Brazil)",
+  "life": "As a teenager he was committed to a psychiatric institution by his parents. He became a songwriter and journalist and walked the Camino de Santiago. The Alchemist (1988) sold poorly at first, then became one of the best-selling books in history.",
+  "k": "Simple fables with universal hope travel across every language."
+ },
+ {
+  "i": 94,
+  "n": "José Saramago",
+  "g": "Portuguese",
+  "life": "From a poor rural family, he trained as a mechanic and worked as a civil servant and journalist. He found literary success after 60 and won the Nobel in 1998.",
+  "k": "It's never too late to start."
+ },
+ {
+  "i": 95,
+  "n": "Dante Alighieri",
+  "g": "Italian",
+  "life": "A Florentine politician exiled for life in 1302, he wrote the Divine Comedy in exile, in the Tuscan vernacular rather than Latin, which helped make that dialect the basis of standard Italian.",
+  "k": "Write in the people's language; exile can become an epic journey."
+ },
+ {
+  "i": 96,
+  "n": "Multatuli (Eduard Douwes Dekker)",
+  "g": "Dutch",
+  "life": "A colonial official in the Dutch East Indies (Indonesia) who resigned after protesting abuses against Javanese peasants. His novel Max Havelaar (1860) shocked the Netherlands.",
+  "k": "Fiction can expose injustice better than reports."
+ },
+ {
+  "i": 97,
+  "n": "Anne Frank",
+  "g": "Dutch",
+  "life": "Born in Frankfurt, she hid with her family in a secret annexe in Amsterdam from 1942 to 1944, writing a diary she hoped to publish. She died in Bergen-Belsen; her father Otto, the only survivor, published it in 1947.",
+  "k": "A diary, written honestly, can become world literature."
+ },
+ {
+  "i": 98,
+  "n": "Harry Mulisch",
+  "g": "Dutch",
+  "life": "Son of an Austrian father who collaborated with the Nazis and a Jewish mother. His novels grapple with war, guilt and fate.",
+  "k": "Personal history can power philosophical fiction."
+ }
+]

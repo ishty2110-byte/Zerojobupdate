@@ -1,0 +1,3499 @@
+[
+ {
+  "rank": 1,
+  "n": "Rabindranath Tagore",
+  "nh": "रवींद्रनाथ टैगोर",
+  "y": "1861–1941",
+  "lang": "Bengali (also English)",
+  "region": "Bengal, India",
+  "f": [
+   "poet",
+   "novelist",
+   "short-story writer",
+   "playwright",
+   "songwriter"
+  ],
+  "w": [
+   [
+    "Gitanjali",
+    "1910"
+   ],
+   [
+    "Gora",
+    "1910"
+   ],
+   [
+    "The Home and the World (Ghare Baire)",
+    "1916"
+   ]
+  ],
+  "tr": "100+",
+  "trs": "Estimate. Gitanjali and the stories exist in most world languages; Project Gutenberg alone carries 48 Tagore titles incl. German and Finnish editions (gutenberg.org/ebooks/author/942). No single official count.",
+  "hon": "Nobel Prize in Literature 1913 (first non-European)",
+  "why": [
+   "Write simply about big feelings; one clear image can carry a whole poem.",
+   "बड़ी भावनाओं को सीधे शब्दों में लिखो; एक साफ़ तस्वीर पूरी कविता संभाल सकती है।"
+  ],
+  "read": [
+   [
+    "Gitanjali (English, free)",
+    "https://www.gutenberg.org/ebooks/7164",
+    "free"
+   ],
+   [
+    "The Home and the World (English, free)",
+    "https://www.gutenberg.org/ebooks/7166",
+    "free"
+   ],
+   [
+    "All Tagore books on Gutenberg",
+    "https://www.gutenberg.org/ebooks/author/942",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 40,
+  "v": "src"
+ },
+ {
+  "rank": 2,
+  "n": "Vyasa (Mahabharata & Bhagavad Gita)",
+  "nh": "वेदव्यास (महाभारत और भगवद्गीता)",
+  "y": "c. 400 BCE–400 CE (compiled; tradition)",
+  "lang": "Sanskrit",
+  "region": "Ancient India",
+  "f": [
+   "epic poet (tradition)"
+  ],
+  "w": [
+   [
+    "Mahabharata",
+    "c. 400 BCE–400 CE"
+   ],
+   [
+    "Bhagavad Gita (part of the Mahabharata)",
+    "c. 200 BCE"
+   ]
+  ],
+  "tr": "75+",
+  "trs": "Gita alone: commonly cited 75–80+ languages; Gita As It Is in 57+ languages (vanipedia.org; goodreads author blog 'translated 1000 times in 75 languages'). Advocacy sources; no scholarly count.",
+  "hon": "",
+  "why": [
+   "A frame story can hold hundreds of stories; dialogue can carry philosophy.",
+   "एक बड़ी कहानी के अंदर सैकड़ों कहानियाँ समा सकती हैं; बातचीत से गहरी बात कही जा सकती है।"
+  ],
+  "read": [
+   [
+    "Bhagavad Gita, Arnold's verse translation (free)",
+    "https://www.gutenberg.org/ebooks/2388",
+    "free"
+   ],
+   [
+    "Bhagavad Gita, chapter-wise (sacred-texts)",
+    "https://sacred-texts.com/hin/gita/bg01.htm",
+    "free"
+   ]
+  ],
+  "mod": "indian",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 3,
+  "n": "Vishnu Sharma (Panchatantra)",
+  "nh": "विष्णु शर्मा (पंचतंत्र)",
+  "y": "c. 300 BCE–300 CE (tradition)",
+  "lang": "Sanskrit",
+  "region": "Ancient India",
+  "f": [
+   "fabulist"
+  ],
+  "w": [
+   [
+    "Panchatantra",
+    "c. 200 BCE–300 CE"
+   ]
+  ],
+  "tr": "50+",
+  "trs": "Over 200 versions in more than 50 languages (Johannes Hertel's count, cited in en.wikipedia.org/wiki/Panchatantra); 'most frequently translated literary product of India'.",
+  "hon": "",
+  "why": [
+   "Animal fables teach big lessons fast; nest stories inside stories to keep readers turning pages.",
+   "जानवरों की कहानियों से बड़ी सीख जल्दी मिलती है; कहानी के अंदर कहानी रखो ताकि पाठक रुके नहीं।"
+  ],
+  "read": [
+   [
+    "About the Panchatantra & its versions (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Panchatantra",
+    "free"
+   ],
+   [
+    "Indian fables note (sacred-texts)",
+    "https://sacred-texts.com/hin/ift/ift31.htm",
+    "free"
+   ]
+  ],
+  "mod": "story",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 4,
+  "n": "Valmiki (Ramayana)",
+  "nh": "वाल्मीकि (रामायण)",
+  "y": "c. 500–100 BCE (tradition)",
+  "lang": "Sanskrit",
+  "region": "Ancient India",
+  "f": [
+   "epic poet"
+  ],
+  "w": [
+   [
+    "Ramayana",
+    "c. 500–100 BCE"
+   ]
+  ],
+  "tr": "50+",
+  "trs": "Estimate. Retold across all South and Southeast Asian languages and most European languages; no single count found. Griffith's English verse translation is on Gutenberg #24869.",
+  "hon": "Called Adi Kavi (the first poet)",
+  "why": [
+   "A clear hero's journey, a hard choice, and exile: the bones of countless later stories.",
+   "नायक का सफ़र, कठिन फ़ैसला और वनवास: आगे की अनगिनत कहानियों का ढाँचा यहीं है।"
+  ],
+  "read": [
+   [
+    "Ramayan of Valmiki, Griffith translation (free)",
+    "https://www.gutenberg.org/ebooks/24869",
+    "free"
+   ]
+  ],
+  "mod": "indian",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 5,
+  "n": "Thiruvalluvar",
+  "nh": "तिरुवल्लुवर",
+  "y": "c. 300 BCE–500 CE (dates debated)",
+  "lang": "Tamil",
+  "region": "Tamil Nadu, India",
+  "f": [
+   "poet",
+   "ethicist"
+  ],
+  "w": [
+   [
+    "Tirukkural",
+    "c. 300 BCE–500 CE"
+   ]
+  ],
+  "tr": "40+",
+  "trs": "At least 42 languages (2014) to 64 languages in recent Wikipedia counts; 57 English renderings alone (en.wikipedia.org/wiki/Tirukkural_translations).",
+  "hon": "",
+  "why": [
+   "1,330 two-line couplets: say one complete idea in the fewest words.",
+   "1330 दो-पंक्ति के दोहे: एक पूरी बात कम से कम शब्दों में कहो।"
+  ],
+  "read": [
+   [
+    "Tirukkural translations list (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Tirukkural_translations",
+    "free"
+   ]
+  ],
+  "mod": "micro",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 6,
+  "n": "Kalidasa",
+  "nh": "कालिदास",
+  "y": "c. 4th–5th century CE",
+  "lang": "Sanskrit",
+  "region": "Ujjain (Malwa), India",
+  "f": [
+   "poet",
+   "playwright"
+  ],
+  "w": [
+   [
+    "Abhijnanashakuntalam (Shakuntala)",
+    "c. 400 CE"
+   ],
+   [
+    "Meghaduta (The Cloud Messenger)",
+    "c. 400 CE"
+   ],
+   [
+    "Raghuvamsha",
+    "c. 400 CE"
+   ]
+  ],
+  "tr": "50+",
+  "trs": "Estimate. Shakuntala has been in European languages since William Jones (1789) and Goethe's praise; Gutenberg #16659 has Ryder's English. No single count found.",
+  "hon": "Considered the greatest classical Sanskrit poet",
+  "why": [
+   "Nature can mirror feeling: let clouds, rivers and seasons speak for your characters.",
+   "प्रकृति भावनाओं का आईना है: बादल, नदी और मौसम को अपने किरदारों की बात कहने दो।"
+  ],
+  "read": [
+   [
+    "Shakuntala and other works, Ryder translation (free)",
+    "https://www.gutenberg.org/ebooks/16659",
+    "free"
+   ],
+   [
+    "Kalidasa on Gutenberg",
+    "https://www.gutenberg.org/ebooks/author/4247",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 46,
+  "v": "src"
+ },
+ {
+  "rank": 7,
+  "n": "Mahatma Gandhi",
+  "nh": "महात्मा गांधी",
+  "y": "1869–1948",
+  "lang": "Gujarati (also English)",
+  "region": "Gujarat, India",
+  "f": [
+   "memoirist",
+   "essayist"
+  ],
+  "w": [
+   [
+    "Hind Swaraj",
+    "1909"
+   ],
+   [
+    "The Story of My Experiments with Truth (Satya na Prayogo)",
+    "1925–1929"
+   ]
+  ],
+  "tr": "50+",
+  "trs": "Autobiography in about 50 languages worldwide; Navajivan permitted ~30 foreign-language translations (mkgandhi.org; deshgujarat.com 2014).",
+  "hon": "",
+  "why": [
+   "Honest memoir: admit your mistakes plainly and the reader will trust you.",
+   "सच्ची आत्मकथा: अपनी ग़लतियाँ सीधे मान लो, पाठक तुम पर भरोसा करेगा।"
+  ],
+  "read": [
+   [
+    "Autobiography, English (Standard Ebooks, free)",
+    "https://standardebooks.org/ebooks/mahatma-gandhi/the-story-of-my-experiments-with-truth/mahadev-desai",
+    "free"
+   ],
+   [
+    "Autobiography online (mkgandhi.org)",
+    "https://mkgandhi.org/linktoautobio.php",
+    "free"
+   ]
+  ],
+  "mod": "creative",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 8,
+  "n": "Kabir",
+  "nh": "कबीर",
+  "y": "c. 1398–1518 (dates uncertain)",
+  "lang": "Hindi (Sadhukkadi / old Hindi)",
+  "region": "Varanasi, Uttar Pradesh",
+  "f": [
+   "poet",
+   "saint"
+  ],
+  "w": [
+   [
+    "Bijak",
+    "15th century"
+   ],
+   [
+    "Kabir ke Dohe (sakhis)",
+    "15th century"
+   ]
+  ],
+  "tr": "20+",
+  "trs": "Estimate. Tagore's 'Songs of Kabir' (1915) spread him into European languages; Kabir verses appear in the Guru Granth Sahib. No single count found.",
+  "hon": "",
+  "why": [
+   "Two lines, everyday words, a sharp turn at the end: the perfect short form.",
+   "दो पंक्तियाँ, रोज़ के शब्द, आख़िर में तीखा मोड़: छोटी रचना का सबसे अच्छा नमूना।"
+  ],
+  "read": [
+   [
+    "Kabir on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/poets/kabir/profile",
+    "free"
+   ],
+   [
+    "Songs of Kabir, Tagore's English (free)",
+    "https://www.gutenberg.org/ebooks/6519",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 9,
+  "n": "Premchand",
+  "nh": "प्रेमचंद",
+  "y": "1880–1936",
+  "lang": "Hindi and Urdu",
+  "region": "Lamhi, Varanasi, Uttar Pradesh",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Godaan",
+    "1936"
+   ],
+   [
+    "Kafan (story)",
+    "1936"
+   ],
+   [
+    "Idgah (story)",
+    "1933"
+   ]
+  ],
+  "tr": "20+",
+  "trs": "Estimate. Translated into all major Indian languages plus Russian, Chinese, German, French, Spanish and more (litgloss.buffalo.edu/premchand; Routledge 'Premchand in World Languages', ed. M. Asaduddin). No total count found.",
+  "hon": "Called Upanyas Samrat (emperor of the novel)",
+  "why": [
+   "Write ordinary village life with full respect; small events can hold huge truths.",
+   "गाँव की आम ज़िंदगी को पूरी इज़्ज़त से लिखो; छोटी घटना में बड़ा सच छिपा होता है।"
+  ],
+  "read": [
+   [
+    "Premchand on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/authors/premchand-1/profile",
+    "free"
+   ],
+   [
+    "Premchand's stories on Rekhta (Hindi script, free)",
+    "https://www.rekhta.org/poets/premchand/stories?lang=hi",
+    "free"
+   ],
+   [
+    "Premchand books (Penguin India)",
+    "https://www.penguin.co.in/tag/premchand/",
+    "paid"
+   ]
+  ],
+  "mod": "short",
+  "wid": 18,
+  "v": "src"
+ },
+ {
+  "rank": 10,
+  "n": "Mirza Ghalib",
+  "nh": "मिर्ज़ा ग़ालिब",
+  "y": "1797–1869",
+  "lang": "Urdu and Persian",
+  "region": "Agra / Delhi",
+  "f": [
+   "poet",
+   "letter-writer"
+  ],
+  "w": [
+   [
+    "Diwan-e-Ghalib",
+    "1841"
+   ],
+   [
+    "Letters (Ud-e-Hindi, Urdu-e-Mu'alla)",
+    "1868–1869"
+   ]
+  ],
+  "tr": "30+",
+  "trs": "Estimate. Rekhta's 'Urdu Poetry in English Translation' bibliography lists many Ghalib translations; also in Russian, German, French and all major Indian languages. No single count found.",
+  "hon": "",
+  "why": [
+   "Pack a lifetime into two lines; and write letters as if talking to a friend.",
+   "दो पंक्तियों में पूरी ज़िंदगी कह दो; और ख़त ऐसे लिखो जैसे दोस्त से बात कर रहे हो।"
+  ],
+  "read": [
+   [
+    "All writings of Ghalib on Rekhta (Urdu/Hindi/English, free)",
+    "https://www.rekhta.org/poets/mirza-ghalib/all",
+    "free"
+   ],
+   [
+    "Ghalib profile (Rekhta)",
+    "https://www.rekhta.org/poets/mirza-ghalib/profile",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 33,
+  "v": "known"
+ },
+ {
+  "rank": 11,
+  "n": "Allama Muhammad Iqbal",
+  "nh": "अल्लामा मुहम्मद इक़बाल",
+  "y": "1877–1938",
+  "lang": "Urdu and Persian",
+  "region": "Sialkot, Punjab (undivided India; now Pakistan)",
+  "f": [
+   "poet",
+   "philosopher"
+  ],
+  "w": [
+   [
+    "Bang-e-Dra (incl. 'Saare Jahan Se Achha')",
+    "1924"
+   ],
+   [
+    "Asrar-e-Khudi",
+    "1915"
+   ],
+   [
+    "Bal-e-Jibril",
+    "1935"
+   ]
+  ],
+  "tr": "30+",
+  "trs": "Estimate. Translated into English, German, Arabic, Turkish, Persian, Russian and many Indian languages. No single count found.",
+  "hon": "",
+  "why": [
+   "Poetry can wake a people: write lines that give readers courage and self-respect.",
+   "कविता लोगों को जगा सकती है: ऐसी पंक्तियाँ लिखो जो हिम्मत और ख़ुद्दारी दें।"
+  ],
+  "read": [
+   [
+    "Iqbal and other Sialkot poets on Rekhta (free)",
+    "https://www.rekhta.org/domicile/pakistan/punjab/other-57/sialkot/poets",
+    "free"
+   ],
+   [
+    "Rekhta most-read poets (incl. Iqbal)",
+    "https://www.rekhta.org/poets/top-read-poets",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 34,
+  "v": "known"
+ },
+ {
+  "rank": 12,
+  "n": "Salman Rushdie",
+  "nh": "सलमान रुश्दी",
+  "y": "b. 1947",
+  "lang": "English",
+  "region": "Mumbai, India (lives in USA)",
+  "f": [
+   "novelist",
+   "essayist"
+  ],
+  "w": [
+   [
+    "Midnight's Children",
+    "1981"
+   ],
+   [
+    "The Satanic Verses",
+    "1988"
+   ],
+   [
+    "Haroun and the Sea of Stories",
+    "1990"
+   ]
+  ],
+  "tr": "40+",
+  "trs": "'His books have been translated into over forty languages' (Penguin Random House author/book page).",
+  "hon": "Booker Prize 1981; Booker of Bookers 1993 and Best of the Booker 2008",
+  "why": [
+   "Let a big, playful narrator talk straight to the reader and mix history with magic.",
+   "बोलने वाला कथावाचक रखो, पाठक से सीधे बात करो, इतिहास में जादू मिलाओ।"
+  ],
+  "read": [
+   [
+    "Midnight's Children (Penguin Random House)",
+    "https://www.penguinrandomhouse.com/books/158932/midnights-children-by-salman-rushdie/",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 15,
+  "v": "src"
+ },
+ {
+  "rank": 13,
+  "n": "Arundhati Roy",
+  "nh": "अरुंधति रॉय",
+  "y": "b. 1961",
+  "lang": "English",
+  "region": "Kerala / Delhi, India",
+  "f": [
+   "novelist",
+   "essayist"
+  ],
+  "w": [
+   [
+    "The God of Small Things",
+    "1997"
+   ],
+   [
+    "The Ministry of Utmost Happiness",
+    "2017"
+   ]
+  ],
+  "tr": "40+",
+  "trs": "God of Small Things 'translated in over 40 languages' (Penguin India book page, penguin.co.in/?p=75013; Dublin Literary Award page).",
+  "hon": "Booker Prize 1997",
+  "why": [
+   "Play with words like a child does; tell a family story through tiny details.",
+   "शब्दों से बच्चे की तरह खेलो; छोटी-छोटी बातों से परिवार की कहानी कहो।"
+  ],
+  "read": [
+   [
+    "The God of Small Things (Penguin India)",
+    "https://penguin.co.in/?p=75013",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 16,
+  "v": "src"
+ },
+ {
+  "rank": 14,
+  "n": "Faiz Ahmad Faiz",
+  "nh": "फ़ैज़ अहमद फ़ैज़",
+  "y": "1911–1984",
+  "lang": "Urdu (also Punjabi)",
+  "region": "Sialkot, Punjab (undivided India; now Pakistan)",
+  "f": [
+   "poet"
+  ],
+  "w": [
+   [
+    "Naqsh-e-Faryadi",
+    "1943"
+   ],
+   [
+    "Dast-e-Saba",
+    "1952"
+   ],
+   [
+    "Zindan Nama",
+    "1956"
+   ]
+  ],
+  "tr": "20+",
+  "trs": "Estimate. Widely translated, especially into Russian and other Soviet-era languages, English and Indian languages. No single count found.",
+  "hon": "Lenin Peace Prize 1962",
+  "why": [
+   "Love poems and protest poems can be the same poem; keep both tender and brave.",
+   "प्यार और विरोध एक ही कविता में हो सकते हैं; नर्म भी रहो और बहादुर भी।"
+  ],
+  "read": [
+   [
+    "Kulliyat-e-Faiz, e-book on Rekhta (free)",
+    "https://www.rekhta.org/ebook-detail/kulliyat-e-faiz-faiz-ahmad-faiz-ebooks",
+    "free"
+   ],
+   [
+    "Faiz poems with translations (SOAS MULOSIGE)",
+    "https://mulosige.soas.ac.uk/poems-by-author/faiz-ahmed-faiz/",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 37,
+  "v": "known"
+ },
+ {
+  "rank": 15,
+  "n": "Saadat Hasan Manto",
+  "nh": "सआदत हसन मंटो",
+  "y": "1912–1955",
+  "lang": "Urdu",
+  "region": "Samrala, Ludhiana, Punjab (moved to Lahore 1948)",
+  "f": [
+   "short-story writer",
+   "screenwriter",
+   "essayist"
+  ],
+  "w": [
+   [
+    "Toba Tek Singh",
+    "1955"
+   ],
+   [
+    "Thanda Gosht",
+    "1950"
+   ],
+   [
+    "Khol Do",
+    "1948"
+   ]
+  ],
+  "tr": "20+",
+  "trs": "Estimate. Partition stories translated into English, Hindi, German, French, Japanese and more. No single count found.",
+  "hon": "",
+  "why": [
+   "Show ugly truth without decoration; end a story on one line that hits like a slap.",
+   "कड़वा सच बिना सजावट के दिखाओ; कहानी एक ऐसी लाइन पर ख़त्म करो जो झकझोर दे।"
+  ],
+  "read": [
+   [
+    "All writings of Manto on Rekhta (Urdu/Hindi, free)",
+    "https://www.rekhta.org/authors/saadat-hasan-manto/all",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": 35,
+  "v": "known"
+ },
+ {
+  "rank": 16,
+  "n": "Amrita Pritam",
+  "nh": "अमृता प्रीतम",
+  "y": "1919–2005",
+  "lang": "Punjabi (also Hindi)",
+  "region": "Gujranwala, Punjab (undivided India) / Delhi",
+  "f": [
+   "poet",
+   "novelist"
+  ],
+  "w": [
+   [
+    "Ajj Aakhaan Waris Shah Nu",
+    "1948"
+   ],
+   [
+    "Pinjar",
+    "1950"
+   ],
+   [
+    "Rasidi Ticket (The Revenue Stamp)",
+    "1976"
+   ]
+  ],
+  "tr": "20+",
+  "trs": "Estimate. Works rendered into English, French, Danish, Japanese, Mandarin and other languages (en.wikipedia.org/wiki/Amrita_Pritam); Pinjar in English and French.",
+  "hon": "Jnanpith Award 1982; Sahitya Akademi Award 1956; Padma Vibhushan 2004",
+  "why": [
+   "Write the pain of women in history in a voice that is personal and fearless.",
+   "इतिहास में औरतों के दर्द को अपनी निडर, निजी आवाज़ में लिखो।"
+  ],
+  "read": [
+   [
+    "Amrita Pritam on Rekhta (free)",
+    "https://www.rekhta.org/authors/amrita-pritam/profile",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 63,
+  "v": "src"
+ },
+ {
+  "rank": 17,
+  "n": "R. K. Narayan",
+  "nh": "आर. के. नारायण",
+  "y": "1906–2001",
+  "lang": "English",
+  "region": "Mysore / Chennai, Tamil Nadu–Karnataka",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Swami and Friends",
+    "1935"
+   ],
+   [
+    "The Guide",
+    "1958"
+   ],
+   [
+    "Malgudi Days",
+    "1943"
+   ]
+  ],
+  "tr": "20+",
+  "trs": "Estimate. Translated into several European and Indian languages (Wikipedia on R. K. Narayan); Malgudi Days in Hindi, Malayalam, Marathi, Turkish etc. (LibraryThing). No single count found.",
+  "hon": "Sahitya Akademi Award 1960; Padma Vibhushan 2000",
+  "why": [
+   "Invent one small town and keep returning to it; gentle humour makes readers stay.",
+   "एक छोटा शहर गढ़ो और बार-बार उसी में लौटो; हल्का हास्य पाठक को बाँधे रखता है।"
+  ],
+  "read": [
+   [
+    "Malgudi Days (Penguin Classics)",
+    "https://www.penguin.co.uk/articles/2020/may/rk-narayan-malgudi-escape-fiction.html",
+    "paid"
+   ]
+  ],
+  "mod": "short",
+  "wid": 12,
+  "v": "known"
+ },
+ {
+  "rank": 18,
+  "n": "Vikram Seth",
+  "nh": "विक्रम सेठ",
+  "y": "b. 1952",
+  "lang": "English",
+  "region": "Kolkata / Delhi, India",
+  "f": [
+   "novelist",
+   "poet"
+  ],
+  "w": [
+   [
+    "The Golden Gate",
+    "1986"
+   ],
+   [
+    "A Suitable Boy",
+    "1993"
+   ],
+   [
+    "An Equal Music",
+    "1999"
+   ]
+  ],
+  "tr": "30+",
+  "trs": "Estimate. A Suitable Boy said to be in 'over thirty languages' (retail listing; not confirmed by publisher); 'translated in many languages' (encyclopedia.com).",
+  "hon": "Commonwealth Writers' Prize 1994; Sahitya Akademi Award 1988; Padma Shri 2007",
+  "why": [
+   "A long novel can still read easily: clear sentences, many lives, one simple question.",
+   "लंबा उपन्यास भी आसानी से पढ़ा जा सकता है: साफ़ वाक्य, कई ज़िंदगियाँ, एक सीधा सवाल।"
+  ],
+  "read": [
+   [
+    "Vikram Seth (British Council Literature)",
+    "https://literature.britishcouncil.org/writer/vikram-seth",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 19,
+  "n": "Amitav Ghosh",
+  "nh": "अमिताव घोष",
+  "y": "b. 1956",
+  "lang": "English",
+  "region": "Kolkata, West Bengal",
+  "f": [
+   "novelist",
+   "essayist"
+  ],
+  "w": [
+   [
+    "The Shadow Lines",
+    "1988"
+   ],
+   [
+    "The Hungry Tide",
+    "2004"
+   ],
+   [
+    "Sea of Poppies",
+    "2008"
+   ]
+  ],
+  "tr": "30+",
+  "trs": "Estimate. Works translated into more than 30 languages per publisher biographies (not individually verified here).",
+  "hon": "Jnanpith Award 2018 (first English-language writer); Sahitya Akademi Award 1989",
+  "why": [
+   "Do deep research and turn it into living characters: history, climate and memory become story.",
+   "गहरी खोजबीन करो और उसे ज़िंदा किरदारों में बदलो: इतिहास, मौसम और यादें कहानी बनती हैं।"
+  ],
+  "read": [
+   [
+    "Amitav Ghosh, official site",
+    "https://www.amitavghosh.com/",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 17,
+  "v": "known"
+ },
+ {
+  "rank": 20,
+  "n": "Mahasweta Devi",
+  "nh": "महाश्वेता देवी",
+  "y": "1926–2016",
+  "lang": "Bengali",
+  "region": "Dhaka (born) / Kolkata, West Bengal",
+  "f": [
+   "novelist",
+   "short-story writer",
+   "activist"
+  ],
+  "w": [
+   [
+    "Hajar Churashir Maa (Mother of 1084)",
+    "1974"
+   ],
+   [
+    "Aranyer Adhikar",
+    "1977"
+   ],
+   [
+    "Draupadi (story)",
+    "1978"
+   ]
+  ],
+  "tr": "15+",
+  "trs": "Estimate. Translated into English, Japanese, Italian, French and nearly every Indian language incl. Hindi, Assamese, Gujarati, Malayalam, Marathi (scholarblogs.emory.edu; parabaas.com). No total count found.",
+  "hon": "Jnanpith Award 1996; Ramon Magsaysay Award 1997; Padma Vibhushan 2006",
+  "why": [
+   "Go to the people you write about, listen, and give the unheard a voice.",
+   "जिनके बारे में लिखो उनके पास जाओ, सुनो, और अनसुने लोगों को आवाज़ दो।"
+  ],
+  "read": [
+   [
+    "Mahasweta Devi (Booker Library page)",
+    "https://thebookerprizes.com/the-booker-library/authors/mahasweta-devi",
+    "free"
+   ],
+   [
+    "Mahasweta Devi in translation (Parabaas)",
+    "https://www.parabaas.com/translation/database/authors/texts/mahasweta.html",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 45,
+  "v": "src"
+ },
+ {
+  "rank": 21,
+  "n": "Thakazhi Sivasankara Pillai",
+  "nh": "तकषी शिवशंकर पिल्लै",
+  "y": "1912–1999",
+  "lang": "Malayalam",
+  "region": "Alappuzha (Kuttanad), Kerala",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Chemmeen",
+    "1956"
+   ],
+   [
+    "Randidangazhi",
+    "1948"
+   ],
+   [
+    "Kayar",
+    "1978"
+   ]
+  ],
+  "tr": "30+",
+  "trs": "Chemmeen 'translated to more than 30 languages' (en.wikipedia.org/wiki/Chemmeen_(novel)); other sources say 19–25. First foreign translation was Czech.",
+  "hon": "Jnanpith Award 1984; Padma Bhushan 1985",
+  "why": [
+   "A local folk belief and a love story together can travel the whole world.",
+   "एक लोक-मान्यता और एक प्रेम कहानी मिलकर पूरी दुनिया तक पहुँच सकती हैं।"
+  ],
+  "read": [
+   [
+    "Chemmeen (Wikipedia, about the book)",
+    "https://en.wikipedia.org/wiki/Chemmeen_(novel)",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 22,
+  "n": "Vaikom Muhammad Basheer",
+  "nh": "वैकम मुहम्मद बशीर",
+  "y": "1908–1994",
+  "lang": "Malayalam",
+  "region": "Vaikom, Kerala",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Balyakalasakhi",
+    "1944"
+   ],
+   [
+    "Pathummayude Aadu (Pathumma's Goat)",
+    "1959"
+   ],
+   [
+    "Mathilukal (Walls)",
+    "1965"
+   ]
+  ],
+  "tr": "15+",
+  "trs": "Estimate. Translated into English, many Indian languages and several European languages; no count found.",
+  "hon": "Padma Shri 1982; Sahitya Akademi Fellowship 1970",
+  "why": [
+   "Write like you speak: short sentences, home words, and humour even in sad stories.",
+   "जैसे बोलते हो वैसे लिखो: छोटे वाक्य, घर के शब्द, दुख में भी हँसी।"
+  ],
+  "read": [
+   [
+    "Basheer: freedom fighting into fiction (OpenEdition, free essay)",
+    "https://books.openedition.org/ifp/7616",
+    "free"
+   ],
+   [
+    "Pathummayude Aadu (about the book)",
+    "https://en.wikipedia.org/wiki/Pathummayude_Aadu",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": 50,
+  "v": "known"
+ },
+ {
+  "rank": 23,
+  "n": "Sarat Chandra Chattopadhyay",
+  "nh": "शरतचंद्र चट्टोपाध्याय",
+  "y": "1876–1938",
+  "lang": "Bengali",
+  "region": "Hooghly, West Bengal",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Devdas",
+    "1917"
+   ],
+   [
+    "Parineeta",
+    "1914"
+   ],
+   [
+    "Srikanta",
+    "1917–1933"
+   ]
+  ],
+  "tr": "20+",
+  "trs": "Estimate. Translated into virtually every Indian language and several foreign ones; among the most-translated Indian novelists in Indian languages. No single count found.",
+  "hon": "",
+  "why": [
+   "Write characters' hearts so honestly that every generation remakes your story.",
+   "किरदारों के दिल इतनी सच्चाई से लिखो कि हर पीढ़ी तुम्हारी कहानी फिर से बनाए।"
+  ],
+  "read": [
+   [
+    "Saratchandra Omnibus Vol. 1 (Penguin India)",
+    "https://www.penguin.co.in/book/saratchandra-omnibus-volume-1/",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 42,
+  "v": "known"
+ },
+ {
+  "rank": 24,
+  "n": "Kiran Desai",
+  "nh": "किरण देसाई",
+  "y": "b. 1971",
+  "lang": "English",
+  "region": "Delhi, India (lives in USA)",
+  "f": [
+   "novelist"
+  ],
+  "w": [
+   [
+    "Hullabaloo in the Guava Orchard",
+    "1998"
+   ],
+   [
+    "The Inheritance of Loss",
+    "2006"
+   ],
+   [
+    "The Loneliness of Sonia and Sunny",
+    "2025"
+   ]
+  ],
+  "tr": "30+",
+  "trs": "Estimate. The Inheritance of Loss was widely translated after the Booker; no verified count found.",
+  "hon": "Booker Prize 2006; National Book Critics Circle Award 2006",
+  "why": [
+   "Move between two worlds in one book to show how migration changes people.",
+   "एक किताब में दो दुनिया दिखाओ ताकि पता चले कि घर छोड़ना इंसान को कैसे बदलता है।"
+  ],
+  "read": [
+   [
+    "The Inheritance of Loss (Booker Library)",
+    "https://thebookerprizes.com/the-booker-library/books/the-inheritance-of-loss",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 25,
+  "n": "Anita Desai",
+  "nh": "अनीता देसाई",
+  "y": "b. 1937",
+  "lang": "English",
+  "region": "Mussoorie / Delhi, India",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Clear Light of Day",
+    "1980"
+   ],
+   [
+    "In Custody",
+    "1984"
+   ],
+   [
+    "Fasting, Feasting",
+    "1999"
+   ]
+  ],
+  "tr": "20+",
+  "trs": "Estimate. Three-time Booker shortlistee widely translated in Europe; no verified count found.",
+  "hon": "Sahitya Akademi Award 1978; Padma Bhushan 2014; Booker shortlist (3 times)",
+  "why": [
+   "Inner life is a story too: quiet rooms, small silences, family memory.",
+   "मन की दुनिया भी कहानी है: चुप कमरे, छोटी ख़ामोशियाँ, परिवार की यादें।"
+  ],
+  "read": [
+   [
+    "Anita Desai (Booker Library)",
+    "https://thebookerprizes.com/the-booker-library/authors/anita-desai",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 26,
+  "n": "Geetanjali Shree",
+  "nh": "गीतांजलि श्री",
+  "y": "b. 1957",
+  "lang": "Hindi",
+  "region": "Mainpuri, Uttar Pradesh / Delhi",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Mai",
+    "1993"
+   ],
+   [
+    "Ret Samadhi (Tomb of Sand)",
+    "2018"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Tomb of Sand in English (Daisy Rockwell) and French (Annie Montaut); her novels also in Urdu, German, Serbian, Japanese, Gujarati, Korean (Asymptote interview). Further rights sold after the Booker.",
+  "hon": "International Booker Prize 2022 (first for a Hindi book)",
+  "why": [
+   "Let language play and wander; an old woman's second life can be an epic.",
+   "भाषा को खेलने और भटकने दो; एक बूढ़ी औरत की नई ज़िंदगी भी महाकाव्य बन सकती है।"
+  ],
+  "read": [
+   [
+    "How Tomb of Sand travelled (Booker Prizes)",
+    "https://thebookerprizes.com/the-booker-library/features/the-international-booker-prize-effect-how-tomb-of-sand-made-literary",
+    "free"
+   ],
+   [
+    "Interview with Geetanjali Shree (Asymptote)",
+    "https://asymptotejournal.com/interview/an-interview-with-geetanjali-shree",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 30,
+  "v": "src"
+ },
+ {
+  "rank": 27,
+  "n": "Banu Mushtaq",
+  "nh": "बानू मुश्ताक़",
+  "y": "b. 1948",
+  "lang": "Kannada",
+  "region": "Hassan, Karnataka",
+  "f": [
+   "short-story writer",
+   "lawyer",
+   "activist"
+  ],
+  "w": [
+   [
+    "Heart Lamp (selected stories, tr. Deepa Bhasthi)",
+    "2025"
+   ],
+   [
+    "Haseena mattu Itara Kathegalu",
+    "2013"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Indian rights for Heart Lamp sold in seven more Indian languages and foreign territories more than doubled after the 2025 Booker (Publishers Weekly, 26 May 2025; Deccan Herald). Count still growing; band is an estimate.",
+  "hon": "International Booker Prize 2025 (first for Kannada and for a story collection)",
+  "why": [
+   "Tell women's everyday struggles with warmth and sharp detail; short stories can change minds.",
+   "औरतों की रोज़ की लड़ाई को गर्मजोशी और बारीकी से लिखो; छोटी कहानी सोच बदल सकती है।"
+  ],
+  "read": [
+   [
+    "Heart Lamp wins the Booker (Penguin India)",
+    "https://www.penguin.co.in/newsroom/penguin-title-heart-lamp-by-banu-mushtaq-and-deepa-bhasthi-awarded-the-international-booker-prize-2025/",
+    "paid"
+   ],
+   [
+    "International Booker 2025 page",
+    "https://thebookerprizes.com/ibp2025",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": 55,
+  "v": "src"
+ },
+ {
+  "rank": 28,
+  "n": "Bankim Chandra Chattopadhyay",
+  "nh": "बंकिमचंद्र चट्टोपाध्याय",
+  "y": "1838–1894",
+  "lang": "Bengali",
+  "region": "Naihati, West Bengal",
+  "f": [
+   "novelist",
+   "essayist"
+  ],
+  "w": [
+   [
+    "Durgeshnandini",
+    "1865"
+   ],
+   [
+    "Kapalkundala",
+    "1866"
+   ],
+   [
+    "Anandamath (incl. 'Vande Mataram')",
+    "1882"
+   ]
+  ],
+  "tr": "15+",
+  "trs": "Estimate. Novels translated into all major Indian languages and English, German etc.; English 'The Poison Tree' on Gutenberg #17455. No count found.",
+  "hon": "Wrote 'Vande Mataram', India's national song",
+  "why": [
+   "Use history as a stage for romance and adventure; one song can outlive the book.",
+   "इतिहास को प्रेम और रोमांच का मंच बनाओ; एक गीत किताब से भी लंबा जी सकता है।"
+  ],
+  "read": [
+   [
+    "The Poison Tree (English, free)",
+    "https://www.gutenberg.org/ebooks/17455",
+    "free"
+   ],
+   [
+    "Bankim on Gutenberg",
+    "https://www.gutenberg.org/ebooks/author/7399",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 41,
+  "v": "known"
+ },
+ {
+  "rank": 29,
+  "n": "Kazi Nazrul Islam",
+  "nh": "काज़ी नज़रुल इस्लाम",
+  "y": "1899–1976",
+  "lang": "Bengali",
+  "region": "Churulia, West Bengal (later Bangladesh's national poet)",
+  "f": [
+   "poet",
+   "songwriter",
+   "composer"
+  ],
+  "w": [
+   [
+    "Bidrohi (The Rebel)",
+    "1922"
+   ],
+   [
+    "Agnibeena",
+    "1922"
+   ],
+   [
+    "Nazrul Geeti (about 3,000 songs)",
+    "1920s–1940s"
+   ]
+  ],
+  "tr": "15+",
+  "trs": "Estimate. Translated into English, Hindi, Urdu, Russian and other languages; no count found.",
+  "hon": "National Poet of Bangladesh; Padma Bhushan 1960",
+  "why": [
+   "Let rhythm and anger fire your lines; a poem can sound like a drumbeat.",
+   "लय और ग़ुस्से से पंक्तियों में आग भरो; कविता ढोल की थाप जैसी बज सकती है।"
+  ],
+  "read": [
+   [
+    "Bidrohi, annotated English translation (Anuvada)",
+    "https://anuvada.substack.com/p/an-annotated-translation",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 43,
+  "v": "known"
+ },
+ {
+  "rank": 30,
+  "n": "Satyajit Ray",
+  "nh": "सत्यजित राय",
+  "y": "1921–1992",
+  "lang": "Bengali",
+  "region": "Kolkata, West Bengal",
+  "f": [
+   "short-story writer",
+   "novelist",
+   "screenwriter"
+  ],
+  "w": [
+   [
+    "Feluda stories (Sonar Kella etc.)",
+    "1965–1992"
+   ],
+   [
+    "Professor Shonku stories",
+    "1961–1992"
+   ],
+   [
+    "Pather Panchali (screenplay)",
+    "1955"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Feluda and Shonku stories translated into English (Gopa Majumdar, Penguin) and many Indian languages; films carry his writing worldwide. No count found.",
+  "hon": "Honorary Academy Award 1992; Bharat Ratna 1992",
+  "why": [
+   "Write mysteries that young readers can solve alongside the detective; clarity is a craft.",
+   "ऐसी जासूसी लिखो जिसे बच्चे जासूस के साथ हल कर सकें; साफ़ लिखना भी हुनर है।"
+  ],
+  "read": [
+   [
+    "The Complete Adventures of Feluda Vol. 1 (Penguin India)",
+    "https://www.penguin.co.in/book/the-complete-adventures-of-feluda-vol-1/",
+    "paid"
+   ]
+  ],
+  "mod": "film",
+  "wid": 44,
+  "v": "known"
+ },
+ {
+  "rank": 31,
+  "n": "Subramania Bharati",
+  "nh": "सुब्रमण्य भारती",
+  "y": "1882–1921",
+  "lang": "Tamil",
+  "region": "Ettayapuram, Tamil Nadu",
+  "f": [
+   "poet",
+   "journalist"
+  ],
+  "w": [
+   [
+    "Kuyil Pattu",
+    "1912"
+   ],
+   [
+    "Panchali Sapatham",
+    "1912"
+   ],
+   [
+    "Kannan Pattu",
+    "1917"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Poems translated into English, Hindi and most Indian languages; no count found.",
+  "hon": "Called Mahakavi; works nationalised by Tamil Nadu (public domain)",
+  "why": [
+   "Mix freedom, love and simple music; write so ordinary people can sing your poem.",
+   "आज़ादी, प्यार और सरल सुर मिलाओ; ऐसा लिखो कि आम लोग गा सकें।"
+  ],
+  "read": [
+   [
+    "Bharathiyar songs, Tamil (Project Madurai, free)",
+    "https://www.projectmadurai.org/index_en.html",
+    "free"
+   ],
+   [
+    "Poems of Subramania Bharati, Tamil + English (Internet Archive)",
+    "https://archive.org/stream/in.ernet.dli.2015.231768/2015.231768.Poems-Subramania_djvu.txt",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 47,
+  "v": "known"
+ },
+ {
+  "rank": 32,
+  "n": "Gulzar",
+  "nh": "गुलज़ार",
+  "y": "b. 1934",
+  "lang": "Hindi-Urdu (Hindustani), Punjabi",
+  "region": "Dina, Punjab (undivided India) / Mumbai",
+  "f": [
+   "poet",
+   "lyricist",
+   "screenwriter",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Raavi Paar (stories)",
+    "1997"
+   ],
+   [
+    "Pluto (poems)",
+    "2013"
+   ],
+   [
+    "Two (novel)",
+    "2017"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Poems and stories translated into English (Pavan K. Varma and others), Marathi, Bengali and more; no count found.",
+  "hon": "Jnanpith Award 2023; Sahitya Akademi Award 2002; Academy Award (Jai Ho) 2009; Dadasaheb Phalke Award 2013",
+  "why": [
+   "Find a fresh image in an everyday thing: the moon, a sweater, a train window.",
+   "रोज़ की चीज़ में नई तस्वीर ढूँढो: चाँद, स्वेटर, ट्रेन की खिड़की।"
+  ],
+  "read": [
+   [
+    "All writings of Gulzar on Rekhta (free)",
+    "https://www.rekhta.org/poets/gulzar/all",
+    "free"
+   ]
+  ],
+  "mod": "film",
+  "wid": 31,
+  "v": "known"
+ },
+ {
+  "rank": 33,
+  "n": "Mirabai",
+  "nh": "मीराबाई",
+  "y": "c. 1498–1547",
+  "lang": "Rajasthani and Braj",
+  "region": "Merta / Chittorgarh, Rajasthan",
+  "f": [
+   "poet",
+   "saint"
+  ],
+  "w": [
+   [
+    "Padavali (songs to Krishna)",
+    "16th century"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Translated into English (Robert Bly, A. J. Alston and others), and many Indian and European languages; no count found.",
+  "hon": "",
+  "why": [
+   "Write devotion as love: speak directly, personally, and without fear of the world.",
+   "भक्ति को प्रेम की तरह लिखो: सीधे, अपने दिल से, दुनिया के डर के बिना।"
+  ],
+  "read": [
+   [
+    "Mirabai on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%AE%E0%A5%80%E0%A4%B0%E0%A4%BE%E0%A4%AC%E0%A4%BE%E0%A4%88",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 34,
+  "n": "Tulsidas",
+  "nh": "तुलसीदास",
+  "y": "1532–1623",
+  "lang": "Awadhi",
+  "region": "Rajapur, Uttar Pradesh",
+  "f": [
+   "poet",
+   "saint"
+  ],
+  "w": [
+   [
+    "Ramcharitmanas",
+    "1574–1577"
+   ],
+   [
+    "Hanuman Chalisa (attributed)",
+    "16th century"
+   ],
+   [
+    "Vinay Patrika",
+    "16th century"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Ramcharitmanas translated into English (Growse, Hill), Russian, and most Indian languages; no count found.",
+  "hon": "",
+  "why": [
+   "Retell an old story in the people's own language and it becomes theirs.",
+   "पुरानी कहानी को लोगों की अपनी बोली में कहो, तो वह उनकी हो जाती है।"
+  ],
+  "read": [
+   [
+    "Tulsidas on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%A4%E0%A5%81%E0%A4%B2%E0%A4%B8%E0%A5%80%E0%A4%A6%E0%A4%BE%E0%A4%B8",
+    "free"
+   ]
+  ],
+  "mod": "indian",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 35,
+  "n": "Amir Khusrau",
+  "nh": "अमीर ख़ुसरो",
+  "y": "1253–1325",
+  "lang": "Persian and Hindavi",
+  "region": "Patiyali, Uttar Pradesh / Delhi",
+  "f": [
+   "poet",
+   "musician",
+   "riddle-writer"
+  ],
+  "w": [
+   [
+    "Persian diwans (e.g. Tuhfat-us-Sighr)",
+    "13th–14th century"
+   ],
+   [
+    "Hindavi riddles (paheliyan) and songs (attributed)",
+    "14th century"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Translated into English, Urdu, Hindi and other languages; no count found.",
+  "hon": "Called 'Tuti-e-Hind' (Parrot of India)",
+  "why": [
+   "Riddles, wordplay and songs are writing too; mix languages to reach everyone.",
+   "पहेलियाँ, शब्दों का खेल और गीत भी लेखन हैं; भाषाएँ मिलाकर सब तक पहुँचो।"
+  ],
+  "read": [
+   [
+    "Amir Khusrau on Rekhta (Hindi script, free)",
+    "https://www.rekhta.org/poets/ameer-khusrau/all?lang=hi",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 36,
+  "n": "Mir Taqi Mir",
+  "nh": "मीर तक़ी मीर",
+  "y": "1723–1810",
+  "lang": "Urdu",
+  "region": "Agra / Delhi / Lucknow",
+  "f": [
+   "poet"
+  ],
+  "w": [
+   [
+    "Kulliyat-e-Mir (six diwans)",
+    "18th century"
+   ],
+   [
+    "Zikr-e-Mir (autobiography, Persian)",
+    "c. 1783"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. English translations incl. 'Selected Ghazals' and Rekhta's translation bibliography; no count found.",
+  "hon": "Called Khuda-e-Sukhan (God of Poetry)",
+  "why": [
+   "Say deep sorrow in plain, soft words; simplicity can be the hardest art.",
+   "गहरा दुख सादे, नरम शब्दों में कहो; सादगी सबसे कठिन कला है।"
+  ],
+  "read": [
+   [
+    "All writings of Meer Taqi Meer on Rekhta (free)",
+    "https://www.rekhta.org/poets/meer-taqi-meer/all",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 32,
+  "v": "known"
+ },
+ {
+  "rank": 37,
+  "n": "Ismat Chughtai",
+  "nh": "इस्मत चुग़ताई",
+  "y": "1915–1991",
+  "lang": "Urdu",
+  "region": "Badayun, Uttar Pradesh / Mumbai",
+  "f": [
+   "short-story writer",
+   "novelist"
+  ],
+  "w": [
+   [
+    "Lihaf (The Quilt)",
+    "1942"
+   ],
+   [
+    "Tedhi Lakeer (The Crooked Line)",
+    "1943"
+   ],
+   [
+    "Kaghazi Hai Pairahan (memoir)",
+    "1994"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Translated into English (Tahira Naqvi, M. Asaduddin), Hindi and several European languages; no count found.",
+  "hon": "Padma Shri 1976; Ghalib Award",
+  "why": [
+   "Write women's private lives boldly, in the voice of the home, without asking permission.",
+   "औरतों की निजी ज़िंदगी को बेझिझक, घर की बोली में लिखो।"
+  ],
+  "read": [
+   [
+    "Ismat Chughtai on Rekhta (free)",
+    "https://www.rekhta.org/authors/ismat-chughtai/profile",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": 36,
+  "v": "known"
+ },
+ {
+  "rank": 38,
+  "n": "Qurratulain Hyder",
+  "nh": "क़ुर्रतुलऐन हैदर",
+  "y": "1927–2007",
+  "lang": "Urdu",
+  "region": "Aligarh, Uttar Pradesh",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Aag ka Darya (River of Fire)",
+    "1959"
+   ],
+   [
+    "Aakhir-e-Shab ke Humsafar",
+    "1979"
+   ],
+   [
+    "Kar-e-Jahan Daraz Hai",
+    "1977–1979"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. River of Fire translated by the author into English, and into Hindi and other Indian languages; no count found.",
+  "hon": "Jnanpith Award 1989; Sahitya Akademi Award 1967; Padma Bhushan 2005",
+  "why": [
+   "One novel can travel 2,500 years; let time itself be a character.",
+   "एक उपन्यास ढाई हज़ार साल का सफ़र कर सकता है; समय को भी किरदार बनाओ।"
+  ],
+  "read": [
+   [
+    "All writings of Qurratulain Hyder on Rekhta (free)",
+    "https://www.rekhta.org/authors/qurratulain-hyder/all",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 38,
+  "v": "known"
+ },
+ {
+  "rank": 39,
+  "n": "Bhisham Sahni",
+  "nh": "भीष्म साहनी",
+  "y": "1915–2003",
+  "lang": "Hindi",
+  "region": "Rawalpindi (undivided India) / Delhi",
+  "f": [
+   "novelist",
+   "playwright",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Tamas",
+    "1974"
+   ],
+   [
+    "Cheef ki Daawat (story)",
+    "1956"
+   ],
+   [
+    "Hanoosh (play)",
+    "1977"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Tamas translated into English, many Indian languages and several foreign languages; Sahni was a Russian-to-Hindi translator himself. No count found.",
+  "hon": "Sahitya Akademi Award 1975; Padma Bhushan 1998",
+  "why": [
+   "Write about riots and hatred through ordinary people, without taking easy sides.",
+   "दंगों और नफ़रत को आम लोगों के ज़रिए दिखाओ, आसान पक्ष लिए बिना।"
+  ],
+  "read": [
+   [
+    "Bhisham Sahni stories on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/poets/bhisham-sahani/story",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 23,
+  "v": "known"
+ },
+ {
+  "rank": 40,
+  "n": "Ruskin Bond",
+  "nh": "रस्किन बॉन्ड",
+  "y": "b. 1934",
+  "lang": "English",
+  "region": "Kasauli (born) / Mussoorie, Uttarakhand",
+  "f": [
+   "short-story writer",
+   "novelist",
+   "children's writer"
+  ],
+  "w": [
+   [
+    "The Room on the Roof",
+    "1956"
+   ],
+   [
+    "The Blue Umbrella",
+    "1974"
+   ],
+   [
+    "A Flight of Pigeons",
+    "1978"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Many Indian-language editions (e.g. Hindi 'Time Stops at Shamli' on Penguin India) and some foreign; no count found.",
+  "hon": "Sahitya Akademi Award 1992; Padma Bhushan 2014",
+  "why": [
+   "Notice small things around you, hills, rain, a child's day, and write them warmly.",
+   "अपने आस-पास की छोटी चीज़ें देखो, पहाड़, बारिश, बच्चे का दिन, और प्यार से लिखो।"
+  ],
+  "read": [
+   [
+    "Ruskin Bond books (Penguin India)",
+    "https://www.penguin.co.in/tag/ruskin-bond/",
+    "paid"
+   ]
+  ],
+  "mod": "short",
+  "wid": 14,
+  "v": "known"
+ },
+ {
+  "rank": 41,
+  "n": "Mulk Raj Anand",
+  "nh": "मुल्क राज आनंद",
+  "y": "1905–2004",
+  "lang": "English",
+  "region": "Peshawar (undivided India) / Mumbai",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Untouchable",
+    "1935"
+   ],
+   [
+    "Coolie",
+    "1936"
+   ],
+   [
+    "Two Leaves and a Bud",
+    "1937"
+   ]
+  ],
+  "tr": "20+",
+  "trs": "Estimate. Untouchable and Coolie translated into 20+ languages per commonly cited biographies; not individually verified.",
+  "hon": "Sahitya Akademi Award 1971; Padma Bhushan 1968",
+  "why": [
+   "Follow one person through one day and the whole unfair system becomes visible.",
+   "एक इंसान का एक दिन दिखाओ, पूरा अन्यायी ढाँचा अपने-आप सामने आ जाएगा।"
+  ],
+  "read": [
+   [
+    "Untouchable (Penguin India)",
+    "https://www.penguin.co.in/book/untouchable-the-penguin-premium-classic-edition/",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 13,
+  "v": "known"
+ },
+ {
+  "rank": 42,
+  "n": "Chetan Bhagat",
+  "nh": "चेतन भगत",
+  "y": "b. 1974",
+  "lang": "English",
+  "region": "Delhi / Mumbai",
+  "f": [
+   "novelist",
+   "columnist",
+   "screenwriter"
+  ],
+  "w": [
+   [
+    "Five Point Someone",
+    "2004"
+   ],
+   [
+    "The 3 Mistakes of My Life",
+    "2008"
+   ],
+   [
+    "2 States",
+    "2009"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Translated into Hindi and many Indian languages, plus French and others (bookmandee/vowelor summaries); no official count found.",
+  "hon": "",
+  "why": [
+   "Write in the voice your readers actually speak; simple plots sell to millions.",
+   "वैसे लिखो जैसे तुम्हारे पाठक सच में बोलते हैं; सीधी कहानियाँ लाखों तक पहुँचती हैं।"
+  ],
+  "read": [
+   [
+    "Chetan Bhagat (Penguin Random House author page)",
+    "https://penguinrandomhouse.com/authors/74828/chetan-bhagat",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 43,
+  "n": "Aravind Adiga",
+  "nh": "अरविंद अडिगा",
+  "y": "b. 1974",
+  "lang": "English",
+  "region": "Chennai / Mangaluru, India",
+  "f": [
+   "novelist"
+  ],
+  "w": [
+   [
+    "The White Tiger",
+    "2008"
+   ],
+   [
+    "Last Man in Tower",
+    "2011"
+   ],
+   [
+    "Amnesty",
+    "2020"
+   ]
+  ],
+  "tr": "30+",
+  "trs": "Estimate. The White Tiger was widely translated after the Booker; no verified count found.",
+  "hon": "Booker Prize 2008",
+  "why": [
+   "A sharp, funny first-person voice can expose a whole society.",
+   "तेज़ और मज़ेदार 'मैं' वाली आवाज़ पूरे समाज की सच्चाई खोल सकती है।"
+  ],
+  "read": [
+   [
+    "Booker Prize 2008 (Booker Library)",
+    "https://thebookerprizes.com/the-booker-library/prize-years/2008",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 44,
+  "n": "U. R. Ananthamurthy",
+  "nh": "यू. आर. अनंतमूर्ति",
+  "y": "1932–2014",
+  "lang": "Kannada",
+  "region": "Shimoga, Karnataka",
+  "f": [
+   "novelist",
+   "short-story writer",
+   "critic"
+  ],
+  "w": [
+   [
+    "Samskara",
+    "1965"
+   ],
+   [
+    "Bharathipura",
+    "1973"
+   ],
+   [
+    "Avasthe",
+    "1978"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Samskara translated into English by A. K. Ramanujan (1976) and into many Indian and some European languages; no count found.",
+  "hon": "Jnanpith Award 1994; Padma Bhushan 1998; Man Booker International shortlist 2013",
+  "why": [
+   "Put a moral crisis at the centre; one dead body can shake a whole village's beliefs.",
+   "कहानी के बीच में एक नैतिक संकट रखो; एक लाश पूरे गाँव की मान्यताएँ हिला सकती है।"
+  ],
+  "read": [
+   [
+    "Samskara, tr. A. K. Ramanujan (Penguin Random House)",
+    "https://penguinrandomhouse.com/books/539753/samskara-by-ur-ananthamurthy-translated-from-the-kannada-by-a-k-ramanujan",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 45,
+  "n": "Perumal Murugan",
+  "nh": "पेरुमल मुरुगन",
+  "y": "b. 1966",
+  "lang": "Tamil",
+  "region": "Tiruchengode, Tamil Nadu",
+  "f": [
+   "novelist",
+   "short-story writer",
+   "poet"
+  ],
+  "w": [
+   [
+    "Madhorubagan (One Part Woman)",
+    "2010"
+   ],
+   [
+    "Poonachi (The Story of a Goat)",
+    "2016"
+   ],
+   [
+    "Pookkuzhi (Pyre)",
+    "2013"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. English (Penguin 5-book deal), plus several European and Indian languages; Pyre longlisted for International Booker 2023. No count found.",
+  "hon": "International Booker longlist 2023; JCB Prize shortlist",
+  "why": [
+   "Write your own region's people honestly, even when it costs you; animals can tell human stories.",
+   "अपने इलाक़े के लोगों को सच्चाई से लिखो; जानवर भी इंसानी कहानी कह सकते हैं।"
+  ],
+  "read": [
+   [
+    "Penguin's new Murugan translations (Penguin India)",
+    "https://www.penguin.co.in/newsroom/unlocking-murugans-magic-penguin-unveils-5-new-english-translations-of-tamil-maestros-best/",
+    "paid"
+   ],
+   [
+    "Perumal Murugan (Kalachuvadu, Tamil publisher)",
+    "https://www.kalachuvadu.in/contemporary-fiction-perumal-murugan/",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 49,
+  "v": "known"
+ },
+ {
+  "rank": 46,
+  "n": "Kamala Das (Madhavikutty)",
+  "nh": "कमला दास (माधवीकुट्टी)",
+  "y": "1934–2009",
+  "lang": "Malayalam and English",
+  "region": "Punnayurkulam, Kerala",
+  "f": [
+   "poet",
+   "memoirist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Summer in Calcutta",
+    "1965"
+   ],
+   [
+    "Ente Katha (My Story)",
+    "1973"
+   ],
+   [
+    "Neermathalam Pootha Kalam",
+    "1993"
+   ]
+  ],
+  "tr": "15+",
+  "trs": "Estimate. My Story translated into 15 languages per commonly cited sources; not individually verified.",
+  "hon": "Sahitya Akademi Award 1985; Vayalar Award",
+  "why": [
+   "Write the self without shame; a confessional voice can open doors for others.",
+   "अपने बारे में बिना शर्म लिखो; खुली आवाज़ दूसरों के लिए भी रास्ता खोलती है।"
+  ],
+  "read": [
+   [
+    "Kamala Das (Penguin India author page)",
+    "https://www.penguin.co.in/book_author/kamala-das/",
+    "paid"
+   ],
+   [
+    "My Story, study chapter (INFLIBNET e-PG Pathshala, free)",
+    "https://ebooks.inflibnet.ac.in/engp14/chapter/kamala-das-my-story",
+    "free"
+   ]
+  ],
+  "mod": "creative",
+  "wid": 52,
+  "v": "known"
+ },
+ {
+  "rank": 47,
+  "n": "Khushwant Singh",
+  "nh": "ख़ुशवंत सिंह",
+  "y": "1915–2014",
+  "lang": "English",
+  "region": "Hadali, Punjab (undivided India) / Delhi",
+  "f": [
+   "novelist",
+   "journalist",
+   "historian"
+  ],
+  "w": [
+   [
+    "Train to Pakistan",
+    "1956"
+   ],
+   [
+    "I Shall Not Hear the Nightingale",
+    "1959"
+   ],
+   [
+    "Delhi: A Novel",
+    "1990"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Train to Pakistan translated into many Indian and several foreign languages; no count found.",
+  "hon": "Padma Vibhushan 2007",
+  "why": [
+   "Tell the biggest tragedy through one small village and plain, unflinching prose.",
+   "सबसे बड़ी त्रासदी को एक छोटे गाँव और सीधी, निडर भाषा से कहो।"
+  ],
+  "read": [
+   [
+    "Train to Pakistan (Penguin India)",
+    "https://www.penguin.co.in/book/train-to-pakistan/",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 48,
+  "n": "Sarojini Naidu",
+  "nh": "सरोजिनी नायडू",
+  "y": "1879–1949",
+  "lang": "English",
+  "region": "Hyderabad, Telangana",
+  "f": [
+   "poet"
+  ],
+  "w": [
+   [
+    "The Golden Threshold",
+    "1905"
+   ],
+   [
+    "The Bird of Time",
+    "1912"
+   ],
+   [
+    "The Broken Wing",
+    "1917"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Poems translated into Hindi, Urdu and several Indian languages; no count found.",
+  "hon": "Called 'Nightingale of India'; first woman Governor of an Indian state",
+  "why": [
+   "Fill poems with colour, sound and bazaar life; musical rhythm makes lines memorable.",
+   "कविता में रंग, आवाज़ और बाज़ार की रौनक भरो; सुरीली लय पंक्तियों को याद रखवाती है।"
+  ],
+  "read": [
+   [
+    "The Golden Threshold (English, free)",
+    "https://www.gutenberg.org/ebooks/680",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 49,
+  "n": "Bibhutibhushan Bandyopadhyay",
+  "nh": "विभूतिभूषण बंद्योपाध्याय",
+  "y": "1894–1950",
+  "lang": "Bengali",
+  "region": "Barrackpore, West Bengal",
+  "f": [
+   "novelist"
+  ],
+  "w": [
+   [
+    "Pather Panchali",
+    "1929"
+   ],
+   [
+    "Aparajito",
+    "1932"
+   ],
+   [
+    "Aranyak",
+    "1939"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Pather Panchali in the UNESCO Collection of Representative Works (English 1968) and many Indian languages; no count found.",
+  "hon": "Rabindra Puraskar 1951 (posthumous)",
+  "why": [
+   "See the world through a child's eyes; the wonder of a village can be a whole novel.",
+   "बच्चे की आँखों से दुनिया देखो; गाँव का अचरज ही पूरा उपन्यास बन सकता है।"
+  ],
+  "read": [
+   [
+    "Pather Panchali (Penguin India)",
+    "https://www.penguin.co.in/book/pather-panchali/",
+    "paid"
+   ],
+   [
+    "An excerpt from Pather Panchali (Penguin India, free)",
+    "https://www.penguin.co.in/an-excerpt-from-the-timeless-pather-panchali/",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 50,
+  "n": "Krishan Chander",
+  "nh": "कृष्ण चंदर",
+  "y": "1914–1977",
+  "lang": "Urdu (also Hindi)",
+  "region": "Wazirabad (undivided India) / Mumbai",
+  "f": [
+   "short-story writer",
+   "novelist",
+   "screenwriter"
+  ],
+  "w": [
+   [
+    "Ek Gadhe ki Sarguzasht",
+    "1957"
+   ],
+   [
+    "Peshawar Express (story)",
+    "1947"
+   ],
+   [
+    "Jamun ka Ped (story)",
+    "1960s"
+   ]
+  ],
+  "tr": "16+",
+  "trs": "Estimate. Translated into 16+ Indian languages and several foreign ones incl. Russian (Google Play author blurb; openthemagazine.com on Russian translations). Promotional source.",
+  "hon": "Padma Bhushan 1969",
+  "why": [
+   "Satire can be gentle and still bite; a donkey's story can mock a whole government.",
+   "व्यंग्य नरम होकर भी चुभ सकता है; एक गधे की कहानी पूरी सरकार पर हँस सकती है।"
+  ],
+  "read": [
+   [
+    "All writings of Krishn Chander on Rekhta (free)",
+    "https://www.rekhta.org/authors/krishn-chander/all",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 51,
+  "n": "Rajinder Singh Bedi",
+  "nh": "राजिंदर सिंह बेदी",
+  "y": "1915–1984",
+  "lang": "Urdu",
+  "region": "Lahore / Sialkot (undivided India) / Mumbai",
+  "f": [
+   "short-story writer",
+   "novelist",
+   "screenwriter"
+  ],
+  "w": [
+   [
+    "Grahan",
+    "1942"
+   ],
+   [
+    "Ek Chadar Maili Si",
+    "1962"
+   ],
+   [
+    "Apne Dukh Mujhe De Do (story)",
+    "1965"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Ek Chadar Maili Si translated into English, Hindi and several languages; no count found.",
+  "hon": "Sahitya Akademi Award 1965",
+  "why": [
+   "Write family life with tenderness and exact detail; small gestures carry the drama.",
+   "घर-परिवार को नरमी और बारीकी से लिखो; छोटे इशारों में ही नाटक होता है।"
+  ],
+  "read": [
+   [
+    "All writings of Rajinder Singh Bedi on Rekhta (free)",
+    "https://www.rekhta.org/authors/rajinder-singh-bedi/all",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 52,
+  "n": "Sahir Ludhianvi",
+  "nh": "साहिर लुधियानवी",
+  "y": "1921–1980",
+  "lang": "Urdu and Hindi",
+  "region": "Ludhiana, Punjab / Mumbai",
+  "f": [
+   "poet",
+   "lyricist"
+  ],
+  "w": [
+   [
+    "Talkhiyan",
+    "1945"
+   ],
+   [
+    "Parchhaiyan",
+    "1955"
+   ],
+   [
+    "Aao Ki Koi Khwab Bunen",
+    "1971"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Poems translated into English, Russian, many Indian languages; no count found.",
+  "hon": "Padma Shri 1971; Filmfare Awards for lyrics",
+  "why": [
+   "Bring serious poetry into popular songs without losing its edge.",
+   "गंभीर शायरी को लोकप्रिय गीतों में ले आओ, उसकी धार खोए बिना।"
+  ],
+  "read": [
+   [
+    "All writings of Sahir Ludhianvi on Rekhta (free)",
+    "https://www.rekhta.org/poets/sahir-ludhianvi/all",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 39,
+  "v": "known"
+ },
+ {
+  "rank": 53,
+  "n": "Firaq Gorakhpuri",
+  "nh": "फ़िराक़ गोरखपुरी",
+  "y": "1896–1982",
+  "lang": "Urdu",
+  "region": "Gorakhpur, Uttar Pradesh",
+  "f": [
+   "poet",
+   "critic"
+  ],
+  "w": [
+   [
+    "Gul-e-Naghma",
+    "1959"
+   ],
+   [
+    "Roop (rubaiyat)",
+    "1946"
+   ],
+   [
+    "Mashal",
+    "1971"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. No count found; translated into English, Hindi and other Indian languages.",
+  "hon": "Jnanpith Award 1969 (first for Urdu); Sahitya Akademi Award 1961",
+  "why": [
+   "Bring Indian imagery into a Persian-rooted form and make it your own.",
+   "फ़ारसी जड़ वाली विधा में भारतीय तस्वीरें लाओ और उसे अपना बना लो।"
+  ],
+  "read": [
+   [
+    "Firaq Gorakhpuri on Rekhta (free)",
+    "https://www.rekhta.org/poets/firaq-gorakhpuri/profile",
+    "free"
+   ],
+   [
+    "Firaq e-books (Rekhta, Hindi)",
+    "https://www.rekhta.org/poets/firaq-gorakhpuri/ebooks?lang=hi",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 54,
+  "n": "Mirza Hadi Ruswa",
+  "nh": "मिर्ज़ा हादी रुसवा",
+  "y": "1857–1931",
+  "lang": "Urdu",
+  "region": "Lucknow, Uttar Pradesh",
+  "f": [
+   "novelist",
+   "poet"
+  ],
+  "w": [
+   [
+    "Umrao Jan Ada",
+    "1899"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Umrao Jan Ada translated into English (several versions), Hindi, Russian and others; no count found.",
+  "hon": "",
+  "why": [
+   "Let a character tell her own life to the writer; a frame of 'told to me' builds trust.",
+   "किरदार को अपनी कहानी ख़ुद लेखक को सुनाने दो; 'मुझे सुनाई गई' वाला ढाँचा भरोसा बनाता है।"
+  ],
+  "read": [
+   [
+    "All writings of Mirza Hadi Ruswa on Rekhta (free)",
+    "https://www.rekhta.org/poets/mirza-hadi-ruswa/all",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 55,
+  "n": "Krishna Sobti",
+  "nh": "कृष्णा सोबती",
+  "y": "1925–2019",
+  "lang": "Hindi",
+  "region": "Gujrat, Punjab (undivided India) / Delhi",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Mitro Marjani",
+    "1966"
+   ],
+   [
+    "Zindaginama",
+    "1979"
+   ],
+   [
+    "Gujrat Pakistan Se Gujarat Hindustan",
+    "2017"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Translated into English, Swedish, Russian and several Indian languages; no count found.",
+  "hon": "Jnanpith Award 2017; Sahitya Akademi Award 1980",
+  "why": [
+   "Give women characters bold, earthy voices; mix Hindi, Punjabi and Urdu freely.",
+   "औरत किरदारों को बेबाक, मिट्टी से जुड़ी आवाज़ दो; हिंदी, पंजाबी, उर्दू खुलकर मिलाओ।"
+  ],
+  "read": [
+   [
+    "Krishna Sobti on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/poets/krishna-sobti-1/profile",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 27,
+  "v": "known"
+ },
+ {
+  "rank": 56,
+  "n": "Nirmal Verma",
+  "nh": "निर्मल वर्मा",
+  "y": "1929–2005",
+  "lang": "Hindi",
+  "region": "Shimla, Himachal Pradesh",
+  "f": [
+   "short-story writer",
+   "novelist",
+   "essayist"
+  ],
+  "w": [
+   [
+    "Parinde (story)",
+    "1959"
+   ],
+   [
+    "Ve Din",
+    "1964"
+   ],
+   [
+    "Antim Aranya",
+    "2000"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Translated into English, Czech, German, Russian and other languages; Verma himself translated Czech literature. No count found.",
+  "hon": "Jnanpith Award 1999; Sahitya Akademi Award 1985",
+  "why": [
+   "Silence, weather and memory can carry a story; write the inner life slowly.",
+   "ख़ामोशी, मौसम और यादें भी कहानी चलाती हैं; मन की दुनिया धीरे-धीरे लिखो।"
+  ],
+  "read": [
+   [
+    "All writings of Nirmal Verma on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/authors/nirmal-verma/all",
+    "free"
+   ],
+   [
+    "Parinde, full story (Hindwi, free)",
+    "https://www.hindwi.org/story/parinde-nirmal-verma-story",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": 29,
+  "v": "known"
+ },
+ {
+  "rank": 57,
+  "n": "Harivansh Rai Bachchan",
+  "nh": "हरिवंश राय बच्चन",
+  "y": "1907–2003",
+  "lang": "Hindi",
+  "region": "Allahabad (Prayagraj), Uttar Pradesh",
+  "f": [
+   "poet",
+   "memoirist",
+   "translator"
+  ],
+  "w": [
+   [
+    "Madhushala",
+    "1935"
+   ],
+   [
+    "Madhubala",
+    "1936"
+   ],
+   [
+    "Kya Bhoolun Kya Yaad Karun (autobiography vol. 1)",
+    "1969"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Madhushala translated into English (Marjorie Boulton, Amitabh Bachchan et al.) and several Indian and European languages; no count found.",
+  "hon": "Sahitya Akademi Award 1968; Padma Bhushan 1976; Saraswati Samman 1991",
+  "why": [
+   "One repeated image (the tavern) can carry a whole philosophy; rhyme helps memory.",
+   "एक दोहराई गई तस्वीर (मधुशाला) पूरी सोच उठा सकती है; तुक याद रखने में मदद करती है।"
+  ],
+  "read": [
+   [
+    "Madhushala on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%AE%E0%A4%A7%E0%A5%81%E0%A4%B6%E0%A4%BE%E0%A4%B2%E0%A4%BE_/_%E0%A4%B9%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%82%E0%A4%B6%E0%A4%B0%E0%A4%BE%E0%A4%AF_%E0%A4%AC%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%A8",
+    "free"
+   ],
+   [
+    "Bachchan on Kavita Kosh",
+    "https://kavitakosh.org/kk/%E0%A4%B9%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%82%E0%A4%B6%E0%A4%B0%E0%A4%BE%E0%A4%AF_%E0%A4%AC%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%A8",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 19,
+  "v": "known"
+ },
+ {
+  "rank": 58,
+  "n": "Mahadevi Varma",
+  "nh": "महादेवी वर्मा",
+  "y": "1907–1987",
+  "lang": "Hindi",
+  "region": "Farrukhabad, Uttar Pradesh / Allahabad",
+  "f": [
+   "poet",
+   "essayist",
+   "sketch-writer"
+  ],
+  "w": [
+   [
+    "Nihar",
+    "1930"
+   ],
+   [
+    "Yama",
+    "1940"
+   ],
+   [
+    "Smriti ki Rekhayen (sketches)",
+    "1943"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Poems and sketches translated into English and several Indian languages; no count found.",
+  "hon": "Jnanpith Award 1982; Padma Vibhushan 1988",
+  "why": [
+   "Write longing and loneliness gently; and write real people you knew as short portraits.",
+   "चाह और अकेलापन नरमी से लिखो; जिन असली लोगों को जाना, उनके छोटे शब्द-चित्र बनाओ।"
+  ],
+  "read": [
+   [
+    "Mahadevi Varma on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE",
+    "free"
+   ],
+   [
+    "Mahadevi Varma on Hindwi",
+    "https://www.hindwi.org/poets/mahadevi-varma/profile",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 20,
+  "v": "known"
+ },
+ {
+  "rank": 59,
+  "n": "Suryakant Tripathi 'Nirala'",
+  "nh": "सूर्यकांत त्रिपाठी 'निराला'",
+  "y": "1896–1961",
+  "lang": "Hindi",
+  "region": "Midnapore, Bengal (born) / Allahabad",
+  "f": [
+   "poet",
+   "novelist",
+   "essayist"
+  ],
+  "w": [
+   [
+    "Ram ki Shakti Puja",
+    "1936"
+   ],
+   [
+    "Saroj Smriti",
+    "1935"
+   ],
+   [
+    "Kukurmutta",
+    "1942"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Poems translated into English (David Rubin, 'A Season on the Earth') and other languages; no count found.",
+  "hon": "",
+  "why": [
+   "Break old metre when it holds you back; free verse can still sing.",
+   "पुराना छंद रोके तो उसे तोड़ दो; मुक्त छंद भी गा सकता है।"
+  ],
+  "read": [
+   [
+    "Nirala on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%A4_%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%80_%22%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%BE%22",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 21,
+  "v": "known"
+ },
+ {
+  "rank": 60,
+  "n": "Ramdhari Singh 'Dinkar'",
+  "nh": "रामधारी सिंह 'दिनकर'",
+  "y": "1908–1974",
+  "lang": "Hindi",
+  "region": "Simaria, Begusarai, Bihar",
+  "f": [
+   "poet",
+   "essayist"
+  ],
+  "w": [
+   [
+    "Kurukshetra",
+    "1946"
+   ],
+   [
+    "Rashmirathi",
+    "1952"
+   ],
+   [
+    "Urvashi",
+    "1961"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Translated into English, Russian and several Indian languages; no count found.",
+  "hon": "Jnanpith Award 1972; Sahitya Akademi Award 1959; Padma Bhushan 1959",
+  "why": [
+   "Retell an epic from the loser's side; strong rhythm makes a poem ready for the stage.",
+   "महाकाव्य को हारे हुए की नज़र से कहो; तेज़ लय कविता को मंच के लायक बनाती है।"
+  ],
+  "read": [
+   [
+    "Rashmirathi on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%B0%E0%A4%B6%E0%A5%8D%E0%A4%AE%E0%A4%BF%E0%A4%B0%E0%A4%A5%E0%A5%80_/_%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A5%80_%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9_%22%E0%A4%A6%E0%A4%BF%E0%A4%A8%E0%A4%95%E0%A4%B0%22",
+    "free"
+   ],
+   [
+    "Dinkar on Kavita Kosh",
+    "https://kavitakosh.org/kk/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A5%80_%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9_%22%E0%A4%A6%E0%A4%BF%E0%A4%A8%E0%A4%95%E0%A4%B0%22",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 61,
+  "n": "Agyeya (S. H. Vatsyayan)",
+  "nh": "अज्ञेय (सच्चिदानंद हीरानंद वात्स्यायन)",
+  "y": "1911–1987",
+  "lang": "Hindi",
+  "region": "Kushinagar, Uttar Pradesh",
+  "f": [
+   "poet",
+   "novelist",
+   "editor"
+  ],
+  "w": [
+   [
+    "Shekhar: Ek Jeevani",
+    "1941–1944"
+   ],
+   [
+    "Nadi ke Dweep",
+    "1951"
+   ],
+   [
+    "Aangan ke Paar Dwar",
+    "1961"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Poems and novels translated into English, German, Swedish and others; no count found.",
+  "hon": "Jnanpith Award 1978; Sahitya Akademi Award 1964",
+  "why": [
+   "Experiment boldly with form; every new subject may need a new shape.",
+   "रूप के साथ बेझिझक प्रयोग करो; हर नए विषय को नया ढाँचा चाहिए हो सकता है।"
+  ],
+  "read": [
+   [
+    "Agyeya on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/poets/agyeya",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 62,
+  "n": "Shrilal Shukla",
+  "nh": "श्रीलाल शुक्ल",
+  "y": "1925–2011",
+  "lang": "Hindi",
+  "region": "Lucknow, Uttar Pradesh",
+  "f": [
+   "novelist",
+   "satirist"
+  ],
+  "w": [
+   [
+    "Raag Darbari",
+    "1968"
+   ],
+   [
+    "Makaan",
+    "1976"
+   ],
+   [
+    "Bisrampur ka Sant",
+    "1998"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Raag Darbari translated into English (Gillian Wright) and 15+ Indian languages per commonly cited sources; not verified.",
+  "hon": "Jnanpith Award 2009 (shared); Sahitya Akademi Award 1970",
+  "why": [
+   "Satire works best with a straight face; let corrupt people describe themselves.",
+   "व्यंग्य गंभीर चेहरे से सबसे अच्छा चलता है; भ्रष्ट लोगों को ख़ुद अपना हाल बताने दो।"
+  ],
+  "read": [
+   [
+    "Shrilal Shukla on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/poets/shrilal-shukla/profile",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 28,
+  "v": "known"
+ },
+ {
+  "rank": 63,
+  "n": "Phanishwar Nath 'Renu'",
+  "nh": "फणीश्वरनाथ 'रेणु'",
+  "y": "1921–1977",
+  "lang": "Hindi",
+  "region": "Purnia (Araria), Bihar",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Maila Anchal",
+    "1954"
+   ],
+   [
+    "Teesri Kasam (Mare Gaye Gulfam, story)",
+    "1956"
+   ],
+   [
+    "Parti Parikatha",
+    "1957"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Maila Anchal in English ('The Soiled Border') and some Indian languages; no count found.",
+  "hon": "Padma Shri 1970 (returned 1974)",
+  "why": [
+   "Let a whole region be the hero; capture its songs, dialect and sounds.",
+   "पूरे इलाक़े को नायक बनाओ; उसके गीत, बोली और आवाज़ें पकड़ो।"
+  ],
+  "read": [
+   [
+    "Hindwi: where to start in Hindi literature (lists Renu, free)",
+    "https://hindwi.org/bela/hindi-diwas-par-janiye-hindi-sahitya-kahan-se-shuru-karein",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 22,
+  "v": "known"
+ },
+ {
+  "rank": 64,
+  "n": "Mannu Bhandari",
+  "nh": "मन्नू भंडारी",
+  "y": "1931–2021",
+  "lang": "Hindi",
+  "region": "Bhanpura, Madhya Pradesh / Delhi",
+  "f": [
+   "short-story writer",
+   "novelist"
+  ],
+  "w": [
+   [
+    "Aapka Bunty",
+    "1971"
+   ],
+   [
+    "Mahabhoj",
+    "1979"
+   ],
+   [
+    "Yahi Sach Hai (story; film 'Rajnigandha')",
+    "1966"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Aapka Bunty and Mahabhoj translated into English, French and several Indian languages; no count found.",
+  "hon": "Vyas Samman 2008",
+  "why": [
+   "Tell a divorce through a child's eyes; ordinary homes hold big drama.",
+   "तलाक़ को बच्चे की नज़र से कहो; आम घरों में भी बड़ा नाटक होता है।"
+  ],
+  "read": [
+   [
+    "Mahabhoj, full e-book (Hindwi, free)",
+    "https://hindwi.org/ebooks/mahabhoj-mannu-bhandari-ebooks",
+    "free"
+   ],
+   [
+    "Mannu Bhandari on Hindwi",
+    "https://www.hindwi.org/poets/mannu-bhandari/profile",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": 26,
+  "v": "known"
+ },
+ {
+  "rank": 65,
+  "n": "Uday Prakash",
+  "nh": "उदय प्रकाश",
+  "y": "b. 1952",
+  "lang": "Hindi",
+  "region": "Shahdol (Anuppur), Madhya Pradesh / Delhi",
+  "f": [
+   "short-story writer",
+   "poet",
+   "novelist"
+  ],
+  "w": [
+   [
+    "Peeli Chhatri Wali Ladki",
+    "2001"
+   ],
+   [
+    "Mohan Das",
+    "2006"
+   ],
+   [
+    "The Walls of Delhi (stories, English)",
+    "2012"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Work translated into about ten languages; Mohan Das into English, seven Indian languages, Urdu and German (en.wikipedia.org/wiki/Uday_Prakash).",
+  "hon": "Sahitya Akademi Award 2010",
+  "why": [
+   "Mix realism with fantasy to show how the system crushes small people.",
+   "यथार्थ में कल्पना मिलाकर दिखाओ कि व्यवस्था छोटे लोगों को कैसे कुचलती है।"
+  ],
+  "read": [
+   [
+    "Uday Prakash (UWA Publishing)",
+    "https://uwap.uwa.edu.au/collections/uday-prakash",
+    "paid"
+   ]
+  ],
+  "mod": "short",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 66,
+  "n": "Vinod Kumar Shukla",
+  "nh": "विनोद कुमार शुक्ल",
+  "y": "1937–2025",
+  "lang": "Hindi",
+  "region": "Rajnandgaon / Raipur, Chhattisgarh",
+  "f": [
+   "poet",
+   "novelist"
+  ],
+  "w": [
+   [
+    "Naukar ki Kameez",
+    "1979"
+   ],
+   [
+    "Deewar Mein Ek Khirkee Rahati Thi",
+    "1997"
+   ],
+   [
+    "Blue Is Like Blue (stories, English)",
+    "2019"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Translated into English, Italian, Swedish, German, French (poets.org; Wikipedia). Band is an estimate.",
+  "hon": "Jnanpith Award 2024; Sahitya Akademi Award 1999; PEN/Nabokov Award 2023",
+  "why": [
+   "Find wonder in a clerk's ordinary day; strange, gentle sentences make readers see again.",
+   "एक बाबू के आम दिन में भी अचरज ढूँढो; अनोखे, नरम वाक्य पाठक को नई नज़र देते हैं।"
+  ],
+  "read": [
+   [
+    "Vinod Kumar Shukla poems in English (Poets.org, free)",
+    "https://poets.org/poet/vinod-kumar-shukla",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 67,
+  "n": "Girish Karnad",
+  "nh": "गिरीश कर्नाड",
+  "y": "1938–2019",
+  "lang": "Kannada (also English)",
+  "region": "Matheran (born) / Dharwad and Bengaluru, Karnataka",
+  "f": [
+   "playwright",
+   "actor",
+   "screenwriter"
+  ],
+  "w": [
+   [
+    "Tughlaq",
+    "1964"
+   ],
+   [
+    "Hayavadana",
+    "1971"
+   ],
+   [
+    "Naga-Mandala",
+    "1988"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Plays translated into English (by himself), Hindi and most Indian languages and performed abroad; no count found.",
+  "hon": "Jnanpith Award 1998; Padma Bhushan 1992",
+  "why": [
+   "Take an old myth or history and ask a modern question with it.",
+   "किसी पुरानी कथा या इतिहास को लो और उससे आज का सवाल पूछो।"
+  ],
+  "read": [
+   [
+    "Hayavadana (Oxford University Press India)",
+    "https://www.india.oup.com/product/hayavadana-9780195603828",
+    "paid"
+   ]
+  ],
+  "mod": "film",
+  "wid": 54,
+  "v": "known"
+ },
+ {
+  "rank": 68,
+  "n": "Vijay Tendulkar",
+  "nh": "विजय तेंदुलकर",
+  "y": "1928–2008",
+  "lang": "Marathi",
+  "region": "Kolhapur / Mumbai, Maharashtra",
+  "f": [
+   "playwright",
+   "screenwriter"
+  ],
+  "w": [
+   [
+    "Shantata! Court Chalu Aahe",
+    "1967"
+   ],
+   [
+    "Ghashiram Kotwal",
+    "1972"
+   ],
+   [
+    "Sakharam Binder",
+    "1972"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Plays translated into English, Hindi, most Indian languages and staged abroad; no count found.",
+  "hon": "Sangeet Natak Akademi Award 1970; Padma Bhushan 1984; National Film Award (Manthan) 1977",
+  "why": [
+   "Put power on stage: show violence and control through tight, sharp dialogue.",
+   "मंच पर ताक़त का खेल दिखाओ: कसे हुए, तीखे संवादों से हिंसा और दबदबा।"
+  ],
+  "read": [
+   [
+    "Collected Plays in Translation (OUP India)",
+    "https://india.oup.com/?p=73788",
+    "paid"
+   ]
+  ],
+  "mod": "film",
+  "wid": 57,
+  "v": "known"
+ },
+ {
+  "rank": 69,
+  "n": "S. L. Bhyrappa",
+  "nh": "एस. एल. भैरप्पा",
+  "y": "1931–2025",
+  "lang": "Kannada",
+  "region": "Hassan, Karnataka",
+  "f": [
+   "novelist"
+  ],
+  "w": [
+   [
+    "Vamshavriksha",
+    "1965"
+   ],
+   [
+    "Parva",
+    "1979"
+   ],
+   [
+    "Aavarana",
+    "2007"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Novels translated into most major Indian languages (Hindi and Marathi bestsellers); Parva into Chinese and Russian; Daatu reportedly into 14 Indian languages (Wikipedia; Star of Mysore). Estimate band.",
+  "hon": "Saraswati Samman 2010; Padma Bhushan 2023",
+  "why": [
+   "Big ideas in a gripping plot: debate philosophy through characters, not lectures.",
+   "रोचक कहानी में बड़े विचार: भाषण नहीं, किरदारों के ज़रिए बहस करो।"
+  ],
+  "read": [
+   [
+    "S. L. Bhyrappa (Rupa Publications)",
+    "https://rupapublications.co.in/authors/s-l-bhyrappa",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 70,
+  "n": "Kuvempu",
+  "nh": "कुवेम्पु",
+  "y": "1904–1994",
+  "lang": "Kannada",
+  "region": "Kuppali, Shivamogga, Karnataka",
+  "f": [
+   "poet",
+   "novelist",
+   "playwright"
+  ],
+  "w": [
+   [
+    "Sri Ramayana Darshanam",
+    "1949–1957"
+   ],
+   [
+    "Kanooru Heggadithi",
+    "1936"
+   ],
+   [
+    "Malegalalli Madumagalu",
+    "1967"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Sri Ramayana Darshanam in English (Sahitya Akademi 2004) and other Indian languages; no count found.",
+  "hon": "Jnanpith Award 1967 (first for Kannada); Padma Vibhushan 1988; Rashtrakavi",
+  "why": [
+   "Write the forests and people of your own land with epic seriousness.",
+   "अपनी धरती के जंगलों और लोगों को महाकाव्य जैसी गंभीरता से लिखो।"
+  ],
+  "read": [
+   [
+    "Sri Ramayana Darshanam, English (Open Library record)",
+    "https://openlibrary.org/books/OL1369812M",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 53,
+  "v": "known"
+ },
+ {
+  "rank": 71,
+  "n": "M. T. Vasudevan Nair",
+  "nh": "एम. टी. वासुदेवन नायर",
+  "y": "1933–2024",
+  "lang": "Malayalam",
+  "region": "Kudallur, Palakkad, Kerala",
+  "f": [
+   "novelist",
+   "short-story writer",
+   "screenwriter"
+  ],
+  "w": [
+   [
+    "Naalukettu",
+    "1958"
+   ],
+   [
+    "Manju",
+    "1964"
+   ],
+   [
+    "Randamoozham (Bhima: Lone Warrior)",
+    "1984"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Novels translated into English and most Indian languages; no count found.",
+  "hon": "Jnanpith Award 1995; Padma Bhushan 2005; National Film Awards for screenplay",
+  "why": [
+   "Retell an epic from the second son's view; write screen and page with equal care.",
+   "महाकाव्य को दूसरे बेटे की नज़र से कहो; पर्दे और पन्ने दोनों को बराबर मेहनत दो।"
+  ],
+  "read": [
+   [
+    "Bhima: Lone Warrior, review (Complete Review, free)",
+    "https://complete-review.com/reviews/indiareg/vasudevan_nair.htm",
+    "free"
+   ],
+   [
+    "Bhima: Lone Warrior (Oxford Bookstore)",
+    "https://oxfordbookstore.com/products/bhima-lone-warrior",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 51,
+  "v": "known"
+ },
+ {
+  "rank": 72,
+  "n": "O. V. Vijayan",
+  "nh": "ओ. वी. विजयन",
+  "y": "1930–2005",
+  "lang": "Malayalam (also English)",
+  "region": "Palakkad, Kerala",
+  "f": [
+   "novelist",
+   "cartoonist"
+  ],
+  "w": [
+   [
+    "Khasakkinte Itihasam (The Legends of Khasak)",
+    "1969"
+   ],
+   [
+    "Dharmapuranam",
+    "1985"
+   ],
+   [
+    "Gurusagaram",
+    "1987"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Legends of Khasak translated by the author into English and into several Indian languages; no count found.",
+  "hon": "Padma Bhushan 2003; Sahitya Akademi Award 1990",
+  "why": [
+   "Myth, village gossip and philosophy can share one page; translate yourself if you must.",
+   "मिथक, गाँव की बातें और दर्शन एक पन्ने पर रह सकते हैं; ज़रूरत हो तो ख़ुद अनुवाद करो।"
+  ],
+  "read": [
+   [
+    "The Legends of Khasak (Penguin India)",
+    "https://www.penguin.co.in/book/the-legends-of-khasak/",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 73,
+  "n": "Benyamin",
+  "nh": "बेन्यामिन",
+  "y": "b. 1971",
+  "lang": "Malayalam",
+  "region": "Kulanada, Pathanamthitta, Kerala",
+  "f": [
+   "novelist"
+  ],
+  "w": [
+   [
+    "Aadujeevitham (Goat Days)",
+    "2008"
+   ],
+   [
+    "Manjaveyil Maranangal (Jasmine Days)",
+    "2014"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Goat Days 'translated into many languages' (publisher blurb); English, Hindi, Tamil, Arabic, Nepali, Thai among others; film 2024. No verified count.",
+  "hon": "Kerala Sahitya Akademi Award 2009; JCB Prize 2018 (Jasmine Days)",
+  "why": [
+   "A migrant worker's true-to-life suffering, told plainly, can reach millions.",
+   "एक प्रवासी मज़दूर का सच्चा दुख, सीधे शब्दों में, लाखों तक पहुँच सकता है।"
+  ],
+  "read": [
+   [
+    "Benyamin's books (Google Play)",
+    "https://play.google.com/store/info/name/Benyamin?id=0hhr_cz",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 74,
+  "n": "Kalki Krishnamurthy",
+  "nh": "कल्कि कृष्णमूर्ति",
+  "y": "1899–1954",
+  "lang": "Tamil",
+  "region": "Puthamangalam, Tamil Nadu",
+  "f": [
+   "novelist",
+   "journalist"
+  ],
+  "w": [
+   [
+    "Parthiban Kanavu",
+    "1941–1943"
+   ],
+   [
+    "Sivagamiyin Sabatham",
+    "1944–1946"
+   ],
+   [
+    "Ponniyin Selvan",
+    "1950–1954"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Ponniyin Selvan translated into English (several versions), Hindi, Malayalam, Kannada, Telugu and others; works are in the public domain in Tamil. No count found.",
+  "hon": "Sahitya Akademi Award 1956 (posthumous)",
+  "why": [
+   "Serialise a historical epic with cliffhangers every week; readers will wait for you.",
+   "ऐतिहासिक कहानी को किस्तों में लिखो, हर हफ़्ते रोमांचक मोड़ दो; पाठक इंतज़ार करेंगे।"
+  ],
+  "read": [
+   [
+    "Kalki's novels in Tamil (Project Madurai, free)",
+    "https://www.projectmadurai.org/index_en.html",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 48,
+  "v": "known"
+ },
+ {
+  "rank": 75,
+  "n": "Ilango Adigal",
+  "nh": "इलंगो अडिगल",
+  "y": "c. 2nd–5th century CE",
+  "lang": "Tamil",
+  "region": "Tamil Nadu (Chera country)",
+  "f": [
+   "epic poet"
+  ],
+  "w": [
+   [
+    "Silappatikaram (The Tale of an Anklet)",
+    "c. 2nd–5th century CE"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. English translations by Dikshitar (1939), Danielou, Parthasarathy (Penguin Classics, 1993), plus French and Indian languages; no count found.",
+  "hon": "",
+  "why": [
+   "A woman's anger can be the engine of an epic; one object (an anklet) can drive the plot.",
+   "एक औरत का ग़ुस्सा महाकाव्य चला सकता है; एक चीज़ (पायल) पूरी कहानी घुमा सकती है।"
+  ],
+  "read": [
+   [
+    "Silappadikaram, Dikshitar translation (National Virtual Library of India)",
+    "https://ic.nvli.in/stories/silappadikaram-tale-anklet",
+    "free"
+   ]
+  ],
+  "mod": "indian",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 76,
+  "n": "Jayadeva",
+  "nh": "जयदेव",
+  "y": "12th century",
+  "lang": "Sanskrit",
+  "region": "Kenduli (Odisha / Bengal)",
+  "f": [
+   "poet"
+  ],
+  "w": [
+   [
+    "Gita Govinda",
+    "12th century"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Translated by William Jones (1792), Edwin Arnold, Barbara Stoler Miller and into many European and Indian languages; no count found.",
+  "hon": "",
+  "why": [
+   "Write love as music: songs with refrains, meant to be sung and danced.",
+   "प्रेम को संगीत की तरह लिखो: टेक वाले गीत, जो गाए और नाचे जा सकें।"
+  ],
+  "read": [
+   [
+    "Gita Govinda in Arnold's 'Indian Poetry' (English, free)",
+    "https://www.gutenberg.org/ebooks/25965",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 77,
+  "n": "Lal Ded (Lalleshwari)",
+  "nh": "लल्लेश्वरी (लल देद)",
+  "y": "c. 1320–1392",
+  "lang": "Kashmiri",
+  "region": "Kashmir",
+  "f": [
+   "poet",
+   "mystic"
+  ],
+  "w": [
+   [
+    "Vakhs (Lalla-vakyani)",
+    "14th century"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. English versions by Grierson & Barnett (1920), Temple, Jaylal Kaul, Ranjit Hoskote (Penguin 2011), and others; no count found.",
+  "hon": "Founding poet of Kashmiri literature",
+  "why": [
+   "Short, sharp spoken verses in your mother tongue can last 700 years.",
+   "अपनी मातृभाषा में छोटे, तीखे बोल 700 साल तक ज़िंदा रह सकते हैं।"
+  ],
+  "read": [
+   [
+    "'I, Lalla' excerpts (The Caravan, free)",
+    "https://caravanmagazine.in/poetry/i-lalla",
+    "free"
+   ],
+   [
+    "Lalla-vakyani, Grierson & Barnett 1920 (HathiTrust record)",
+    "https://catalog.hathitrust.org/Record/100324960",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 78,
+  "n": "Gurajada Apparao",
+  "nh": "गुरजाड अप्पाराव",
+  "y": "1862–1915",
+  "lang": "Telugu",
+  "region": "Vizianagaram, Andhra Pradesh",
+  "f": [
+   "playwright",
+   "poet",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Kanyasulkam",
+    "1892"
+   ],
+   [
+    "Mutyala Saralu",
+    "1910"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Kanyasulkam translated into English (Vijay Kumar & C. Vijayasree, 2002) and several Indian languages; no count found.",
+  "hon": "Called 'Mahakavi'; pioneer of modern Telugu",
+  "why": [
+   "Write in the spoken language of the people and use comedy to attack social evils.",
+   "लोगों की बोलचाल की भाषा में लिखो और हास्य से समाज की बुराइयों पर चोट करो।"
+  ],
+  "read": [
+   [
+    "Kanyasulkam, Telugu text (Andhrabharati, free)",
+    "https://www.andhrabharati.com/nATakamulu/kanyASulkamu/Preface2.html",
+    "free"
+   ],
+   [
+    "Kanyasulkam study chapter (INFLIBNET e-PG Pathshala, free)",
+    "https://ebooks.inflibnet.ac.in/engp09/chapter/118/",
+    "free"
+   ]
+  ],
+  "mod": "film",
+  "wid": 56,
+  "v": "known"
+ },
+ {
+  "rank": 79,
+  "n": "Sri Sri (Srirangam Srinivasa Rao)",
+  "nh": "श्री श्री (श्रीरंगम श्रीनिवास राव)",
+  "y": "1910–1983",
+  "lang": "Telugu",
+  "region": "Visakhapatnam, Andhra Pradesh",
+  "f": [
+   "poet",
+   "lyricist"
+  ],
+  "w": [
+   [
+    "Maha Prasthanam",
+    "1950"
+   ],
+   [
+    "Khadga Srushti",
+    "1966"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Maha Prasthanam translated into English and several Indian languages; no count found.",
+  "hon": "Sahitya Akademi Award 1972",
+  "why": [
+   "Write for workers and the poor in a drumbeat rhythm that crowds can chant.",
+   "मज़दूरों और ग़रीबों के लिए ऐसी ढोल-सी लय में लिखो जिसे भीड़ दोहरा सके।"
+  ],
+  "read": [
+   [
+    "Maha Prasthanam (about the book)",
+    "https://en.wikipedia.org/wiki/Maha_Prasthanam",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 80,
+  "n": "Volga (Popuri Lalitha Kumari)",
+  "nh": "वोल्गा (पोपुरी ललिता कुमारी)",
+  "y": "b. 1950",
+  "lang": "Telugu",
+  "region": "Guntur, Andhra Pradesh",
+  "f": [
+   "short-story writer",
+   "novelist",
+   "feminist writer"
+  ],
+  "w": [
+   [
+    "Swetcha",
+    "1987"
+   ],
+   [
+    "Vimukta (The Liberation of Sita)",
+    "2015"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. The Liberation of Sita in English (HarperCollins 2016, tr. C. Vijayasree & T. Vijay Kumar) and several Indian languages; no count found.",
+  "hon": "Sahitya Akademi Award 2015",
+  "why": [
+   "Retell old epics from the women's side and let them talk to each other.",
+   "पुराने महाकाव्यों को औरतों की तरफ़ से कहो और उन्हें आपस में बात करने दो।"
+  ],
+  "read": [
+   [
+    "The Liberation of Sita (about the book)",
+    "https://en.wikipedia.org/wiki/The_Liberation_of_Sita",
+    "free"
+   ],
+   [
+    "Review of The Liberation of Sita (The Wire)",
+    "https://thewire.in/books/the-liberation-of-sita-review",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": null,
+  "v": "known"
+ }
+]
