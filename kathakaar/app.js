@@ -18,7 +18,6 @@ try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}"));
 let saveT;
 if (S.themeV !== 2) { S.theme = "dark"; S.themeV = 2; } // new night theme becomes the default once
 if (S.lang !== "hi") S.lang = "en";
-if (S.streak && S.streak.last && S.streak.last < ymd(addDays(new Date(), -1))) S.streak.count = 0; // streak broken while away
 const HI = S.lang === "hi" && !!KK.hi;
 if (HI) document.documentElement.lang = "hi";
 const Lh = (en, hi) => HI ? hi : en;
@@ -57,6 +56,7 @@ const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); retu
 const dow = d => (d.getDay()+6)%7; // Mon=0
 const monday = d => addDays(d, -dow(d));
 const today = () => ymd(new Date());
+if (S.streak && S.streak.last && S.streak.last < ymd(addDays(new Date(), -1))) S.streak.count = 0; // streak broken while away
 const nice = d => `${d.getDate()} ${HI?MONTHS[d.getMonth()]:MONTHS[d.getMonth()].slice(0,3)}`;
 
 /* ---------------- xp, streak, toast ---------------- */
@@ -845,14 +845,27 @@ AFTER.writers = () => {
 
 /* ---- brand story ---- */
 function brandStory(){
-  const en = `<p><b>Kagaz Qalam Dawaat</b> (کاغذ قلم دوات · काग़ज़ क़लम दवात) is Urdu for <i>paper, pen and ink</i>: the three things every story in history has needed.</p>
-   <p>In our logo the <b>kagaz</b> is an open book, its pages fanned like wings. From its spine rises the <b>qalam</b>, a gold nib engraved like old filigree, standing on its <b>dawaat</b>, the black ink barrel. Gold ink curls up from the page into a night sky over an old city, and a star lights up at the nib's tip: the moment an idea arrives. A gold frame holds it all, like the border of an old manuscript.</p>
-   <p>The logo is alive in the app. Each time you open it, the picture rises out of the book and the star ignites. Every day of your streak adds a star to the sky, and each new level opens the story again. Midnight blue stands for the long night of writing, gold for the craft, and parchment for the page that waits for you.</p>`;
-  const hi = `<p><b>काग़ज़ क़लम दवात</b> (کاغذ قلم دوات) उर्दू में <i>काग़ज़, क़लम और स्याही</i> है — वे तीन चीज़ें जिनकी इतिहास की हर कहानी को ज़रूरत पड़ी।</p>
-   <p>हमारे लोगो में <b>काग़ज़</b> एक खुली किताब है, जिसके पन्ने पंखों की तरह फैले हैं। उसकी जिल्द से <b>क़लम</b> उठती है — पुरानी नक़्क़ाशी जैसी सुनहरी निब — जो अपनी <b>दवात</b>, यानी स्याही की काली नली पर खड़ी है। सुनहरी स्याही पन्ने से उठकर एक पुराने शहर के ऊपर रात के आसमान में लहराती है, और निब की नोक पर एक तारा जल उठता है: वह पल जब कोई विचार आता है। एक सुनहरा घेरा सबको थामे है, जैसे किसी पुरानी पांडुलिपि का हाशिया।</p>
-   <p>ऐप में यह लोगो जीवंत है। हर बार ऐप खोलने पर तस्वीर किताब से उठती है और तारा जल उठता है। लगातार हर दिन आसमान में एक नया तारा जोड़ता है, और हर नया स्तर कहानी को फिर से खोलता है। गहरा नीला लेखन की लंबी रात का, सुनहरा शिल्प का, और काग़ज़ी रंग उस पन्ने का है जो आपका इंतज़ार करता है।</p>`;
+  const C = HI ? [
+   ["📜","काग़ज़","सुनने वाला","काग़ज़ धैर्य से सुनता है। वह कभी नहीं हँसता, कभी नहीं टोकता, आपका हर पहला कच्चा ड्राफ़्ट चुपचाप सँभाल लेता है। लोगो में वह खुली किताब है, जिसके पन्ने पंखों की तरह फैले हैं — जैसे उड़ने को तैयार हों।","ऐप खोलते ही तस्वीर इसी किताब से उठती है: हर कहानी पन्ने से शुरू होती है।"],
+   ["🖋️","क़लम","हिम्मत वाली","क़लम सबसे पहले बोलती है। जब आप झिझकते हैं, वह पहली लकीर खींच देती है। लोगो में वह सुनहरी निब है, पुरानी नक़्क़ाशी से सजी, किताब की जिल्द से सीधी खड़ी।","जब भी आप कोई बटन छूते हैं, क़लम स्याही में डुबकी लगाती है — और वहाँ एक सुनहरी बूँद गिरती है।"],
+   ["🫙","दवात","याद रखने वाली","दवात गहरी और अँधेरी है, क्योंकि उसमें वे सब शब्द भरे हैं जो अभी लिखे नहीं गए — आपकी यादें, आपकी भाषा, आपकी दादी की कहानियाँ। लोगो में वह निब के नीचे की काली नली है।","आप जितना लिखते हैं, उतनी ही स्याही काग़ज़ तक पहुँचती है। दवात कभी ख़ाली नहीं होती।"],
+   ["⭐","सितारा","ख़याल","निब की नोक पर चमकता सितारा वह पल है जब कोई ख़याल आता है। वह शरारती है — पल भर में आता है, पल भर में चला जाता है, इसलिए उसे फ़ौरन लिख लेना चाहिए।","जब आप XP कमाते हैं, सितारा एक चिंगारी बनकर आपके स्कोर तक उड़ता है। हर नए स्तर पर पूरी कहानी फिर से खुलती है।"]
+  ] : [
+   ["📜","Kagaz","the listener","Kagaz, the paper, is patient. It never laughs and never interrupts; it quietly keeps every rough first draft you give it. In the logo it's the open book, its pages spread like wings, as if ready to fly.","Each time you open the app, the picture rises out of this book: every story starts on a page."],
+   ["🖋️","Qalam","the brave one","Qalam, the pen, always speaks first. When you hesitate, it draws the first line for you. In the logo it's the gold nib, engraved like old filigree, standing tall from the book's spine.","Whenever you tap a button, Qalam dips into the ink, and a small gold drop falls where you touched."],
+   ["🫙","Dawaat","the one who remembers","Dawaat, the inkwell, is deep and dark because it holds every word not yet written: your memories, your language, your grandmother's stories. In the logo it's the black barrel beneath the nib.","The more you write, the more ink reaches the page. Dawaat never runs dry."],
+   ["⭐","Sitara","the idea","The star at the nib's tip is the moment an idea arrives. It's mischievous: it comes in a flash and leaves in a flash, so you write it down at once.","When you earn XP, Sitara flies to your score as a spark. At each new level, the whole story opens again with your new title."]
+  ];
+  const intro = HI
+   ? `<p><b>काग़ज़ क़लम दवात</b> का मतलब है <i>काग़ज़, क़लम और स्याही</i> — वे तीन साथी जिनकी ज़रूरत इतिहास की हर कहानी को पड़ी, कबीर के दोहों से लेकर आज की वेब-सीरीज़ तक। हमारे लोगो में ये तीनों एक परिवार की तरह रहते हैं, कहानीकारों के एक पुराने शहर के ऊपर, रात के आसमान तले। और हर रात वे एक ही चीज़ का इंतज़ार करते हैं: एक लेखक का।</p>`
+   : `<p><b>Kagaz Qalam Dawaat</b> means <i>paper, pen and ink</i>: the three companions every story in history has needed, from Kabir's couplets to tonight's web series. In our logo they live together like a family, under a night sky above an old city of storytellers. And every night they wait for the same thing: a writer.</p>`;
+  const outro = HI
+   ? `<p><b>चौथा साथी आप हैं।</b> काग़ज़ सुनता है, क़लम हिम्मत देती है, दवात याद रखती है, सितारा ख़याल लाता है — पर कहानी तभी बनती है जब कोई लिखने बैठता है। जिस दिन आप लौटते हैं, आसमान में एक तारा और जल उठता है (लगातार दस दिनों तक, हर दिन एक)। अगर आप कुछ दिन न आएँ, तो तारे गिनती फिर से शुरू करते हैं — पर परिवार नाराज़ नहीं होता। वह बस इंतज़ार करता है। गहरा नीला लिखने की लंबी रातों का रंग है, सुनहरा हुनर का, और काग़ज़ी रंग उस पन्ने का जो आपका इंतज़ार कर रहा है।</p>`
+   : `<p><b>The fourth companion is you.</b> Kagaz listens, Qalam dares, Dawaat remembers and Sitara brings the idea, but a story only happens when someone sits down to write. On each day you come back, one more star lights up in the logo's sky (one a day, for up to ten days in a row). If you miss a few days the count starts again, but the family isn't upset. It simply waits. Midnight blue is the colour of long writing nights, gold is the craft, and parchment is the page that's waiting for you.</p>`;
   return `<div class="card story-card" style="margin-top:16px"><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:nowrap">
-   <img class="kq-full" src="img/logo-full.jpg" alt="Kagaz Qalam Dawaat logo"><div><h3 style="margin-top:0">${HI?"हमारे नाम और लोगो की कहानी":"The story of our name & logo"}</h3>${HI?hi:en}</div></div></div>`;
+   <img class="kq-full" src="img/logo-full.jpg" alt="Kagaz Qalam Dawaat logo"><div><h3 style="margin-top:0">${HI?"हमारे नाम और लोगो की कहानी":"The story of our name & logo"}</h3>${intro}</div></div>
+   <div class="grid" style="margin-top:12px;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${C.map(c=>`<div class="card" style="margin:0"><div class="row" style="gap:8px;align-items:center"><span style="font-size:1.6rem">${c[0]}</span><div><b>${c[1]}</b> <span class="tiny muted">· ${c[2]}</span></div></div><p class="small" style="margin:8px 0 6px">${c[3]}</p><p class="tiny muted" style="margin:0">✨ ${c[4]}</p></div>`).join("")}</div>
+   ${outro}</div>`;
 }
 const LOGO = KK.icon;
 
@@ -1029,12 +1042,18 @@ function showIntro(opt){
   el.innerHTML = `<div class="box">${emblemNow("play")}<div class="kq-name">Kagaz Qalam Dawaat</div>
     <div class="kq-sub">${HI?"काग़ज़ · क़लम · दवात":"WRITING TECHNIQUES PLATFORM"}</div>
     ${opt.levelUp?`<div class="lvl-up">${esc(opt.levelUp)}</div>`:""}<div class="kq-once"></div></div><div class="kq-skip">${HI?"छोड़ने के लिए टैप करें":"tap to skip"}</div>`;
-  el.classList.remove("out"); el.classList.add("on");
-  const o = $(".kq-once", el); let i = 0;
-  const typer = setTimeout(function step(){ if (i <= once.length) { o.textContent = once.slice(0, i++); el._t = setTimeout(step, 45); } }, 1900);
-  const close = () => { clearTimeout(typer); clearTimeout(el._t); clearTimeout(el._c); el.classList.add("out"); setTimeout(()=>el.classList.remove("on","out"), 600); el.onclick = null; document.removeEventListener("keydown", close); };
+  el.classList.remove("out"); el.classList.add("on", "wait");
+  const o = $(".kq-once", el); let i = 0, typer;
+  const close = () => { clearTimeout(typer); clearTimeout(el._t); clearTimeout(el._c); clearTimeout(el._w); el.classList.add("out"); setTimeout(()=>el.classList.remove("on","out","wait"), 600); el.onclick = null; document.removeEventListener("keydown", close); };
   el.onclick = close; document.addEventListener("keydown", close, {once:true});
-  el._c = setTimeout(close, opt.levelUp ? 4200 : 3600);
+  /* hold the story until the picture has arrived, so the rise is never played on an empty frame (slow first visits) */
+  let started = false;
+  const start = () => { if (started || !el.classList.contains("on")) return; started = true; el.classList.remove("wait");
+    typer = setTimeout(function step(){ if (i <= once.length) { o.textContent = once.slice(0, i++); el._t = setTimeout(step, 45); } }, 1900);
+    el._c = setTimeout(close, opt.levelUp ? 4200 : 3600); };
+  const img = $(".kq-emblem img", el);
+  if (img && !img.complete && img.decode) img.decode().then(start, start); else start();
+  el._w = setTimeout(start, 2500);
 }
 let lastPt = null, lastDrop = 0, lastScroll = 0;
 function inkDrop(x, y){

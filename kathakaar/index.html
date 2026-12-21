@@ -245,12 +245,17 @@ table{border-collapse:collapse;width:100%} td,th{padding:8px;border-bottom:1px s
 #intro.on{display:grid}
 #intro .box{width:min(560px,88vw)}
 #intro .kq-emblem{background:#0D1427}
+#intro .kq-emblem{-webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 50%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 62% 64% at 50% 50%,#000 80%,transparent 100%)}
+#intro.wait *{animation-play-state:paused!important}
+#intro .kq-shine{clip-path:ellipse(40% 49% at 50% 50%)}
+#intro.wait .kq-emblem img{opacity:0}
 #intro .kq-name{font-family:var(--serif);font-size:clamp(1.9rem,6vw,2.8rem);font-weight:700;margin:6px 0 0;color:transparent;background:linear-gradient(180deg,#FFF3C4,#D4AF37 70%,#B8912F);-webkit-background-clip:text;background-clip:text;animation:kqFade .8s ease 1.5s both}
 #intro .kq-sub{letter-spacing:.32em;font-size:.72rem;color:#D4AF37;margin-top:6px;animation:kqFade .8s ease 1.8s both}
 #intro .kq-once{font-family:var(--serif);font-style:italic;font-size:1.15rem;margin-top:14px;min-height:1.6em;color:#F4E6C3}
 #intro .kq-skip{position:absolute;bottom:18px;right:20px;font-size:.75rem;color:#A9B2C8}
 #intro.out{animation:kqOut .6s ease forwards}
 @keyframes kqOut{to{opacity:0;transform:scale(1.04)}}
+@keyframes kqFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ---------- page turn between views ---------- */
 main.turn{animation:kqTurn .5s cubic-bezier(.2,.7,.2,1)}
@@ -394,7 +399,7 @@ html[lang="hi"] .mfo.good::after{content:"✓ ज़्यादा मज़ब
   <aside class="side" id="side">
     <div class="brand">
       <span id="brandIcon"></span>
-      <div><b>Kagaz Qalam Dawaat</b><small class="urdu">काग़ज़ क़लम दवात · <bdi lang="ur">کاغذ قلم دوات</bdi></small><small>Self-paced writers' school</small></div>
+      <div><b>Kagaz Qalam Dawaat</b><small class="urdu">काग़ज़ क़लम दवात</small><small>Self-paced writers' school</small></div>
     </div>
     <div class="langsw side-lang"><button data-lang="en">English</button><button data-lang="hi">हिन्दी</button></div>
     <nav class="nav" id="nav"></nav>
