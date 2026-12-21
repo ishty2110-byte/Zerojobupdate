@@ -86,7 +86,7 @@ KK.stepEx.indian = [
  ["Berlinale, Cannes, Venice, Sundance","Major festivals and their markets are routes for Indian films to meet sales agents and buyers.","बड़े फ़ेस्टिवल और उनके बाज़ार भारतीय फ़िल्मों के लिए सेल्स एजेंटों और ख़रीदारों से मिलने के रास्ते हैं।"],
  ["Co-production treaties","India has official co-production agreements with a number of countries, which help share financing.","भारत के कई देशों के साथ आधिकारिक सह-निर्माण समझौते हैं, जो वित्त साझा करने में मदद करते हैं।"]],
 /* 15 voice */
-[["Peepli Live (2010)","Writer-director Anusha Rizvi drew on her reporting background to portray farmer suicides and media frenzy.","लेखक-निर्देशक अनुषा रिज़वी ने किसान आत्महत्याओं और मीडिया के उन्माद को दिखाने के लिए अपनी पत्रकारिता की पृष्ठभूमि का सहारा लिया।"],
+[["Peepli Live (2010)","Writer-director Anusha Rizvi drew on her reporting background to portray rural debt, farmers' distress and the media circus around it.","लेखक-निर्देशक अनुषा रिज़वी ने गाँव के क़र्ज़, किसानों की परेशानी और उसके आसपास मीडिया के तमाशे को दिखाने के लिए अपनी पत्रकारिता की पृष्ठभूमि का सहारा लिया।"],
  ["Masaan (2015)","Its characters at Varanasi's burning ghats are specific people with jobs, families and desires.","वाराणसी के जलते घाटों पर इसके किरदार काम, परिवार और इच्छाओं वाले ख़ास लोग हैं।"],
  ["Article 15 (2019)","A film about caste written with research into real cases, discussed widely for whose perspective it centres.","असली मामलों पर शोध के साथ लिखी जाति पर एक फ़िल्म, जिस पर व्यापक बहस हुई कि वह किसका नज़रिया केंद्र में रखती है।"],
  ["Jai Bhim (2021)","Based on a real legal case involving the Irular tribal community, built on court records and interviews.","इरुलर आदिवासी समुदाय से जुड़े एक असली क़ानूनी मामले पर आधारित, अदालती रिकॉर्ड और इंटरव्यू पर बनी।"],

@@ -41,6 +41,9 @@ KK.levelsMeta = {
    {id:"content", name:"Content Creator", hiName:"कंटेंट क्रिएटर", icon:"🎥", color:"#2f9e8f", digital:true,
     tag:"The 9 creator skills: story, hook psychology, editing rhythm, pattern interrupts, curiosity, emotion, retention, captions, audience research and analytics.",
     hiTag:"क्रिएटर के 9 हुनर: कहानी, हुक का मनोविज्ञान, एडिटिंग की लय, पैटर्न इंटरप्ट, जिज्ञासा, भावना, रिटेंशन, कैप्शन, दर्शक शोध और एनालिटिक्स।", lessons:[]});
+ KK.tracks.push({id:"society", name:"Words & the World", hiName:"शब्द और दुनिया", icon:"🌍", color:"#3f8f7a",
+    tag:"The power and responsibility of writing: who reads what, whose stories get told, stories that changed lives, writing with respect, care and truth.",
+    hiTag:"लेखन की ताक़त और ज़िम्मेदारी: कौन क्या पढ़ता है, किसकी कहानी कही जाती है, ज़िंदगियाँ बदलने वाली कहानियाँ, सम्मान, संवेदना और सच के साथ लिखना।", lessons:[]});
  KK.tracks.push({id:"lang", name:"Language Lens: Linguistics for Writers", hiName:"भाषा-दृष्टि: लेखकों के लिए भाषाविज्ञान", icon:"🔤", color:"#5b7bd5",
     tag:"How language itself works on readers and audiences: sentence flow, subtext, speech acts, sound and rhythm, register and Hinglish, dhvani, mind style, persuasion and humour — across every format.",
     hiTag:"भाषा पाठकों और दर्शकों पर कैसे काम करती है: वाक्य का बहाव, सबटेक्स्ट, वाक्-कर्म, ध्वनि और लय, भाषा-स्तर और हिंग्लिश, ध्वनि-सिद्धांत, मन-शैली, मनाना और हास्य — हर रूप में।", lessons:[]});

@@ -26,6 +26,9 @@ const QT = q => (HI && KK.quotesHi && KK.quotesHi[q[0]]) || q[0];
 const UIT = m => (HI && KK.ui && KK.ui[m]) || m;
 const tx = o => (o && (o[S.lang] || o.en)) || {};
 /* Hindi for the research pages (data-research-hi.js): swap display text, keep English names as keys */
+/* voices: tags for the writers filter (women, Dalit & Adivasi, LGBTQ+, in translation) */
+Object.entries(KK.voicesIdx||{}).forEach(([v, ids]) => ids.forEach(i => { const w = KK.writers[i]; if (w) { w.vo = w.vo || []; if (!w.vo.includes(v)) w.vo.push(v); } }));
+if (HI) KK.writers.forEach(w => { if (w.lifeHi && !w.lifeEn) { w.lifeEn = w.life; w.life = w.lifeHi; w.kEn = w.k; w.k = w.kHi || w.k; } });
 if (HI && KK.resHi) { const R = KK.resHi;
   (R.writers||[]).forEach(h => { const w = KK.writers[h.i]; if (w && h.life) { w.nh = h.n; w.gh = h.g; w.lifeEn = w.life; w.life = h.life; w.kEn = w.k; w.k = h.k; } });
   (R.methods||[]).forEach(h => { const m = KK.methods[h.i]; if (m && h.how) { m.nh = h.n; m.kh = h.k; m.en = {o:m.o, how:m.how, use:m.use}; Object.assign(m, {o:h.o, how:h.how, use:h.use, ex:h.ex, eg:h.eg||m.eg, pit:h.pit||m.pit}); } });
@@ -839,28 +842,30 @@ VIEWS.advice = () => `
 const INDIAN = ["Hindi","Hindi/Urdu","Urdu","Urdu/Hindi","Urdu/Persian","Bengali","Sanskrit","Tamil","Malayalam","Malayalam/English","Kannada","Kannada/English","Telugu","Marathi","Gujarati","Punjabi","Odia","Indian English"];
 let WF = {q:"", g:""};
 const wgroup = w => w.g.split(" (")[0];
+const VOICES = [["women","👩🏽","Women writers","महिला लेखक"],["dalit","✊🏽","Dalit & Adivasi writers","दलित और आदिवासी लेखक"],["queer","🏳️‍🌈","LGBTQ+ writers","LGBTQ+ लेखक"],["translation","🌐","Writers in translation","अनुवाद में पढ़े जाने वाले लेखक"]];
 VIEWS.writers = () => {
-  const pq = new URLSearchParams(location.hash.split("?")[1]||"").get("q"); if (pq) { WF.q = pq.toLowerCase(); WF.g = ""; }
+  const pq = new URLSearchParams(location.hash.split("?")[1]||"").get("q"); if (pq) { WF.q = pq.toLowerCase(); WF.g = ""; WF.v = ""; }
   const groups=[...new Set(KK.writers.map(wgroup))];
   return `<h1>🌏 ${Lh("Writers of the World","दुनिया के लेखक")}</h1><p class="muted">${HI?`${KK.writers.length} महान क़िस्सागोओं की जीवन-कथाएँ — भारत की अनेक भाषाओं से लेकर उर्दू, फ़ारसी, अरबी, रूसी, फ़्रांसीसी, जर्मन, स्पेनिश, डच, जापानी, कोरियाई, चीनी, थाई, मलय, इंडोनेशियाई, अफ़्रीकी और कई भाषाओं तक। हर एक के साथ उनकी ख़ास रचनाएँ और आपके लेखन के लिए एक सीख।`:`The life stories of ${KK.writers.length} great storytellers, from India's many languages to Urdu, Persian, Arabic, Russian, French, German, Spanish, Dutch, Japanese, Korean, Chinese, Thai, Malay, Indonesian, African and more. Each comes with their key works and one lesson for your own writing.`}</p>
-  <div class="card" style="margin:14px 0"><div class="grid g3">
+  <div class="card" style="margin:14px 0"><div class="grid g2">
    <div><label>Search</label><input type="search" id="wq" placeholder="Name, work, country…" value="${esc(WF.q)}"></div>
    <div><label>Language</label><select id="wg"><option value="">All languages</option><option value="@india" ${WF.g==="@india"?"selected":""}>🪔 All Indian languages</option>${groups.map(g=>`<option ${WF.g===g?"selected":""}>${esc(g)}</option>`).join("")}</select></div>
+   <div><label>${Lh("Voices","आवाज़ें")}</label><select id="wv"><option value="">${Lh("All writers","सभी लेखक")}</option>${VOICES.map(v=>`<option value="${v[0]}" ${WF.v===v[0]?"selected":""}>${v[1]} ${Lh(v[2],v[3])}</option>`).join("")}</select></div>
    <div><label>Quick pick</label><div class="row">${[["@india","India"],["Russian","Russian"],["Persian","Persian"],["Japanese","Japanese"],["Korean","Korean"],["Arabic","Arabic"]].map(([v,l])=>`<button class="btn sm" data-wq="${v}">${l}</button>`).join("")}</div></div>
   </div></div><div class="small muted" id="wcount"></div><div class="grid auto" id="wres" style="margin-top:8px"></div>`;
 };
 AFTER.writers = () => {
-  const run = () => { WF={q:$("#wq").value.toLowerCase(), g:$("#wg").value};
-    const res = KK.writers.filter(w => (!WF.g || (WF.g==="@india" ? INDIAN.includes(wgroup(w)) : wgroup(w)===WF.g)) && srch(w.n+" "+(w.nh||"")+" "+w.g+" "+(w.gh||"")+" "+w.w+" "+w.life+" "+(w.lifeEn||""), WF.q));
+  const run = () => { WF={q:$("#wq").value.toLowerCase(), g:$("#wg").value, v:$("#wv").value};
+    const res = KK.writers.filter(w => (!WF.v || (w.vo||[]).includes(WF.v)) && (!WF.g || (WF.g==="@india" ? INDIAN.includes(wgroup(w)) : wgroup(w)===WF.g)) && srch(w.n+" "+(w.nh||"")+" "+w.g+" "+(w.gh||"")+" "+w.w+" "+w.life+" "+(w.lifeEn||""), WF.q));
     $("#wcount").textContent = `${res.length} writers`;
-    $("#wres").innerHTML = res.map(w=>`<div class="card click" data-wr="${esc(w.n)}"><div class="row between"><span class="chip ${INDIAN.includes(wgroup(w))?"india":"global"}">${esc(w.gh||w.g)}</span><span class="tiny muted">${esc(w.y)}</span></div>
+    $("#wres").innerHTML = res.map(w=>`<div class="card click" data-wr="${esc(w.n)}"><div class="row between"><span class="chip ${INDIAN.includes(wgroup(w))?"india":"global"}">${esc(HI?(w.gh||w.g):w.g)}</span><span class="tiny muted">${esc(w.y)}</span></div>
       <h3 style="margin:8px 0 4px">${NM(w)}</h3><p class="small" style="margin:0 0 6px">${esc(w.life.length>150?w.life.slice(0,148)+"…":w.life)}</p><div class="tiny"><b>Works:</b> ${esc(w.w)}</div></div>`).join("") || `<div class="empty">No match.</div>`;
     $$("[data-wr]").forEach(c => c.onclick = () => { const w = KK.writers.find(x=>x.n===c.dataset.wr);
-      modal(`<span class="chip">${esc(w.gh||w.g)}</span> <span class="tiny muted">${esc(w.y)}</span><h2>${NM(w)}</h2><p>${esc(w.life)}</p><p><b>Key works:</b> ${esc(w.w)}</p>
+      modal(`<span class="chip">${esc(HI?(w.gh||w.g):w.g)}</span> <span class="tiny muted">${esc(w.y)}</span><h2>${NM(w)}</h2><p>${esc(w.life)}</p><p><b>Key works:</b> ${esc(w.w)}</p>
       <div class="lens"><b>${HI?"आपके लेखन के लिए सीख":"Lesson for your writing"}</b>${esc(w.k)}</div>
       ${w.r&&w.r.length?`<h3 style="margin:14px 0 6px">${HI?"पढ़ें, देखें, सुनें":"Read, watch, listen"}</h3><div class="row">${w.r.map(r=>`<a class="btn sm" href="${esc(r[2])}" target="_blank" rel="noopener"><span class="chip ${r[1]}" style="margin:0 4px 0 0">${r[1]==="free"?(HI?"मुफ़्त":"Free"):(HI?"सशुल्क":"Paid")}</span>${esc(r[0])} ↗</a>`).join("")}</div>`:""}
       ${w.m&&w.m.length?`<h3 style="margin:14px 0 6px">${HI?"ऐप में इनसे सीखें":"Learn from them in the app"}</h3><div class="row">${w.m.map(x=>`<a class="btn sm pri" href="#/${esc(x[0])}" data-close>${esc(x[1])} →</a>`).join("")}</div>`:""}`); }); };
-  $("#wq").addEventListener("input", run); $("#wg").addEventListener("input", run);
+  $("#wq").addEventListener("input", run); $("#wg").addEventListener("input", run); $("#wv").addEventListener("input", run);
   $$("[data-wq]").forEach(b => b.onclick = () => { $("#wg").value=b.dataset.wq; run(); });
   run();
 };
