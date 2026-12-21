@@ -56,7 +56,7 @@ KK.mods.short = [
  y:["Take your best one-sentence idea. Outline it in 5 beats: opening (late), hook, pressure 1, pressure 2, turn, final image. Mark which scene you could cut and still keep the story.","अपना सबसे अच्छा एक-वाक्य विचार लें। उसे 5 बीट में रेखांकित करें: शुरुआत (देर से), हुक, दबाव 1, दबाव 2, मोड़, आख़िरी दृश्य। चिह्नित करें कि कौन सा दृश्य काटकर भी कहानी बचेगी।"],
  c:[["Do I start as late as possible?","Is there a hook in the first minute?","Is there one clear turn?","Do I end soon after the turn, on a strong image?"],["क्या मैं जितनी देर से हो सके वहाँ से शुरू करता/करती हूँ?","क्या पहले मिनट में हुक है?","क्या एक साफ़ मोड़ है?","क्या मैं मोड़ के बाद जल्दी, मज़बूत दृश्य पर ख़त्म करता/करती हूँ?"]],
  q:["What does 'start late' mean in a short?","लघु फ़िल्म में 'देर से शुरू करें' का क्या मतलब है?",["Begin shooting in the evening","Open as close to the main situation or turn as possible","Add a long title sequence","Start with the character's birth"],["शाम को शूटिंग शुरू करें","मुख्य स्थिति या मोड़ के जितना पास हो सके वहाँ से खोलें","लंबा टाइटल सीक्वेंस जोड़ें","किरदार के जन्म से शुरू करें"],1],
- r:[["Curfew (Shawn Christensen) — search","free","https://www.google.com/search?q=Curfew+2012+short+film"],["Story grammar guide","free","#/guides?grammar"],["Beat Board in this app","free","#/beats"]]},
+ r:[["Curfew (Shawn Christensen) — search","free","https://www.google.com/search?q=Curfew+2012+short+film"],["Story structure (story grammar) guide","free","#/guides?grammar"],["Beat Board in this app","free","#/beats"]]},
 
 {lv:"b", m:30,
  t:["Writing the short script: format and economy","लघु फ़िल्म की स्क्रिप्ट: फ़ॉर्मेट और किफ़ायत"],

@@ -41,6 +41,9 @@ KK.levelsMeta = {
    {id:"content", name:"Content Creator", hiName:"कंटेंट क्रिएटर", icon:"🎥", color:"#2f9e8f", digital:true,
     tag:"The 9 creator skills: story, hook psychology, editing rhythm, pattern interrupts, curiosity, emotion, retention, captions, audience research and analytics.",
     hiTag:"क्रिएटर के 9 हुनर: कहानी, हुक का मनोविज्ञान, एडिटिंग की लय, पैटर्न इंटरप्ट, जिज्ञासा, भावना, रिटेंशन, कैप्शन, दर्शक शोध और एनालिटिक्स।", lessons:[]});
+ KK.tracks.push({id:"grammar", name:"Grammar Lens", hiName:"व्याकरण-दृष्टि", icon:"✒️", color:"#b98a2f",
+    tag:"Grammar for writers, not exams: word origins (tatsam, tadbhav), word order, agreement, ने and postpositions, spelling, punctuation, idioms, Indian English, translation and breaking rules on purpose.",
+    hiTag:"परीक्षा के लिए नहीं, लेखकों के लिए व्याकरण: शब्दों की जड़ें (तत्सम, तद्भव), शब्द-क्रम, लिंग-वचन, 'ने' और परसर्ग, वर्तनी, विराम-चिह्न, मुहावरे, भारतीय अंग्रेज़ी, अनुवाद और जान-बूझकर नियम तोड़ना।", lessons:[]});
  KK.tracks.push({id:"society", name:"Words & the World", hiName:"शब्द और दुनिया", icon:"🌍", color:"#3f8f7a",
     tag:"The power and responsibility of writing: who reads what, whose stories get told, stories that changed lives, writing with respect, care and truth.",
     hiTag:"लेखन की ताक़त और ज़िम्मेदारी: कौन क्या पढ़ता है, किसकी कहानी कही जाती है, ज़िंदगियाँ बदलने वाली कहानियाँ, सम्मान, संवेदना और सच के साथ लिखना।", lessons:[]});

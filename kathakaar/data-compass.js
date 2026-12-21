@@ -49,9 +49,9 @@ KK.compass = {
   creator:["📱","Creator","क्रिएटर","The creator","आप कम समय में लोगों का ध्यान पकड़ना और बनाए रखना सीखना चाहते हैं।",["reels","viral","content"],"You want to catch and hold attention in seconds."],
   earn:   ["💰","Peshevar","पेशेवर","The professional","आप लिखने को हुनर और रोज़गार दोनों बनाना चाहते हैं।",["copy"],"You want writing to be both a craft and a living."],
   memory: ["🏡","Virasat ka Rakhwala","विरासत का रखवाला","The memory keeper","आप अपने लोगों की यादें और कहानियाँ बचाकर रखना चाहते हैं।",["indian","doc","radio"],"You want to keep your people's memories and stories alive."],
-  voice:  ["📢","Awaaz","आवाज़","The voice for change","आप शब्दों से सोच बदलना चाहते हैं।",["doc","creative","standup"],"You want your words to change minds."],
+  voice:  ["📢","Awaaz","आवाज़","The voice for change","आप शब्दों से सोच बदलना चाहते हैं।",["society","doc","creative"],"You want your words to change minds."],
   fun:    ["🎉","Shauqeen","शौक़ीन","The joyful hobbyist","आप मज़े के लिए लिखते हैं — और मज़ा ही सबसे अच्छी शुरुआत है।",["story","creative"],"You write for joy — and joy is the best start."],
-  study:  ["🎓","Vidyarthi","विद्यार्थी","The student","आप लिखना सीखकर पढ़ाई और करियर में आगे बढ़ना चाहते हैं।",["creative","lang"],"You want writing skills that lift your studies and career."]
+  study:  ["🎓","Vidyarthi","विद्यार्थी","The student","आप लिखना सीखकर पढ़ाई और करियर में आगे बढ़ना चाहते हैं।",["creative","grammar","lang"],"You want writing skills that lift your studies and career."]
  },
  /* three goals per type: [craft, output, habit/reach] in [en, hi] */
  goals: {

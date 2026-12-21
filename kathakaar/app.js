@@ -589,6 +589,7 @@ VIEWS.desk = () => {
    </div>
    <div>
     ${lensPanel()}
+    ${grammarPanel()}
     <div class="card" style="margin-top:12px"><h3>🎯 Logline builder</h3>
      <label>Protagonist (with a flaw)</label><input type="text" id="l1" placeholder="a timid bank clerk">
      <label>wants / must…</label><input type="text" id="l2" placeholder="win a dance competition">
@@ -621,6 +622,7 @@ AFTER.desk = () => {
   const lf=$("#lensFmt"); lf.value = {screen:"dialogue", standup:"standup"}[S.desk.mode] || "prose";
   $("#lensGo").onclick = () => { $("#lensOut").innerHTML = lensAnalyse(ta.value, lf.value); };
   lf.onchange = () => { if ($("#lensOut").innerHTML) $("#lensGo").onclick(); };
+  const gg = $("#gramGo"); if (gg) gg.onclick = () => { $("#gramOut").innerHTML = grammarCheck(ta.value); };
   const stat = () => { const w=(ta.value.match(/\S+/g)||[]).length, lines=ta.value.split("\n").length;
     if (!w) { $("#dstat").textContent = Lh("0 words","0 शब्द"); return; }
     $("#dstat").textContent = m==="screen" ? `${w} words · ~${Math.max(1,Math.round(lines/55))} page(s) ≈ ${Math.max(1,Math.round(lines/55))} min screen time`
@@ -1180,6 +1182,45 @@ function lensPanel(){
    <button class="btn sm" id="lensGo" style="margin-top:8px">${H?"जाँचें":"Analyse my draft"}</button>
    <div id="lensOut" class="small" style="margin-top:8px"></div>
    <a class="tiny" href="#/track/lang">${H?"भाषा-दृष्टि ट्रैक में सीखें →":"Learn why in the Language Lens track →"}</a></div>`;
+}
+/* ---- Grammar check (Grammar Lens track): high-precision slips + word-origin meter. Runs on this device only. ---- */
+function grammarPanel(){
+  if (!KK.grammarData) return "";
+  return `<div class="card"><h3>✒️ ${Lh("Grammar check","व्याकरण जाँच")}</h3>
+   <p class="tiny muted">${Lh("Finds common slips in Hindi and English (आंख → आँख, 'revert back', 'discuss about'…) and shows where your Hindi words come from: tatsam, tadbhav, Urdu-Persian or English. Suggestions, not orders — a writer may break a rule on purpose.","हिंदी और अंग्रेज़ी की आम ग़लतियाँ ढूँढता है (आंख → आँख, 'revert back', 'discuss about'…) और दिखाता है कि आपके हिंदी शब्द कहाँ से आए: तत्सम, तद्भव, उर्दू-फ़ारसी या अंग्रेज़ी। ये सुझाव हैं, हुक्म नहीं — लेखक जान-बूझकर भी नियम तोड़ सकता है।")}</p>
+   <button class="btn sm" id="gramGo" type="button">${Lh("Check grammar","व्याकरण जाँचें")}</button>
+   <div id="gramOut" class="small" style="margin-top:8px" aria-live="polite"></div>
+   <a class="tiny" href="#/track/grammar">${Lh("Learn why in the Grammar Lens track →","व्याकरण-दृष्टि ट्रैक में सीखें →")}</a></div>`;
+}
+let GORIG = null;
+function grammarCheck(text){
+  const G = KK.grammarData; if (!G) return "";
+  if (!text.trim()) return `<span class="muted">${Lh("Write or paste something first.","पहले कुछ लिखें या चिपकाएँ।")}</span>`;
+  const hits = [];
+  const run = (rules, lang) => (rules||[]).forEach(r => { let re; try { re = new RegExp(r.find, r.flags || "g"); } catch(e){ return; }
+    const seen = new Set(); let m, n = 0;
+    while ((m = re.exec(text)) && n < 3) { if (m[0] === "" ) { re.lastIndex++; continue; } const w = m[0].trim(); if (!seen.has(w)) { seen.add(w); n++; } if (!re.global) break; }
+    if (seen.size) hits.push({lang, found:[...seen], fix:r.fix, why:(r.why||[])[HI?1:0] || (r.why||[])[0] || "", style:!!r.style}); });
+  run(G.hiErrors, "hi"); run(G.enErrors, "en");
+  /* rules that share one explanation (e.g. all chandrabindu words) become one item */
+  const grp = []; hits.forEach(h => { const g = grp.find(x => x.why && x.why === h.why && x.lang === h.lang); const pair = h.found.map(f => `${esc(f)} → <b style="color:var(--gold)">${esc(String(h.fix).replace(/…$/,""))}</b>`).join(", ");
+    if (g) g.pairs.push(pair); else grp.push({lang:h.lang, why:h.why, style:h.style, pairs:[pair]}); });
+  /* word-origin meter (Devanagari words only) */
+  if (!GORIG) { GORIG = {}; (G.origins||[]).forEach(o => { if (o[0]&&o[0]!=="—") GORIG[o[0]] = ["tatsam", o]; if (o[1]&&o[1]!=="—") GORIG[o[1]] = ["tadbhav", o]; (o[2]||"").split("/").forEach(u => { u=u.trim(); if (u && u!=="—") GORIG[u] = ["urdu", o]; }); }); }
+  const words = text.match(/[\u0900-\u097F]+/g) || [], cnt = {tatsam:0, tadbhav:0, urdu:0}, heavy = new Map();
+  words.forEach(w => { const g = GORIG[w]; if (g) { cnt[g[0]]++; if (g[0]==="tatsam") { const alt = [g[1][1], g[1][2]].filter(x => x && x!=="—").join(" / "); if (alt) heavy.set(w, alt); } } });
+  const en = (text.match(/[A-Za-z]{2,}/g)||[]).length, known = cnt.tatsam + cnt.tadbhav + cnt.urdu;
+  const pct = k => known ? Math.round(100*cnt[k]/known) : 0;
+  let html = "";
+  html += grp.length ? `<b>${Lh(`${grp.length} thing${grp.length>1?"s":""} to look at`,`${grp.length} बातों पर नज़र डालें`)}</b><ul style="margin:6px 0 10px;padding-left:18px">${grp.map(h=>`<li style="margin-bottom:6px"><span class="chip">${h.lang==="hi"?"हिंदी":"English"}</span> ${h.pairs.join(" · ")}${h.style?` <span class="tiny muted">(${Lh("style note","शैली की बात")})</span>`:""}<div class="tiny muted">${esc(h.why)}</div></li>`).join("")}</ul>`
+    : `<p>✅ ${Lh("No common slips found. Read it aloud once more — your ear is the best checker.","कोई आम ग़लती नहीं मिली। एक बार ज़ोर से पढ़ें — आपका कान सबसे अच्छा जाँचने वाला है।")}</p>`;
+  if (words.length) {
+    html += `<b>${Lh("Where your Hindi words come from","आपके हिंदी शब्द कहाँ से आए")}</b> <span class="tiny muted">(${Lh(`${known} of ${words.length} words recognised`,`${words.length} में से ${known} शब्द पहचाने गए`)}${en?Lh(`, plus ${en} English words`,`, साथ में ${en} अंग्रेज़ी शब्द`):""})</span>`;
+    if (known) html += `<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0" aria-hidden="true"><i style="width:${pct("tatsam")}%;background:#b98a2f"></i><i style="width:${pct("tadbhav")}%;background:#3f8f7a"></i><i style="width:${pct("urdu")}%;background:#5b7bd5"></i></div>
+      <div class="tiny">🟫 ${Lh("tatsam (Sanskrit, formal)","तत्सम (संस्कृत से, औपचारिक)")} ${pct("tatsam")}% · 🟩 ${Lh("everyday Hindi (mostly tadbhav)","रोज़मर्रा की हिंदी (ज़्यादातर तद्भव)")} ${pct("tadbhav")}% · 🟦 ${Lh("Urdu-Persian","उर्दू-फ़ारसी")} ${pct("urdu")}%</div>`;
+    if (heavy.size) html += `<p class="tiny" style="margin-top:6px">${Lh("Formal (tatsam) words, with their tadbhav forms and Urdu-Persian words of the same meaning. Pick whichever suits your character and voice:","औपचारिक (तत्सम) शब्द, उनके तद्भव रूप और उसी अर्थ के उर्दू-फ़ारसी शब्द। जो आपके किरदार और आवाज़ पर जँचे, वही चुनें:")} ${[...heavy].slice(0,12).map(([a,b])=>`${esc(a)} → ${esc(b)}`).join(" · ")}</p>`;
+  }
+  return html;
 }
 function lensAnalyse(text, fmt){
   const H=HI, F=LENS_FMT[fmt]||LENS_FMT.prose, max=F[0];
