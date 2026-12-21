@@ -2762,7 +2762,7 @@
   ],
   "tr": "5+",
   "trs": "Estimate. Maila Anchal in English ('The Soiled Border') and some Indian languages; no count found.",
-  "hon": "Padma Shri 1970 (returned 1974)",
+  "hon": "Padma Shri 1970 (later returned in protest during the Emergency era)",
   "why": [
    "Let a whole region be the hero; capture its songs, dialect and sounds.",
    "पूरे इलाक़े को नायक बनाओ; उसके गीत, बोली और आवाज़ें पकड़ो।"
@@ -3493,6 +3493,847 @@
    ]
   ],
   "mod": "short",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 81,
+  "n": "Bulleh Shah",
+  "nh": "बुल्ले शाह",
+  "y": "1680–1757",
+  "lang": "Punjabi",
+  "region": "Kasur, Punjab (undivided India; now Pakistan)",
+  "f": [
+   "poet",
+   "Sufi"
+  ],
+  "w": [
+   [
+    "Kafis (incl. 'Bulla Ki Jaana')",
+    "18th century"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. English translations by Taufiq Rafat (1982) and Christopher Shackle (Murty Classical Library), Urdu and Hindi versions; songs reach worldwide through music. No count found.",
+  "hon": "",
+  "why": [
+   "Ask simple questions about who you are; a repeated refrain turns a poem into a song.",
+   "ख़ुद से सीधे सवाल पूछो कि मैं कौन हूँ; दोहराई गई टेक कविता को गीत बना देती है।"
+  ],
+  "read": [
+   [
+    "Three classic Sufi poets, with translations (Poetry International, free)",
+    "https://poetryinternational.com/en/poets-poems/article/104-23608_Three-classic-sufi-poets-from-Pakistan",
+    "free"
+   ],
+   [
+    "Four poems by Bulleh Shah, new translations (free)",
+    "https://razarumi.com/?p=15434",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 82,
+  "n": "Tukaram",
+  "nh": "तुकाराम",
+  "y": "c. 1608–1649",
+  "lang": "Marathi",
+  "region": "Dehu, Pune, Maharashtra",
+  "f": [
+   "poet",
+   "saint"
+  ],
+  "w": [
+   [
+    "Abhangas (Tukaram Gatha)",
+    "17th century"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Abhangas translated into English (Macnicol, Dilip Chitre, Arun Kolatkar), German, Hindi and others; no count found.",
+  "hon": "",
+  "why": [
+   "Write short devotional songs in your own village language; honesty beats ornament.",
+   "अपनी गाँव की बोली में छोटे भक्ति-गीत लिखो; सच्चाई सजावट से बड़ी है।"
+  ],
+  "read": [
+   [
+    "Tukaram's verses in English (sacred-texts, free)",
+    "https://sacred-texts.com/book/hindu-mysticism/lecture-vi-popular-devotional-mysticism",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 83,
+  "n": "Shah Abdul Latif Bhittai",
+  "nh": "शाह अब्दुल लतीफ़ भिटाई",
+  "y": "1689–1752",
+  "lang": "Sindhi",
+  "region": "Sindh (undivided India; now Pakistan); Sindhi is a scheduled language of India",
+  "f": [
+   "poet",
+   "Sufi"
+  ],
+  "w": [
+   [
+    "Shah Jo Risalo",
+    "18th century"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Risalo in English (Christopher Shackle, Harvard/Murty 2018; Elsa Kazi and others), Urdu, Hindi (Rita Kothari, 'Kahe Latif', 2025) and more. No count found.",
+  "hon": "National poet of Sindh",
+  "why": [
+   "Retell folk love stories from the heroine's side; each chapter can be its own musical mood.",
+   "लोक प्रेम-कथाओं को नायिका की तरफ़ से कहो; हर अध्याय का अपना सुर हो सकता है।"
+  ],
+  "read": [
+   [
+    "Risalo, Sindhi + English (Murty Classical Library)",
+    "https://murtylibrary.com/books/risalo",
+    "paid"
+   ],
+   [
+    "Sufi poetry of Shah Latif now in English (Scroll, free)",
+    "https://scroll.in/article/887759/sufi-poetry-is-luminous-in-sindhi-poet-shah-abdul-latifs-works-now-translated-into-english",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 84,
+  "n": "Akka Mahadevi",
+  "nh": "अक्का महादेवी",
+  "y": "c. 1130–1160",
+  "lang": "Kannada",
+  "region": "Udutadi, Shivamogga, Karnataka",
+  "f": [
+   "poet",
+   "saint"
+  ],
+  "w": [
+   [
+    "Vachanas (to Chennamallikarjuna)",
+    "12th century"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Vachanas in English via A. K. Ramanujan's 'Speaking of Siva' (Penguin, 1973) and Vinaya Chaitanya's 'Songs for Siva', plus Indian languages; no count found.",
+  "hon": "",
+  "why": [
+   "Free verse, first person, utterly fearless: say what society forbids you to say.",
+   "मुक्त छंद, 'मैं' की आवाज़, पूरी निडरता: वह कहो जो समाज कहने से रोकता है।"
+  ],
+  "read": [
+   [
+    "Speaking of Siva, book notes (IIT Kanpur Book Excerptise, free)",
+    "https://www.cse.iitk.ac.in/~amit/books/ramanujan-1973-speaking-of-siva.html",
+    "free"
+   ],
+   [
+    "Akka Mahadevi (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Akka_Mahadevi",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 85,
+  "n": "Vidyapati",
+  "nh": "विद्यापति",
+  "y": "c. 1352–1448",
+  "lang": "Maithili (also Sanskrit, Avahatta)",
+  "region": "Bisfi, Madhubani, Bihar (Mithila)",
+  "f": [
+   "poet"
+  ],
+  "w": [
+   [
+    "Padavali (love and devotional songs)",
+    "14th–15th century"
+   ],
+   [
+    "Kirtilata",
+    "c. 1400"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Songs translated into English (Deben Bhattacharya and others), Bengali, Hindi; no count found.",
+  "hon": "Called 'Maithil Kavi Kokil'",
+  "why": [
+   "Write love songs in your mother tongue and they will travel to other languages by themselves.",
+   "अपनी मातृभाषा में प्रेम-गीत लिखो, वे ख़ुद दूसरी भाषाओं तक पहुँच जाएँगे।"
+  ],
+  "read": [
+   [
+    "Vidyapati on Kavita Kosh (free)",
+    "https://kavitakosh.org/kk/%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AA%E0%A4%A4%E0%A4%BF",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 86,
+  "n": "Srimanta Sankardev",
+  "nh": "श्रीमंत शंकरदेव",
+  "y": "c. 1449–1568",
+  "lang": "Assamese and Brajavali",
+  "region": "Nagaon, Assam",
+  "f": [
+   "poet",
+   "playwright",
+   "composer",
+   "saint"
+  ],
+  "w": [
+   [
+    "Borgeet (songs)",
+    "15th–16th century"
+   ],
+   [
+    "Ankia Naat plays",
+    "15th–16th century"
+   ],
+   [
+    "Kirtan Ghosha",
+    "16th century"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Borgeets translated into English ('Great Songs', S. K. Borkakoti) and Hindi; no count found.",
+  "hon": "Father of Assamese culture; founder of Sattriya tradition",
+  "why": [
+   "One writer can create a whole culture: songs, plays and dance written for the people.",
+   "एक लेखक पूरी संस्कृति रच सकता है: लोगों के लिए गीत, नाटक और नृत्य।"
+  ],
+  "read": [
+   [
+    "Borgeets translated into Hindi (Assam Tribune, free)",
+    "https://assamtribune.com/borgeets-translated-into-hindi",
+    "free"
+   ],
+   [
+    "Sankardev (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Sankardev",
+    "free"
+   ]
+  ],
+  "mod": "indian",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 87,
+  "n": "V. S. Khandekar",
+  "nh": "वि. स. खांडेकर",
+  "y": "1898–1976",
+  "lang": "Marathi",
+  "region": "Sangli, Maharashtra",
+  "f": [
+   "novelist",
+   "essayist"
+  ],
+  "w": [
+   [
+    "Yayati",
+    "1959"
+   ],
+   [
+    "Ulka",
+    "1934"
+   ],
+   [
+    "Amritvel",
+    "1967"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Estimate. Yayati translated into Hindi, Gujarati, Kannada, Tamil, Telugu, Malayalam, English and others; no count found.",
+  "hon": "Jnanpith Award 1974 (first for Marathi); Padma Bhushan 1968",
+  "why": [
+   "Retell a myth to question modern desire and greed.",
+   "किसी पुरानी कथा से आज की चाहत और लालच पर सवाल पूछो।"
+  ],
+  "read": [
+   [
+    "Sahitya Akademi English translations catalogue",
+    "https://sahitya-akademi.gov.in/publications/english-catalogue.jsp",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 59,
+  "v": "known"
+ },
+ {
+  "rank": 88,
+  "n": "Zaverchand Meghani",
+  "nh": "झवेरचंद मेघाणी",
+  "y": "1897–1947",
+  "lang": "Gujarati",
+  "region": "Chotila, Saurashtra, Gujarat",
+  "f": [
+   "poet",
+   "folklorist",
+   "novelist"
+  ],
+  "w": [
+   [
+    "Saurashtra ni Rasdhar",
+    "1923–1927"
+   ],
+   [
+    "Sorathi Baharvatiya",
+    "1927–1929"
+   ],
+   [
+    "Manasai na Diva",
+    "1945"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Folk tales translated into English by Vinod Meghani (A Noble Heritage etc., Bharatiya Vidya Bhavan 2003); no count found.",
+  "hon": "Called 'Rashtriya Shayar' by Gandhi",
+  "why": [
+   "Collect your region's oral stories before they vanish, and retell them with energy.",
+   "अपने इलाक़े की बोली-कहानियाँ खोने से पहले इकट्ठा करो और जोश से दोबारा कहो।"
+  ],
+  "read": [
+   [
+    "Folk Tales of Gujarat and Meghani (Wisdom Library, free)",
+    "https://www.wisdomlib.org/history/essay/folk-tales-of-gujarat/d/doc826692.html",
+    "free"
+   ]
+  ],
+  "mod": "story",
+  "wid": 60,
+  "v": "known"
+ },
+ {
+  "rank": 89,
+  "n": "K. M. Munshi",
+  "nh": "के. एम. मुंशी",
+  "y": "1887–1971",
+  "lang": "Gujarati (also English)",
+  "region": "Bharuch, Gujarat",
+  "f": [
+   "novelist",
+   "historian"
+  ],
+  "w": [
+   [
+    "Patan ni Prabhuta",
+    "1916"
+   ],
+   [
+    "Gujarat no Nath",
+    "1917"
+   ],
+   [
+    "Krishnavatara",
+    "1962–1970"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Patan trilogy translated into English (Rita & Abhijit Kothari, Penguin 2017–2019) and Hindi; no count found.",
+  "hon": "Founder of Bharatiya Vidya Bhavan",
+  "why": [
+   "Build a historical series with heroes and intrigue; readers love a long saga.",
+   "इतिहास पर लंबी कथा-माला लिखो, नायक और षड्यंत्र के साथ; पाठक लंबी गाथा पसंद करते हैं।"
+  ],
+  "read": [
+   [
+    "The Glory of Patan (Penguin India)",
+    "https://penguin.co.in/book/the-glory-of-patan/",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 61,
+  "v": "known"
+ },
+ {
+  "rank": 90,
+  "n": "Pannalal Patel",
+  "nh": "पन्नालाल पटेल",
+  "y": "1912–1989",
+  "lang": "Gujarati",
+  "region": "Mandli, Dungarpur (Rajasthan) / Gujarat",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Malela Jeev",
+    "1941"
+   ],
+   [
+    "Manvi ni Bhavai",
+    "1947"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Manvi ni Bhavai in English ('Endurance: A Droll Saga', V. Y. Kantak, Sahitya Akademi 1990) and Indian languages; no count found.",
+  "hon": "Jnanpith Award 1985",
+  "why": [
+   "Write famine and village hardship with love for the people who survive it.",
+   "अकाल और गाँव की तकलीफ़ को उन लोगों के प्यार से लिखो जो उससे जूझते हैं।"
+  ],
+  "read": [
+   [
+    "Sahitya Akademi English translations catalogue (incl. Endurance)",
+    "https://sahitya-akademi.gov.in/publications/english-catalogue.jsp",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 62,
+  "v": "known"
+ },
+ {
+  "rank": 91,
+  "n": "Fakir Mohan Senapati",
+  "nh": "फ़क़ीर मोहन सेनापति",
+  "y": "1843–1918",
+  "lang": "Odia",
+  "region": "Balasore, Odisha",
+  "f": [
+   "novelist",
+   "short-story writer",
+   "poet"
+  ],
+  "w": [
+   [
+    "Chha Mana Atha Guntha (Six Acres and a Third)",
+    "1902"
+   ],
+   [
+    "Rebati (story)",
+    "1898"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Six Acres and a Third in English (UC Press 2005; Penguin 2006; Aleph 2021) and Indian languages; no count found.",
+  "hon": "Called 'Father of Odia fiction'",
+  "why": [
+   "Use a narrator who mocks everyone, including himself; satire can expose land-grabbing.",
+   "ऐसा कथावाचक रखो जो सब पर हँसे, ख़ुद पर भी; व्यंग्य ज़मीन-हड़प को उजागर कर सकता है।"
+  ],
+  "read": [
+   [
+    "Six Acres and a Third (Penguin India)",
+    "https://www.penguin.co.in/book/six-acres-and-a-third/",
+    "paid"
+   ],
+   [
+    "Six Acres and a Third (University of California Press)",
+    "https://www.ucpress.edu/flyer/books/six-acres-and-a-third/paper",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": 65,
+  "v": "known"
+ },
+ {
+  "rank": 92,
+  "n": "Gopinath Mohanty",
+  "nh": "गोपीनाथ महांति",
+  "y": "1914–1991",
+  "lang": "Odia",
+  "region": "Cuttack / Koraput, Odisha",
+  "f": [
+   "novelist"
+  ],
+  "w": [
+   [
+    "Paraja",
+    "1945"
+   ],
+   [
+    "Amrutara Santana",
+    "1947"
+   ],
+   [
+    "Mati Matala",
+    "1964"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Paraja translated into English (Bikram K. Das) and several languages; no count found.",
+  "hon": "Jnanpith Award 1973 (shared); Sahitya Akademi Award 1955",
+  "why": [
+   "Live among the people you write about; tribal life deserves full, unsentimental novels.",
+   "जिनके बारे में लिखो उनके बीच रहो; आदिवासी जीवन पर पूरी, बिना भावुकता वाली कहानियाँ लिखो।"
+  ],
+  "read": [
+   [
+    "The Oriya novel, scholarly book (Univ. of Venice open access, free)",
+    "https://open.unive.it/hitrade/books/MohapatraOriyaNovel.pdf",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 93,
+  "n": "Pratibha Ray",
+  "nh": "प्रतिभा राय",
+  "y": "b. 1943",
+  "lang": "Odia",
+  "region": "Balikuda, Jagatsinghpur, Odisha",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Yajnaseni",
+    "1984"
+   ],
+   [
+    "Shilapadma",
+    "1983"
+   ]
+  ],
+  "tr": "10+",
+  "trs": "Yajnaseni translated into English, Hindi, Malayalam, Marathi, Assamese, Bengali, Gujarati, Hungarian and more (sanskrit.nic.in author page; Wikipedia). Band is an estimate.",
+  "hon": "Jnanpith Award 2011; Moortidevi Award 1991; Padma Shri 2007",
+  "why": [
+   "Give an epic heroine her own voice and let her question the men around her.",
+   "महाकाव्य की नायिका को अपनी आवाज़ दो और उसे आस-पास के आदमियों से सवाल करने दो।"
+  ],
+  "read": [
+   [
+    "Pratibha Ray author page (Sahitya Akademi Sanskrit/ASSP, free)",
+    "https://sanskrit.nic.in/ASSP/writer/PratibhaR.html",
+    "free"
+   ],
+   [
+    "Yajnaseni (about the novel)",
+    "https://en.wikipedia.org/wiki/Yajnaseni_(novel)",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "src"
+ },
+ {
+  "rank": 94,
+  "n": "Indira Goswami (Mamoni Raisom Goswami)",
+  "nh": "इंदिरा गोस्वामी (मामोनी रायसम गोस्वामी)",
+  "y": "1942–2011",
+  "lang": "Assamese",
+  "region": "Guwahati, Assam",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "The Moth Eaten Howdah of a Tusker (Dontal Hatir Uiye Khowa Howdah)",
+    "1988"
+   ],
+   [
+    "Pages Stained with Blood",
+    "2001"
+   ],
+   [
+    "The Bronze Sword of Thengphakhri Tehsildar",
+    "2009"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Translated into English (Zubaan, Niyogi Books, Katha), Hindi and other Indian languages; no count found.",
+  "hon": "Jnanpith Award 2000; Principal Prince Claus Award 2008",
+  "why": [
+   "Write widows, outcasts and violence with courage; and act for peace off the page too.",
+   "विधवाओं, बेसहारों और हिंसा को हिम्मत से लिखो; और पन्ने के बाहर भी शांति के लिए काम करो।"
+  ],
+  "read": [
+   [
+    "The Bronze Sword of Thengphakhri Tehsildar, review (GLLI, free)",
+    "https://glli-us.org/2020/12/06/south-asian-literature-in-translation-the-bronze-sword-of-thengphakhri-tehsildar/",
+    "free"
+   ],
+   [
+    "On translating Goswami's Five Novellas (DesiBooks, free)",
+    "https://desibooks.co/2021/10/29/desibooks10qa-dibyajyoti-sarma/",
+    "free"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 95,
+  "n": "Shiv Kumar Batalvi",
+  "nh": "शिव कुमार बटालवी",
+  "y": "1936–1973",
+  "lang": "Punjabi",
+  "region": "Bara Pind Lohtian, Sialkot (undivided India) / Batala, Punjab",
+  "f": [
+   "poet"
+  ],
+  "w": [
+   [
+    "Peeran da Paraga",
+    "1960"
+   ],
+   [
+    "Loona",
+    "1965"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Poems translated into Hindi, English and others; widely sung. No count found.",
+  "hon": "Sahitya Akademi Award 1967 (youngest recipient)",
+  "why": [
+   "Pain told plainly in folk rhythm can become songs sung for generations.",
+   "लोक-लय में सीधे कहा गया दर्द पीढ़ियों तक गाया जाता है।"
+  ],
+  "read": [
+   [
+    "Shiv Kumar Batalvi on Kavita Kosh (Punjabi in Devanagari + Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%B6%E0%A4%BF%E0%A4%B5_%E0%A4%95%E0%A5%81%E0%A4%AE%E0%A4%BE%E0%A4%B0_%E0%A4%AC%E0%A4%9F%E0%A4%BE%E0%A4%B2%E0%A4%B5%E0%A5%80",
+    "free"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 64,
+  "v": "known"
+ },
+ {
+  "rank": 96,
+  "n": "Ashapurna Devi",
+  "nh": "आशापूर्णा देवी",
+  "y": "1909–1995",
+  "lang": "Bengali",
+  "region": "Kolkata, West Bengal",
+  "f": [
+   "novelist",
+   "short-story writer",
+   "children's writer"
+  ],
+  "w": [
+   [
+    "Pratham Pratishruti (The First Promise)",
+    "1964"
+   ],
+   [
+    "Subarnalata",
+    "1967"
+   ],
+   [
+    "Bakul Katha",
+    "1974"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. The First Promise in English (Indira Chowdhury, Orient Longman 2004) and many Indian languages; no count found.",
+  "hon": "Jnanpith Award 1976; Padma Shri 1976",
+  "why": [
+   "A trilogy of mothers and daughters can tell a century of women's freedom.",
+   "माँ-बेटियों की तीन किताबें औरतों की आज़ादी की पूरी सदी कह सकती हैं।"
+  ],
+  "read": [
+   [
+    "The First Promise (Parabaas bookstore page)",
+    "https://www.parabaas.com/bookstore/bookpage/ashapurna_firstpromise.html",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 97,
+  "n": "Mohan Rakesh",
+  "nh": "मोहन राकेश",
+  "y": "1925–1972",
+  "lang": "Hindi",
+  "region": "Amritsar, Punjab",
+  "f": [
+   "playwright",
+   "short-story writer",
+   "novelist"
+  ],
+  "w": [
+   [
+    "Ashadh ka Ek Din",
+    "1958"
+   ],
+   [
+    "Lehron ke Rajhans",
+    "1963"
+   ],
+   [
+    "Aadhe Adhure",
+    "1969"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Plays translated into English and most Indian languages and widely staged; no count found.",
+  "hon": "Sangeet Natak Akademi Award 1968",
+  "why": [
+   "Write modern plays with real, clipped speech; even Kalidasa can be a flawed human.",
+   "असली, कटी-छँटी बोलचाल में नाटक लिखो; कालिदास भी कमज़ोर इंसान हो सकता है।"
+  ],
+  "read": [
+   [
+    "Mohan Rakesh on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/authors/mohan-rakesh/profile",
+    "free"
+   ],
+   [
+    "Ek Aur Zindagi, full story (Hindwi, free)",
+    "https://www.hindwi.org/story/ek-aur-zindagi-mohan-rakesh-story",
+    "free"
+   ]
+  ],
+  "mod": "film",
+  "wid": 25,
+  "v": "known"
+ },
+ {
+  "rank": 98,
+  "n": "Damodar Mauzo",
+  "nh": "दामोदर मावजो",
+  "y": "b. 1944",
+  "lang": "Konkani",
+  "region": "Majorda, Goa",
+  "f": [
+   "novelist",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Karmelin",
+    "1981"
+   ],
+   [
+    "Tsunami Simon",
+    "2009"
+   ],
+   [
+    "Teresa's Man and Other Stories",
+    "2014"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Karmelin translated into many Indian languages and English; no count found.",
+  "hon": "Jnanpith Award 2021 (second for Konkani); Sahitya Akademi Award 1983",
+  "why": [
+   "A small language can carry big stories: write your coast, your church, your migrants.",
+   "छोटी भाषा भी बड़ी कहानी कह सकती है: अपना तट, अपने लोग, अपने प्रवासी लिखो।"
+  ],
+  "read": [
+   [
+    "Damodar Mauzo in translation (Asymptote, free)",
+    "https://asymptotejournal.com/blog/writer/damodar-mauzo",
+    "free"
+   ]
+  ],
+  "mod": "short",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 99,
+  "n": "Temsula Ao",
+  "nh": "तेमसुला आओ",
+  "y": "1945–2022",
+  "lang": "English (Ao Naga heritage)",
+  "region": "Jorhat (born) / Nagaland",
+  "f": [
+   "short-story writer",
+   "poet",
+   "ethnographer"
+  ],
+  "w": [
+   [
+    "These Hills Called Home: Stories from a War Zone",
+    "2006"
+   ],
+   [
+    "Laburnum for My Head",
+    "2009"
+   ]
+  ],
+  "tr": "5+",
+  "trs": "Estimate. Stories translated into several Indian and European languages; no count found.",
+  "hon": "Sahitya Akademi Award 2013; Padma Shri 2007",
+  "why": [
+   "Tell a conflict through ordinary families; oral tradition can shape modern stories.",
+   "संघर्ष को आम परिवारों से दिखाओ; बोली-परंपरा आज की कहानी को आकार दे सकती है।"
+  ],
+  "read": [
+   [
+    "Temsula Ao (Zubaan Books)",
+    "https://zubaanbooks.com/bookauthor/temsula-ao/",
+    "paid"
+   ]
+  ],
+  "mod": "short",
+  "wid": null,
+  "v": "known"
+ },
+ {
+  "rank": 100,
+  "n": "M. K. Binodini Devi",
+  "nh": "एम. के. बिनोदिनी देवी",
+  "y": "1922–2011",
+  "lang": "Manipuri (Meitei)",
+  "region": "Imphal, Manipur",
+  "f": [
+   "novelist",
+   "short-story writer",
+   "screenwriter"
+  ],
+  "w": [
+   [
+    "Boro Saheb Ongbi Sanatombi (The Princess and the Political Agent)",
+    "1976"
+   ]
+  ],
+  "tr": "3+",
+  "trs": "Estimate. English (L. Somi Roy, Penguin Modern Classics 2020) and some Indian languages; no count found.",
+  "hon": "Sahitya Akademi Award 1979; Padma Shri 1976",
+  "why": [
+   "A royal love story can show a whole colonial history from the inside.",
+   "एक शाही प्रेम कहानी अंदर से पूरा औपनिवेशिक इतिहास दिखा सकती है।"
+  ],
+  "read": [
+   [
+    "The Princess and the Political Agent (Penguin India)",
+    "https://www.penguin.co.in/book/the-princess-and-the-political-agent/",
+    "paid"
+   ]
+  ],
+  "mod": "novel",
   "wid": null,
   "v": "known"
  }
