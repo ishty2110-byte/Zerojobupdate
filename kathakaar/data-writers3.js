@@ -26,11 +26,11 @@ KK.writers.push(
   kHi:"एक मज़बूत तस्वीर (पचपन खंभे, लाल दीवारें) किरदार की पूरी बँधी हुई ज़िंदगी को थाम सकती है।",vo:["women"]},
 
  {n:"Mridula Garg",g:"Hindi",y:"b. 1938",
-  life:"An economics teacher turned novelist, Mridula Garg writes boldly about women's inner lives, marriage and choice. Her novel Chittacobra (1979) made her widely known, and Kathgulab followed women across countries. She won the Sahitya Akademi Award in 2013 for Miljul Man.",
+  life:"Mridula Garg writes boldly about women's inner lives, marriage and choice. Her novel Chittacobra (1979) made her widely known, and Kathgulab followed women across countries. She won the Sahitya Akademi Award in 2013 for Miljul Man.",
   w:"Chittacobra, Kathgulab, Miljul Man, Uske Hisse ki Dhoop",
   k:"Let a woman character think on the page in her own words; inner voice is plot too.",
   nh:"मृदुला गर्ग",gh:"हिन्दी",
-  lifeHi:"अर्थशास्त्र पढ़ाने वाली मृदुला गर्ग उपन्यासकार बनीं और औरतों के मन, शादी और अपनी पसंद पर खुलकर लिखा। 'चित्तकोबरा' (1979) से वे ख़ूब पहचानी गईं, और 'कठगुलाब' में अलग-अलग देशों की औरतों की कहानियाँ हैं। 2013 में 'मिलजुल मन' के लिए साहित्य अकादमी पुरस्कार मिला।",
+  lifeHi:"मृदुला गर्ग ने औरतों के मन, शादी और अपनी पसंद पर खुलकर लिखा। 'चित्तकोबरा' (1979) से वे ख़ूब पहचानी गईं, और 'कठगुलाब' में अलग-अलग देशों की औरतों की कहानियाँ हैं। 2013 में 'मिलजुल मन' के लिए साहित्य अकादमी पुरस्कार मिला।",
   kHi:"औरत किरदार को पन्ने पर अपने शब्दों में सोचने दीजिए; मन की आवाज़ भी कहानी को आगे बढ़ाती है।",vo:["women"]},
 
  {n:"Mamta Kalia",g:"Hindi",y:"b. 1940",
@@ -50,11 +50,11 @@ KK.writers.push(
   kHi:"चिट्ठियाँ किरदार को अपनी निजी आवाज़ देती हैं, जो बात वह ज़ोर से नहीं कह पाता, पाठक सुन लेता है।",vo:["women"]},
 
  {n:"Maitreyi Pushpa",g:"Hindi",y:"b. 1944",
-  life:"Raised in the Braj and Bundelkhand countryside, Maitreyi Pushpa brought village women to the centre of the Hindi novel. Idannamam, Chaak and Alma Kabutari tell their stories in the local speech of the region; Alma Kabutari won the SAARC Literary Award. Her memoirs include Kasturi Kundal Basai.",
+  life:"Raised in the Braj and Bundelkhand countryside, Maitreyi Pushpa brought village women to the centre of the Hindi novel. Idannamam, Chaak and Alma Kabutari tell their stories in the local speech of the region, and she received the SAARC Literary Award (2001). Her memoirs include Kasturi Kundal Basai.",
   w:"Idannamam, Chaak, Alma Kabutari, Kasturi Kundal Basai",
   k:"Use the real speech of your region; dialect gives characters their own soil.",
   nh:"मैत्रेयी पुष्पा",gh:"हिन्दी",
-  lifeHi:"ब्रज और बुंदेलखंड के गाँवों में पली मैत्रेयी पुष्पा ने गाँव की औरतों को हिन्दी उपन्यास के बीच में ला खड़ा किया। 'इदन्नमम', 'चाक' और 'अल्मा कबूतरी' उन्हीं की कहानियाँ इलाक़े की बोली में कहते हैं; 'अल्मा कबूतरी' को सार्क साहित्य पुरस्कार मिला। आत्मकथा में 'कस्तूरी कुंडल बसै' शामिल है।",
+  lifeHi:"ब्रज और बुंदेलखंड के गाँवों में पली मैत्रेयी पुष्पा ने गाँव की औरतों को हिन्दी उपन्यास के बीच में ला खड़ा किया। 'इदन्नमम', 'चाक' और 'अल्मा कबूतरी' उन्हीं की कहानियाँ इलाक़े की बोली में कहते हैं, और उन्हें सार्क साहित्य पुरस्कार (2001) मिला। आत्मकथा में 'कस्तूरी कुंडल बसै' शामिल है।",
   kHi:"अपने इलाक़े की असली बोली लिखिए; बोली किरदारों को उनकी अपनी मिट्टी देती है।",vo:["women"]},
 
  {n:"Fahmida Riaz",g:"Urdu",y:"1946–2018",
@@ -75,11 +75,11 @@ KK.writers.push(
 
  /* ---------- Other Indian languages ---------- */
  {n:"Ashapoorna Devi",g:"Bengali",y:"1909–1995",
-  life:"Ashapoorna Devi never went to school; she learnt to read by listening to her brothers' lessons. She wrote from home for decades, and her trilogy Pratham Pratishruti (1964), Subarnalata and Bakul Katha follows three generations of Bengali women. In 1976 she became the first woman to receive the Jnanpith Award.",
+  life:"Ashapoorna Devi had no formal schooling and was largely self-taught. She wrote from home for decades, and her trilogy Pratham Pratishruti, Subarnalata and Bakul Katha follows three generations of Bengali women. In 1976 she became the first woman to receive the Jnanpith Award.",
   w:"Pratham Pratishruti, Subarnalata, Bakul Katha",
   k:"A family across three generations lets you show how slowly, and how surely, society changes.",
   nh:"आशापूर्णा देवी",gh:"बांग्ला",
-  lifeHi:"आशापूर्णा देवी कभी स्कूल नहीं गईं; भाइयों के पाठ सुन-सुनकर पढ़ना सीखा। दशकों तक घर से ही लिखती रहीं, और उनकी त्रयी 'प्रथम प्रतिश्रुति' (1964), 'सुवर्णलता' और 'बकुल कथा' बंगाली औरतों की तीन पीढ़ियों की कहानी है। 1976 में वे ज्ञानपीठ पाने वाली पहली महिला बनीं।",
+  lifeHi:"आशापूर्णा देवी ने स्कूल में पढ़ाई नहीं की; ज़्यादातर ख़ुद ही पढ़ना-लिखना सीखा। दशकों तक घर से ही लिखती रहीं, और उनकी त्रयी 'प्रथम प्रतिश्रुति', 'सुवर्णलता' और 'बकुल कथा' बंगाली औरतों की तीन पीढ़ियों की कहानी है। 1976 में वे ज्ञानपीठ पाने वाली पहली महिला बनीं।",
   kHi:"तीन पीढ़ियों का परिवार दिखाता है कि समाज कितना धीरे, पर कितना पक्का बदलता है।",vo:["women"]},
 
  {n:"Lalithambika Antharjanam",g:"Malayalam",y:"1909–1987",
@@ -91,11 +91,11 @@ KK.writers.push(
   kHi:"ज़िंदगी भर कहानियाँ लिखने के बाद लिखा एक उपन्यास सब कुछ समेट सकता है।",vo:["women"]},
 
  {n:"Indira Goswami (Mamoni Raisom Goswami)",g:"Assamese",y:"1942–2011",
-  life:"Known to readers as Mamoni Baideo, Indira Goswami wrote in Assamese about people on the edges of society, especially widows in old households. The Moth Eaten Howdah of the Tusker is her best-known novel. She won the Sahitya Akademi Award for Mamore Dhora Tarowal, the Jnanpith in 2000 and the Prince Claus Award in 2008.",
+  life:"Known to readers as Mamoni Baideo, Indira Goswami wrote in Assamese about people on the edges of society, especially widows in old households. The Moth Eaten Howdah of the Tusker is her best-known novel. She won the Sahitya Akademi Award for Mamore Dhora Tarowal, the Jnanpith Award (for the year 2000) and the Prince Claus Award in 2008.",
   w:"The Moth Eaten Howdah of the Tusker, Mamore Dhora Tarowal, An Unfinished Autobiography",
   k:"Fiction can give a full inner life to people society prefers not to see.",
   nh:"इंदिरा गोस्वामी (मामोनी रायसम गोस्वामी)",gh:"असमिया",
-  lifeHi:"पाठकों की 'मामोनी बाइदेउ' इंदिरा गोस्वामी ने असमिया में समाज के किनारे खड़े लोगों पर लिखा, ख़ासकर पुराने घरानों की विधवाओं पर। 'दँताल हातीर उँये खोवा हावदा' (द मॉथ ईटन हावदा ऑफ़ द टस्कर) उनका सबसे जाना-माना उपन्यास है। 'मामरे धरा तरोवाल' के लिए साहित्य अकादमी, 2000 में ज्ञानपीठ और 2008 में प्रिंस क्लॉस पुरस्कार मिला।",
+  lifeHi:"पाठकों की 'मामोनी बाइदेउ' इंदिरा गोस्वामी ने असमिया में समाज के किनारे खड़े लोगों पर लिखा, ख़ासकर पुराने घरानों की विधवाओं पर। 'दँताल हातीर उँये खोवा हावदा' (द मॉथ ईटन हावदा ऑफ़ द टस्कर) उनका सबसे जाना-माना उपन्यास है। 'मामरे धरा तरोवाल' के लिए साहित्य अकादमी, वर्ष 2000 का ज्ञानपीठ और 2008 में प्रिंस क्लॉस पुरस्कार मिला।",
   kHi:"कहानी उन लोगों को पूरा मन दे सकती है जिन्हें समाज देखना नहीं चाहता।",vo:["women"]},
 
  {n:"Bama",g:"Tamil",y:"b. 1958",

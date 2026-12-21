@@ -84,3 +84,15 @@ Checked December 2026. Web budget: 15 searches (all used). Wikipedia could not b
 ## Dropped (could not verify within the budget, or removed by the user's rules)
 - Ambedkar self-publishing *Annihilation of Caste* [#62], Said's *Orientalism* [#59], Achebe on Conrad [#60], Ngũgĩ [#61], #OwnVoices dates [#69], *American Dirt* [#70], Gramsci [#65], cultivation theory [#54], stereotype threat [#58], UNESCO literacy and translation figures [#12, #25], GMMP global 25% [#15], census "religion not stated" [#9], Dart Center tip-sheet details [#82] (kept only as a resource link), Puttaswamy privacy judgment, SIFT method (replaced by our own four-step habit), "We Can Do It!" poster, Joan Didion, 2023 HarperCollins Christie edits, Mahabhoj.
 - All suicide-related items [#42, #46, #47, #72, #74] and harm/controversy items [#43–#45, #48–#52, #67, #68, #76 s.196/s.299] removed per the user.
+
+## Second pass (Dec 2026)
+The "re-check next pass" items above, now searched. No text changes were needed in data-mod-society.js or ex-society.js.
+
+| Claim | Verdict | Source | Fix |
+|---|---|---|---|
+| Omprakash Valmiki, *Joothan* (Hindi, 1997) | confirmed (1997 Hindi; English translation 2003) | https://en.wikipedia.org/wiki/Joothan ; https://en.wikipedia.org/wiki/Omprakash_Valmiki | none |
+| Carl Sagan, *Cosmos* (book and TV series, 1980) | confirmed (book Random House 1980; PBS series premiered Sept 1980) | https://www.kirkusreviews.com/book-reviews/a/carl-sagan-3/cosmos-4/ ; https://pbssocal.org/about/50/timeline/1980s/september-1980---carl-sagans-cosmos-airs.html | none |
+| Kahlil Gibran, *The Prophet* (1923) | confirmed (Knopf, September 1923) | https://www.history.com/this-day-in-history/September-23/the-prophet-kahlil-gibran-published ; https://en.wikisource.org/wiki/The_Prophet_(Gibran) | none |
+| Tagore, *Gitanjali*, Nobel 1913 | standard fact; not searched again (budget). Not used as a dated claim in society files | — | none |
+| *Inside Out* (Pixar, 2015): when the girl lets herself feel sad, her parents comfort her | confirmed (Riley tells her parents she misses her old home; they comfort her) | https://en.wikipedia.org/wiki/Inside_Out_(2015_film) ; https://www.shmoop.com/study-guides/inside-out/scene-11-summary.html | none |
+| *Taare Zameen Par* (2007), writer Amole Gupte; credited with dyslexia awareness | confirmed (released 21 Dec 2007; story/screenplay Amole Gupte, developed with Deepa Bhatia). The Nikumbh home-visit plot detail is not used in the data files | https://en.wikipedia.org/wiki/Taare_Zameen_Par ; https://en.wikipedia.org/wiki/Amole_Gupte | none |

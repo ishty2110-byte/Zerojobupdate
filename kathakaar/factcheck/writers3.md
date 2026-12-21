@@ -106,3 +106,38 @@ Legend: ✔ confirmed by search · ~ general knowledge, not confirmed in this se
 - Every new entry has non-empty n, g, y, life, w, k, nh, gh, lifeHi, kHi and vo.
 - No voicesIdx index is 197 or higher, and there are no duplicate names.
 - Forbidden-word grep over this file and data-writers3.js comes back clean. The pattern itself is not written out here, so that the check stays clean.
+
+## Second pass (Dec 2026)
+Web search, 40 searches shared with society.md and top100-india.md. "Corrected" means the English `life` and the Hindi `lifeHi` were both changed in data-writers3.js.
+
+| Writer | Claim | Verdict | Source | Fix |
+|---|---|---|---|---|
+| Gabriela Mistral | Nobel 1945, first Latin American; Desolación 1922; Elqui Valley; teacher | confirmed | https://www.nobelprize.org/prizes/literature/1945/mistral/facts/ ; https://www.poetryfoundation.org/poems-and-poets/poets/detail/gabriela-mistral | none |
+| Sei Shōnagon | lady-in-waiting to Empress Teishi, c. 1000; opening "In spring, the dawn"; death 1017 or 1025 | confirmed ("after 1017" fits) | https://www.worldhistory.org/The_Pillow_Book/ ; https://kyotojournal.org/culture-arts/the-lists-of-a-lady-in-waiting/ | none |
+| Svetlana Alexievich | b. 1948; Unwomanly Face of War; Voices from Chernobyl; Secondhand Time; Nobel 2015 | confirmed | https://www.nobelprize.org/prizes/literature/2015/bio-bibliography/ | none |
+| Chimamanda Ngozi Adichie | b. 1977; Nsukka; Orange Prize (2007) for Half of a Yellow Sun; NBCC for Americanah | confirmed | https://magazine.krieger.jhu.edu/2015/11/curriculum-vitae-chimamanda-ngozi-adichie/ ; https://en.wikipedia.org/wiki/Chimamanda_Ngozi_Adichie | none |
+| Nora Ephron | three Oscar nominations (Silkwood, When Harry Met Sally, Sleepless in Seattle) | confirmed | https://oscargoesto.com/askoscar/display-person.php?id=56028 ; https://jwa.org/encyclopedia/article/ephron-nora | none |
+| Shonda Rhimes | b. 13 Jan 1970; Year of Yes (2015) | confirmed | https://www.simonandschuster.com/books/Year-of-Yes/Shonda-Rhimes/9781476777092 | none |
+| Mridula Garg | b. 1938; Miljul Man, Sahitya Akademi 2013; Kathgulab; Uske Hisse ki Dhoop | confirmed | https://en.wikipedia.org/wiki/Mridula_Garg | none |
+| Mridula Garg | "an economics teacher turned novelist" | not confirmed in search | — | **softened**: phrase removed (EN + HI) |
+| Mamta Kalia | b. 1940; Vyas Samman 2017 for Dukkham Sukkham; Beghar; poet in English (Tribute to Papa, Writers Workshop 1970) | confirmed | https://www.business-standard.com/article/pti-stories/hindi-writer-mamta-kalia-to-get-the-27th-vyas-samman-117120800717_1.html ; https://cse.iitk.ac.in/users/amit/books/kalia-1970-tribute-to-papa.html | none |
+| Chitra Mudgal | b. 10 Dec 1943 (one source 1944); Aavaan, Vyas Samman 2003; Ek Zameen Apni (first novel, 1990) | confirmed | https://en.wikipedia.org/wiki/Chitra_Mudgal | none |
+| Maitreyi Pushpa | b. 1944; Aligarh district / Bundelkhand childhood; Kasturi Kundal Basai | confirmed | https://en.wikipedia.org/wiki/Maitreyi_Pushpa | none |
+| Maitreyi Pushpa | "Alma Kabutari won the SAARC Literary Award" | award (2001) confirmed; tie to Alma Kabutari only in a bookseller page | https://en.wikipedia.org/wiki/Maitreyi_Pushpa | **corrected/softened**: "she received the SAARC Literary Award (2001)" (EN + HI) |
+| Fahmida Riaz | Meerut 1946; Hyderabad (Sindh); Pathar ki Zaban; Badan Dareeda 1973; Dhoop; Godavari | confirmed (one Dawn piece dates Badan Dareeda 1982; 1973 is the majority date) | https://thewire.in/culture/fahmida-riaz-the-ninth-heroine-of-the-indus-valley ; https://www.dawn.com/news/1447131 | none |
+| Parveen Shakir | Khushbu (1976) Adamjee Award; teacher, then civil servant (CSS, 1982); Pride of Performance | confirmed | https://thenews.com.pk/archive/print/208427-perveen-shakir-pioneered-use-of-feminism-in-poetry ; https://en.wikipedia.org/wiki/Pride_of_Performance_Awards_(1990%E2%80%931999) | none. Sad-barg, Khud-kalami, Inkar, Mah-e-Tamam not returned (standard titles, left as is) |
+| Ashapoorna Devi | 1909–1995; first woman Jnanpith 1976 | confirmed | https://en.wikipedia.org/wiki/Ashapurna_Devi | none |
+| Ashapoorna Devi | "never went to school; learnt by listening to her brothers' lessons" | only "no formal education, self-educated" confirmed | https://en.wikipedia.org/wiki/Ashapurna_Devi | **softened**: "had no formal schooling and was largely self-taught" (EN + HI) |
+| Ashapoorna Devi | Pratham Pratishruti (1964) | sources split 1964 / 1965 | https://currentaffairs.adda247.com/first-indian-woman-to-get-jnanpith-award/ | **softened**: year dropped (EN + HI) |
+| Lalithambika Antharjanam | 1909–1987; Agnisakshi: Kendra and Kerala Sahitya Akademi 1977, first Vayalar Award; Cast Me Out If You Will (stories and memoir, tr. Gita Krishnankutty, 1998) | confirmed | https://en.wikipedia.org/wiki/Lalithambika_Antharjanam ; https://in.1947partitionarchive.org/node/1960 | none |
+| Indira Goswami | An Unfinished Autobiography; Sahitya Akademi 1983; Prince Claus 2008 | confirmed | https://princeclausfund.nl/awardees/indira-goswami ; https://en.wikipedia.org/wiki/Mamoni_Raisom_Goswami | none |
+| Indira Goswami | "the Jnanpith in 2000" | the award is for 2000 but was given in 2001 | https://theprint.in/theprint-profile/mamoni-raisom-goswami-the-voice-of-the-oppressed-who-fought-for-peace-in-assam/320409/ | **corrected**: "the Jnanpith Award (for the year 2000)" / "वर्ष 2000 का ज्ञानपीठ" |
+| Bama | b. 1958; teacher; Karukku 1992; Crossword 2000 (translation category); Sangati 1994; Vanmam 2002 | confirmed | https://en.wikipedia.org/wiki/Bama_(writer) | none |
+| Urmila Pawar | b. 1945; Konkan; Aaydan 2003; Maya Pandit translation; We Also Made History with Meenakshi Moon (Marathi 1989, Zubaan English) | confirmed | https://en.wikipedia.org/wiki/Urmila_Pawar ; https://zubaanbooks.com/bookauthor/meenakshi-moon/ | none |
+| Pratibha Ray | Moortidevi 1991 (Yajnaseni); Shilapadma; Jnanpith 2011; Padma Bhushan 2022 (official MHA list); professor of education | confirmed | https://pib.gov.in/PressReleasePage.aspx?PRID=1792640 ; https://odishatv.in/odisha/president-confers-jnanpith-award-2011-on-pratibha-ray-34352 | none. Adibhumi not returned (standard title, kept) |
+| Volga | b. 1950 Guntur; Swetcha (1987); scriptwriter (Nandi award for the film Thodu); Vimukta Sahitya Akademi 2015 | confirmed | https://www.deccanchronicle.com/151218/nation-current-affairs/article/central-sahitya-academy-award-volga ; https://en.wikipedia.org/wiki/P._Lalita_Kumari | none |
+| Living Smile Vidya | b. 1982; I Am Vidya, translated into seven languages; Naanu Avanalla…Avalu (2015); co-founded Panmai 2014 | confirmed | https://en.wikipedia.org/wiki/Living_Smile_Vidya | none |
+| Juhi Chaturvedi | advertising background; Vicky Donor Filmfare Best Story; Piku National Award, Best Original Screenplay and Best Dialogues | confirmed | https://en.wikipedia.org/wiki/Juhi_Chaturvedi | none |
+| Sooni Taraporevala | b. 1957; Golden Osella for best screenplay, Venice 1991 (Mississippi Masala); Padma Shri 2014 | confirmed | https://en.wikipedia.org/wiki/Sooni_Taraporevala ; https://en.wikipedia.com/wiki/1991_Venice_International_Film_Festival | none |
+
+**Not searched again (budget; standard reference facts, low risk):** Mary Shelley (The Last Man, Mathilda), George Eliot, the Brontës, Akhmatova (Evening 1912, Rosary), Szymborska (Kraków editor), Tokarczuk (psychologist), Lispector, Atwood, Usha Priyamvada's "Wapsi", Manobi Bandyopadhyay b. 1964.

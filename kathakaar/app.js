@@ -132,6 +132,7 @@ function go(){
   if (!REDUCED) { v.classList.remove("turn"); void v.offsetWidth; v.classList.add("turn"); }
   if (go._n++) sfx("page");
   $$(".card.click,[data-jump]", v).forEach(c => { if (!c.hasAttribute("tabindex") && c.tagName!=="BUTTON" && c.tagName!=="A") { c.tabIndex=0; c.setAttribute("role","button"); } });
+  $$("label:not([for])", v).forEach(l => { const n = l.nextElementSibling; if (n && n.id && /^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName) && !l.querySelector("input,select,textarea")) l.htmlFor = n.id; }); /* screen readers: name each field by the label above it */
   renderSide(); window.scrollTo(0,0);
   if (r.startsWith("track/") && mq!=null) { const d=$(`details.lesson[data-i="${mq}"]`); if (d) { d.open=true; setTimeout(()=>d.scrollIntoView({block:"start"}),60); } }
 }
@@ -161,9 +162,12 @@ window.addEventListener("hashchange", go);
 $("#menuBtn").onclick = () => $("#side").classList.toggle("open");
 $("#scrim").onclick = () => $("#side").classList.remove("open");
 document.addEventListener("keydown", e => { if (e.key==="Escape") { $("#side").classList.remove("open"); const qp=$("#qsPanel"); if (qp && qp.classList.contains("on")) { qp.classList.remove("on"); const qb=$("#qsBtn"); if (qb) qb.focus(); } } });
-function modal(html){ $("#modalBody").innerHTML = html + `<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Close</button></div>`; $("#modal").classList.add("on"); }
-$("#modal").addEventListener("click", e => { if (e.target.id==="modal" || e.target.hasAttribute("data-close")) $("#modal").classList.remove("on"); });
-document.addEventListener("keydown", e => { if (e.key==="Escape") $("#modal").classList.remove("on");
+function modal(html){ $("#modalBody").innerHTML = html + `<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Close</button></div>`;
+  if (!$("#modal").classList.contains("on")) modal.ret = document.activeElement; $("#modal").classList.add("on");
+  const mb = $("#modalBody"); mb.tabIndex = -1; mb.focus({preventScroll:true}); } /* keyboard and screen-reader users land inside the dialog */
+function modalClose(){ if (!$("#modal").classList.contains("on")) return; $("#modal").classList.remove("on"); if (modal.ret && modal.ret.isConnected && modal.ret.focus) modal.ret.focus({preventScroll:true}); modal.ret = null; }
+$("#modal").addEventListener("click", e => { if (e.target.id==="modal" || e.target.hasAttribute("data-close")) modalClose(); });
+document.addEventListener("keydown", e => { if (e.key==="Escape") modalClose();
   if ((e.key==="Enter"||e.key===" ") && e.target.getAttribute && e.target.getAttribute("role")==="button" && e.target.tagName!=="BUTTON") { e.preventDefault(); e.target.click(); } });
 function download(name, text, type="text/plain"){
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type})); a.download = name;
@@ -357,7 +361,7 @@ VIEWS.library = () => `
   <div class="card" style="margin:14px 0"><div class="grid g4">
    <div><label>Search</label><input type="search" id="lq" placeholder="McKee, documentary, Hindi…" value="${esc(LF.q)}"></div>
    <div><label>Track</label><select id="lt"><option value="">All tracks</option>${KK.tracks.map(t=>`<option value="${t.id}" ${LF.t===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div>
-   <div><label>Type</label><select id="lty"><option value="">All types</option>${["book","script","video","course","site","podcast"].map(x=>`<option ${LF.ty===x?"selected":""}>${x}</option>`).join("")}</select></div>
+   <div><label>Type</label><select id="lty"><option value="">All types</option>${["book","script","video","course","site","podcast"].map(x=>`<option value="${x}" ${LF.ty===x?"selected":""}>${x}</option>`).join("")}</select></div>
    <div><label>Cost & region</label><div class="row"><select id="lc" style="flex:1"><option value="">Free+Paid</option><option value="free" ${LF.c==="free"?"selected":""}>Free</option><option value="paid" ${LF.c==="paid"?"selected":""}>Paid</option></select>
    <select id="lr" style="flex:1"><option value="">All</option><option value="india" ${LF.r==="india"?"selected":""}>India</option><option value="global" ${LF.r==="global"?"selected":""}>Global</option></select></div></div>
   </div></div>
@@ -522,7 +526,7 @@ VIEWS.tests = () => {
    <div class="card"><h3>Knowledge quiz</h3><div class="tabs" id="qtabs">${KK.tracks.map(t=>`<button data-qt="${t.id}" class="${t.id===sel?"on":""}">${t.icon} ${esc(t.name.split(" ")[0])}</button>`).join("")}</div><div id="quiz"></div></div>
    <div class="card"><h3>⏱️ Creative sprint</h3>
     <p class="small muted">Write against the clock, no editing. Then score yourself honestly.</p>
-    <label>Prompt</label><div class="row"><input type="text" id="sprompt" value="${esc(sessionStorage.getItem("kk.sprint") || pick(KK.prompts))}" style="flex:1"><button class="btn sm" id="snew" title="New prompt">🎲</button></div>
+    <label for="sprompt">Prompt</label><div class="row"><input type="text" id="sprompt" value="${esc(sessionStorage.getItem("kk.sprint") || pick(KK.prompts))}" style="flex:1"><button class="btn sm" id="snew" title="New prompt">🎲</button></div>
     <div class="row" style="margin-top:10px"><select id="smin" style="width:auto">${[5,10,15,25].map(m=>`<option value="${m}" ${m===10?"selected":""}>${m} min</option>`).join("")}</select>
     <button class="btn pri" id="sgo">Start sprint</button><span class="timer" id="stime" style="margin-left:auto">10:00</span></div>
     <textarea id="stext" style="min-height:220px;margin-top:10px" placeholder="Press Start, then write without stopping…" disabled>${esc(sessionStorage.getItem("kk.sdraft")||"")}</textarea>
@@ -797,8 +801,8 @@ VIEWS.readroom = () => {
   <div class="section-title"><h2>The list</h2><span class="tiny muted">Streaming availability changes by country; "Find where to watch" opens JustWatch.</span></div>
   <div class="card" style="margin-bottom:10px"><div class="grid g4">
    <div><label>Search</label><input type="search" id="rq" placeholder="Premchand, Korean, theatre…" value="${esc(RF.q)}"></div>
-   <div><label>Form</label><select id="rf"><option value="">All forms</option>${forms.map(x=>`<option ${RF.f===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
-   <div><label>Original language</label><select id="rl"><option value="">All languages</option>${langs.map(x=>`<option ${RF.l===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+   <div><label>Form</label><select id="rf"><option value="">All forms</option>${forms.map(x=>`<option value="${esc(x)}" ${RF.f===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+   <div><label>Original language</label><select id="rl"><option value="">All languages</option>${langs.map(x=>`<option value="${esc(x)}" ${RF.l===x?"selected":""}>${esc(GH(x))}</option>`).join("")}</select></div>
    <div><label>Cost</label><select id="rc"><option value="">Free + paid</option><option value="free" ${RF.c==="free"?"selected":""}>Free</option><option value="paid" ${RF.c==="paid"?"selected":""}>Paid</option></select></div>
   </div></div><div class="small muted" id="rcount"></div><div class="grid auto" id="rres" style="margin-top:8px"></div>`;
 };
@@ -839,9 +843,11 @@ VIEWS.advice = () => `
    <a class="btn sm" href="#/writers" style="margin-top:10px">Meet all ${KK.writers.length} writers →</a></div>`;
 
 /* ---- research: writers of the world ---- */
-const INDIAN = ["Hindi","Hindi/Urdu","Urdu","Urdu/Hindi","Urdu/Persian","Bengali","Sanskrit","Tamil","Malayalam","Malayalam/English","Kannada","Kannada/English","Telugu","Marathi","Gujarati","Punjabi","Odia","Indian English"];
+const INDIAN = ["Hindi","Hindi/Urdu","Urdu","Urdu/Hindi","Urdu/Persian","Bengali","Sanskrit","Tamil","Malayalam","Malayalam/English","Kannada","Kannada/English","Telugu","Marathi","Gujarati","Punjabi","Odia","Indian English","Assamese","Marathi/English"];
 let WF = {q:"", g:""};
 const wgroup = w => w.g.split(" (")[0];
+let GHM = null; /* language group → its Hindi name (from the writers' gh field), for Hindi mode */
+const GH = g => { if (!HI) return g; if (!GHM) { GHM = {}; KK.writers.forEach(w => { if (w.gh && !GHM[wgroup(w)]) GHM[wgroup(w)] = w.gh.split(" (")[0]; }); } return GHM[g] || g; };
 const VOICES = [["women","👩🏽","Women writers","महिला लेखक"],["dalit","✊🏽","Dalit & Adivasi writers","दलित और आदिवासी लेखक"],["queer","🏳️‍🌈","LGBTQ+ writers","LGBTQ+ लेखक"],["translation","🌐","Writers in translation","अनुवाद में पढ़े जाने वाले लेखक"]];
 VIEWS.writers = () => {
   const pq = new URLSearchParams(location.hash.split("?")[1]||"").get("q"); if (pq) { WF.q = pq.toLowerCase(); WF.g = ""; WF.v = ""; }
@@ -849,9 +855,9 @@ VIEWS.writers = () => {
   return `<h1>🌏 ${Lh("Writers of the World","दुनिया के लेखक")}</h1><p class="muted">${HI?`${KK.writers.length} महान क़िस्सागोओं की जीवन-कथाएँ — भारत की अनेक भाषाओं से लेकर उर्दू, फ़ारसी, अरबी, रूसी, फ़्रांसीसी, जर्मन, स्पेनिश, डच, जापानी, कोरियाई, चीनी, थाई, मलय, इंडोनेशियाई, अफ़्रीकी और कई भाषाओं तक। हर एक के साथ उनकी ख़ास रचनाएँ और आपके लेखन के लिए एक सीख।`:`The life stories of ${KK.writers.length} great storytellers, from India's many languages to Urdu, Persian, Arabic, Russian, French, German, Spanish, Dutch, Japanese, Korean, Chinese, Thai, Malay, Indonesian, African and more. Each comes with their key works and one lesson for your own writing.`}</p>
   <div class="card" style="margin:14px 0"><div class="grid g2">
    <div><label>Search</label><input type="search" id="wq" placeholder="Name, work, country…" value="${esc(WF.q)}"></div>
-   <div><label>Language</label><select id="wg"><option value="">All languages</option><option value="@india" ${WF.g==="@india"?"selected":""}>🪔 All Indian languages</option>${groups.map(g=>`<option ${WF.g===g?"selected":""}>${esc(g)}</option>`).join("")}</select></div>
+   <div><label>Language</label><select id="wg"><option value="">All languages</option><option value="@india" ${WF.g==="@india"?"selected":""}>🪔 All Indian languages</option>${groups.map(g=>`<option value="${esc(g)}" ${WF.g===g?"selected":""}>${esc(GH(g))}</option>`).join("")}</select></div>
    <div><label>${Lh("Voices","आवाज़ें")}</label><select id="wv"><option value="">${Lh("All writers","सभी लेखक")}</option>${VOICES.map(v=>`<option value="${v[0]}" ${WF.v===v[0]?"selected":""}>${v[1]} ${Lh(v[2],v[3])}</option>`).join("")}</select></div>
-   <div><label>Quick pick</label><div class="row">${[["@india","India"],["Russian","Russian"],["Persian","Persian"],["Japanese","Japanese"],["Korean","Korean"],["Arabic","Arabic"]].map(([v,l])=>`<button class="btn sm" data-wq="${v}">${l}</button>`).join("")}</div></div>
+   <div><label>Quick pick</label><div class="row">${[["@india",Lh("India","भारत")],["Russian"],["Persian"],["Japanese"],["Korean"],["Arabic"]].map(([v,l])=>`<button class="btn sm" data-wq="${v}">${esc(l||GH(v))}</button>`).join("")}</div></div>
   </div></div><div class="small muted" id="wcount"></div><div class="grid auto" id="wres" style="margin-top:8px"></div>`;
 };
 AFTER.writers = () => {
@@ -1046,7 +1052,9 @@ AFTER.talks = () => {
 
 /* ---------------- living logo: the story opens with every action ---------------- */
 /* ---- Sound & touch feedback (soft, made in the browser, no audio files; both can be switched off in Settings) ---- */
-const FX = () => (S.fx = S.fx || {sound:true, haptic:true, vol:0.5});
+const FX = () => { /* fills gaps too: old saved state or a backup may have no fx, or only part of it */
+  const f = (S.fx && typeof S.fx === "object") ? S.fx : (S.fx = {});
+  if (typeof f.sound !== "boolean") f.sound = true; if (typeof f.haptic !== "boolean") f.haptic = true; if (!(f.vol > 0 && f.vol <= 1)) f.vol = 0.5; return f; };
 FX();
 let AC = null;
 function ac(){ if (!FX().sound) return null; try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch(e){ return null; } return AC; }
@@ -1257,7 +1265,7 @@ function modCard(id,m,i,isDone){
    </div></details>`;
 }
 function modAfter(id){
-  $$("[data-lv]").forEach(b => b.onclick = () => { sessionStorage.setItem("kq.lv."+id, b.dataset.lv); go(); });
+  $$("[data-lv]").forEach(b => b.onclick = () => { sessionStorage.setItem("kq.lv."+id, b.dataset.lv); if (/[?&]m=/.test(location.hash)) history.replaceState(null, "", "#/track/"+id); go(); }); /* drop ?m= or it would pull the old level back */
   $$(".mfix").forEach(box => $$(".mfo", box).forEach(b => b.onclick = () => {
     if (box.classList.contains("answered")) return; box.classList.add("answered");
     $$(".mfo", box).forEach(x => x.classList.add(x.dataset.good==="1"?"good":"weak"));
@@ -1620,7 +1628,7 @@ VIEWS.top100 = () => {
   <div class="tabs" id="tpl" style="margin-top:12px"><button data-l="india" class="${TP.l==="india"?"on":""}">🪔 ${Lh("India","भारत")} (${n("india")})</button><button data-l="world" class="${TP.l==="world"?"on":""}">🌍 ${Lh("World","दुनिया")} (${n("world")})</button></div>
   <div class="card" style="margin:12px 0"><div class="grid g3">
    <div><label for="tpq">${Lh("Search","खोजें")}</label><input type="search" id="tpq" value="${esc(TP.q)}" placeholder="${Lh("Name, work, language…","नाम, रचना, भाषा…")}"></div>
-   <div><label for="tpg">${Lh("Language","भाषा")}</label><select id="tpg"><option value="">${Lh("All languages","सभी भाषाएँ")}</option>${langs.map(g=>`<option ${TP.g===g?"selected":""}>${esc(g)}</option>`).join("")}</select></div>
+   <div><label for="tpg">${Lh("Language","भाषा")}</label><select id="tpg"><option value="">${Lh("All languages","सभी भाषाएँ")}</option>${langs.map(g=>`<option value="${esc(g)}" ${TP.g===g?"selected":""}>${esc(GH(g))}</option>`).join("")}</select></div>
    <div><label>&nbsp;</label><label class="small" style="cursor:pointer;color:var(--ink);margin:6px 0 0"><input type="checkbox" id="tpf" ${TP.free?"checked":""}> ${Lh("Only writers with a free read","सिर्फ़ जिनकी रचना मुफ़्त पढ़ सकें")}</label></div>
   </div></div>
   <div class="small muted" id="tpc"></div><div class="grid auto" id="tpr" style="margin-top:8px"></div>
@@ -1634,7 +1642,7 @@ AFTER.top100 = () => {
     $("#tpr").innerHTML = res.map(w => {
       const free = (w.read||[]).filter(r=>r[2]==="free"), paid = (w.read||[]).filter(r=>r[2]!=="free");
       const tr = T[w.mod];
-      return `<div class="card"><div class="row between"><span class="chip ${TP.l==="india"?"india":"global"}">#${w.rank} · ${esc(w.lang)}</span><span class="tiny muted">${esc(w.y||"")}</span></div>
+      return `<div class="card"><div class="row between"><span class="chip ${TP.l==="india"?"india":"global"}">#${w.rank} · ${esc(HI ? (w.lang||"").split("/").map(x=>GH(x.trim())).join("/") : w.lang)}</span><span class="tiny muted">${esc(w.y||"")}</span></div>
        <h3 style="margin:8px 0 0">${esc(HI ? (w.nh||w.n) : w.n)}</h3><div class="tiny muted">${esc(HI ? w.n : (w.nh||""))}${w.region?` · ${esc(w.region)}`:""}</div>
        ${w.tr?`<div class="small" style="margin:6px 0 2px">🌐 ${w.v==="src"?Lh(`Translated into at least <b>${esc(w.tr)}</b> languages <span class="tiny muted">(source checked)</span>`,`कम से कम <b>${esc(w.tr)}</b> भाषाओं में अनूदित <span class="tiny muted">(स्रोत से जाँचा)</span>`):Lh(`Translated into about <b>${esc(w.tr)}</b> languages <span class="tiny muted">(estimate)</span>`,`लगभग <b>${esc(w.tr)}</b> भाषाओं में अनूदित <span class="tiny muted">(अनुमान)</span>`)}</div>`:""}
        ${w.hon?`<div class="tiny muted">🏅 ${esc(w.hon)}</div>`:""}

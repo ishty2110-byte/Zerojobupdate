@@ -163,3 +163,18 @@ Non-Hindi writers still without a Hindi link: Rushdie, Narayan, Seth, Ghosh, Mah
 - **Munawwar Rana: weak.** English translation by Tapan Kumar Pradhan, plus versions in Hindi, Urdu, Gurmukhi and Bangla (https://kashmirlife.net/how-munawwar-ranas-verses-celebrate-maternal-love-338312/). That is about 4 to 5 languages. Not enough.
 - **Rahat Indori: weak.** Only scattered English versions were found (Michael R. Burch's loose renderings on Substack; Express Tribune's translation of his last ghazal). No published translated collection. Not enough.
 - All four are already in the app (existing-writers.json ids 193 to 196), so users can still find them there.
+
+## Second pass (Dec 2026)
+| # | Claim | Verdict | Source | Fix |
+|---|---|---|---|---|
+| 87 Khandekar | Yayati "10+" languages | **corrected**: only English, Hindi, Malayalam, Kannada and Sanskrit found; the 14 + 10 figure is from an unsourced opinion piece | https://en.wikipedia.org/wiki/Yayati_(novel) ; https://en.wikipedia.org/wiki/List_of_Sahitya_Akademi_Translation_Prize_winners_for_Hindi ; https://catalog.crl.edu/Record/b28ef6eb-b33d-50f8-85f8-fc9b07dab7ff/Details | tr 10+ → **5+**, trs rewritten |
+| 73 Benyamin | Goat Days 9+ languages | confirmed by a second source (nine); News Minute says "at least eight" | https://www.tabla.com.sg/culture/film/goats-life-all-about-mans-suffering ; https://www.bqprime.com/opinion/what-you-dont-know-about-aadujeevitham | trs: second source added |
+| 41 Mulk Raj Anand | Untouchable 12+ | kept: "more than a dozen" (Modernist Archives) vs "more than twenty" (retail); the lower figure stays | https://www.modernistarchives.com/node/7504 | none |
+| 46 Kamala Das | My Story 14+ | not re-searched (budget); 14 vs 15 disagreement only changes the "+" figure, already the lower bound | — | none |
+| 50 Krishan Chander | born Wazirabad | **corrected**: Wikipedia and Rekhta's own profile give Bharatpur, Rajasthan (23 Nov 1914); family from Wazirabad | https://en.wikipedia.org/wiki/Krishan_Chander ; https://www.rekhta.org/authors/krishn-chander/profile | region → "Bharatpur, Rajasthan (family from Wazirabad) / Mumbai" |
+| 50 Krishan Chander | 16+ languages | confirmed ("more than 16 Indian languages"); Daily Star 20+ for the donkey novel | https://www.thedailystar.net/node/4390 | none |
+| 50 Krishan Chander | Padma Bhushan 1969 | year not returned by search | — | **softened** to "Padma Bhushan" |
+| 50 Krishan Chander | Rekhta `/all?lang=hi` (never seen) | **replaced** with a URL seen in search results | https://rekhta.org/authors/krishn-chander/stories?lang=hi | link + label changed |
+| Rekhta `?lang=hi` generally | the parameter works site-wide: seen in results for krishn-chander `/profile?lang=hi`, `/video?lang=hi`, `/stories?lang=hi`, a Ghalib ghazal and `poets/krishn-chander/ebooks?lang=hi`. A search for the exact `/all?lang=hi` pages of Mir, Sahir, Bedi returned nothing | https://www.rekhta.org/authors/krishn-chander/profile?lang=hi | the remaining `/all?lang=hi` links (Mir, Hyder, Bedi, Sahir, Ruswa, Khusrau) follow a confirmed pattern but are **still not individually seen**; click-through before release recommended |
+
+Hindi: none of these fixes touch a Hindi `why` line, so no Hindi text changed.

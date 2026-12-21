@@ -107,7 +107,9 @@ KK.uiPat = [
  [/^(\d+) genres with conventions, rasa, Indian & global examples and prompts\.?$/, "$1 विधाएँ: परंपराएँ, रस, भारतीय व वैश्विक उदाहरण और संकेत"],
  [/^(\d+) storytelling methods from every culture$/, "हर संस्कृति की $1 कथा-विधियाँ"],
  [/^(\d+) works \+ (\d+) free libraries$/, "$1 रचनाएँ + $2 मुफ़्त पुस्तकालय"],
- [/^(\d+) life stories, 30\+ languages$/, "$1 जीवन-कथाएँ, 30+ भाषाएँ"]
+ [/^(\d+) life stories, 30\+ languages$/, "$1 जीवन-कथाएँ, 30+ भाषाएँ"],
+ [/^b\. (\d{3,4})$/, "जन्म $1"],
+ [/^(\d+)\/(\d+) done$/, "$1/$2 पूरे"]
 ];
 
 /* added after the Hindi-mobile test: toasts, XP reasons, confirms, headings */
@@ -124,7 +126,9 @@ Object.assign(KK.ui, {
 "Backup restored":"बैकअप वापस आ गया","Fill the logline fields first":"पहले लॉगलाइन के खाने भरें","Pick a start date":"शुरुआत की तारीख़ चुनें",
 "Pick at least one track":"कम-से-कम एक ट्रैक चुनें","Plan updated":"योजना अपडेट हुई","Sprint paused — your text is kept":"स्प्रिंट रुका — आपका लिखा सुरक्षित है",
 "That file isn't a backup from this app":"यह फ़ाइल इस ऐप का बैकअप नहीं है","Write at least 10 words to save a sprint":"स्प्रिंट सेव करने के लिए कम-से-कम 10 शब्द लिखें",
-"Spotted the stronger version":"मज़बूत संस्करण पहचाना","Skip to content":"सामग्री पर जाएँ"
+"Spotted the stronger version":"मज़बूत संस्करण पहचाना","Skip to content":"सामग्री पर जाएँ",
+"Craft":"शिल्प","Industry":"इंडस्ट्री","Artistic":"कलात्मक","Read":"पढ़ें","Done":"पूरा",
+"book":"किताब","script":"पटकथा","video":"वीडियो","course":"कोर्स","site":"साइट","podcast":"पॉडकास्ट"
 });
 KK.quotesHi = {
 "There is no greater agony than bearing an untold story inside you.":"अपने भीतर एक अनकही कहानी लिए फिरने से बड़ी कोई पीड़ा नहीं।",

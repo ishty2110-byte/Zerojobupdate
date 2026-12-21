@@ -58,7 +58,8 @@ html[lang="hi"] .nav-group,html[lang="hi"] .lens b,html[lang="hi"] .beat .bn,htm
 .nav a .pc{margin-left:auto;font-size:.72rem;color:var(--muted)}
 .side .lvl{margin:14px 8px;padding:12px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);font-size:.85rem}
 /* main */
-main{overflow-x:clip;padding:28px clamp(16px,4vw,48px) 80px;max-width:1180px;width:100%}
+#modalBody:focus{outline:none}
+main{overflow-x:clip;min-width:0;padding:28px clamp(16px,4vw,48px) 80px;max-width:1180px;width:100%}
 .topbar{display:none}
 .hero{position:relative;border-radius:24px;padding:28px;color:#fff;overflow:hidden;
   background:radial-gradient(1200px 300px at 90% -10%,rgba(255,255,255,.22),transparent 60%),linear-gradient(120deg,#c2410c,#e8743b 45%,#d94f70 85%)}
@@ -409,7 +410,7 @@ html[lang="hi"] .mfo.good::after{content:"✓ ज़्यादा मज़ब
   <div class="side-scrim" id="scrim"></div>
   <main id="view" tabindex="-1"></main>
 </div>
-<div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
+<div class="modal" id="modal"><div class="card" id="modalBody" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
 <div id="intro" aria-hidden="true"></div>
 <div id="print"></div>

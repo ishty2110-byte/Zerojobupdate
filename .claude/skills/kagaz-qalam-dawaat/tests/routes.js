@@ -5,7 +5,9 @@ const url='file://'+APP+'KagazQalamDawaat-offline.html';
 const routes=["home","planner","weekly","track/content","track/lang","guides?psych","track/story","track/novel","track/radio","track/creative","track/poetry","track/copy","track/reels","track/viral","money","guides?earn","writers?q=bukowski","track/film","genres","desk","beats","tests","library","works","methods","readroom","history","writers","advice","arabic","forms","guides?grammar","guides?copyright","guides?courses","talks","me"];
 for(const lang of ["en","hi"]){
  const p=await b.newPage({viewport:{width:1280,height:900}});p.on('pageerror',e=>errs.push(lang+": "+e.message));
- await p.goto(url);await p.evaluate(l=>{localStorage.setItem("kathakaar.v1",JSON.stringify({lang:l,name:"Asha"}));sessionStorage.setItem("kq.intro","1");},lang);await p.reload();
+ /* seed state before the app loads: setting it after load and reloading lets the app's pagehide save overwrite it */
+ await p.addInitScript(l=>{sessionStorage.setItem("kq.intro","1");if(!sessionStorage.getItem("t.init")){sessionStorage.setItem("t.init","1");localStorage.setItem("kathakaar.v1",JSON.stringify({lang:l,name:"Asha",welcomed:true}));}},lang);
+ await p.goto(url);if(await p.evaluate(()=>document.documentElement.lang)!==lang)errs.push(lang+": language not applied");
  for(const r of routes){await p.evaluate(r=>location.hash="#/"+r,r);await p.waitForTimeout(120);}
  await p.evaluate(()=>location.hash="#/forms");await p.waitForTimeout(150);await p.click('[data-f="0"]');await p.waitForTimeout(150);
  await p.screenshot({path:`${SHOTS}${lang}-formmodal.png`});
