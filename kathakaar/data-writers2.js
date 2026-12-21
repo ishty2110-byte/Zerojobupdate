@@ -212,7 +212,27 @@ const add = [
  life:"A Mumbai teacher and editor, Ezekiel helped found modern Indian poetry in English. Poems like 'Night of the Scorpion' and his gently comic 'Very Indian Poems in Indian English' are widely taught; 'Latter-Day Psalms' won the Sahitya Akademi Award.",
  w:"Night of the Scorpion, Latter-Day Psalms, The Exact Name",
  k:"Indian English is a language with its own music; use it with affection and precision.",
- r:[["Poems (Poetry Foundation)","free",PF("Nissim Ezekiel")]],m:[["track/poetry","Prose & Poetry"]]}
+ r:[["Poems (Poetry Foundation)","free",PF("Nissim Ezekiel")]],m:[["track/poetry","Prose & Poetry"]]},
+{n:"Gopaldas Neeraj",g:"Hindi",y:"1925–2018",
+ life:"Born near Etawah and long based in Aligarh, Neeraj was the star of the Hindi kavi sammelan stage and then one of Hindi cinema's finest lyricists: 'Kaarvaan guzar gaya' (Nai Umar Ki Nai Fasal), 'Likhe jo khat tujhe' (Kanyadaan), 'Phoolon ke rang se' and 'Shokhiyon mein ghola jaaye' (Prem Pujari), 'Ae bhai zara dekh ke chalo' (Mera Naam Joker). He received the Padma Shri and the Padma Bhushan. His poem 'Kuchh sapnon ke mar jaane se jeevan nahin mara karta hai' is still read to people facing failure.",
+ w:"Kuchh sapnon ke mar jaane se, Kaarvaan guzar gaya, Likhe jo khat tujhe, Phoolon ke rang se",
+ k:"Write for the ear: a geet must sound right when spoken aloud on a stage. Simple words, deep feeling, a refrain the crowd can hold.",
+ r:[["Hindwi","free","https://www.hindwi.org/poets/gopaldas-neeraj"],["Kavita Kosh","free","https://kavitakosh.org/"]],m:[["track/poetry","Prose & Poetry"],["track/film","Screenplay — Film"]]},
+{n:"Kunwar Narain",g:"Hindi",y:"1927–2017",
+ life:"A Lucknow poet of the 'Teesra Saptak' generation (1959), Kunwar Narain wrote calm, thoughtful poems that bring myth and history into the present. 'Atmajayee' (1965) retells the Nachiketa story from the Katha Upanishad as a modern search for meaning; 'Koi Doosra Nahin' won the Sahitya Akademi Award, and he received the Jnanpith Award. He also wrote short stories and film and art criticism.",
+ w:"Chakravyuh, Atmajayee, Koi Doosra Nahin, In Dinon, Vajashravas ke Bahane",
+ k:"Retell an old story to ask a new question. Quiet, exact language can carry big ideas.",
+ r:[["Hindwi","free","https://www.hindwi.org/poets/kunwar-narayan"],["Kavita Kosh","free","https://kavitakosh.org/"]],m:[["track/poetry","Prose & Poetry"],["track/indian","Indian Story Craft"]]},
+{n:"Rahat Indori",g:"Urdu/Hindi",y:"1950–2020",
+ life:"From Indore, Rahat Indori taught Urdu literature and became one of the best-loved voices of the mushaira, known for bold, rhythmic couplets delivered with a performer's timing. He also wrote film songs, such as 'M Bole To' (Munna Bhai M.B.B.S.) and 'Chori chori jab nazrein mili' (Kareeb). His lines on courage and self-respect are quoted across India.",
+ w:"Dhoop Dhoop, Mere Baad, Naraz, film songs",
+ k:"A sher lives in performance: build to the last word, use pauses, and let the audience finish the thought.",
+ r:[["Rekhta","free","https://www.rekhta.org/poets/rahat-indori"]],m:[["track/poetry","Prose & Poetry"],["track/standup","Stand-up Comedy"]]},
+{n:"Munawwar Rana",g:"Urdu/Hindi",y:"1952–2024",
+ life:"Born in Raebareli and later based in Kolkata and Lucknow, Munawwar Rana turned the ghazal — once a form for lovers — towards the mother, family and the pain of migration. His long poem 'Muhajirnama' speaks for people who left home at Partition. 'Shahdaba' won the Sahitya Akademi Award in 2014. His simple Hindustani made Urdu poetry feel close to Hindi readers.",
+ w:"Maa, Shahdaba, Muhajirnama, Ghar Akela Ho Gaya",
+ k:"Take a form and give it a new subject. Write about the people you actually love, in the words you actually speak.",
+ r:[["Rekhta","free","https://www.rekhta.org/poets/munawwar-rana"]],m:[["track/poetry","Prose & Poetry"],["track/creative","Creative Writing"]]}
 ];
 const have = new Set(KK.writers.map(w => w.n));
 add.forEach(w => { if (!have.has(w.n)) KK.writers.push(w); });

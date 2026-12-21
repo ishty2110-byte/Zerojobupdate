@@ -378,6 +378,13 @@ html[lang="hi"] .mfo.good::after{content:"✓ ज़्यादा मज़ब
 .mq .opt{font-size:.9rem}
 .mref{margin:0;padding-left:0;list-style:none}.mref li{margin:6px 0;font-size:.9rem}.mref a{color:var(--accent)}
 @media (max-width:700px){.lvtabs{grid-template-columns:1fr}.lvtabs button{grid-template-columns:auto 1fr auto}.lvtabs button .lvi{grid-row:auto}}
+.cmp{max-width:760px}
+.cmp-dots{display:flex;gap:6px;align-items:center}.cmp-dots i{width:28px;height:6px;border-radius:4px;background:var(--line,#3a4170)}.cmp-dots i.done{background:var(--gold,#e0a93b);opacity:.6}.cmp-dots i.on{background:var(--gold,#e0a93b)}
+.cmp-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.cmp-o{display:flex;gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line,#3a4170);background:var(--card,transparent);color:var(--ink);font:inherit;cursor:pointer;min-height:52px;transition:transform .15s,border-color .15s}
+.cmp-o:hover{transform:translateY(-1px);border-color:var(--gold,#e0a93b)}.cmp-o.on{border-color:var(--gold,#e0a93b);background:rgba(224,169,59,.14);box-shadow:0 0 0 1px var(--gold,#e0a93b) inset}
+.cmp-o .ci{font-size:1.4rem}.cmp-if select{width:auto;display:inline-block;margin:4px 2px;padding:4px 6px}
+.cmp-res{border-top:4px solid var(--gold,#e0a93b)}
 </style>
 </head>
 <body>
@@ -450,6 +457,8 @@ html[lang="hi"] .mfo.good::after{content:"✓ ज़्यादा मज़ब
 <script src="data-arabic.js"></script>
 <script src="data-saathi.js"></script>
 <script src="i18n.js"></script>
+<script src="data-quotes.js"></script>
+<script src="data-compass.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

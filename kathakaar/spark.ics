@@ -1,0 +1,785 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kagaz Qalam Dawaat//Daily spark//EN
+X-WR-CALNAME:Kagaz Qalam Dawaat
+BEGIN:VEVENT
+UID:kqd-spark-20261222
+DTSTAMP:20261221T070452Z
+DTSTART:20261222T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“There is no greater agony than bearing an untold story inside you.” — Maya Angelou\n\nLet it out\, one page at a time.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “There is no greater agony than bearing an untold story inside you.” — Maya Angelou
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20261223
+DTSTAMP:20261221T070452Z
+DTSTART:20261223T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“The scariest moment is always just before you start.” — Stephen King\n\nStart\, and the fear shrinks.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “The scariest moment is always just before you start.” — Stephen King
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20261224
+DTSTAMP:20261221T070452Z
+DTSTART:20261224T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“धीरे-धीरे रे मना\, धीरे सब कुछ होय। माली सींचे सौ घड़ा\, ऋतु आए फल होय॥” — Kabir\n(Slowly\, O mind\, everything happens slowly. The gardener may pour a hundred pots\, but fruit comes only in its season.)\n\nCraft grows with daily watering\, not one big push. Do today's small page.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “धीरे-धीरे रे मना\, धीरे सब कुछ होय। माली सींचे सौ घड़ा\, ऋतु आए फल होय॥” — Kabir
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20261225
+DTSTAMP:20261221T070452Z
+DTSTART:20261225T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“काल करे सो आज कर\, आज करे सो अब। पल में परलय होएगी\, बहुरि करेगा कब॥” — Kabir\n(What you'd do tomorrow\, do today\; what you'd do today\, do now. The world may end in a moment — when will you do it then?)\n\nOpen the draft now\, before the excuses arrive.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “काल करे सो आज कर\, आज करे सो अब। पल में परलय होएगी\, बहुरि करेगा कब॥” — Kabir
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20261226
+DTSTAMP:20261221T070452Z
+DTSTART:20261226T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“लहरों से डर कर नौका पार नहीं होती\, कोशिश करने वालों की कभी हार नहीं होती।” — Sohanlal Dwivedi\n(A boat afraid of the waves never crosses\; those who keep trying are never defeated.)\n\nEvery rejection is a wave\, not the end of the river. (Often wrongly credited to Harivansh Rai Bachchan\; always check who wrote a line.)\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “लहरों से डर कर नौका पार नहीं होती\, कोशिश करने वालों की कभी हार नहीं होती।” — Sohanlal Dwivedi
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20261227
+DTSTAMP:20261221T070452Z
+DTSTART:20261227T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“क्या हार में\, क्या जीत में\, किंचित नहीं भयभीत मैं” — Shivmangal Singh 'Suman'\n(In defeat or in victory\, I am not the least afraid.)\n\nWrite as if the result doesn't scare you. Publish\, pitch\, repeat.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “क्या हार में\, क्या जीत में\, किंचित नहीं भयभीत मैं” — Shivmangal Singh 'Suman'
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20261228
+DTSTAMP:20261221T070452Z
+DTSTART:20261228T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“सच है\, विपत्ति जब आती है\, कायर को ही दहलाती है” — Ramdhari Singh 'Dinkar'\n(It's true: when hardship comes\, it only frightens the coward.)\n\nA blank page is a small hardship. Meet it like Karna met his.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “सच है\, विपत्ति जब आती है\, कायर को ही दहलाती है” — Ramdhari Singh 'Dinkar'
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20261229
+DTSTAMP:20261221T070452Z
+DTSTART:20261229T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“कैसे आकाश में सूराख़ नहीं हो सकता\, एक पत्थर तो तबीअ'त से उछालो यारो” — Dushyant Kumar\n(Who says the sky can't be pierced? Just throw one stone with all your heart\, friends.)\n\nOne piece written with full heart can open a door no plan could.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “कैसे आकाश में सूराख़ नहीं हो सकता\, एक पत्थर तो तबीअ'त से उछालो यारो” — Dushyant Kumar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20261230
+DTSTAMP:20261221T070452Z
+DTSTART:20261230T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“कुछ सपनों के मर जाने से जीवन नहीं मरा करता है” — Gopaldas Neeraj\n(Life does not die just because a few dreams die.)\n\nA failed script or a dead draft is not a dead writer. Start the next one.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “कुछ सपनों के मर जाने से जीवन नहीं मरा करता है” — Gopaldas Neeraj
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20261231
+DTSTAMP:20261221T070452Z
+DTSTART:20261231T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“शाख़ों से टूट जाएँ वो पत्ते नहीं हैं हम\, आँधी से कोई कह दे कि औक़ात में रहे” — Rahat Indori\n(We are not leaves that break off the branch — someone tell the storm to stay in its place.)\n\nCriticism will blow. Stay on your branch and keep growing.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “शाख़ों से टूट जाएँ वो पत्ते नहीं हैं हम\, आँधी से कोई कह दे कि औक़ात में रहे” — Rahat Indori
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270101
+DTSTAMP:20261221T070452Z
+DTSTART:20270101T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“मैं ने कल शब चाहतों की सब किताबें फाड़ दीं\, सिर्फ़ इक काग़ज़ पे लिक्खा लफ़्ज़-ए-माँ रहने दिया” — Munawwar Rana\n(Last night I tore up every book of my desires\; I kept just one paper\, with the word 'Mother' written on it.)\n\nOne true word can outweigh a library. Write the thing you truly love.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “मैं ने कल शब चाहतों की सब किताबें फाड़ दीं\, सिर्फ़ इक काग़ज़ पे लिक्खा लफ़्ज़-ए-माँ रहने दिया” — Munawwar Rana
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270102
+DTSTAMP:20261221T070452Z
+DTSTART:20270102T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“एक आँसू भी हुकूमत के लिए ख़तरा है\, तुम ने देखा नहीं आँखों का समुंदर होना” — Munawwar Rana\n(Even a single tear is a threat to those in power — you haven't seen eyes turn into an ocean.)\n\nA small\, honest detail can carry more force than a speech.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “एक आँसू भी हुकूमत के लिए ख़तरा है\, तुम ने देखा नहीं आँखों का समुंदर होना” — Munawwar Rana
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270103
+DTSTAMP:20261221T070452Z
+DTSTART:20270103T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“अपने को बड़ा रखने की छोटी-सी कोशिश भी\, दुनिया को बड़ा रखने की कोशिश है।” — Kunwar Narain\n(Even a small effort to keep yourself large is an effort to keep the world large.)\n\nYour daily page widens more than your own life.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “अपने को बड़ा रखने की छोटी-सी कोशिश भी\, दुनिया को बड़ा रखने की कोशिश है।” — Kunwar Narain
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270104
+DTSTAMP:20261221T070452Z
+DTSTART:20270104T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“मैं अकेला ही चला था जानिब-ए-मंज़िल मगर\, लोग साथ आते गए और कारवाँ बनता गया” — Majrooh Sultanpuri\n(I set out alone towards the goal\, but people kept joining\, and it became a caravan.)\n\nReaders arrive one by one. Keep walking.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “मैं अकेला ही चला था जानिब-ए-मंज़िल मगर\, लोग साथ आते गए और कारवाँ बनता गया” — Majrooh Sultanpuri
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270105
+DTSTAMP:20261221T070452Z
+DTSTART:20270105T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“बोल कि लब आज़ाद हैं तेरे” — Faiz Ahmad Faiz\n(Speak\, for your lips are free.)\n\nYour voice is yours. Use it on the page today.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “बोल कि लब आज़ाद हैं तेरे” — Faiz Ahmad Faiz
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270106
+DTSTAMP:20261221T070452Z
+DTSTART:20270106T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“ख़ुदी को कर बुलंद इतना कि हर तक़दीर से पहले\, ख़ुदा बंदे से ख़ुद पूछे बता तेरी रज़ा क्या है” — Allama Iqbal\n(Raise your self so high that before every fate is written\, God himself asks you: tell me\, what do you wish?)\n\nBuild your skill so well that the work starts asking for you.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “ख़ुदी को कर बुलंद इतना कि हर तक़दीर से पहले\, ख़ुदा बंदे से ख़ुद पूछे बता तेरी रज़ा क्या है” — Allama Iqbal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270107
+DTSTAMP:20261221T070452Z
+DTSTART:20270107T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“जो बीत गई सो बात गई” — Harivansh Rai Bachchan\n(What has passed is past.)\n\nYesterday's bad draft is over. Today's page is new.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “जो बीत गई सो बात गई” — Harivansh Rai Bachchan
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270108
+DTSTAMP:20261221T070452Z
+DTSTART:20270108T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“बाबू मोशाय\, ज़िंदगी बड़ी होनी चाहिए\, लंबी नहीं।” — Gulzar (dialogue)\, Anand (1971)\n(Babumoshai\, life should be big\, not long.)\n\nA short piece can be big. Don't wait for the novel to start writing well.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “बाबू मोशाय\, ज़िंदगी बड़ी होनी चाहिए\, लंबी नहीं।” — Gulzar (dialogue)\, Anand (1971)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270109
+DTSTAMP:20261221T070452Z
+DTSTART:20270109T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“पिक्चर अभी बाक़ी है\, मेरे दोस्त।” — Om Shanti Om (2007)\n(The picture isn't over yet\, my friend.)\n\nIf your story hasn't worked out yet\, it isn't the end yet. Keep revising.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “पिक्चर अभी बाक़ी है\, मेरे दोस्त।” — Om Shanti Om (2007)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270110
+DTSTAMP:20261221T070452Z
+DTSTART:20270110T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“যদি তোর ডাক শুনে কেউ না আসে তবে একলা চলো রে” — Rabindranath Tagore\n(If no one answers your call\, walk on alone.)\n\nNobody needs to approve your project before you begin.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “যদি তোর ডাক শুনে কেউ না আসে তবে একলা চলো রে” — Rabindranath Tagore
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270111
+DTSTAMP:20261221T070452Z
+DTSTART:20270111T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“முயற்சி திருவினை ஆக்கும் முயற்றின்மை இன்மை புகுத்தி விடும்” — Thiruvalluvar\n(Effort brings prosperity\; the lack of effort brings poverty.)\n\nTwo thousand years ago a Tamil poet said it: the work is the way.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “முயற்சி திருவினை ஆக்கும் முயற்றின்மை இன்மை புகுத்தி விடும்” — Thiruvalluvar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270112
+DTSTAMP:20261221T070452Z
+DTSTART:20270112T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“بشنو این نی چون شکایت می‌کند، از جدایی‌ها حکایت می‌کند” — Rumi\n(Listen to this reed\, how it complains\, telling the tale of separations.)\n\nEvery great story starts with a longing. What does your character miss?\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “بشنو این نی چون شکایت می‌کند، از جدایی‌ها حکایت می‌کند” — Rumi
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270113
+DTSTAMP:20261221T070452Z
+DTSTART:20270113T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“其实地上本没有路，走的人多了，也便成了路。” — Lu Xun\n(There were no roads on the earth at first\; when many people walk the same way\, a road is made.)\n\nYour style is a road you make by writing it\, day after day.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “其实地上本没有路，走的人多了，也便成了路。” — Lu Xun
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270114
+DTSTAMP:20261221T070452Z
+DTSTART:20270114T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“七転び八起き” — Japanese proverb\n(Fall down seven times\, get up eight.)\n\nCount rewrites as get-ups\, not as falls.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “七転び八起き” — Japanese proverb
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270115
+DTSTAMP:20261221T070452Z
+DTSTART:20270115T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“Caminante\, no hay camino\, se hace camino al andar.” — Antonio Machado\n(Traveller\, there is no road\; the road is made by walking.)\n\nThere's no perfect plan to wait for. The writing makes the path.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “Caminante\, no hay camino\, se hace camino al andar.” — Antonio Machado
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270116
+DTSTAMP:20261221T070452Z
+DTSTART:20270116T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“على هذه الأرض ما يستحق الحياة” — Mahmoud Darwish\n(On this earth there is what makes life worth living.)\n\nNotice small things worth living for\, and put one in today's page.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “على هذه الأرض ما يستحق الحياة” — Mahmoud Darwish
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270117
+DTSTAMP:20261221T070452Z
+DTSTART:20270117T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“A book must be the axe for the frozen sea within us.” — Franz Kafka\n\nWrite the thing that cracks something open — in you first.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “A book must be the axe for the frozen sea within us.” — Franz Kafka
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270118
+DTSTAMP:20261221T070452Z
+DTSTART:20270118T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“Go into yourself… ask yourself in the most silent hour of your night: must I write?” — Rainer Maria Rilke\n\nIf the answer is yes\, you don't need permission. You need a routine.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “Go into yourself… ask yourself in the most silent hour of your night: must I write?” — Rainer Maria Rilke
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270119
+DTSTAMP:20261221T070452Z
+DTSTART:20270119T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“If there's a book that you want to read\, but it hasn't been written yet\, then you must write it.” — Toni Morrison\n\nThe story only you can tell is the one the world is missing.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “If there's a book that you want to read\, but it hasn't been written yet\, then you must write it.” — Toni Morrison
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270120
+DTSTAMP:20261221T070452Z
+DTSTART:20270120T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“First forget inspiration. Habit is more dependable.” — Octavia E. Butler\n\nSame time\, same place\, every day. Habit writes the book.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “First forget inspiration. Habit is more dependable.” — Octavia E. Butler
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270121
+DTSTAMP:20261221T070452Z
+DTSTART:20270121T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.” — Samuel Beckett\n\nDraft two only has to fail better than draft one.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.” — Samuel Beckett
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270122
+DTSTAMP:20261221T070452Z
+DTSTART:20270122T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“Until the lions have their own historians\, the history of the hunt will always glorify the hunter.” — African proverb\, quoted by Chinua Achebe\n\nTell your town's\, your family's\, your people's story yourself.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “Until the lions have their own historians\, the history of the hunt will always glorify the hunter.” — African proverb\, quoted by Chinua Achebe
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270123
+DTSTAMP:20261221T070452Z
+DTSTART:20270123T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“Don't loaf and invite inspiration\; light out after it with a club.” — Jack London\n\nGo to the desk first. Inspiration usually arrives late.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “Don't loaf and invite inspiration\; light out after it with a club.” — Jack London
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270124
+DTSTAMP:20261221T070452Z
+DTSTART:20270124T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“Start writing\, no matter what. The water does not flow until the faucet is turned on.” — Louis L'Amour\n\nTen bad sentences turn the tap on.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “Start writing\, no matter what. The water does not flow until the faucet is turned on.” — Louis L'Amour
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270125
+DTSTAMP:20261221T070452Z
+DTSTART:20270125T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“There is no greater agony than bearing an untold story inside you.” — Maya Angelou\n\nLet it out\, one page at a time.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “There is no greater agony than bearing an untold story inside you.” — Maya Angelou
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270126
+DTSTAMP:20261221T070452Z
+DTSTART:20270126T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“The scariest moment is always just before you start.” — Stephen King\n\nStart\, and the fear shrinks.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “The scariest moment is always just before you start.” — Stephen King
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270127
+DTSTAMP:20261221T070452Z
+DTSTART:20270127T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“धीरे-धीरे रे मना\, धीरे सब कुछ होय। माली सींचे सौ घड़ा\, ऋतु आए फल होय॥” — Kabir\n(Slowly\, O mind\, everything happens slowly. The gardener may pour a hundred pots\, but fruit comes only in its season.)\n\nCraft grows with daily watering\, not one big push. Do today's small page.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “धीरे-धीरे रे मना\, धीरे सब कुछ होय। माली सींचे सौ घड़ा\, ऋतु आए फल होय॥” — Kabir
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270128
+DTSTAMP:20261221T070452Z
+DTSTART:20270128T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“काल करे सो आज कर\, आज करे सो अब। पल में परलय होएगी\, बहुरि करेगा कब॥” — Kabir\n(What you'd do tomorrow\, do today\; what you'd do today\, do now. The world may end in a moment — when will you do it then?)\n\nOpen the draft now\, before the excuses arrive.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “काल करे सो आज कर\, आज करे सो अब। पल में परलय होएगी\, बहुरि करेगा कब॥” — Kabir
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270129
+DTSTAMP:20261221T070452Z
+DTSTART:20270129T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“लहरों से डर कर नौका पार नहीं होती\, कोशिश करने वालों की कभी हार नहीं होती।” — Sohanlal Dwivedi\n(A boat afraid of the waves never crosses\; those who keep trying are never defeated.)\n\nEvery rejection is a wave\, not the end of the river. (Often wrongly credited to Harivansh Rai Bachchan\; always check who wrote a line.)\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “लहरों से डर कर नौका पार नहीं होती\, कोशिश करने वालों की कभी हार नहीं होती।” — Sohanlal Dwivedi
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270130
+DTSTAMP:20261221T070452Z
+DTSTART:20270130T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“क्या हार में\, क्या जीत में\, किंचित नहीं भयभीत मैं” — Shivmangal Singh 'Suman'\n(In defeat or in victory\, I am not the least afraid.)\n\nWrite as if the result doesn't scare you. Publish\, pitch\, repeat.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “क्या हार में\, क्या जीत में\, किंचित नहीं भयभीत मैं” — Shivmangal Singh 'Suman'
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270131
+DTSTAMP:20261221T070452Z
+DTSTART:20270131T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“सच है\, विपत्ति जब आती है\, कायर को ही दहलाती है” — Ramdhari Singh 'Dinkar'\n(It's true: when hardship comes\, it only frightens the coward.)\n\nA blank page is a small hardship. Meet it like Karna met his.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “सच है\, विपत्ति जब आती है\, कायर को ही दहलाती है” — Ramdhari Singh 'Dinkar'
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270201
+DTSTAMP:20261221T070452Z
+DTSTART:20270201T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“कैसे आकाश में सूराख़ नहीं हो सकता\, एक पत्थर तो तबीअ'त से उछालो यारो” — Dushyant Kumar\n(Who says the sky can't be pierced? Just throw one stone with all your heart\, friends.)\n\nOne piece written with full heart can open a door no plan could.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “कैसे आकाश में सूराख़ नहीं हो सकता\, एक पत्थर तो तबीअ'त से उछालो यारो” — Dushyant Kumar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270202
+DTSTAMP:20261221T070452Z
+DTSTART:20270202T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“कुछ सपनों के मर जाने से जीवन नहीं मरा करता है” — Gopaldas Neeraj\n(Life does not die just because a few dreams die.)\n\nA failed script or a dead draft is not a dead writer. Start the next one.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “कुछ सपनों के मर जाने से जीवन नहीं मरा करता है” — Gopaldas Neeraj
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270203
+DTSTAMP:20261221T070452Z
+DTSTART:20270203T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“शाख़ों से टूट जाएँ वो पत्ते नहीं हैं हम\, आँधी से कोई कह दे कि औक़ात में रहे” — Rahat Indori\n(We are not leaves that break off the branch — someone tell the storm to stay in its place.)\n\nCriticism will blow. Stay on your branch and keep growing.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “शाख़ों से टूट जाएँ वो पत्ते नहीं हैं हम\, आँधी से कोई कह दे कि औक़ात में रहे” — Rahat Indori
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270204
+DTSTAMP:20261221T070452Z
+DTSTART:20270204T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“मैं ने कल शब चाहतों की सब किताबें फाड़ दीं\, सिर्फ़ इक काग़ज़ पे लिक्खा लफ़्ज़-ए-माँ रहने दिया” — Munawwar Rana\n(Last night I tore up every book of my desires\; I kept just one paper\, with the word 'Mother' written on it.)\n\nOne true word can outweigh a library. Write the thing you truly love.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “मैं ने कल शब चाहतों की सब किताबें फाड़ दीं\, सिर्फ़ इक काग़ज़ पे लिक्खा लफ़्ज़-ए-माँ रहने दिया” — Munawwar Rana
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270205
+DTSTAMP:20261221T070452Z
+DTSTART:20270205T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“एक आँसू भी हुकूमत के लिए ख़तरा है\, तुम ने देखा नहीं आँखों का समुंदर होना” — Munawwar Rana\n(Even a single tear is a threat to those in power — you haven't seen eyes turn into an ocean.)\n\nA small\, honest detail can carry more force than a speech.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “एक आँसू भी हुकूमत के लिए ख़तरा है\, तुम ने देखा नहीं आँखों का समुंदर होना” — Munawwar Rana
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270206
+DTSTAMP:20261221T070452Z
+DTSTART:20270206T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“अपने को बड़ा रखने की छोटी-सी कोशिश भी\, दुनिया को बड़ा रखने की कोशिश है।” — Kunwar Narain\n(Even a small effort to keep yourself large is an effort to keep the world large.)\n\nYour daily page widens more than your own life.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “अपने को बड़ा रखने की छोटी-सी कोशिश भी\, दुनिया को बड़ा रखने की कोशिश है।” — Kunwar Narain
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270207
+DTSTAMP:20261221T070452Z
+DTSTART:20270207T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“मैं अकेला ही चला था जानिब-ए-मंज़िल मगर\, लोग साथ आते गए और कारवाँ बनता गया” — Majrooh Sultanpuri\n(I set out alone towards the goal\, but people kept joining\, and it became a caravan.)\n\nReaders arrive one by one. Keep walking.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “मैं अकेला ही चला था जानिब-ए-मंज़िल मगर\, लोग साथ आते गए और कारवाँ बनता गया” — Majrooh Sultanpuri
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270208
+DTSTAMP:20261221T070452Z
+DTSTART:20270208T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“बोल कि लब आज़ाद हैं तेरे” — Faiz Ahmad Faiz\n(Speak\, for your lips are free.)\n\nYour voice is yours. Use it on the page today.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “बोल कि लब आज़ाद हैं तेरे” — Faiz Ahmad Faiz
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270209
+DTSTAMP:20261221T070452Z
+DTSTART:20270209T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“ख़ुदी को कर बुलंद इतना कि हर तक़दीर से पहले\, ख़ुदा बंदे से ख़ुद पूछे बता तेरी रज़ा क्या है” — Allama Iqbal\n(Raise your self so high that before every fate is written\, God himself asks you: tell me\, what do you wish?)\n\nBuild your skill so well that the work starts asking for you.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “ख़ुदी को कर बुलंद इतना कि हर तक़दीर से पहले\, ख़ुदा बंदे से ख़ुद पूछे बता तेरी रज़ा क्या है” — Allama Iqbal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270210
+DTSTAMP:20261221T070452Z
+DTSTART:20270210T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“जो बीत गई सो बात गई” — Harivansh Rai Bachchan\n(What has passed is past.)\n\nYesterday's bad draft is over. Today's page is new.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “जो बीत गई सो बात गई” — Harivansh Rai Bachchan
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270211
+DTSTAMP:20261221T070452Z
+DTSTART:20270211T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“बाबू मोशाय\, ज़िंदगी बड़ी होनी चाहिए\, लंबी नहीं।” — Gulzar (dialogue)\, Anand (1971)\n(Babumoshai\, life should be big\, not long.)\n\nA short piece can be big. Don't wait for the novel to start writing well.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “बाबू मोशाय\, ज़िंदगी बड़ी होनी चाहिए\, लंबी नहीं।” — Gulzar (dialogue)\, Anand (1971)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270212
+DTSTAMP:20261221T070452Z
+DTSTART:20270212T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“पिक्चर अभी बाक़ी है\, मेरे दोस्त।” — Om Shanti Om (2007)\n(The picture isn't over yet\, my friend.)\n\nIf your story hasn't worked out yet\, it isn't the end yet. Keep revising.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “पिक्चर अभी बाक़ी है\, मेरे दोस्त।” — Om Shanti Om (2007)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270213
+DTSTAMP:20261221T070452Z
+DTSTART:20270213T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“যদি তোর ডাক শুনে কেউ না আসে তবে একলা চলো রে” — Rabindranath Tagore\n(If no one answers your call\, walk on alone.)\n\nNobody needs to approve your project before you begin.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “যদি তোর ডাক শুনে কেউ না আসে তবে একলা চলো রে” — Rabindranath Tagore
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270214
+DTSTAMP:20261221T070452Z
+DTSTART:20270214T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“முயற்சி திருவினை ஆக்கும் முயற்றின்மை இன்மை புகுத்தி விடும்” — Thiruvalluvar\n(Effort brings prosperity\; the lack of effort brings poverty.)\n\nTwo thousand years ago a Tamil poet said it: the work is the way.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “முயற்சி திருவினை ஆக்கும் முயற்றின்மை இன்மை புகுத்தி விடும்” — Thiruvalluvar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270215
+DTSTAMP:20261221T070452Z
+DTSTART:20270215T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“بشنو این نی چون شکایت می‌کند، از جدایی‌ها حکایت می‌کند” — Rumi\n(Listen to this reed\, how it complains\, telling the tale of separations.)\n\nEvery great story starts with a longing. What does your character miss?\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “بشنو این نی چون شکایت می‌کند، از جدایی‌ها حکایت می‌کند” — Rumi
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270216
+DTSTAMP:20261221T070452Z
+DTSTART:20270216T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“其实地上本没有路，走的人多了，也便成了路。” — Lu Xun\n(There were no roads on the earth at first\; when many people walk the same way\, a road is made.)\n\nYour style is a road you make by writing it\, day after day.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “其实地上本没有路，走的人多了，也便成了路。” — Lu Xun
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270217
+DTSTAMP:20261221T070452Z
+DTSTART:20270217T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“七転び八起き” — Japanese proverb\n(Fall down seven times\, get up eight.)\n\nCount rewrites as get-ups\, not as falls.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “七転び八起き” — Japanese proverb
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270218
+DTSTAMP:20261221T070452Z
+DTSTART:20270218T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“Caminante\, no hay camino\, se hace camino al andar.” — Antonio Machado\n(Traveller\, there is no road\; the road is made by walking.)\n\nThere's no perfect plan to wait for. The writing makes the path.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “Caminante\, no hay camino\, se hace camino al andar.” — Antonio Machado
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kqd-spark-20270219
+DTSTAMP:20261221T070452Z
+DTSTART:20270219T080000
+DURATION:PT15M
+SUMMARY:✍️ 10 minutes of writing
+DESCRIPTION:“على هذه الأرض ما يستحق الحياة” — Mahmoud Darwish\n(On this earth there is what makes life worth living.)\n\nNotice small things worth living for\, and put one in today's page.\n\nOpen Kagaz Qalam Dawaat and write for 10 minutes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✍️ “على هذه الأرض ما يستحق الحياة” — Mahmoud Darwish
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

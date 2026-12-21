@@ -74,14 +74,14 @@ function doneLessons(){ return KK.tracks.reduce((a,t)=>a+(S.done[t.id]||[]).leng
 
 /* ---------------- navigation ---------------- */
 const NAV = [
- ["Start", [["home","🏠","Home"],["planner","🗓️","My Plan & Wall Calendar"],["weekly","✅","Weekly Tasks"]]],
+ ["Start", [["home","🏠","Home"],["compass","🧭","Writer Compass"],["planner","🗓️","My Plan & Wall Calendar"],["weekly","✅","Weekly Tasks"]]],
  ["Learn", KK.tracks.filter(t=>!t.digital).map(t=>["track/"+t.id, t.icon, t.name]).concat([["genres","🎭","Genre Lab"]])],
  ["Digital & Brands", KK.tracks.filter(t=>t.digital).map(t=>["track/"+t.id, t.icon, t.name])],
  ["Practice", [["desk","✍️","Writing Desk"],["beats","🧩","Beat Board"],["tests","🏆","Tests & Sprints"]]],
  ["Explore", [["library","📚","Library: Books & Videos"],["works","⭐","Must-Study Works"]]],
  ["Research", [["methods","🧭","Methods Atlas"],["readroom","📖","Read & Watch Room"],["history","⏳","History of Storytelling"],["writers","🌏","Writers of the World"],["arabic","🌙","Arabic Storytelling"],["advice","💡","Do's & Don'ts"]]],
  ["Grow", [["money","💰","Money Desk"],["forms","🖋️","Forms Academy"],["guides","🗺️","Career & Craft Guides"],["talks","🎙️","Conferences, Lectures & Podcasts"]]],
- ["You", [["me","👤","Portfolio & Settings"]]]
+ ["You", [["sparks","✨","Daily Sparks"],["me","👤","Portfolio & Settings"]]]
 ];
 function renderNav(){
   const r = route();
@@ -205,13 +205,13 @@ function weekOf(pd, dateStr){ const d = pd.days.find(x=>x.date===dateStr); retur
 const VIEWS = {}, AFTER = {};
 
 VIEWS.home = () => {
-  const {cur} = level(); const q = KK.quotes[dayIndex()%KK.quotes.length];
+  const {cur} = level(); const sp = dayLine(dayIndex());
   const pd = planData(); const td = pd && pd.days.find(d=>d.date===today());
   const next = (()=>{ for(const t of KK.tracks){ const i=t.lessons.findIndex((_,k)=>!(S.done[t.id]||[]).includes(k)); if(i>=0 && (S.done[t.id]||[]).length) return [t,i]; } const t=KK.tracks[0]; return [t,t.lessons.findIndex((_,k)=>!(S.done[t.id]||[]).includes(k))]; })();
   const prompt = KK.prompts[dayIndex()%KK.prompts.length];
   return `
   <section class="hero"><div>
-    <p class="small" style="opacity:.85;margin-bottom:4px">${S.name?`Namaste, ${esc(S.name)}`:"Namaste, writer"} · ${esc(cur[1])}</p>
+    <p class="small" style="opacity:.85;margin-bottom:4px">${S.name?`Namaste, ${esc(S.name)}`:"Namaste, writer"} · ${esc(cur[1])}${S.compass?` · ${CQ.types[S.compass.type][0]} ${esc(cName(S.compass.type))}`:""}</p>
     <h1>Learn to write anything that moves people.</h1>
     <p>Stories, films, series, documentaries, shorts and stand-up — Indian and global craft, commercial and art. Self-paced, gamified, and completely offline.</p>
     <div class="row" style="margin-top:16px">
@@ -233,8 +233,9 @@ VIEWS.home = () => {
       ${td ? `<h3>${td.ic} ${esc(td.lab)}</h3><p>${esc(td.txt)}</p><a class="btn sm" href="#/weekly">Go to weekly tasks →</a>`
            : `<h3>Continue: ${next[0].icon} ${esc(next[0].lessons[Math.max(0,next[1])].t)}</h3><p class="muted small">${esc(next[0].name)}</p><a class="btn sm pri" href="#/track/${next[0].id}">Open lesson →</a>`}
     </div>
-    <div class="card"><div class="muted small">QUOTE OF THE DAY</div><p class="quote">“${esc(QT(q))}”</p><div class="small muted">— ${esc(q[1])}</div></div>
+    <div class="card"><div class="row between"><div class="muted small">✨ ${Lh("TODAY'S SPARK","आज की चिंगारी")}</div><a class="tiny" href="#/sparks">${Lh("All sparks →","सभी चिंगारियाँ →")}</a></div>${sparkHTML(sp, true)}</div>
   </div>
+  ${compassHome()}
   <div class="section-title"><h2>Learning tracks</h2><span class="muted small">Pick any. Mix freely.</span></div>
   <div class="grid auto">${KK.tracks.map(t=>`
     <a class="card click" href="#/track/${t.id}" style="text-decoration:none;color:inherit">
@@ -257,7 +258,7 @@ VIEWS.home = () => {
   </div>`;
 };
 
-AFTER.home = () => { const h = $("#heroEmb"); if (h) h.onclick = () => { const e = $(".kq-emblem", h); e.classList.remove("play"); void e.getBoundingClientRect(); e.classList.add("play"); }; };
+AFTER.home = () => { $$("[data-hgd]").forEach(i => i.onchange = () => { goalTick(+i.dataset.hgd, i.checked); go(); }); const h = $("#heroEmb"); if (h) h.onclick = () => { const e = $(".kq-emblem", h); e.classList.remove("play"); void e.getBoundingClientRect(); e.classList.add("play"); }; };
 /* ---- track ---- */
 function vTrack(id){
   if (T[id].mods) return vModTrack(id);
@@ -367,9 +368,11 @@ AFTER.works = () => $$("[data-w]").forEach(c => c.onchange = () => { S.ticks["w:
 
 /* ---- planner ---- */
 VIEWS.planner = () => {
-  const p = S.plan || {name:S.name, goal:"", tracks:["story","film"], start:ymd(monday(addDays(new Date(),7))), weeks:12, days:6, minutes:45};
+  const C0 = S.compass, fromC = C0 && (!S.plan || S.planFromCompass);
+  const p = Object.assign({name:S.name, goal:"", tracks:["story","film"], start:ymd(monday(addDays(new Date(),7))), weeks:12, days:6, minutes:45}, S.plan||{},
+    fromC ? {name:S.name, goal:C0.goals[1].t, tracks:C0.tracks.slice(), days:Math.max(3,C0.days), minutes:Math.max(20,C0.minutes)} : {});
   const pd = S.plan ? buildPlan(S.plan) : null;
-  return `<h1>🗓️ My Plan & Wall Calendar</h1>
+  return `<h1>🗓️ My Plan & Wall Calendar</h1>${fromC?`<div class="card wk" style="margin:8px 0"><p class="small" style="margin:0">🧭 ${Lh("Filled in from your Writer Compass — change anything, then press the button below.","आपके क़लम-कम्पास से भरा गया — जो चाहें बदलिए, फिर नीचे का बटन दबाइए।")}</p></div>`:""}
   <p class="muted">Set your goal, choose what to learn, and get a week-by-week plan with daily tasks and a best-selling work to study every week. Then export a printable wall calendar (PDF).</p>
   <div class="grid g2" style="margin-top:14px">
    <div class="card">
@@ -413,7 +416,7 @@ AFTER.planner = () => {
     const first = !S.plan;
     S.plan = {name:$("#pname").value.trim(), goal:$("#pgoal").value.trim()||Lh("Become a better writer","बेहतर लेखक बनना"), tracks, start:$("#pstart").value, weeks:+$("#pweeks").value, days:+$("#pdays").value, minutes:+$("#pmin").value};
     if (S.plan.name) S.name = S.plan.name;
-    save(); if (first) addXP(50, "Plan created"); else toast("Plan updated"); go();
+    S.planFromCompass = false; save(); if (first) addXP(50, "Plan created"); else toast("Plan updated"); go();
   };
   const del = $("#pdel"); if (del) del.onclick = () => { if (confirm(UIT("Delete your plan? (Your progress stays.)"))) { S.plan=null; save(); go(); } };
   const pr = $("#pprint"); if (!pr) return;
@@ -422,7 +425,7 @@ AFTER.planner = () => {
     const pd = buildPlan(S.plan); const st = new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
     const escI = s => s.replace(/([,;\\])/g,"\\$1");
     const ev = pd.days.filter(d=>!d.rest).map((d,i)=>{ const n=ymd(addDays(parse(d.date),1)).replace(/-/g,"");
-      return `BEGIN:VEVENT\r\nUID:kqd-${d.date}-${i}\r\nDTSTAMP:${st}\r\nDTSTART;VALUE=DATE:${d.date.replace(/-/g,"")}\r\nDTEND;VALUE=DATE:${n}\r\nSUMMARY:${escI(`✍️ ${d.lab}: ${d.txt}`).slice(0,240)}\r\nEND:VEVENT`; }).join("\r\n");
+      return `BEGIN:VEVENT\r\nUID:kqd-${d.date}-${i}\r\nDTSTAMP:${st}\r\nDTSTART;VALUE=DATE:${d.date.replace(/-/g,"")}\r\nDTEND;VALUE=DATE:${n}\r\nSUMMARY:${escI(`✍️ ${d.lab}: ${d.txt}`).slice(0,240)}\r\nDESCRIPTION:${escI((s=>`“${s.main}” — ${s.by}`)(dayLine(i)))}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${escI(`✍️ ${d.lab}`)}\r\nTRIGGER:PT${(S.notif&&S.notif.hour)||8}H\r\nEND:VALARM\r\nEND:VEVENT`; }).join("\r\n");
     download("kagaz-qalam-dawaat-plan.ics", `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kagaz Qalam Dawaat//Plan//EN\r\n${ev}\r\nEND:VCALENDAR\r\n`, "text/calendar");
   };
   $("#ptxt").onclick = () => {
@@ -438,7 +441,7 @@ function printCalendar(){
     <h1>${HI?(p.name?esc(p.name)+" का रचनात्मक लर्निंग कैलेंडर":"मेरा रचनात्मक लर्निंग कैलेंडर"):esc(p.name?p.name+"'s":"My")+" Creative Learning Calendar"}</h1></div>
     <div class="g"><b>${Lh("Goal","लक्ष्य")}:</b> ${esc(p.goal)}<br>${Lh(`${p.weeks} weeks · ${p.days} days/week · ${p.minutes} min/day`,`${p.weeks} हफ़्ते · हफ़्ते में ${p.days} दिन · रोज़ ${p.minutes} मिनट`)}<br>${p.tracks.map(t=>T[t].icon+" "+esc(T[t].name)).join(" · ")}</div></div>
     <div class="poster-weeks">${pd.weeks.map(w=>`<div><b>W${w.i+1} · ${nice(parse(w.start))}</b><br>${T[w.tid].icon} ${esc(w.title)}<br>⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}</div>`).join("")}</div>
-    <div class="pp-quote">“${esc(QT(q[0]))}” — ${esc(q[0][1])}</div></section>`;
+    <div class="pp-quote">${(s=>`“${esc(s.main)}” — ${esc(s.by)}`)(dayLine(0))}</div></section>`;
   let m = new Date(start.getFullYear(), start.getMonth(), 1), qi = 1;
   while (m <= end) {
     const y=m.getFullYear(), mo=m.getMonth(), dim=new Date(y,mo+1,0).getDate(), lead=dow(m);
@@ -448,12 +451,12 @@ function printCalendar(){
     for (let d=1; d<=dim; d++){ const k=`${y}-${pad(mo+1)}-${pad(d)}`, t=map[k];
       cells += `<div class="${t&&t.rest?"rest":""}"><span class="n">${d}</span> ${t?`${t.ic} <b>${esc(t.lab)}</b><br>${esc(t.txt.length>80?t.txt.slice(0,78)+"…":t.txt)}`:""}</div>`; }
     const tail = (7 - (lead+dim)%7)%7; cells += Array(tail).fill(`<div class="x"></div>`).join("");
-    const qq = q[qi++ % q.length];
+    const qq = dayLine(qi++);
     html += `<section class="pp"><div class="pp-head"><h1>${MONTHS[mo]} ${y}</h1><div class="g"><b>${Lh("Goal","लक्ष्य")}:</b> ${esc(p.goal)}</div></div>
       <div class="cal">${cells}</div>
       <div class="pp-foot"><div class="b"><b>${Lh("This month I learn","इस महीने मैं सीखूँगा/सीखूँगी")}</b><br>${wk.map(w=>`${T[w.tid].icon} ${esc(w.title)}`).join("<br>")}</div>
       <div class="b"><b>${Lh("Must read / watch","ज़रूर पढ़ें / देखें")}</b><br>${wk.map(w=>`⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}`).join("<br>")}</div>
-      <div class="b"><b>${Lh("Creative tests","रचनात्मक टेस्ट")}</b><br>${wk.map(w=>`🏆 ${esc(w.ch.length>70?w.ch.slice(0,68)+"…":w.ch)}`).join("<br>")}<br><i>“${esc(QT(qq))}” — ${esc(qq[1])}</i></div></div></section>`;
+      <div class="b"><b>${Lh("Creative tests","रचनात्मक टेस्ट")}</b><br>${wk.map(w=>`🏆 ${esc(w.ch.length>70?w.ch.slice(0,68)+"…":w.ch)}`).join("<br>")}<br><i>“${esc(qq.main)}” — ${esc(qq.by)}</i></div></div></section>`;
     m = new Date(y, mo+1, 1);
   }
   $("#print").innerHTML = html; if (!S.ticks["xp:cal:"+today()]) { S.ticks["xp:cal:"+today()]=true; addXP(10, "Calendar exported"); } setTimeout(()=>window.print(), 200);
@@ -689,6 +692,7 @@ VIEWS.me = () => {
     <h3 style="margin-top:14px">Backup (offline-safe)</h3><p class="small muted">Progress lives in this browser. Download a backup file to move to another device.</p>
     <div class="row"><button class="btn sm" id="mexp">⬇️ Export backup</button><label class="btn sm" style="margin:0;color:var(--ink)">⬆️ Import backup<input type="file" id="mimp" accept=".json" hidden></label><button class="btn sm" id="mreset">Reset all</button></div>
    </div>
+   <div class="grid" style="gap:16px">${notifCard()}<div class="card"><h3>🧭 ${Lh("Writer Compass","क़लम-कम्पास")}</h3><p class="small muted">${S.compass?Lh(`You're ${CQ.types[S.compass.type][1]} ${CQ.types[S.compass.type][0]}. Your reasons can change — retake it anytime.`,`आप ${CQ.types[S.compass.type][2]} ${CQ.types[S.compass.type][0]} हैं। वजहें बदल सकती हैं — कभी भी फिर से दीजिए।`):Lh("Five easy questions that set your path and goals.","पाँच आसान सवाल जो आपकी राह और लक्ष्य तय करते हैं।")}</p><a class="btn sm" href="#/compass" id="mcmp">${S.compass?Lh("Retake","फिर से दें"):Lh("Start","शुरू करें")}</a></div></div>
    <div class="card"><h3>Badges</h3><div class="grid g2" style="gap:8px">${BADGES.map(b=>{const ok=b[3](); return `<div class="row" style="opacity:${ok?1:.4}"><span style="font-size:1.6rem">${b[0]}</span><div><b class="small">${b[1]}</b><div class="tiny muted">${b[2]}</div></div></div>`;}).join("")}</div></div>
   </div>
   <div class="section-title"><h2>My writing portfolio</h2><button class="btn sm" id="mport">⬇️ Download portfolio</button></div>
@@ -700,7 +704,8 @@ VIEWS.me = () => {
   <div class="card">${S.log.length?`<table>${S.log.slice(0,10).map(l=>`<tr><td>${esc(l.d)}</td><td>${esc(l.why)}</td><td>+${l.n}</td></tr>`).join("")}</table>`:`<span class="muted">Nothing yet.</span>`}</div>`;
 };
 AFTER.me = () => {
-  $("#mname").oninput = e => { S.name=e.target.value; save(); };
+  $("#mname").oninput = e => { S.name=e.target.value; save(); }; notifWire();
+  const mc = $("#mcmp"); if (mc && S.compass) mc.onclick = e => { e.preventDefault(); CP = {i:0, a:{why:S.compass.why.slice(), what:S.compass.what.slice(), stage:S.compass.stage, time:S.compass.time, lang:S.compass.lang}}; location.hash = "#/compass"; };
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme=b.dataset.th; save(); go(); });
   $("#mread").onchange = e => { S.font.read=e.target.value; save(); applyFonts(); };
   $("#mwrap").onchange = e => { S.font.wrap=e.target.value; save(); applyFonts(); };
@@ -1336,7 +1341,7 @@ function saathiInit(){
   </div>`);
   const P=$("#qsPanel"), B=$("#qsBtn");
   const open = () => { P.classList.add("on"); B.classList.remove("pulse"); if (!S.qsSeen) { S.qsSeen=true; save(); }
-    if (!$("#qsLog").children.length) qsMsg("bot", esc(AT(QS.hello))); setTimeout(()=>$("#qsIn").focus({preventScroll:true}), 50); };
+    if (!$("#qsLog").children.length) { qsMsg("bot", esc(AT(QS.hello))); if (S.compass) { const c=S.compass, ty=CQ.types[c.type]; qsMsg("bot", Lh(`${S.name?esc(S.name)+", y":"Y"}our Writer Compass says you're <b>${esc(ty[1])}</b> ${ty[0]}. A good next step: <a href="#/track/${c.tracks[0]}">${esc(T[c.tracks[0]].name)}</a>.`,`${S.name?esc(S.name)+", आ":"आ"}पका क़लम-कम्पास कहता है कि आप <b>${esc(ty[2])}</b> ${ty[0]} हैं। अगला अच्छा क़दम: <a href="#/track/${c.tracks[0]}">${esc(T[c.tracks[0]].name)}</a>।`)); } } setTimeout(()=>$("#qsIn").focus({preventScroll:true}), 50); };
   B.onclick = () => P.classList.contains("on") ? P.classList.remove("on") : open();
   $("#qsX").onclick = () => P.classList.remove("on");
   $("#qsForm").onsubmit = e => { e.preventDefault(); const v=$("#qsIn").value.trim(); if (!v) return; $("#qsIn").value=""; qsReply(v); };
@@ -1348,6 +1353,188 @@ function saathiInit(){
   window.qsOpen = open;
 }
 
+/* ---------------- daily spark: motivational lines (data-quotes.js) ---------------- */
+const SP = (KK.inspire || []).filter(q => q && q.t);
+function dayLine(i){
+  if (!SP.length) { const q = KK.quotes[((i%KK.quotes.length)+KK.quotes.length)%KK.quotes.length]; return {main:QT(q), sub:"", by:q[1], w:"", why:"", u:"", idea:false, o:"en"}; }
+  const q = SP[((i % SP.length) + SP.length) % SP.length];
+  const own = HI ? (q.o==="hi" || q.o==="ur") : q.o==="en";
+  const main = (HI && q.o==="en") ? (q.hi || q.t) : q.t;
+  const sub = own ? "" : (HI ? (q.o==="en" ? q.t : q.hi) : q.en) || "";
+  return {main, sub, by:q.by, w:q.w||"", why:(q.why||[])[HI?1:0]||"", u:q.u||"", idea:q.v==="idea", o:q.o, rtl:/^(ur|ar|fa)$/.test(q.o) && main===q.t};
+}
+const LANGN = {hi:["Hindi","हिन्दी"],ur:["Urdu","उर्दू"],en:["English","अंग्रेज़ी"],bn:["Bengali","बांग्ला"],ta:["Tamil","तमिल"],fa:["Persian","फ़ारसी"],zh:["Chinese","चीनी"],ja:["Japanese","जापानी"],es:["Spanish","स्पेनिश"],ar:["Arabic","अरबी"],de:["German","जर्मन"]};
+function sparkHTML(s, full){
+  const ln = LANGN[s.o] ? LANGN[s.o][HI?1:0] : "";
+  return `<p class="quote"${s.rtl?' dir="rtl" style="text-align:right"':""}>“${esc(s.main)}”</p>
+   ${s.sub?`<p class="small muted" style="margin:-4px 0 6px">${esc(s.sub)}${ln?` <span class="tiny">(${Lh("from","मूल")} ${esc(ln)})</span>`:""}</p>`:""}
+   <div class="small muted">— ${esc(s.by)}${s.w&&s.w!==s.by?`, <i>${esc(s.w)}</i>`:""}${s.idea?` · <span class="tiny">${Lh("the poem's idea in our words","कविता का भाव, हमारे शब्दों में")}</span>`:""}</div>
+   ${s.why?`<p class="small" style="margin:8px 0 0">💡 ${esc(s.why)}</p>`:""}
+   ${full && s.u?`<a class="tiny" href="${esc(s.u)}" target="_blank" rel="noopener">${Lh("Read the full work ↗","पूरी रचना पढ़ें ↗")}</a>`:""}`;
+}
+VIEWS.sparks = () => `<h1>✨ ${Lh("Daily Sparks","रोज़ की चिंगारी")}</h1>
+  <p class="muted">${Lh("Short lines from Hindi and Urdu poetry, Indian cinema, other Indian languages and world literature — one a day on your Home page, to keep you writing. Each one is credited, with what a writer can take from it.","हिन्दी-उर्दू कविता, भारतीय सिनेमा, दूसरी भारतीय भाषाओं और विश्व साहित्य की छोटी पंक्तियाँ — रोज़ एक, आपके होम पेज पर, ताकि आप लिखते रहें। हर पंक्ति के साथ लेखक का नाम और उससे मिलने वाली सीख।")}</p>
+  <p class="tiny muted">${Lh("Translations are our own and kept short. Follow the links to read the full works by the poets and writers.","अनुवाद हमारे अपने और छोटे हैं। पूरी रचनाएँ पढ़ने के लिए लिंक खोलिए।")}</p>
+  <div class="grid auto" style="margin-top:12px">${SP.map((_,i)=>`<div class="card${i===((dayIndex()%SP.length)+SP.length)%SP.length?" wk":""}">${i===((dayIndex()%SP.length)+SP.length)%SP.length?`<div class="tiny muted">${Lh("TODAY","आज")}</div>`:""}${sparkHTML(dayLine(i), true)}</div>`).join("")}</div>`;
+
+/* ---------------- Writer Compass (first-visit questions → path & goals) ---------------- */
+const CQ = KK.compass;
+let CP = null; // in-progress answers {i, a:{why:[],what:[],stage,time,lang}}
+const cName = t => HI ? CQ.types[t][2] : CQ.types[t][1];
+function compassResult(a){
+  const what = a.what && a.what.length ? a.what : ["unsure"];
+  const mapW = {film:"screen",micro:"screen",reels:"creator",copy:"earn",doc:"voice",poetry:"heart",audio:"memory",essay:"heart",standup:"voice",story:"story",unsure:"fun"};
+  const why = (a.why && a.why.length) ? a.why : [mapW[what[0]] || "story"];
+  const type = why[0], mix = why[1] || null;
+  const optT = o => (CQ.q[1].o.find(x=>x[0]===o)||[])[4] || [];
+  let tracks = [];
+  what.forEach(w => optT(w).forEach(t => { if (T[t] && !tracks.includes(t)) tracks.push(t); }));
+  CQ.types[type][5].forEach(t => { if (T[t] && !tracks.includes(t)) tracks.push(t); });
+  tracks = tracks.slice(0, 4);
+  const st = CQ.q[2].o.find(x=>x[0]===a.stage) || CQ.q[2].o[0];
+  const tm = CQ.q[3].o.find(x=>x[0]===a.time) || CQ.q[3].o[1];
+  const goals = CQ.goals[type].map((g,k) => ({t:g[HI?1:0], when:0, where:k===2?1:0, min:tm[4][1], done:false}));
+  return {why, what, stage:st[0], lv:st[4], time:tm[0], days:tm[4][0], minutes:tm[4][1], lang:a.lang||(HI?"hi":"en"), type, mix, tracks, goals,
+    line:"", at:today()};
+}
+VIEWS.compass = () => {
+  if (S.compass && !CP) return compassCard();
+  if (!CP) CP = {i:0, a:{why:[], what:[]}};
+  const q = CQ.q[CP.i], sel = CP.a[q.id], isSel = v => Array.isArray(sel) ? sel.includes(v) : sel===v;
+  return `<div class="cmp">
+   ${CP.i===0?`<p class="small" style="margin:0 0 4px">${S.name?`${HI?"नमस्ते":"Namaste"}, ${esc(S.name)} 🙏`:`${HI?"नमस्ते":"Namaste"} 🙏`}</p>
+   <h1 style="margin-top:0">🧭 ${Lh("Your Writer Compass","आपका क़लम-कम्पास")}</h1>
+   <p class="muted">${Lh("Five small questions, about a minute. There are no wrong answers — your reasons are what make your writing yours. You can change everything later.","पाँच छोटे सवाल, लगभग एक मिनट। कोई ग़लत जवाब नहीं — आपकी वजहें ही आपके लेखन को आपका बनाती हैं। बाद में सब कुछ बदल सकते हैं।")}</p>`:`<h2 style="margin-top:0">🧭 ${Lh("Writer Compass","क़लम-कम्पास")}</h2>`}
+   <div class="cmp-dots" aria-label="${Lh(`Question ${CP.i+1} of ${CQ.q.length}`,`सवाल ${CP.i+1} / ${CQ.q.length}`)}">${CQ.q.map((_,k)=>`<i class="${k<CP.i?"done":k===CP.i?"on":""}"></i>`).join("")}<span class="tiny muted">${CP.i+1}/${CQ.q.length}</span></div>
+   <div class="card" style="margin-top:12px"><h2 style="margin:0 0 4px">${esc(q[HI?"hi":"en"])}</h2><p class="small muted" style="margin:0 0 12px">${esc(q.sub[HI?1:0])}</p>
+    <div class="cmp-opts" role="${q.multi>1?"group":"radiogroup"}">${q.o.map(o=>`<button class="cmp-o${isSel(o[0])?" on":""}" data-co="${o[0]}" aria-pressed="${isSel(o[0])}"><span class="ci">${o[1]}</span><span>${esc(HI?o[3]:o[2])}</span></button>`).join("")}</div>
+    <div class="row between" style="margin-top:16px"><button class="btn ghost" id="cback" ${CP.i?"":"disabled"}>← ${Lh("Back","पीछे")}</button>
+     <div class="row"><button class="btn ghost" id="cskip">${Lh("Skip for now","अभी छोड़ें")}</button><button class="btn pri" id="cnext">${CP.i===CQ.q.length-1?Lh("Show my path ✨","मेरी राह दिखाएँ ✨"):Lh("Next →","आगे →")}</button></div></div>
+   </div></div>`;
+};
+AFTER.compass = () => {
+  if (!CP) return AFTER.compassCard();
+  const q = CQ.q[CP.i];
+  $$("[data-co]").forEach(b => b.onclick = () => { const v = b.dataset.co;
+    if (q.multi > 1) { let arr = CP.a[q.id] || []; arr = arr.includes(v) ? arr.filter(x=>x!==v) : arr.concat(v);
+      if (v==="unsure") arr = arr.includes("unsure") ? ["unsure"] : arr; else arr = arr.filter(x=>x!=="unsure");
+      if (arr.length > q.multi) { arr = arr.slice(-q.multi); } CP.a[q.id] = arr; }
+    else { CP.a[q.id] = v; setTimeout(() => { if (CP && CP.i < CQ.q.length-1 && CQ.q[CP.i]===q) { CP.i++; go(); } }, 220); }
+    $$("[data-co]").forEach(x => { const on = Array.isArray(CP.a[q.id]) ? CP.a[q.id].includes(x.dataset.co) : CP.a[q.id]===x.dataset.co; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); });
+  $("#cback").onclick = () => { if (CP.i) { CP.i--; go(); } };
+  $("#cskip").onclick = () => { CP = null; S.compassSkip = today(); save(); location.hash = "#/home"; };
+  $("#cnext").onclick = () => { if (CP.i < CQ.q.length-1) { CP.i++; go(); return; }
+    const first = !S.compass; const old = S.compass;
+    S.compass = compassResult(CP.a); if (old && old.line) S.compass.line = old.line; CP = null; save();
+    if (first) addXP(30, "Writer Compass done"); go(); };
+};
+function compassCard(){
+  const c = S.compass, ty = CQ.types[c.type], mx = c.mix && CQ.types[c.mix];
+  const lvN = {b:Lh("🌱 Beginner","🌱 शुरुआती"),a:Lh("🔥 Advanced","🔥 उन्नत"),p:Lh("👑 Professional","👑 पेशेवर")}[c.lv];
+  const opt = (arr, v) => arr.map((x,k)=>`<option value="${k}" ${+v===k?"selected":""}>${esc(x[HI?1:0])}</option>`).join("");
+  return `<h1>🧭 ${Lh("Your Writer Compass","आपका क़लम-कम्पास")}</h1>
+  <div class="card cmp-res"><div class="row" style="gap:14px;align-items:center"><span style="font-size:3rem">${ty[0]}</span>
+   <div><div class="tiny muted">${Lh("YOU ARE","आप हैं")}</div><h2 style="margin:0">${esc(ty[1])} · ${esc(ty[2])}</h2>
+   <div class="small muted">${esc(HI?ty[4]:ty[3]+" — "+ty[6])}</div>
+   ${mx?`<div class="small" style="margin-top:4px">${Lh("with a touch of","साथ में थोड़ा-सा")} ${mx[0]} <b>${esc(cName(c.mix))}</b></div>`:""}</div></div>
+   <label for="cline" style="margin-top:14px">${Lh("Why writing matters to me (in my own words)","लिखना मेरे लिए क्यों ज़रूरी है (मेरे अपने शब्दों में)")}</label>
+   <input type="text" id="cline" value="${esc(c.line)}" placeholder="${Lh("e.g. So my daughter knows her grandmother's stories","जैसे: ताकि मेरी बेटी अपनी दादी की कहानियाँ जाने")}">
+   <p class="tiny muted" style="margin:4px 0 0">${Lh("This line will greet you on your Home page — on hard days, it's your reason to keep going.","यह पंक्ति आपके होम पेज पर दिखेगी — मुश्किल दिनों में यही आपको आगे बढ़ाएगी।")}</p></div>
+  ${c.why.includes("heart")?`<div class="card" style="margin-top:12px;border-left:4px solid var(--gold)"><p class="small" style="margin:0">🤍 ${esc(CQ.heal[HI?1:0])}</p></div>`:""}
+  <div class="section-title"><h2>${Lh("Your starting path","आपकी शुरुआती राह")}</h2><span class="muted small">${lvN} · ${c.days}×${c.minutes} ${Lh("min a week","मिनट / हफ़्ता")}</span></div>
+  <div class="grid auto">${c.tracks.map((t,k)=>`<a class="card click" href="#/track/${t}" data-ct="${t}" style="text-decoration:none;color:inherit"><div class="row between"><span style="font-size:1.8rem">${T[t].icon}</span>${k===0?`<span class="chip">${Lh("Start here","यहाँ से शुरू")}</span>`:""}</div><h3 style="margin:6px 0 2px">${esc(T[t].name)}</h3><p class="small muted" style="margin:0">${esc(T[t].tag||"")}</p><div class="tiny muted" style="margin-top:6px">${lvN}</div></a>`).join("")}</div>
+  <div class="section-title"><h2>${Lh("My 3 goals","मेरे 3 लक्ष्य")}</h2><span class="muted small">${Lh("Edit them — they're yours.","इन्हें बदलिए — ये आपके हैं।")}</span></div>
+  <div class="grid" style="gap:10px">${c.goals.map((g,k)=>`<div class="card"><div class="row" style="gap:8px;align-items:center"><input type="checkbox" data-gd="${k}" ${g.done?"checked":""} aria-label="${Lh("Done","पूरा")}"><input type="text" data-gt="${k}" value="${esc(g.t)}" style="flex:1;margin:0"></div>
+    <div class="small cmp-if">${Lh("If it's","जब")} <select data-gw="${k}">${opt(CQ.when,g.when)}</select> ${Lh("I'll write","तब मैं")} <select data-gm="${k}">${[10,15,20,30,45,60,90].map(m=>`<option ${+g.min===m?"selected":""}>${m}</option>`).join("")}</select> ${Lh("minutes","मिनट लिखूँगा/लिखूँगी,")} <select data-gp="${k}">${opt(CQ.where,g.where)}</select>.</div></div>`).join("")}</div>
+  <p class="tiny muted">${Lh("Why the “if… then” line? Studies of “implementation intentions” find that deciding when and where you'll act makes people much more likely to follow through.","“जब… तब” वाली पंक्ति क्यों? “इम्प्लीमेंटेशन इंटेंशन” पर हुए शोध बताते हैं कि कब और कहाँ काम करेंगे, यह पहले से तय कर लेने से काम पूरा होने की संभावना काफ़ी बढ़ जाती है।")}</p>
+  ${c.lang==="ur"?`<p class="small">🖋️ ${Lh("Tip: in the Writing Desk choose the Noto Nastaliq Urdu font — the page turns right-to-left.","सुझाव: लेखन मेज़ में Noto Nastaliq Urdu फ़ॉन्ट चुनिए — पन्ना दाएँ से बाएँ हो जाएगा।")}</p>`:""}
+  ${c.lang==="hi"&&!HI?`<p class="small">🇮🇳 <button class="btn sm" id="chi">ऐप हिन्दी में देखें</button></p>`:""}
+  <div class="row" style="margin-top:16px"><button class="btn pri" id="cplan">🗓️ ${Lh(S.plan?"Update my plan from this":"Make my plan from this","इससे मेरी योजना बनाएँ")}</button><a class="btn" href="#/track/${c.tracks[0]}" data-ct="${c.tracks[0]}">▶ ${Lh("Start my first module","पहला मॉड्यूल शुरू करें")}</a>
+   ${navigator.share?`<button class="btn ghost" id="cshare">📤 ${Lh("Share","शेयर करें")}</button>`:""}<button class="btn ghost" id="cagain">↺ ${Lh("Retake","फिर से दें")}</button></div>
+  <p class="tiny muted" style="margin-top:10px">🔒 ${Lh("Your answers stay on this device. Nothing is sent anywhere.","आपके जवाब इसी डिवाइस पर रहते हैं। कुछ भी कहीं नहीं भेजा जाता।")}</p>`;
+}
+AFTER.compassCard = () => {
+  const c = S.compass;
+  $("#cline").oninput = e => { c.line = e.target.value; save(); };
+  $$("[data-gt]").forEach(i => i.oninput = () => { c.goals[+i.dataset.gt].t = i.value; save(); });
+  $$("[data-gw]").forEach(i => i.onchange = () => { c.goals[+i.dataset.gw].when = +i.value; save(); });
+  $$("[data-gp]").forEach(i => i.onchange = () => { c.goals[+i.dataset.gp].where = +i.value; save(); });
+  $$("[data-gm]").forEach(i => i.onchange = () => { c.goals[+i.dataset.gm].min = +i.value; save(); });
+  $$("[data-gd]").forEach(i => i.onchange = () => goalTick(+i.dataset.gd, i.checked));
+  $$("[data-ct]").forEach(a => a.addEventListener("click", () => sessionStorage.setItem("kq.lv."+a.dataset.ct, c.lv)));
+  $("#cplan").onclick = () => { S.planFromCompass = true; save(); location.hash = "#/planner"; };
+  $("#cagain").onclick = () => { CP = {i:0, a:{why:c.why.slice(), what:c.what.slice(), stage:c.stage, time:c.time, lang:c.lang}}; go(); };
+  const sh = $("#cshare"); if (sh) sh.onclick = () => { const ty = CQ.types[c.type];
+    navigator.share({title:"Kagaz Qalam Dawaat", text:Lh(`I'm a ${ty[1]} (${ty[3]}) ${ty[0]} on Kagaz Qalam Dawaat. My first goal: ${c.goals[0].t}`,`काग़ज़ क़लम दवात पर मैं हूँ ${ty[2]} ${ty[0]}। मेरा पहला लक्ष्य: ${c.goals[0].t}`), url:location.origin+location.pathname}).catch(()=>{}); };
+  const hb = $("#chi"); if (hb) hb.onclick = () => setLang("hi");
+};
+function goalTick(k, on){ const c = S.compass; c.goals[k].done = on; save();
+  if (on && !S.ticks["xp:goal:"+c.at+":"+k]) { S.ticks["xp:goal:"+c.at+":"+k] = 1; addXP(40, "Goal reached"); } else renderSide(); }
+function compassHome(){
+  const c = S.compass;
+  if (!c) return `<div class="card wk cmp-cta" style="margin-top:16px"><div class="row between" style="gap:12px;flex-wrap:wrap"><div><div class="muted small">${Lh("NEW HERE?","नए हैं?")}</div>
+    <h3 style="margin:4px 0">🧭 ${Lh("Find your writing path in about a minute","लगभग एक मिनट में अपनी लेखन-राह खोजिए")}</h3>
+    <p class="small muted" style="margin:0">${Lh("Five easy questions about why and what you want to write. You'll get a starting path and three goals you can change anytime.","आप क्यों और क्या लिखना चाहते हैं, इस पर पाँच आसान सवाल। आपको शुरुआती राह और तीन लक्ष्य मिलेंगे, जिन्हें कभी भी बदल सकते हैं।")}</p></div>
+    <a class="btn pri" href="#/compass">${Lh("Start my Writer Compass →","मेरा क़लम-कम्पास शुरू करें →")}</a></div></div>`;
+  const ty = CQ.types[c.type];
+  return `<div class="card cmp-home" style="margin-top:16px"><div class="row between" style="flex-wrap:wrap;gap:8px"><div class="muted small">${ty[0]} ${Lh("MY WRITER COMPASS","मेरा क़लम-कम्पास")} · ${esc(cName(c.type))}</div><a class="tiny" href="#/compass">${Lh("Edit","बदलें")} →</a></div>
+   ${c.line?`<p class="quote" style="margin:6px 0">“${esc(c.line)}”</p>`:`<p class="small muted" style="margin:6px 0">${Lh("Add a line on why writing matters to you →","लिखना आपके लिए क्यों ज़रूरी है, एक पंक्ति जोड़िए →")} <a href="#/compass">${Lh("here","यहाँ")}</a></p>`}
+   <div class="grid" style="gap:4px">${c.goals.map((g,k)=>`<label class="small" style="display:flex;gap:8px;align-items:center;margin:0;color:var(--ink)"><input type="checkbox" data-hgd="${k}" ${g.done?"checked":""}> <span style="${g.done?"text-decoration:line-through;opacity:.6":""}">${esc(g.t)}</span></label>`).join("")}</div></div>`;
+}
+
+/* ---------------- daily reminders: notifications + calendar ---------------- */
+const NOTIF_OK = typeof Notification !== "undefined" && "serviceWorker" in navigator;
+function prefsToSW(){ if (!("caches" in window)) return Promise.resolve();
+  const n = S.notif || {}; return caches.open("kqd-prefs").then(c => c.put("prefs", new Response(JSON.stringify({on:!!n.on, lang:S.lang, name:S.name||"", hour:n.hour||8, last:n.last||""}), {headers:{"Content-Type":"application/json"}}))).catch(()=>{}); }
+async function notifOn(){
+  if (!NOTIF_OK) return toast(Lh("This browser can't show notifications — use the calendar reminder instead.","यह ब्राउज़र सूचनाएँ नहीं दिखा सकता — इसकी जगह कैलेंडर रिमाइंडर लगाइए।"));
+  let p = Notification.permission; if (p === "default") p = await Notification.requestPermission();
+  if (p !== "granted") { toast(Lh("Notifications are blocked. You can allow them in your browser's site settings.","सूचनाएँ बंद हैं। ब्राउज़र की साइट सेटिंग में इन्हें चालू कर सकते हैं।")); return; }
+  S.notif = Object.assign({hour:8}, S.notif||{}, {on:true}); save(); await prefsToSW();
+  let mode = "open";
+  try { const reg = await navigator.serviceWorker.ready;
+    if (reg.periodicSync) { const st = await navigator.permissions.query({name:"periodic-background-sync"}).catch(()=>({state:"denied"}));
+      if (st.state === "granted") { await reg.periodicSync.register("kqd-daily", {minInterval: 24*60*60*1000}); mode = "bg"; } }
+    const s = dayLine(dayIndex());
+    await reg.showNotification(Lh("✍️ Today's spark","✍️ आज की चिंगारी"), {body:`“${s.main}” — ${s.by}`, icon:"img/icon-192.png", badge:"img/icon-64.png", tag:"kqd-daily"});
+  } catch(e) {}
+  S.notif.mode = mode; save(); go();
+  toast(mode==="bg" ? Lh("Daily spark is on","रोज़ की चिंगारी चालू है") : Lh("On — you'll get it when you open the app each day","चालू — रोज़ ऐप खोलने पर मिलेगी"));
+}
+function notifOff(){ S.notif = Object.assign(S.notif||{}, {on:false}); save(); prefsToSW();
+  navigator.serviceWorker && navigator.serviceWorker.ready.then(r => r.periodicSync && r.periodicSync.unregister("kqd-daily")).catch(()=>{}); go(); }
+function sparkICS(){
+  const n = S.notif || {}, h = String(n.hour||8).padStart(2,"0");
+  const st = new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  const escI = s => String(s).replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
+  const ev = Array.from({length:60}, (_,k) => { const d = addDays(new Date(), k+1), ds = ymd(d).replace(/-/g,""), s = dayLine(dayIndex()+k+1);
+    const body = `“${s.main}” — ${s.by}${s.sub?`\n(${s.sub})`:""}${s.why?`\n\n${s.why}`:""}\n\n${Lh("Open Kagaz Qalam Dawaat and write for 10 minutes.","काग़ज़ क़लम दवात खोलिए और 10 मिनट लिखिए।")}`;
+    return `BEGIN:VEVENT\r\nUID:kqd-spark-${ds}\r\nDTSTAMP:${st}\r\nDTSTART:${ds}T${h}0000\r\nDURATION:PT15M\r\nSUMMARY:${escI(Lh("✍️ 10 minutes of writing","✍️ 10 मिनट लेखन"))}\r\nDESCRIPTION:${escI(body)}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${escI(`✍️ “${s.main}” — ${s.by}`).slice(0,200)}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT`; }).join("\r\n");
+  download("kagaz-qalam-dawaat-daily-spark.ics", `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kagaz Qalam Dawaat//Daily spark//EN\r\nX-WR-CALNAME:Kagaz Qalam Dawaat\r\n${ev}\r\nEND:VCALENDAR\r\n`, "text/calendar");
+}
+function notifCard(){
+  const n = S.notif || {}, perm = NOTIF_OK ? Notification.permission : "na";
+  const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  return `<div class="card"><h3>🔔 ${Lh("Daily spark & reminder","रोज़ की चिंगारी और रिमाइंडर")}</h3>
+   <p class="small muted">${Lh("A short line from a poet or writer, and a nudge to write for 10 minutes.","किसी कवि या लेखक की एक छोटी पंक्ति, और 10 मिनट लिखने की याद।")}</p>
+   <label for="nhour">${Lh("Preferred time","पसंदीदा समय")}</label><select id="nhour">${[6,7,8,9,12,17,19,21,22].map(x=>`<option value="${x}" ${(n.hour||8)===x?"selected":""}>${String(x).padStart(2,"0")}:00</option>`).join("")}</select>
+   <h4 style="margin:14px 0 4px">${Lh("1 · Calendar reminder (works on every phone, offline)","1 · कैलेंडर रिमाइंडर (हर फ़ोन पर, बिना इंटरनेट)")}</h4>
+   <p class="tiny muted" style="margin:0 0 6px">${Lh("Adds 60 daily events at your time, each with a different spark. Open the file and add it to Google Calendar, Apple Calendar or Outlook.","आपके समय पर 60 दिन के रोज़ाना इवेंट, हर दिन नई चिंगारी के साथ। फ़ाइल खोलकर Google, Apple या Outlook कैलेंडर में जोड़िए।")}</p>
+   <button class="btn sm pri" id="nics">📅 ${Lh("Download 60-day reminder (.ics)","60 दिन का रिमाइंडर डाउनलोड करें (.ics)")}</button>
+   <h4 style="margin:14px 0 4px">${Lh("2 · App notification","2 · ऐप सूचना")}</h4>
+   ${n.on && perm==="granted" ? `<p class="small">✅ ${n.mode==="bg"?Lh("On. Your phone's browser decides the exact time, about once a day.","चालू। ठीक समय आपका ब्राउज़र तय करता है, लगभग दिन में एक बार।"):Lh("On. This browser can't wake the app in the background, so the spark shows when you open the app.","चालू। यह ब्राउज़र ऐप को पीछे से नहीं जगा सकता, इसलिए चिंगारी ऐप खोलने पर दिखेगी।")}</p><button class="btn sm" id="noff">${Lh("Turn off","बंद करें")}</button>`
+     : `<button class="btn sm" id="non">🔔 ${Lh("Turn on daily spark","रोज़ की चिंगारी चालू करें")}</button>`}
+   <p class="tiny muted" style="margin:8px 0 0">${iOS&&!standalone?Lh("On iPhone, notifications work only after you add this app to your Home Screen (Share → Add to Home Screen, iOS 16.4+), and even then only from a server. Use the calendar reminder for now.","iPhone पर सूचनाएँ तभी चलती हैं जब ऐप होम स्क्रीन पर जोड़ा जाए (शेयर → Add to Home Screen, iOS 16.4+), और तब भी सर्वर से। अभी कैलेंडर रिमाइंडर इस्तेमाल करें।"):Lh("Background daily notifications work best on Android Chrome with the app installed. Everywhere else, the calendar reminder is the reliable choice.","पीछे से रोज़ाना सूचना Android Chrome पर ऐप इंस्टॉल करने पर सबसे अच्छी चलती है। बाक़ी जगह कैलेंडर रिमाइंडर सबसे भरोसेमंद है।")}</p>
+  </div>`;
+}
+function notifWire(){
+  const h = $("#nhour"); if (!h) return;
+  h.onchange = () => { S.notif = Object.assign(S.notif||{}, {hour:+h.value}); save(); prefsToSW(); };
+  $("#nics").onclick = sparkICS;
+  const on = $("#non"); if (on) on.onclick = notifOn;
+  const off = $("#noff"); if (off) off.onclick = notifOff;
+}
+
 /* ---------------- boot ---------------- */
 $("#brandIcon").outerHTML = KK.icon;
 go(); saathiInit(); translate(document.body);
@@ -1357,15 +1544,15 @@ try { if (!sessionStorage.getItem("kq.intro")) { sessionStorage.setItem("kq.intr
 function welcome(){
   const hiGuess = /^hi\b/i.test(navigator.language||"") || HI;
   modal(`<h2 style="margin-top:0">🪶 Welcome · स्वागत है</h2>
-   <p class="small">${HI?"काग़ज़ क़लम दवात में आपका स्वागत है — अपनी रफ़्तार से लिखना सीखें।":"Kagaz Qalam Dawaat is a self-paced writing school. Two quick choices and you're in."}</p>
+   <p class="small">${HI?"काग़ज़ क़लम दवात में आपका स्वागत है। हर लेखक की शुरुआत एक कोरे काग़ज़ और एक वजह से होती है — हमें ख़ुशी है कि आप यहाँ हैं। अपनी रफ़्तार से सीखिए, अपनी भाषा में लिखिए।":"Welcome to Kagaz Qalam Dawaat. Every writer begins with a blank page and a reason — and we're truly glad you're here. Learn at your own pace, write in your own language."}</p>
    <label>Language · भाषा</label><div class="row"><button class="btn ${hiGuess?"":"pri"}" data-wl="en">English</button><button class="btn ${hiGuess?"pri":""}" data-wl="hi">हिन्दी</button></div>
    <label for="wname" style="margin-top:12px">Your name · आपका नाम (optional · वैकल्पिक)</label><input type="text" id="wname" value="${esc(S.name)}" placeholder="${HI?"जैसे सीमा":"e.g. Seema"}">
-   <div class="row" style="margin-top:14px"><button class="btn pri" id="wplan">${HI?"मेरी योजना बनाएँ →":"Make my learning plan →"}</button><button class="btn" id="wgo">${HI?"बस घूमकर देखूँ":"Just explore"}</button></div>`);
+   <div class="row" style="margin-top:14px"><button class="btn pri" id="wplan">${HI?"मेरी लेखन-राह खोजें →":"Find my writing path →"}</button><button class="btn" id="wgo">${HI?"बस घूमकर देखूँ":"Just explore"}</button></div>`);
   let lang = hiGuess ? "hi" : "en";
   $$("[data-wl]").forEach(b => b.onclick = () => { lang=b.dataset.wl; $$("[data-wl]").forEach(x=>x.classList.toggle("pri", x===b)); });
   const done = dest => { S.name = $("#wname").value.trim() || S.name; S.welcomed = true; $("#modal").classList.remove("on");
     if (dest) location.hash = dest; if (lang !== S.lang) setLang(lang); else { saveNow(); go(); } };
-  $("#wplan").onclick = () => done("#/planner"); $("#wgo").onclick = () => done("");
+  $("#wplan").onclick = () => done("#/compass"); $("#wgo").onclick = () => done("");
 }
 if (FRESH && !S.welcomed) setTimeout(welcome, introShown ? 3900 : 300);
 $("#skip").onclick = e => { e.preventDefault(); const v=$("#view"); v.focus(); v.scrollIntoView(); };

@@ -566,9 +566,9 @@ KK.prompts = [
 
 KK.quotes = [
  ["There is no greater agony than bearing an untold story inside you.","Maya Angelou"],
- ["You can't wait for inspiration. You have to go after it with a club.","Jack London"],
+ ["Don't loaf and invite inspiration; light out after it with a club.","Jack London"],
  ["Drama is life with the dull bits cut out.","Alfred Hitchcock"],
- ["Amateurs sit and wait for inspiration, the rest of us just get up and go to work.","Stephen King"],
+ ["First forget inspiration. Habit is more dependable.","Octavia E. Butler"],
  ["Be so good they can't ignore you.","Steve Martin"],
  ["Start writing, no matter what. The water does not flow until the faucet is turned on.","Louis L'Amour"],
  ["Write what should not be forgotten.","Isabel Allende"],

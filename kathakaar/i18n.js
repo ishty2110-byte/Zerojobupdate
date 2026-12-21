@@ -6,7 +6,7 @@ KK.ui = {
 "Home":"होम","My Plan & Wall Calendar":"मेरी योजना और वॉल कैलेंडर","Weekly Tasks":"साप्ताहिक कार्य","Genre Lab":"विधा प्रयोगशाला",
 "Writing Desk":"लेखन मेज़","Beat Board":"बीट बोर्ड","Tests & Sprints":"टेस्ट और स्प्रिंट","Library: Books & Videos":"लाइब्रेरी: किताबें और वीडियो",
 "Must-Study Works":"ज़रूर पढ़ें-देखें","Methods Atlas":"विधियों का एटलस","Read & Watch Room":"पढ़ें और देखें","History of Storytelling":"कथा-कथन का इतिहास",
-"Writers of the World":"दुनिया के लेखक","Do's & Don'ts":"क्या करें, क्या न करें","Portfolio & Settings":"पोर्टफ़ोलियो और सेटिंग्स",
+"Writers of the World":"दुनिया के लेखक","Do's & Don'ts":"क्या करें, क्या न करें","Portfolio & Settings":"पोर्टफ़ोलियो और सेटिंग्स","Writer Compass":"क़लम-कम्पास","Modules done":"पूरे मॉड्यूल","Daily Sparks":"रोज़ की चिंगारी","Writer Compass done":"क़लम-कम्पास पूरा","Goal reached":"लक्ष्य पूरा",
 "Forms Academy":"लेखन-रूप अकादमी","Money Desk":"पैसे की मेज़","Digital & Brands":"डिजिटल और ब्रांड","Career & Craft Guides":"करियर और शिल्प गाइड","Conferences, Lectures & Podcasts":"सम्मेलन, व्याख्यान और पॉडकास्ट",
 "Self-paced writers' school":"स्व-गति लेखक पाठशाला","Works 100% offline. Your progress is saved on this device only.":"100% ऑफ़लाइन चलता है। आपकी प्रगति सिर्फ़ इसी डिवाइस पर सेव होती है।",
 // home
@@ -128,9 +128,9 @@ Object.assign(KK.ui, {
 });
 KK.quotesHi = {
 "There is no greater agony than bearing an untold story inside you.":"अपने भीतर एक अनकही कहानी लिए फिरने से बड़ी कोई पीड़ा नहीं।",
-"You can't wait for inspiration. You have to go after it with a club.":"प्रेरणा का इंतज़ार मत करो। डंडा लेकर उसके पीछे जाना पड़ता है।",
+"Don't loaf and invite inspiration; light out after it with a club.":"आलस में बैठकर प्रेरणा को न्योता मत दो; डंडा लेकर उसके पीछे दौड़ो।",
 "Drama is life with the dull bits cut out.":"नाटक ज़िंदगी ही है, बस उबाऊ हिस्से काटकर।",
-"Amateurs sit and wait for inspiration, the rest of us just get up and go to work.":"नौसिखिए बैठकर प्रेरणा का इंतज़ार करते हैं; बाक़ी हम बस उठकर काम पर लग जाते हैं।",
+"First forget inspiration. Habit is more dependable.":"पहले प्रेरणा को भूल जाइए। आदत ज़्यादा भरोसेमंद है।",
 "Be so good they can't ignore you.":"इतने अच्छे बनो कि लोग तुम्हें अनदेखा न कर सकें।",
 "Start writing, no matter what. The water does not flow until the faucet is turned on.":"कुछ भी हो, लिखना शुरू करो। नल खोले बिना पानी नहीं बहता।",
 "Write what should not be forgotten.":"वह लिखो जिसे भुलाया नहीं जाना चाहिए।",
