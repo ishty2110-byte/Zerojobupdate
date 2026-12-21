@@ -79,7 +79,7 @@ const NAV = [
  ["Digital & Brands", KK.tracks.filter(t=>t.digital).map(t=>["track/"+t.id, t.icon, t.name])],
  ["Practice", [["desk","✍️","Writing Desk"],["beats","🧩","Beat Board"],["tests","🏆","Tests & Sprints"]]],
  ["Explore", [["library","📚","Library: Books & Videos"],["works","⭐","Must-Study Works"]]],
- ["Research", [["methods","🧭","Methods Atlas"],["readroom","📖","Read & Watch Room"],["history","⏳","History of Storytelling"],["writers","🌏","Writers of the World"],["arabic","🌙","Arabic Storytelling"],["advice","💡","Do's & Don'ts"]]],
+ ["Research", [["methods","🧭","Methods Atlas"],["readroom","📖","Read & Watch Room"],["history","⏳","History of Storytelling"],["writers","🌏","Writers of the World"],["top100","🌐","Top 100 Translated Writers"],["arabic","🌙","Arabic Storytelling"],["advice","💡","Do's & Don'ts"]]],
  ["Grow", [["money","💰","Money Desk"],["forms","🖋️","Forms Academy"],["guides","🗺️","Career & Craft Guides"],["talks","🎙️","Conferences, Lectures & Podcasts"]]],
  ["You", [["sparks","✨","Daily Sparks"],["me","👤","Portfolio & Settings"]]]
 ];
@@ -246,7 +246,7 @@ VIEWS.home = () => {
     <a class="card click" href="#/genres" style="text-decoration:none;color:inherit"><span style="font-size:2rem">🎭</span><h3 style="margin-top:8px">Genre Lab</h3><p class="small muted" style="margin:0">${KK.genres.length} genres with conventions, rasa, Indian & global examples and prompts.</p></a>
   </div>
   <div class="section-title"><h2>Research library</h2><span class="muted small">The world of storytelling</span></div>
-  <div class="grid auto">${[["methods","🧭","Methods Atlas",KK.methods.length+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",KK.read.length+" works + "+KK.freeLibs.length+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",KK.writers.length+" life stories, 30+ languages"],["arabic","🌙","Arabic Storytelling","Hakawati, 1001 Nights, maqama, Mahfouz → today"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span style="font-size:1.6rem">${i}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
+  <div class="grid auto">${[["methods","🧭","Methods Atlas",KK.methods.length+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",KK.read.length+" works + "+KK.freeLibs.length+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",KK.writers.length+" life stories, 30+ languages"],["top100","🌐",Lh("Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक"),Lh("India 100 + World 100, with where to read them free","भारत के 100 + दुनिया के 100, मुफ़्त कहाँ पढ़ें")],["arabic","🌙","Arabic Storytelling","Hakawati, 1001 Nights, maqama, Mahfouz → today"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span style="font-size:1.6rem">${i}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
   <div class="section-title"><h2>Grow your career</h2><span class="muted small">Skills, money, rights, courses, events</span></div>
   <div class="grid auto">${[["forms","🖋️","Forms Academy",KK.forms.length+(HI?" लेखन-रूप: अकादमिक, पत्रकारिता, प्रोफ़ेशनल, रचनात्मक":" forms of writing: academic, journalism, professional, creative")],
     ...KK.guides.map(g=>["guides?"+g.id,g.i,tx(g).t,tx(g).d.slice(0,90)+"…"]),
@@ -1553,6 +1553,47 @@ function notifWire(){
   const on = $("#non"); if (on) on.onclick = notifOn;
   const off = $("#noff"); if (off) off.onclick = notifOff;
 }
+
+/* ---------------- Top 100 most-translated writers (data-top100.js) ---------------- */
+let TP = {l:"india", q:"", g:"", free:false};
+const TOPL = () => (KK.top100 && KK.top100[TP.l]) || [];
+VIEWS.top100 = () => {
+  const pq = new URLSearchParams(location.hash.split("?")[1]||""); if (pq.get("l")) TP.l = pq.get("l")==="world" ? "world" : "india";
+  const langs = [...new Set(TOPL().map(w => (w.lang||"").split(/[\/,;]| and /)[0].trim()).filter(Boolean))].sort();
+  const n = l => ((KK.top100||{})[l]||[]).length;
+  return `<h1>🌐 ${Lh("Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक")}</h1>
+  <p class="muted">${Lh("Writers whose work has travelled into the most languages — 100 from India's many languages and 100 from the rest of the world. Each one comes with their key works, why they matter to you as a writer, and where to read them, free and legal links first.","वे लेखक जिनकी रचनाएँ सबसे ज़्यादा भाषाओं में पहुँचीं — भारत की अनेक भाषाओं से 100 और बाक़ी दुनिया से 100। हर लेखक के साथ उनकी ख़ास रचनाएँ, लेखक के तौर पर आपके लिए उनकी सीख, और उन्हें कहाँ पढ़ें — पहले मुफ़्त और क़ानूनी लिंक।")}</p>
+  <div class="tabs" id="tpl" style="margin-top:12px"><button data-l="india" class="${TP.l==="india"?"on":""}">🪔 ${Lh("India","भारत")} (${n("india")})</button><button data-l="world" class="${TP.l==="world"?"on":""}">🌍 ${Lh("World","दुनिया")} (${n("world")})</button></div>
+  <div class="card" style="margin:12px 0"><div class="grid g3">
+   <div><label for="tpq">${Lh("Search","खोजें")}</label><input type="search" id="tpq" value="${esc(TP.q)}" placeholder="${Lh("Name, work, language…","नाम, रचना, भाषा…")}"></div>
+   <div><label for="tpg">${Lh("Language","भाषा")}</label><select id="tpg"><option value="">${Lh("All languages","सभी भाषाएँ")}</option>${langs.map(g=>`<option ${TP.g===g?"selected":""}>${esc(g)}</option>`).join("")}</select></div>
+   <div><label>&nbsp;</label><label class="small" style="cursor:pointer;color:var(--ink);margin:6px 0 0"><input type="checkbox" id="tpf" ${TP.free?"checked":""}> ${Lh("Only writers with a free read","सिर्फ़ जिनकी रचना मुफ़्त पढ़ सकें")}</label></div>
+  </div></div>
+  <div class="small muted" id="tpc"></div><div class="grid auto" id="tpr" style="margin-top:8px"></div>
+  <p class="tiny muted" style="margin-top:14px">${Lh("How we ranked: no single list counts translations reliably, so each writer was scored on how many languages their work is translated into (publishers, national academies, UNESCO's Index Translationum, which stops around 2010), major prizes, and lasting readership. Language counts are approximate. Links go to legal sources only.","हमने क्रम कैसे तय किया: अनुवादों की गिनती का कोई एक भरोसेमंद स्रोत नहीं है, इसलिए हर लेखक को इन बातों पर आँका गया — उनकी रचनाएँ कितनी भाषाओं में अनूदित हुईं (प्रकाशक, राष्ट्रीय अकादमियाँ, यूनेस्को का इंडेक्स ट्रांसलेशनम, जो लगभग 2010 तक का है), बड़े पुरस्कार, और लंबे समय तक पाठकों में लोकप्रियता। भाषाओं की गिनती अनुमानित है। लिंक सिर्फ़ क़ानूनी स्रोतों के हैं।")}</p>`;
+};
+AFTER.top100 = () => {
+  const run = () => { TP.q = $("#tpq").value; TP.g = $("#tpg").value; TP.free = $("#tpf").checked;
+    const res = TOPL().filter(w => (!TP.g || (w.lang||"").includes(TP.g)) && (!TP.free || (w.read||[]).some(r=>r[2]==="free"))
+      && srch([w.n,w.nh,w.lang,w.region,(w.f||[]).join(" "),(w.w||[]).map(x=>x[0]).join(" "),w.hon].join(" "), TP.q));
+    $("#tpc").textContent = Lh(`${res.length} writers`, `${res.length} लेखक`);
+    $("#tpr").innerHTML = res.map(w => {
+      const free = (w.read||[]).filter(r=>r[2]==="free"), paid = (w.read||[]).filter(r=>r[2]!=="free");
+      const tr = T[w.mod];
+      return `<div class="card"><div class="row between"><span class="chip ${TP.l==="india"?"india":"global"}">#${w.rank} · ${esc(w.lang)}</span><span class="tiny muted">${esc(w.y||"")}</span></div>
+       <h3 style="margin:8px 0 0">${esc(HI ? (w.nh||w.n) : w.n)}</h3><div class="tiny muted">${esc(HI ? w.n : (w.nh||""))}${w.region?` · ${esc(w.region)}`:""}</div>
+       ${w.tr?`<div class="small" style="margin:6px 0 2px">🌐 ${Lh(`Translated into about <b>${esc(w.tr)}</b> languages`,`लगभग <b>${esc(w.tr)}</b> भाषाओं में अनूदित`)}</div>`:""}
+       ${w.hon?`<div class="tiny muted">🏅 ${esc(w.hon)}</div>`:""}
+       <div class="small" style="margin:6px 0"><b>${Lh("Read","पढ़ें")}:</b> ${(w.w||[]).map(x=>`<i>${esc(x[0])}</i>${x[1]?` (${esc(x[1])})`:""}`).join(", ")}</div>
+       ${w.why?`<p class="small" style="margin:6px 0">💡 ${esc(w.why[HI?1:0]||w.why[0])}</p>`:""}
+       <div class="row" style="gap:6px;margin-top:6px">${free.map(r=>`<a class="btn sm pri" href="${esc(r[1])}" target="_blank" rel="noopener">📖 ${esc(r[0])} ↗</a>`).join("")}${paid.map(r=>`<a class="btn sm" href="${esc(r[1])}" target="_blank" rel="noopener">🛒 ${esc(r[0])} ↗</a>`).join("")}</div>
+       <div class="row" style="gap:6px;margin-top:8px">${tr?`<a class="btn sm ghost" href="#/track/${w.mod}">${tr.icon} ${Lh("Learn this craft","यह हुनर सीखें")} →</a>`:""}${w.wid!=null&&KK.writers[w.wid]?`<a class="btn sm ghost" href="#/writers?q=${encodeURIComponent(KK.writers[w.wid].n)}">👤 ${Lh("Life story","जीवन-कथा")} →</a>`:""}</div></div>`;
+    }).join("") || `<div class="empty">${Lh("No match.","कुछ नहीं मिला।")}</div>`;
+  };
+  $("#tpq").addEventListener("input", run); $("#tpg").onchange = run; $("#tpf").onchange = run;
+  $$("#tpl button").forEach(b => b.onclick = () => { TP.l = b.dataset.l; TP.g = ""; history.replaceState(null, "", "#/top100?l="+TP.l); go(); });
+  run();
+};
 
 /* ---------------- boot ---------------- */
 $("#brandIcon").outerHTML = KK.icon;
