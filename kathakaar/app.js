@@ -1515,7 +1515,7 @@ async function notifOn(){
     if (reg.periodicSync) { const st = await navigator.permissions.query({name:"periodic-background-sync"}).catch(()=>({state:"denied"}));
       if (st.state === "granted") { await reg.periodicSync.register("kqd-daily", {minInterval: 24*60*60*1000}); mode = "bg"; } }
     const s = dayLine(dayIndex());
-    await reg.showNotification(Lh("✍️ Today's spark","✍️ आज की चिंगारी"), {body:`“${s.main}” — ${s.by}`, icon:"img/icon-192.png", badge:"img/icon-64.png", tag:"kqd-daily"});
+    await reg.showNotification(Lh("✍️ Today's spark","✍️ आज की चिंगारी"), {body:`“${s.main}” — ${s.by}`, icon:"img/kqd-icon-192.png", badge:"img/icon-64.png", tag:"kqd-daily"});
   } catch(e) {}
   S.notif.mode = mode; save(); go();
   toast(mode==="bg" ? Lh("Daily spark is on","रोज़ की चिंगारी चालू है") : Lh("On — you'll get it when you open the app each day","चालू — रोज़ ऐप खोलने पर मिलेगी"));

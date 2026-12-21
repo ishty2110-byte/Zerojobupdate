@@ -10,3 +10,7 @@ Use the `zero-job-update` skill for anything content-related.
 
 Requires Node + Playwright (Chromium), Python 3, ffmpeg.
 Facts must come from sources listed in the day's research.md; mark salary estimates as "approx". No dates in videos or captions.
+
+## Kagaz Qalam Dawaat (writing-school app)
+- `kathakaar/`: offline bilingual (English/Hindi) self-paced writing school, live at kathakaar-writers-school.netlify.app.
+  Use the `kagaz-qalam-dawaat` skill for anything about it (structure, rules, tests, deploy). Show a preview and ask before every deploy.
