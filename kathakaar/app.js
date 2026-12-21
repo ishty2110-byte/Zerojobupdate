@@ -248,6 +248,7 @@ function vTrack(id){
     <a class="btn sm" style="margin-left:auto" href="#/tests?${id}">Take the ${esc(t.name)} quiz</a></div>
   </section>
   ${psychCard(id)}
+  ${lensCard(id)}
   ${["b","a","p"].map(lv=>{ const OL=(KK.oldLevels||{})[id]||[], idx=t.lessons.map((_,i)=>i).filter(i=>(OL[i]||"b")===lv); if(!idx.length) return ""; const me=KK.levelsMeta[lv];
   return `<div class="card lvintro" style="margin-top:16px"><div><b>${me.i} ${me[HI?"hi":"en"]}</b> · <span class="small">${esc(me.sub[HI?"hi":"en"])}</span><div class="tiny muted">${idx.length} ${HI?"पाठ":"lessons"} · ${HI?"हर पाठ में भारतीय और विश्व की असली रचनाओं से उदाहरण":"each lesson has examples from real Indian and global works"}</div></div></div>`
   + idx.map(i=>{const L=t.lessons[i]; return `
@@ -531,7 +532,8 @@ VIEWS.desk = () => {
     <div id="dpv"></div>
    </div>
    <div>
-    <div class="card"><h3>🎯 Logline builder</h3>
+    ${lensPanel()}
+    <div class="card" style="margin-top:12px"><h3>🎯 Logline builder</h3>
      <label>Protagonist (with a flaw)</label><input type="text" id="l1" placeholder="a timid bank clerk">
      <label>wants / must…</label><input type="text" id="l2" placeholder="win a dance competition">
      <label>but…</label><input type="text" id="l3" placeholder="her conservative family is the judge">
@@ -560,6 +562,7 @@ function fountain(src){
 }
 AFTER.desk = () => {
   const m=S.desk.mode, ta=$("#dtext");
+  $("#lensGo").onclick = () => { $("#lensOut").innerHTML = lensAnalyse(ta.value, $("#lensFmt").value); };
   const stat = () => { const w=(ta.value.match(/\S+/g)||[]).length, lines=ta.value.split("\n").length;
     $("#dstat").textContent = m==="screen" ? `${w} words · ~${Math.max(1,Math.round(lines/55))} page(s) ≈ ${Math.max(1,Math.round(lines/55))} min screen time`
       : m==="standup" ? `${w} words · ~${(w/150).toFixed(1)} min on stage` : `${w} words · ~${Math.max(1,Math.ceil(w/250))} page(s) · ${Math.ceil(w/200)} min read`; };
@@ -1027,6 +1030,54 @@ function lvDone(id, k){ const t=T[id], d=S.done[id]||[]; const ix=t.mods.map((m,
 function curLevel(id){ const s=sessionStorage.getItem("kq.lv."+id); if (s && LVK.includes(s)) return s; if (S.lvPick && S.lvPick[id]) return S.lvPick[id];
   for (const k of LVK){ const [a,b]=lvDone(id,k); if (a<b) return k; } return "b"; }
 const XK = {in:["🪔",HI?"भारत":"India","india"], gl:["🌍",HI?"विश्व":"Global","global"], lo:["🏘️",HI?"आपके आसपास":"Near you","local"]};
+/* Language lens: per-track card + a small client-side analyser for the Writing Desk */
+function lensCard(id){
+  const P=(KK.lens||{})[id]; if(!P) return ""; const H=HI, pts=H?P[1]:P[0];
+  return `<details class="card psychcard" style="margin-top:10px;border-color:#7aa2ff"><summary style="cursor:pointer"><b>🔤 ${H?"भाषा-दृष्टि: इस विधा में भाषा कैसे काम करती है":"Language lens: how language works in this form"}</b> <span class="tiny muted">${H?"भाषाविज्ञान पर आधारित":"linguistics-based"}</span></summary>
+  <ul class="small" style="margin:8px 0 6px;padding-left:1.1em">${pts.map(p=>`<li style="margin:4px 0">${esc(p)}</li>`).join("")}</ul>
+  ${id==="lang"?`<a class="btn sm" href="#/desk">${H?"राइटिंग डेस्क खोलें →":"Open the Writing Desk →"}</a>`:`<a class="btn sm" href="#/track/lang">${H?"भाषा-दृष्टि ट्रैक खोलें →":"Open the Language Lens track →"}</a>`}</details>`;
+}
+const LENS_FMT = {prose:[25,"Prose / story","गद्य / कहानी",230],dialogue:[12,"Screen dialogue","पर्दे के संवाद",150],audio:[16,"Radio / audio / voice-over","रेडियो / ऑडियो / वॉयस-ओवर",150],reel:[12,"Reel / short caption","रील / शॉर्ट कैप्शन",150],ad:[10,"Ad / copy","विज्ञापन / कॉपी",150],standup:[15,"Stand-up bit","स्टैंड-अप बिट",150],poetry:[12,"Poetry / lyrics","कविता / गीत",120]};
+function lensPanel(){
+  const H=HI;
+  return `<div class="card"><h3>🔤 ${H?"भाषा-दृष्टि जाँच":"Language Lens check"}</h3>
+   <p class="tiny muted">${H?"अपने ड्राफ़्ट की भाषा जाँचें: वाक्य की लंबाई, वाक्यों के अंत, दोहराए शब्द, नकार, हिंदी–अंग्रेज़ी मिश्रण और घिसे वाक्यांश। सब कुछ इसी डिवाइस पर होता है।":"Check your draft's language: sentence length, sentence endings, repeated words, negations, Hindi–English mix and stock phrases. Runs on this device only."}</p>
+   <label class="tiny" for="lensFmt">${H?"रूप":"Format"}</label><select id="lensFmt">${Object.entries(LENS_FMT).map(([k,v])=>`<option value="${k}" ${k==="prose"?"selected":""}>${H?v[2]:v[1]}</option>`).join("")}</select>
+   <button class="btn sm" id="lensGo" style="margin-top:8px">${H?"जाँचें":"Analyse my draft"}</button>
+   <div id="lensOut" class="small" style="margin-top:8px"></div>
+   <a class="tiny" href="#/track/lang">${H?"भाषा-दृष्टि ट्रैक में सीखें →":"Learn why in the Language Lens track →"}</a></div>`;
+}
+function lensAnalyse(text, fmt){
+  const H=HI, F=LENS_FMT[fmt]||LENS_FMT.prose, max=F[0];
+  const t=(text||"").trim(); if(!t) return `<p class="muted">${H?"पहले डेस्क पर कुछ लिखें।":"Write something on the desk first."}</p>`;
+  const words=t.match(/[\p{L}\p{M}\p{N}'’-]+/gu)||[];
+  const sents=t.split(/(?<=[.!?।॥])\s+|\n{2,}|\n(?=[A-Z\u0900-\u097F"'(])/u).map(x=>x.trim()).filter(x=>/[\p{L}]/u.test(x));
+  const wc=x=>(x.match(/[\p{L}\p{M}\p{N}'’-]+/gu)||[]).length;
+  const lens=sents.map(wc), avg=lens.length?(lens.reduce((a,b)=>a+b,0)/lens.length):0, longN=lens.filter(n=>n>max).length;
+  const longest=sents[lens.indexOf(Math.max(...lens))]||"";
+  const dev=words.filter(w=>/[\u0900-\u097F]/.test(w)).length, lat=words.filter(w=>/[A-Za-z]/.test(w)).length;
+  const STOP=new Set("the a an and or but of to in on at for with is are was were be been it this that he she they i you we my your his her their as by from not no so if then than there here have has had do did will would can could just very also है हैं था थे थी और का के की को में से पर ने भी तो कि यह वह एक नहीं ही हो कर रहा रही रहे गया गई लिए साथ जो अब मैं तुम आप हम वो ये".split(" "));
+  const freq={}; words.forEach(w=>{const k=w.toLowerCase(); if(k.length>2&&!STOP.has(k)) freq[k]=(freq[k]||0)+1;});
+  const reps=Object.entries(freq).filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const neg=(t.match(/\b(no|not|never|don't|doesn't|didn't|won't|can't|nothing|without)\b|नहीं|मत\b|ना\b|बिना/giu)||[]).length;
+  const STOCK=["delve","tapestry","fast-paced world","unlock","showcase","underscore","testament to","elevate","seamless","leverage","in today's","navigate the","realm","embark","a journey of","game-changer","bustling","vibrant tapestry"];
+  const stock=STOCK.filter(p=>t.toLowerCase().includes(p));
+  const passive=(t.match(/\b(was|were|is|are|been|being|be)\s+(\w+(ed|en)\b|\w+\s+by\b)/gi)||[]).length;
+  const ends=sents.slice(0,8).map(x=>{const w=x.match(/[\p{L}\p{M}\p{N}'’-]+/gu)||[]; return w[w.length-1]||"";});
+  const mins=(words.length/F[3]);
+  const li=(ok,msg)=>`<li style="margin:5px 0">${ok?"✅":"💡"} ${msg}</li>`;
+  let out=`<ul style="padding-left:1em;margin:0">`;
+  out+=li(true, H?`${words.length} शब्द · ${sents.length} वाक्य · बोलने/पढ़ने में ~${mins<1?Math.round(mins*60)+" सेकंड":mins.toFixed(1)+" मिनट"} (अनुमान)`:`${words.length} words · ${sents.length} sentences · ~${mins<1?Math.round(mins*60)+" sec":mins.toFixed(1)+" min"} to read/speak (approx.)`);
+  out+=li(longN===0, H?`औसत वाक्य ${avg.toFixed(1)} शब्द। इस रूप के लिए ${max} शब्द से लंबे वाक्य: ${longN}.${longN?` सबसे लंबा: “${esc(longest.slice(0,80))}${longest.length>80?"…":""}”`:""}`:`Average sentence ${avg.toFixed(1)} words. Sentences over ${max} words for this format: ${longN}.${longN?` Longest: “${esc(longest.slice(0,80))}${longest.length>80?"…":""}”`:""}`);
+  out+=li(true, (H?"वाक्यों के आख़िरी शब्द (अंत पर ज़ोर — क्या ये वही शब्द हैं जो याद रहने चाहिए?): ":"Sentence-final words (end-focus — are these the words you want remembered?): ")+`<b>${ends.map(esc).join(" · ")}</b>`);
+  out+=li(!reps.length, reps.length?(H?"बार-बार आए शब्द: ":"Repeated words: ")+reps.map(([w,n])=>`${esc(w)} ×${n}`).join(", ")+(H?" — जानबूझकर दोहराव (समानता) अच्छा है; अनजाने में हो तो बदलें।":" — deliberate repetition (parallelism) is fine; vary it if accidental."):(H?"कोई शब्द बहुत ज़्यादा नहीं दोहराया गया।":"No word is overused."));
+  if(dev&&lat) out+=li(true, H?`हिंदी–अंग्रेज़ी मिश्रण: देवनागरी ${Math.round(dev*100/(dev+lat))}%, रोमन ${Math.round(lat*100/(dev+lat))}%. क्या हर बदलाव की वजह है? (मॉड्यूल 9)`:`Hindi–English mix: Devanagari ${Math.round(dev*100/(dev+lat))}%, Roman ${Math.round(lat*100/(dev+lat))}%. Is every switch motivated? (module 9)`);
+  out+=li(neg<=2, H?`नकार: ${neg}. ${neg>2?"विज्ञापन और हुक में नकार पाठक के मन में वही तस्वीर बो सकता है जिससे बचना है (मॉड्यूल 12)।":""}`:`Negations: ${neg}. ${neg>2?"In ads and hooks, negations can plant the very picture you want to avoid (module 12).":""}`);
+  if(lat>dev) out+=li(passive<=2, H?`संभावित कर्मवाच्य (अंग्रेज़ी): ${passive}. देखें कि कर्ता छिप तो नहीं रहा (मॉड्यूल 11)।`:`Possible passives (English): ${passive}. Check you aren't hiding who acts (module 11).`);
+  out+=li(!stock.length, stock.length?(H?"घिसे/आम वाक्यांश मिले: ":"Stock phrases found: ")+stock.map(esc).join(", ")+(H?" — इन्हें ठोस ब्योरे से बदलें (मॉड्यूल 15)।":" — replace with specific detail (module 15)."):(H?"कोई आम घिसा वाक्यांश नहीं मिला।":"No common stock phrases found."));
+  out+=`</ul><p class="tiny muted" style="margin:6px 0 0">${H?"यह सिर्फ़ एक सहायक जाँच है, नियम नहीं। अंग्रेज़ी पठनीयता स्कोर हिंदी पर ठीक काम नहीं करते, इसलिए यहाँ इस्तेमाल नहीं होते।":"A helper, not a rulebook. English readability scores don't work well for Hindi, so none are used here."}</p>`;
+  return out;
+}
 function psychCard(id){
   const P=(KK.psych||{})[id]; if(!P) return ""; const H=HI, pts=H?P[1]:P[0];
   return `<details class="card psychcard" style="margin-top:14px;border-color:var(--gold,#F0A93B)"><summary style="cursor:pointer"><b>🧠 ${H?"पाठक मनोविज्ञान: इस विधा में जुड़ाव कैसे बनाएँ":"Reader psychology: how engagement works in this form"}</b> <span class="tiny muted">${H?"शोध पर आधारित":"research-based"}</span></summary>
@@ -1047,6 +1098,7 @@ function vModTrack(id){
   <div class="card lvintro"><div><b>${lvName(lv)}</b> · <span class="small">${esc(meta.sub[H?"hi":"en"])}</span><div class="tiny muted">${M.filter(m=>m.lv===lv).length} ${H?"मॉड्यूल":"modules"} · ~${Math.round(mins/6)/10} ${H?"घंटे":"hours"} · ${H?"हर मॉड्यूल: सीखें → उदाहरण → सुधारें → लिखें → जाँचें → क्विज़ → और पढ़ें":"each module: learn → examples → fix it → write → self-check → quiz → go deeper"}</div></div>
    <button class="btn sm" id="lvcheck">🧭 ${H?"कहाँ से शुरू करूँ? 1 मिनट की जाँच":"Where should I start? 1-minute check"}</button></div>
   ${psychCard(id)}
+  ${lensCard(id)}
   ${M.map((m,i)=>m.lv!==lv?"":modCard(id,m,i,done.includes(i))).join("")}`;
 }
 function t_modPos(id,i){ const M=T[id].mods, lv=M[i].lv, same=M.map((m,j)=>[m,j]).filter(([m])=>m.lv===lv); return (same.findIndex(([,j])=>j===i)+1)+"/"+same.length; }
