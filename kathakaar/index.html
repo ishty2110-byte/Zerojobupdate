@@ -182,7 +182,7 @@ table{border-collapse:collapse;width:100%} td,th{padding:8px;border-bottom:1px s
 }
 @media (max-width:400px){ .topbar{gap:6px;padding:8px 10px} .topbar b{font-size:.95rem;letter-spacing:-.01em} .topbar #topXp{font-size:.72rem} .topbar .langsw button{min-width:32px;padding:4px 7px} }
 @media (min-width:701px){ #view{padding-bottom:96px} } /* room for the Qalam Saathi button */
-@media (max-width:700px){ .btn.sm{min-height:40px;padding:8px 12px} .langsw button{min-height:36px;min-width:40px} #qsX{min-width:44px;min-height:44px} .mck input,.card input[type=checkbox],label input[type=checkbox]{accent-color:var(--gold);width:22px;height:22px} .mck label{min-height:40px;display:flex;gap:8px;align-items:center} #menuBtn{min-width:44px;min-height:44px} }
+@media (max-width:700px){ .btn.sm{min-height:40px;padding:8px 12px} .langsw button{min-height:36px;min-width:40px} #qsX{min-width:44px;min-height:44px} .mck input,.card input[type=checkbox],label input[type=checkbox]{accent-color:var(--accent);width:22px;height:22px} .mck label{min-height:40px;display:flex;gap:8px;align-items:center} #menuBtn{min-width:44px;min-height:44px} }
 @media (max-width:560px){ .g2,.g3{grid-template-columns:1fr} .g4{grid-template-columns:repeat(2,minmax(0,1fr))} main{padding:18px 14px 80px} .hero{padding:22px} }
 /* ---------- Kagaz Qalam Dawaat: gold & night skin ---------- */
 [data-theme="dark"] body{background:radial-gradient(1200px 600px at 80% -10%,#16264d 0,transparent 60%),var(--bg)}
@@ -363,6 +363,9 @@ main.turn{animation:kqTurn .62s cubic-bezier(.3,.6,.2,1)}
 .paper.screen textarea{font-size:calc(var(--wsize,18px) - 2px)}
 .beat textarea,.exbox textarea,#ftext,#mtext,#stext,textarea.write{font-family:var(--wfont,inherit);font-size:calc(var(--wsize,18px) - 3px);line-height:var(--wlh,1.6)}
 .fontbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ambbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 12px;padding:8px 12px;border:1px solid var(--line, rgba(201,162,74,.3));border-radius:12px;background:rgba(201,162,74,.06)}
+.ambbar input[type=range]{width:110px;accent-color:var(--accent)}
+.ambbar .tiny{flex:1 1 220px}
 .fontbar select{width:auto;max-width:280px;padding:6px 10px}
 /* ---- pills ---- */
 .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.7rem;font-weight:700;background:var(--bg2);border:1px solid var(--line)}

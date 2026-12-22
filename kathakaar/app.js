@@ -136,6 +136,7 @@ function go(){
   else v.innerHTML = (VIEWS[r] || VIEWS.home)();
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
   if (turned) pageTurn(v);
+  if (!AMB_PAGES.includes(base)) ambStop(); else if (FX().amb) ambPlay(); else ambSync();
   $$(".card.click,[data-jump]", v).forEach(c => { if (!c.hasAttribute("tabindex") && c.tagName!=="BUTTON" && c.tagName!=="A") { c.tabIndex=0; c.setAttribute("role","button"); } });
   $$("label:not([for])", v).forEach(l => { const n = l.nextElementSibling; if (n && n.id && /^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName) && !l.querySelector("input,select,textarea")) l.htmlFor = n.id; }); /* screen readers: name each field by the label above it */
   renderSide(); window.scrollTo(0,0);
@@ -256,7 +257,7 @@ if (!S.firstDay) S.firstDay = (S.log && S.log.length && S.log[S.log.length-1].d)
 function backupNudge(){
   const old = S.firstDay <= ymd(addDays(new Date(), -3)), stale = !S.lastBackup || S.lastBackup <= ymd(addDays(new Date(), -14));
   if (!old || !stale || !(S.xp > 0) || S.ticks["nudge:"+today()]) return "";
-  return `<div class="card" id="bkn" style="margin:14px 0;border-left:4px solid var(--gold)"><div class="row between" style="gap:10px;flex-wrap:wrap"><div><b>💾 ${Lh("Keep your progress safe","अपनी प्रगति सुरक्षित रखें")}</b><p class="small muted" style="margin:4px 0 0">${Lh("Everything you write here lives only in this browser on this device. Clearing browser data or changing phones will erase it. A backup file takes one tap.","यहाँ लिखा सब कुछ सिर्फ़ इसी डिवाइस के इसी ब्राउज़र में रहता है। ब्राउज़र का डेटा साफ़ करने या फ़ोन बदलने पर यह मिट जाएगा। बैकअप फ़ाइल बस एक टैप में बनती है।")}</p></div>
+  return `<div class="card" id="bkn" style="margin:14px 0;border-left:4px solid var(--accent)"><div class="row between" style="gap:10px;flex-wrap:wrap"><div><b>💾 ${Lh("Keep your progress safe","अपनी प्रगति सुरक्षित रखें")}</b><p class="small muted" style="margin:4px 0 0">${Lh("Everything you write here lives only in this browser on this device. Clearing browser data or changing phones will erase it. A backup file takes one tap.","यहाँ लिखा सब कुछ सिर्फ़ इसी डिवाइस के इसी ब्राउज़र में रहता है। ब्राउज़र का डेटा साफ़ करने या फ़ोन बदलने पर यह मिट जाएगा। बैकअप फ़ाइल बस एक टैप में बनती है।")}</p></div>
    <div class="row" style="gap:6px"><button class="btn sm pri" id="bknGo" type="button">⬇️ ${Lh("Back up now","अभी बैकअप लें")}</button><button class="btn sm ghost" id="bknNo" type="button">${Lh("Later","बाद में")}</button></div></div></div>`;
 }
 VIEWS.home = () => {
@@ -565,7 +566,7 @@ VIEWS.tests = () => {
   <div class="grid g2" style="margin-top:14px">
    <div class="card"><h3>Knowledge quiz</h3><div class="tabs" id="qtabs">${KK.tracks.map(t=>`<button data-qt="${t.id}" class="${t.id===sel?"on":""}">${ICO(t.id, t.icon)} ${esc(t.name.split(" ")[0])}</button>`).join("")}</div><div id="quiz"></div></div>
    <div class="card"><h3>⏱️ Creative sprint</h3>
-    <p class="small muted">Write against the clock, no editing. Then score yourself honestly.</p>
+    <p class="small muted">Write against the clock, no editing. Then score yourself honestly.</p>${ambBar()}
     <label for="sprompt">Prompt</label><div class="row"><input type="text" id="sprompt" value="${esc(sessionStorage.getItem("kk.sprint") || pick(KK.prompts))}" style="flex:1"><button class="btn sm" id="snew" title="New prompt">🎲</button></div>
     <div class="row" style="margin-top:10px"><select id="smin" style="width:auto">${[5,10,15,25].map(m=>`<option value="${m}" ${m===10?"selected":""}>${m} min</option>`).join("")}</select>
     <button class="btn pri" id="sgo">Start sprint</button><span class="timer" id="stime" style="margin-left:auto">10:00</span></div>
@@ -597,6 +598,7 @@ AFTER.tests = () => {
   $("#smin").onchange = () => { $("#stime").textContent = fmt(+$("#smin").value*60); };
   $("#sgo").onclick = () => {
     if (sprintT) return finish();
+    if (FX().amb) ambPlay();
     let left = +$("#smin").value*60; const ta=$("#stext"); ta.disabled=false; ta.focus(); $("#sgo").textContent=Lh("Finish now","अभी ख़त्म करें"); $("#srubric").innerHTML="";
     sprintT = setInterval(()=>{ left--; $("#stime").textContent=fmt(Math.max(0,left)); if (left<=0) finish(); }, 1000);
   };
@@ -616,6 +618,7 @@ VIEWS.desk = () => {
   const m = S.desk.mode;
   return `<h1>${ICO("desk","✍️")} Writing Desk</h1><p class="muted">A distraction-free desk with prose, screenplay and stand-up modes, plus idea tools. Autosaves on this device.</p>
   <div class="tabs" style="margin-top:12px">${[["prose","📖 Prose / Story"],["screen","🎬 Screenplay"],["standup","🎤 Stand-up bits"]].map(([k,l])=>`<button data-mode="${k}" class="${m===k?"on":""}">${l}</button>`).join("")}</div>
+  ${ambBar()}
   <div class="desk">
    <div>
     <div class="fontbar"><label class="tiny" for="dfont">${HI?"फ़ॉन्ट":"Font"}</label><select id="dfont">${fontOptions(S.font.desk[m])}</select>
@@ -754,7 +757,7 @@ VIEWS.me = () => {
     <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxm" ${FX().music?"checked":""}> ${Lh("Opening music (our theme plays as the logo opens)","ओपनिंग संगीत (लोगो खुलते समय हमारी धुन)")}</label>
     <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxs" ${FX().sound?"checked":""}> ${Lh("Sound effects (taps, page turns, XP, level-up)","साउंड इफ़ेक्ट (टैप, पन्ना पलटना, XP, नया लेवल)")}</label>
     <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxh" ${FX().haptic?"checked":""}> ${Lh("Vibration on taps (Android phones)","टैप पर कंपन (Android फ़ोन)")}</label>
-    <label for="fxv">${Lh("Volume (music and sound effects)","आवाज़ का स्तर (संगीत और इफ़ेक्ट)")}</label><input type="range" id="fxv" min="0.1" max="1" step="0.1" value="${FX().vol}" style="width:100%;accent-color:var(--gold)">
+    <label for="fxv">${Lh("Volume (music and sound effects)","आवाज़ का स्तर (संगीत और इफ़ेक्ट)")}</label><input type="range" id="fxv" min="0.1" max="1" step="0.1" value="${FX().vol}" style="width:100%;accent-color:var(--accent)">
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" id="fxt" type="button">🔔 ${Lh("Try the sounds","इफ़ेक्ट सुनकर देखें")}</button>${themeBtn()}</div>
     <p class="tiny muted" style="margin:6px 0 0">${Lh("Every sound is tuned to our theme, in the same key. iPhones don't allow websites to vibrate, and on an iPhone the music follows the phone's own volume buttons and silent switch. Music plays only after your first tap: browsers block sound before that.","हर आवाज़ हमारी धुन के ही सुर में है। iPhone पर वेबसाइटें कंपन नहीं कर सकतीं, और वहाँ संगीत फ़ोन के अपने वॉल्यूम बटन और साइलेंट स्विच से चलता है। संगीत आपके पहले टैप के बाद ही बजता है: ब्राउज़र उससे पहले आवाज़ रोकते हैं।")}</p>
     <h3 style="margin-top:14px">Backup (offline-safe)</h3><p class="small muted">Progress lives in this browser. Download a backup file to move to another device.</p>
@@ -1104,7 +1107,8 @@ AFTER.talks = () => {
 const FX = () => { /* fills gaps too: old saved state or a backup may have no fx, or only part of it */
   const f = (S.fx && typeof S.fx === "object") ? S.fx : (S.fx = {});
   if (typeof f.sound !== "boolean") f.sound = true; if (typeof f.haptic !== "boolean") f.haptic = true; if (!(f.vol > 0 && f.vol <= 1)) f.vol = 0.5;
-  if (typeof f.music !== "boolean") f.music = f.sound; /* the old "soft sounds" switch also covered the logo opening: someone who turned it off keeps a silent opening */
+  if (typeof f.music !== "boolean") f.music = f.sound;
+  if (typeof f.amb !== "boolean") f.amb = false; if (!(f.ambVol > 0 && f.ambVol <= 1)) f.ambVol = 0.6; /* writing ambience: off until the writer turns it on */ /* the old "soft sounds" switch also covered the logo opening: someone who turned it off keeps a silent opening */
   return f; };
 FX();
 let AC = null;
@@ -1172,9 +1176,48 @@ function themeSync(){ $$("[data-kqtheme]").forEach(b => { b.textContent = themeL
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-kqtheme]"); if (!b) return; e.preventDefault();
   if (AUD.theme && !AUD.theme.paused) { stopClip("theme", 300); setTimeout(themeSync, 340); return; }
   playClip("theme", 0).then(a => { a.onended = a.onpause = themeSync; themeSync(); }, () => {}); });
+/* ---- writing ambience: a 55.8 s loop made from the theme (slowed into a soft pad, with a tanpura drone on D and A).
+   The file is periodic: 0.75 s of margin on each side copies the other end, so looping any 55.8 s window has no seam,
+   whatever padding the MP3 decoder adds. Plays only on the writing pages, by the writer's choice; fetched on first use. ---- */
+const AMB = {src:"audio/kqd-desk.mp3", start:0.75, len:55.813945578, buf:null, load:null, node:null, gain:null, busy:false};
+const AMB_PAGES = ["desk", "tests"];
+const ambVol = () => Math.min(1, FX().vol * 1.4 * FX().ambVol);
+function actx(){ try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); } catch(e){ return null; } return AC; } /* ambience is the writer's own choice, so it does not depend on the effects switch */
+async function ambPlay(){
+  if (SINGLE_FILE || AMB.node || document.hidden) return !!AMB.node;
+  const c = actx(); if (!c) return false;
+  if (c.state !== "running") { try { await c.resume(); } catch(e){} if (c.state !== "running") return false; } /* the browser wants a tap first */
+  if (!AMB.buf) { AMB.busy = true; ambSync();
+    AMB.load = AMB.load || fetch(AMB.src).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => c.decodeAudioData(b, ok, no)));
+    try { AMB.buf = await AMB.load; } catch(e) { AMB.load = null; AMB.busy = false; ambSync(); toast(Lh("The ambience could not load. Check your connection and try again.","माहौल-संगीत लोड नहीं हुआ। इंटरनेट देखकर फिर कोशिश करें।")); return false; }
+    AMB.busy = false; }
+  if (AMB.node || document.hidden || !AMB_PAGES.includes(go._last)) { ambSync(); return !!AMB.node; }
+  const sN = c.createBufferSource(), g = c.createGain(), t = c.currentTime;
+  sN.buffer = AMB.buf; sN.loop = true; sN.loopStart = AMB.start; sN.loopEnd = AMB.start + AMB.len;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(ambVol(), t + 2.5); /* fades in gently */
+  sN.connect(g).connect(c.destination); sN.start(t, AMB.start);
+  AMB.node = sN; AMB.gain = g; ambSync(); return true; }
+function ambStop(ms){
+  const c = AC; if (!AMB.node || !c) return;
+  const sN = AMB.node, g = AMB.gain, t = c.currentTime, d = (ms == null ? 900 : ms)/1000;
+  try { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + d); sN.stop(t + d + 0.05); } catch(e){}
+  AMB.node = null; AMB.gain = null; ambSync(); }
+const ambLbl = () => AMB.busy ? "… " + Lh("Loading the ambience","माहौल-संगीत आ रहा है")
+  : AMB.node ? "■ " + Lh("Stop the ambience","माहौल-संगीत बंद करें") : "♪ " + Lh("Writing ambience","लिखते समय धीमा संगीत");
+const ambBar = () => SINGLE_FILE ? "" : `<div class="ambbar"><button class="btn sm" type="button" data-kqamb aria-pressed="${!!AMB.node}">${ambLbl()}</button>
+  <input type="range" data-kqambv min="0.1" max="1" step="0.1" value="${FX().ambVol}" aria-label="${Lh("Ambience volume","माहौल-संगीत की आवाज़")}">
+  <span class="tiny muted">${Lh("Our theme, slowed down, with a tanpura drone: to help you settle in and write.","हमारी धुन का धीमा, शांत रूप, तानपुरे के साथ: मन लगाकर लिखने के लिए।")}</span></div>`;
+function ambSync(){ $$("[data-kqamb]").forEach(b => { b.textContent = ambLbl(); b.setAttribute("aria-pressed", !!AMB.node); b.disabled = AMB.busy; }); }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-kqamb]"); if (!b) return; e.preventDefault();
+  if (AMB.node) { FX().amb = false; save(); ambStop(); return; }
+  FX().amb = true; save(); ambPlay(); });
+document.addEventListener("input", e => { if (!e.target.matches || !e.target.matches("[data-kqambv]")) return;
+  FX().ambVol = +e.target.value; save(); $$("[data-kqambv]").forEach(x => { if (x !== e.target) x.value = e.target.value; });
+  if (AMB.gain && AC) { const t = AC.currentTime; AMB.gain.gain.cancelScheduledValues(t); AMB.gain.gain.setTargetAtTime(ambVol(), t, 0.1); } });
 let introStop = null;
 document.addEventListener("visibilitychange", () => { if (!document.hidden) return; /* never play music in a hidden tab */
-  if (introStop) introStop(); Object.keys(AUD).forEach(k => stopClip(k)); themeSync(); });
+  if (introStop) introStop(); Object.keys(AUD).forEach(k => stopClip(k)); themeSync(); ambStop(300); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && FX().amb && AMB_PAGES.includes(go._last)) ambPlay(); });
 /* a page of the book turning: a paper leaf lifts from the right edge and swings over the spine (left) */
 function pageTurn(v){
   if (REDUCED) return;
@@ -1358,7 +1401,7 @@ function grammarCheck(text){
     if (seen.size) hits.push({lang, found:[...seen], fix:r.fix, why:(r.why||[])[HI?1:0] || (r.why||[])[0] || "", style:!!r.style}); });
   run(G.hiErrors, "hi"); run(G.enErrors, "en");
   /* rules that share one explanation (e.g. all chandrabindu words) become one item */
-  const grp = []; hits.forEach(h => { const g = grp.find(x => x.why && x.why === h.why && x.lang === h.lang); const pair = h.found.map(f => `${esc(f)} → <b style="color:var(--gold)">${esc(String(h.fix).replace(/…$/,""))}</b>`).join(", ");
+  const grp = []; hits.forEach(h => { const g = grp.find(x => x.why && x.why === h.why && x.lang === h.lang); const pair = h.found.map(f => `${esc(f)} → <b style="color:var(--accent)">${esc(String(h.fix).replace(/…$/,""))}</b>`).join(", ");
     if (g) g.pairs.push(pair); else grp.push({lang:h.lang, why:h.why, style:h.style, pairs:[pair]}); });
   /* word-origin meter (Devanagari words only) */
   if (!GORIG) { GORIG = {}; (G.origins||[]).forEach(o => { if (o[0]&&o[0]!=="—") GORIG[o[0]] = ["tatsam", o]; if (o[1]&&o[1]!=="—") GORIG[o[1]] = ["tadbhav", o]; (o[2]||"").split("/").forEach(u => { u=u.trim(); if (u && u!=="—") GORIG[u] = ["urdu", o]; }); }); }
@@ -1718,7 +1761,7 @@ function compassCard(){
    <label for="cline" style="margin-top:14px">${Lh("Why writing matters to me (in my own words)","लिखना मेरे लिए क्यों ज़रूरी है (मेरे अपने शब्दों में)")}</label>
    <input type="text" id="cline" value="${esc(c.line)}" placeholder="${Lh("e.g. So my daughter knows her grandmother's stories","जैसे: ताकि मेरी बेटी अपनी दादी की कहानियाँ जाने")}">
    <p class="tiny muted" style="margin:4px 0 0">${Lh("This line will greet you on your Home page — on hard days, it's your reason to keep going.","यह पंक्ति आपके होम पेज पर दिखेगी — मुश्किल दिनों में यही आपको आगे बढ़ाएगी।")}</p></div>
-  ${c.why.includes("heart")?`<div class="card" style="margin-top:12px;border-left:4px solid var(--gold)"><p class="small" style="margin:0">🤍 ${esc(CQ.heal[HI?1:0])}</p></div>`:""}
+  ${c.why.includes("heart")?`<div class="card" style="margin-top:12px;border-left:4px solid var(--accent)"><p class="small" style="margin:0">🤍 ${esc(CQ.heal[HI?1:0])}</p></div>`:""}
   <div class="section-title"><h2>${Lh("Your starting path","आपकी शुरुआती राह")}</h2><span class="muted small">${lvN} · ${c.days}×${c.minutes} ${Lh("min a week","मिनट / हफ़्ता")}</span></div>
   <div class="grid auto">${c.tracks.map((t,k)=>`<a class="card click" href="#/track/${t}" data-ct="${t}" style="text-decoration:none;color:inherit"><div class="row between"><span class="kq-cardico">${ICO(t, T[t].icon)}</span>${k===0?`<span class="chip">${Lh("Start here","यहाँ से शुरू")}</span>`:""}</div><h3 style="margin:6px 0 2px">${esc(T[t].name)}</h3><p class="small muted" style="margin:0">${esc(T[t].tag||"")}</p><div class="tiny muted" style="margin-top:6px">${lvN}</div></a>`).join("")}</div>
   <div class="section-title"><h2>${Lh("My 3 goals","मेरे 3 लक्ष्य")}</h2><span class="muted small">${Lh("Edit them — they're yours.","इन्हें बदलिए — ये आपके हैं।")}</span></div>
