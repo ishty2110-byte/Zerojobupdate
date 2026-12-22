@@ -110,6 +110,7 @@ Serve: `cd kathakaar && python3 -m http.server 8765 &` then, from `.claude/skill
 - `node compass.js`: welcome → Compass → plan → Home → sparks → `.ics` → Saathi, en/hi, desktop/phone
 - `node animation.js`: opening, stars per streak, ink drop, XP spark, scroll, level-up, reduced motion
 - `node serviceworker.js`: SW cache + quotes in the worker + offline file
+- `node sfx.js`: tap notes and page-turn phrases from the sprite
 - `node live.js`: checks the live site after a deploy
 Screenshots go to `$SHOTS` (default `<tmp>/kqd-shots/`). Look at them before reporting.
 
@@ -126,15 +127,21 @@ is a separate redirect site built from `kathakaar-redirect/` (301 to the new nam
 installed copies and moves open windows). Installed home-screen apps from the old address must be re-added.
 
 ## Musical identity
-The owner's signature tune (made with Suno; source upload not in the repo) is cut into `kathakaar/audio/`, all about -18 LUFS:
-`kqd-opening.mp3` (first 6.2 s: full opening on a first visit and once a week), `kqd-mark.mp3` (2.35 s sound logo from the
-0.84 s hit: every other session), `kqd-levelup.mp3` (second rise), `kqd-close.mp3` (ending: Compass result, track finished),
-`kqd-theme.mp3` (full 16.8 s, "Play our theme" in Settings and the logo story). The opening's cues live in `CUTS` in app.js
-and follow the music's `currentTime` (`introClock`), with a timer fallback when sound is off or autoplay is blocked
-("♪ Tap for sound" hint). Offline file embeds opening, mark and level-up only. A writing-ambience loop (theme slowed into a pad + tanpura drone)
-was tried for the Writing Desk and NOT approved by the owner (commit 7c89c22, reverted): don't bring it back unless asked.
-Colours: `--gold` is a gradient (backgrounds only); for borders, text, sliders and checkboxes use `--accent`. Rights, sonic-branding research and
-next ideas: `docs/musical-identity.md` (check the Suno plan the song was made on before any commercial use).
+Signature tune v2 (owner's upload "Kagaz_Qalam_Dawaat_2.mp3", made with Suno; 6.41 s, ~95 BPM slowing after 3.35 s, key C,
+mellow, no drums). It replaced v1 (D, 172 BPM), which the owner found too loud and not matching. Files in `kathakaar/audio/`,
+all -20 LUFS (linear gain, no loudnorm on short clips): `kqd-opening.mp3` (whole piece: first visit + weekly), `kqd-mark.mp3`
+(2.84 s sound logo: other sessions), `kqd-levelup.mp3` (2.19 s, the lift), `kqd-close.mp3` (1.85 s ending: Compass result,
+track finished), `kqd-theme.mp3` ("Play our theme"). `kqd-sfx.mp3` sprite (-25 LUFS; offsets inlined as `SPRITE` in app.js,
+copy in `kqd-sfx.json`): 8 tap notes in melody order (each tap plays the next note, `tapNote`) and 4 soft phrases (each
+page turn plays the next one under the paper sound, `pagePhrase`; a tap that turns a page plays no note; never stacked).
+Opening cues in `CUTS` follow the music's own onsets (not a beat grid): hit 0.12 (picture rises + gold flash), stars
+0.80 1.27 1.91 2.55 3.35 3.68 4.19 4.82 5.53, flashes 0.12 1.27 2.22 3.35 (>=0.95 s apart, soft, off with reduced motion),
+name on the lift 3.35. Music plays at vol x0.75. Synth fallbacks (`SFX`, `NT`) are in C mixolydian, `BEAT` 0.632.
+Settings: Opening music, Sound effects, Soft melody when pages turn, Vibration, volume, Play our theme. Offline file
+embeds opening, mark, level-up and the sprite. Tests: `animation.js`, `sfx.js`.
+A writing-ambience loop for the Writing Desk was tried and NOT approved (commit 7c89c22, reverted): don't bring it back unless asked.
+Colours: `--gold` is a gradient (backgrounds only); for borders, text, sliders and checkboxes use `--accent`.
+Rights and sonic-branding notes: `docs/musical-identity.md` (check the Suno plan each song was made on before commercial use).
 
 ## Reviews and plans
 `docs/qa/ux-audit-3.md` (latest UX audit), `docs/phase2-readiness.md` (human-trial verdict),

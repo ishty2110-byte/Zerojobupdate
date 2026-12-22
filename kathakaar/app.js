@@ -131,7 +131,7 @@ function go(){
   const mq = (location.hash.match(/[?&]m=(\d+)/)||[])[1];
   if (r.startsWith("track/") && mq!=null && T[r.slice(6)] && T[r.slice(6)].mods && T[r.slice(6)].mods[+mq]) sessionStorage.setItem("kq.lv."+r.slice(6), T[r.slice(6)].mods[+mq].lv);
   const base = r.split("?")[0], turned = go._n++ && base !== go._last; go._last = base;
-  if (turned) sfx("page"); /* start the page sound before a heavy page renders, so the tap never feels ignored */
+  if (turned) { lastTurn = Date.now(); clearTimeout(tapWait); sfx("page"); pagePhrase(); } /* start the page sound (and a soft phrase of the tune) before a heavy page renders, so the tap never feels ignored */
   if (r.startsWith("track/") && T[r.slice(6)]) v.innerHTML = vTrack(r.slice(6));
   else v.innerHTML = (VIEWS[r] || VIEWS.home)();
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
@@ -751,12 +751,13 @@ VIEWS.me = () => {
     <label>${HI?"लेखन-ख़ानों का फ़ॉन्ट (अभ्यास, बीट बोर्ड, स्प्रिंट)":"Font for writing boxes (exercises, Beat Board, sprints)"}</label><select id="mwrap">${fontOptions(S.font.wrap||"lora")}</select>
     <p class="tiny muted" style="margin:6px 0 0">${HI?"लेखन मेज़ में हर मोड (कहानी, पटकथा, स्टैंड-अप) का अपना फ़ॉन्ट, आकार और पंक्ति-अंतर चुनें। सभी फ़ॉन्ट मुफ़्त (SIL OFL) और ऑफ़लाइन हैं।":"In the Writing Desk, each mode (prose, screenplay, stand-up) has its own font, size and line spacing. All fonts are free (SIL OFL) and work offline."}</p>
     <h3 style="margin-top:14px">${Lh("Sound & vibration","आवाज़ और कंपन")}</h3>
-    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxm" ${FX().music?"checked":""}> ${Lh("Opening music (our theme plays as the logo opens)","ओपनिंग संगीत (लोगो खुलते समय हमारी धुन)")}</label>
-    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxs" ${FX().sound?"checked":""}> ${Lh("Sound effects (taps, page turns, XP, level-up)","साउंड इफ़ेक्ट (टैप, पन्ना पलटना, XP, नया लेवल)")}</label>
-    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxh" ${FX().haptic?"checked":""}> ${Lh("Vibration on taps (Android phones)","टैप पर कंपन (Android फ़ोन)")}</label>
+    <label class="row" style="gap:8px;margin:4px 0;flex-wrap:nowrap"><input type="checkbox" style="flex:none" id="fxm" ${FX().music?"checked":""}> ${Lh("Opening music (our theme plays as the logo opens)","ओपनिंग संगीत (लोगो खुलते समय हमारी धुन)")}</label>
+    <label class="row" style="gap:8px;margin:4px 0;flex-wrap:nowrap"><input type="checkbox" style="flex:none" id="fxs" ${FX().sound?"checked":""}> ${Lh("Sound effects (taps, page turns, XP, level-up)","साउंड इफ़ेक्ट (टैप, पन्ना पलटना, XP, नया लेवल)")}</label>
+    <label class="row" style="gap:8px;margin:4px 0;flex-wrap:nowrap"><input type="checkbox" style="flex:none" id="fxp" ${FX().melody?"checked":""}> ${Lh("Soft melody when pages turn","पन्ना पलटते समय धीमी धुन")}</label>
+    <label class="row" style="gap:8px;margin:4px 0;flex-wrap:nowrap"><input type="checkbox" style="flex:none" id="fxh" ${FX().haptic?"checked":""}> ${Lh("Vibration on taps (Android phones)","टैप पर कंपन (Android फ़ोन)")}</label>
     <label for="fxv">${Lh("Volume (music and sound effects)","आवाज़ का स्तर (संगीत और इफ़ेक्ट)")}</label><input type="range" id="fxv" min="0.1" max="1" step="0.1" value="${FX().vol}" style="width:100%;accent-color:var(--accent)">
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" id="fxt" type="button">🔔 ${Lh("Try the sounds","इफ़ेक्ट सुनकर देखें")}</button>${themeBtn()}</div>
-    <p class="tiny muted" style="margin:6px 0 0">${Lh("Every sound is tuned to our theme, in the same key. iPhones don't allow websites to vibrate, and on an iPhone the music follows the phone's own volume buttons and silent switch. Music plays only after your first tap: browsers block sound before that.","हर आवाज़ हमारी धुन के ही सुर में है। iPhone पर वेबसाइटें कंपन नहीं कर सकतीं, और वहाँ संगीत फ़ोन के अपने वॉल्यूम बटन और साइलेंट स्विच से चलता है। संगीत आपके पहले टैप के बाद ही बजता है: ब्राउज़र उससे पहले आवाज़ रोकते हैं।")}</p>
+    <p class="tiny muted" style="margin:6px 0 0">${Lh("Every sound comes from our theme: each tap plays its next note. iPhones don't allow websites to vibrate, and on an iPhone the music follows the phone's own volume buttons and silent switch. Music plays only after your first tap: browsers block sound before that.","हर आवाज़ हमारी धुन से आती है: हर टैप उसका अगला सुर बजाता है। iPhone पर वेबसाइटें कंपन नहीं कर सकतीं, और वहाँ संगीत फ़ोन के अपने वॉल्यूम बटन और साइलेंट स्विच से चलता है। संगीत आपके पहले टैप के बाद ही बजता है: ब्राउज़र उससे पहले आवाज़ रोकते हैं।")}</p>
     <h3 style="margin-top:14px">Backup (offline-safe)</h3><p class="small muted">Progress lives in this browser. Download a backup file to move to another device.</p>
     <div class="row"><button class="btn sm" id="mexp">⬇️ Export backup</button><label class="btn sm" style="margin:0;color:var(--ink)">⬆️ Import backup<input type="file" id="mimp" accept=".json" hidden></label><button class="btn sm" id="mreset">Reset all</button></div>
    </div>
@@ -774,11 +775,13 @@ VIEWS.me = () => {
 AFTER.me = () => {
   $("#mname").oninput = e => { S.name=e.target.value; save(); }; notifWire();
   $("#fxm").onchange = e => { FX().music = e.target.checked; save(); if (!FX().music) stopClip("open", 300), stopClip("mark", 300); };
-  $("#fxs").onchange = e => { FX().sound = e.target.checked; save(); if (FX().sound) sfx("ok"); };
+  $("#fxs").onchange = e => { FX().sound = e.target.checked; save(); if (FX().sound) { loadSprite(); sfx("ok"); } else stopPhrase(0.1); };
+  $("#fxp").onchange = e => { FX().melody = e.target.checked; save(); if (!FX().melody) stopPhrase(0.1); };
   $("#fxh").onchange = e => { FX().haptic = e.target.checked; save(); buzz(20); };
-  $("#fxv").oninput = e => { FX().vol = +e.target.value; save(); Object.keys(AUD).forEach(k => { if (!AUD[k].paused) try { AUD[k].volume = mVol(k); } catch(x){} }); };
+  $("#fxv").oninput = e => { FX().vol = +e.target.value; save(); Object.keys(AUD).forEach(k => { if (!AUD[k].paused) try { AUD[k].volume = mVol(); } catch(x){} }); };
   $("#fxv").onchange = () => sfx("xp");
-  $("#fxt").onclick = () => { if (!FX().sound) return toast(Lh("Sound effects are off.","साउंड इफ़ेक्ट बंद हैं।")); ["tap","ok","xp"].forEach((k,i) => setTimeout(() => sfx(k), i*BEAT*1000)); }; /* on the theme's beat */
+  $("#fxt").onclick = () => { if (!FX().sound) return toast(Lh("Sound effects are off.","साउंड इफ़ेक्ट बंद हैं।")); /* the click itself plays a tap note; then, on the theme's beat: */
+    ["ok","xp"].forEach((k,i) => setTimeout(() => sfx(k), (i+1)*BEAT*1000)); setTimeout(pagePhrase, 3*BEAT*1000); };
   const mc = $("#mcmp"); if (mc && S.compass) mc.onclick = e => { e.preventDefault(); CP = {i:0, a:{why:S.compass.why.slice(), what:S.compass.what.slice(), stage:S.compass.stage, time:S.compass.time, lang:S.compass.lang}}; location.hash = "#/compass"; };
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme=b.dataset.th; save(); go(); });
   $$("[data-mark]").forEach(b => b.onclick = () => { S.mark=b.dataset.mark; save(); const bi=$(".brand .kq-icon"); if (bi) bi.outerHTML = KK.iconOf(S.mark); go(); });
@@ -945,8 +948,8 @@ function brandStory(){
    <img class="kq-full" src="img/logo-full.jpg" alt="Kagaz Qalam Dawaat logo"><div><h3 style="margin-top:0">${HI?"हमारे नाम और लोगो की कहानी":"The story of our name & logo"}</h3>${intro}</div></div>
    <div class="grid" style="margin-top:12px;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${C.map(c=>`<div class="card" style="margin:0"><div class="row" style="gap:8px;align-items:center"><span style="font-size:1.6rem">${c[0]}</span><div><b>${c[1]}</b> <span class="tiny muted">· ${c[2]}</span></div></div><p class="small" style="margin:8px 0 6px">${c[3]}</p><p class="tiny muted" style="margin:0">✨ ${c[4]}</p></div>`).join("")}</div>
    ${outro}
-   <p>${HI?`<b>हमारी धुन।</b> इस ऐप की अपनी एक धुन है। लोगो खुलते समय उसके पहले सुर बजते हैं: धीमी शुरुआत कोरा पन्ना है, पहला बड़ा सुर वह पल है जब तस्वीर किताब से उठती है, और दूसरी उठान हमारा नाम लेकर आती है। हर टैप, हर सितारा और हर नया लेवल इसी सुर (D) में बजता है, ताकि पूरा ऐप एक ही कहानी जैसा सुनाई दे।`
-     :`<b>Our sound.</b> The app has its own tune. Its first notes play as the logo opens: the quiet start is the blank page, the first big note is the moment the picture rises out of the book, and the second rise carries our name. Every tap, star and new level is tuned to the same key (D), so the whole app sounds like one story.`}</p>${themeBtn()}</div>`;
+   <p>${HI?`<b>हमारी धुन।</b> इस ऐप की अपनी एक शांत धुन है, जो लोगो खुलते समय बजती है। पहला सुर वह पल है जब तस्वीर किताब से उठती है। फिर हर ताल पर आसमान में एक तारा जगमगाता है, सबसे गहरे सुरों पर निब की सुनहरी रोशनी चमकती है, और जब धुन ऊपर उठती है तो हमारा नाम आता है। ऐप में हर टैप इसी धुन का अगला सुर बजाता है, और हर पन्ना पलटते समय इसकी एक धीमी पंक्ति सुनाई देती है। हर तारा और हर नया लेवल इसी सुर (C) में है, ताकि पूरा ऐप एक ही कहानी जैसा सुनाई दे।`
+     :`<b>Our sound.</b> The app has its own calm tune, and it plays as the logo opens. The first note is the moment the picture rises out of the book. Then a star twinkles in the sky on every beat, the nib's gold light flashes on the deepest notes, and as the music lifts, our name appears. In the app, every tap plays the next note of the same tune, and each page you turn carries a soft line of it. Every star and new level is tuned to the same key (C), so the whole app sounds like one story.`}</p>${themeBtn()}</div>`;
 }
 const LOGO = KK.iconOf(S.mark || "a");
 
@@ -1099,50 +1102,83 @@ AFTER.talks = () => {
 };
 
 /* ---------------- living logo: the story opens with every action ---------------- */
-/* ---- Sound & touch feedback: soft effects made in the browser (tuned to the theme's key, D mixolydian) + the signature tune (audio/*.mp3).
-   Opening music, sound effects and vibration each have their own switch in Settings. ---- */
+/* ---- Sound & touch feedback: the signature tune (audio/*.mp3), its notes as tap sounds and its soft phrases under page turns (audio/kqd-sfx.mp3),
+   plus soft effects made in the browser, tuned to the theme's key (C mixolydian).
+   Opening music, sound effects, the page-turn melody and vibration each have their own switch in Settings. ---- */
 const FX = () => { /* fills gaps too: old saved state or a backup may have no fx, or only part of it */
   const f = (S.fx && typeof S.fx === "object") ? S.fx : (S.fx = {});
   if (typeof f.sound !== "boolean") f.sound = true; if (typeof f.haptic !== "boolean") f.haptic = true; if (!(f.vol > 0 && f.vol <= 1)) f.vol = 0.5;
   if (typeof f.music !== "boolean") f.music = f.sound; /* the old "soft sounds" switch also covered the logo opening: someone who turned it off keeps a silent opening */
+  if (typeof f.melody !== "boolean") f.melody = true; /* soft melody under page turns: on unless switched off */
   return f; };
 FX();
 let AC = null;
+const EFX = 0.7; /* every synth effect sits a little under the music */
 function ac(){ if (!FX().sound) return null; try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch(e){ return null; } return AC; }
 function tone(f, t0, dur, type, g, f2){ const c = ac(); if (!c || c.state !== "running") return; const o = c.createOscillator(), v = c.createGain(), t = c.currentTime + t0;
   o.type = type||"sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t+dur);
-  const peak = (g||0.12) * FX().vol; v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(peak, t+0.012); v.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  const peak = (g||0.12) * FX().vol * EFX; v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(peak, t+0.012); v.gain.exponentialRampToValueAtTime(0.0001, t+dur);
   o.connect(v).connect(c.destination); o.start(t); o.stop(t+dur+0.02); }
 function rustle(t0, dur, g){ const c = ac(); if (!c || c.state !== "running") return; const n = Math.floor(c.sampleRate*dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
   for (let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/n, 2);
   const src = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(), t = c.currentTime + t0; src.buffer = b; f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = 0.7;
-  v.gain.value = (g||0.08) * FX().vol; src.connect(f).connect(v).connect(c.destination); src.start(t); }
+  v.gain.value = (g||0.08) * FX().vol * EFX; src.connect(f).connect(v).connect(c.destination); src.start(t); }
 function flip(t0, dur, g){ const c = ac(); if (!c || c.state !== "running") return; const n = Math.floor(c.sampleRate*dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
   for (let i=0;i<n;i++) { const u = i/n; d[i] = (Math.random()*2-1) * Math.sin(Math.PI*u) * (0.6 + 0.4*Math.sin(u*38)); }  /* papery flutter */
   const src = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(), t = c.currentTime + t0; src.buffer = b;
   f.type = "bandpass"; f.Q.value = 0.9; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(4200, t + dur*0.55); f.frequency.exponentialRampToValueAtTime(1500, t + dur);
-  v.gain.value = (g||0.07) * FX().vol; src.connect(f).connect(v).connect(c.destination); src.start(t); }
+  v.gain.value = (g||0.07) * FX().vol * EFX; src.connect(f).connect(v).connect(c.destination); src.start(t); }
 function buzz(p){ if (FX().haptic && navigator.vibrate) try { navigator.vibrate(p); } catch(e){} }
 /* warm, soft note: a sine with a faint octave above (like a small bell heard through paper) */
 function note(f, t0, dur, g, f2){ tone(f, t0, dur, "sine", g, f2); tone(f*2, t0, dur*0.6, "sine", (g||0.05)*0.18, f2 && f2*2); }
-/* notes of the theme's key, D mixolydian (D E F# G A B C) */
-const NT = {A3:220, C4:261.63, D4:293.66, E4:329.63, Fs4:369.99, G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.26, Fs5:739.99, G5:783.99, A5:880, C6:1046.5, D6:1174.66, E6:1318.51};
-const BEAT = 0.349; /* the theme's pulse, ~172 BPM */
+/* notes of the theme's key, C mixolydian (C D E F G A B♭) */
+const NT = {G3:196, Bb3:233.08, C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392, A4:440, Bb4:466.16, C5:523.25, D5:587.33, E5:659.26, F5:698.46, G5:783.99, A5:880, Bb5:932.33, C6:1046.5, D6:1174.66};
+const BEAT = 0.632; /* the theme's pulse, ~95 BPM */
 const SFX = {
-  tap:   () => { note(NT.A5, 0, 0.11, 0.035, NT.D5); buzz(8); },                              /* a nib touching ink: a soft A falling to D */
+  tap:   () => { if (!tapNote()) note(NT.G5, 0, 0.11, 0.03, NT.C5); },                       /* the next note of our tune; without the file, a soft G falling to C */
   page:  () => { flip(0, 0.32, 0.07); rustle(0.30, 0.08, 0.035); buzz(6); },                /* a page turning: swish, then the leaf settles */
-  xp:    () => { note(NT.A5, 0, 0.18, 0.05); note(NT.D6, BEAT/2.5, 0.34, 0.045); buzz([10,40,14]); },  /* Sitara twinkles: A rising to high D */
-  intro: () => { rustle(0, 0.45, 0.06); [NT.D4,NT.A4,NT.D5,NT.E5].forEach((f,i)=>note(f, 0.5+i*BEAT/2, 1.4, 0.045)); }, /* the book opens: D–A–D–E, like the theme's ending */
-  level: () => { [NT.D5,NT.Fs5,NT.A5,NT.C6,NT.D6].forEach((f,i)=>note(f, i*BEAT/3, 0.9, 0.05)); buzz([20,60,20,60,40]); },
-  ok:    () => { [NT.D5,NT.Fs5,NT.A5].forEach((f,i)=>note(f, i*0.06, 0.16+i*0.06, 0.045)); buzz(12); },  /* D–F#–A, a small yes */
-  no:    () => { note(NT.C5, 0, 0.16, 0.045); note(NT.A4, 0.11, 0.3, 0.04); buzz([30,50,30]); }       /* C falling to A: gentle, not a buzzer */
+  xp:    () => { note(NT.G5, 0, 0.18, 0.045); note(NT.C6, BEAT/4, 0.34, 0.04); buzz([10,40,14]); },  /* Sitara twinkles: G rising to high C */
+  intro: () => { rustle(0, 0.45, 0.06); [NT.C4,NT.G4,NT.C5,NT.D5].forEach((f,i)=>note(f, 0.5+i*BEAT/2, 1.4, 0.04)); }, /* the book opens: C–G–C–D */
+  level: () => { [NT.C5,NT.E5,NT.G5,NT.Bb5,NT.C6].forEach((f,i)=>note(f, i*BEAT/4, 0.9, 0.045)); buzz([20,60,20,60,40]); },
+  ok:    () => { [NT.C5,NT.E5,NT.G5].forEach((f,i)=>note(f, i*0.06, 0.16+i*0.06, 0.04)); buzz(12); },  /* C–E–G, a small yes */
+  no:    () => { note(NT.Bb4, 0, 0.16, 0.04); note(NT.G4, 0.11, 0.3, 0.035); buzz([30,50,30]); }       /* B♭ falling to G: gentle, not a buzzer */
 };
+/* ---- the tune's own notes: a small sound sprite (audio/kqd-sfx.mp3, decoded once on the first tap).
+   SPRITE mirrors audio/kqd-sfx.json: taps = short note grains in melody order, phrases = soft melodic lines in melody order (seconds in the file). ---- */
+const SPRITE = {"taps":[[0.3,0.38],[0.98,0.34],[1.62,0.36],[2.28,0.4],[2.98,0.36],[3.64,0.36],[4.3,0.36],[4.96,0.42]],"phrases":[[5.68,1.475],[7.455,1.76],[9.515,1.466],[11.281,1.608]]};
+let sprBuf = null, sprLoad = null, tapIx = 0, phrIx = 0, phrNow = null, tapWait = 0, lastTurn = 0;
+function loadSprite(){ if (sprLoad || !SPRITE.taps.length) return sprLoad; const c = ac(); if (!c) return null;
+  const src = KQ_AUD.sfx;
+  const bytes = src.startsWith("data:") ? Promise.resolve().then(() => { const b = atob(src.slice(src.indexOf(",")+1)), u = new Uint8Array(b.length); for (let i=0;i<b.length;i++) u[i] = b.charCodeAt(i); return u.buffer; })
+    : fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+  sprLoad = bytes.then(ab => new Promise((ok, no) => { const pr = c.decodeAudioData(ab, ok, no); if (pr && pr.then) pr.then(ok, no); }))
+    .then(b => { sprBuf = b; return b; }, () => { sprLoad = null; return null; }); /* failed: the synth tap stays, and the next tap tries again */
+  return sprLoad; }
+/* play [start,dur] of the sprite; returns {src, g} */
+function grain(seg, gain, fadeIn){ const c = ac(); if (!c || c.state !== "running" || !sprBuf || !seg) return null;
+  const src = c.createBufferSource(), g = c.createGain(), t = c.currentTime + 0.005, peak = gain * FX().vol;
+  src.buffer = sprBuf; src.playbackRate.value = 1 + (Math.random()*0.02 - 0.01);
+  if (fadeIn) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + fadeIn); } else g.gain.setValueAtTime(peak, t);
+  src.connect(g).connect(c.destination); src.start(t, seg[0], seg[1]); return {src, g}; }
+function fadeGrain(n, s){ const c = AC; if (!n || !c) return; const t = c.currentTime;
+  try { n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(Math.max(0.0001, n.g.gain.value), t); n.g.gain.linearRampToValueAtTime(0.0001, t + s); n.src.stop(t + s + 0.02); } catch(e){} }
+/* every tap plays the next note of the tune (the whole melody, one tap at a time); false = not ready, use the synth tap */
+function tapNote(){ if (!sprBuf) { loadSprite(); return false; } const c = ac(); if (!c || c.state !== "running") return false;
+  const n = grain(SPRITE.taps[tapIx % SPRITE.taps.length], 0.35, 0); /* the sprite sits ~5 dB under the clips: this is ≈0.22 of a -20 LUFS note */ if (!n) return false; tapIx = (tapIx + 1) % SPRITE.taps.length; return true; }
+/* a page turns: the next soft phrase of the tune plays under the paper sound; only one phrase at a time */
+function stopPhrase(s){ if (phrNow) { fadeGrain(phrNow, s == null ? 0.15 : s); phrNow = null; } }
+function pagePhrase(){ stopPhrase(0.15);
+  if (!FX().sound || !FX().melody || document.hidden || $("#intro").classList.contains("on") || (AUD.theme && !AUD.theme.paused)) return;
+  if (!sprBuf) { loadSprite(); return; }
+  const n = grain(SPRITE.phrases[phrIx % SPRITE.phrases.length], 0.4, 0.1); /* ≈0.25 at -20 LUFS: low, under the paper sound */ if (!n) return;
+  phrIx = (phrIx + 1) % SPRITE.phrases.length; phrNow = n; n.src.onended = () => { if (phrNow === n) phrNow = null; }; }
+/* the tap sound waits a moment, so a tap that turns a page gets the page sound and its phrase, never a note on top */
+function tapSound(){ clearTimeout(tapWait); tapWait = setTimeout(() => { if (Date.now() - lastTurn > 80) sfx("tap"); }, 40); }
 /* ---- the signature tune. Files load only when they are needed; the single offline file carries the opening, sound logo and level-up only. ---- */
-const KQ_AUD = {open:"audio/kqd-opening.mp3", mark:"audio/kqd-mark.mp3", level:"audio/kqd-levelup.mp3", close:"audio/kqd-close.mp3", theme:"audio/kqd-theme.mp3"};
-const AUD_GAIN = {mark:0.8}; /* the sound logo is mastered ~2 dB louder than the rest */
+const KQ_AUD = {open:"audio/kqd-opening.mp3", mark:"audio/kqd-mark.mp3", level:"audio/kqd-levelup.mp3", close:"audio/kqd-close.mp3", theme:"audio/kqd-theme.mp3", sfx:"audio/kqd-sfx.mp3"};
 const SINGLE_FILE = KQ_AUD.open.startsWith("data:"); /* build_offline.py turned the paths into data: URIs */
 const AUD = {};
-const mVol = k => Math.min(1, FX().vol * 1.2 * (AUD_GAIN[k] || 1));
+const mVol = () => Math.min(1, FX().vol * 0.75); /* the files are mastered at -20 LUFS; the default volume (0.5) plays them at about 0.38: soft, under the voice of the page */
 function clip(k){ if (SINGLE_FILE && !KQ_AUD[k].startsWith("data:")) return null;
   let a = AUD[k]; if (a) return a;
   try { a = AUD[k] = new Audio(); a.preload = "auto"; a.dataset.clip = k; } catch(e) { return null; }
@@ -1159,7 +1195,7 @@ function fadeAudio(a, ms){ if (!a) return; clearInterval(a._f); if (a.paused) re
    play() is called in the same tick when the file is ready, so a tap still counts as the user's permission (Safari). */
 function playClip(k, at){ const a = clip(k); if (!a || document.hidden) return Promise.reject(new Error("off"));
   const go = () => { if (document.hidden) throw new Error("off");
-    if (k !== "theme") stopClip("theme", 300);
+    if (k !== "theme") stopClip("theme", 300); stopPhrase(0.2);
     clearInterval(a._f); try { a.volume = mVol(k); } catch(e){}
     if (at != null) { try { a.currentTime = at; } catch(e){} if (a.readyState < 1) a.addEventListener("loadedmetadata", () => { if (Math.abs(a.currentTime - at) > 0.05) try { a.currentTime = at; } catch(e){} }, {once:true}); }
     const pr = a.play(); return (pr && pr.then) ? pr.then(() => a) : a; };
@@ -1174,7 +1210,7 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   playClip("theme", 0).then(a => { a.onended = a.onpause = themeSync; themeSync(); }, () => {}); });
 let introStop = null;
 document.addEventListener("visibilitychange", () => { if (!document.hidden) return; /* never play music in a hidden tab */
-  if (introStop) introStop(); Object.keys(AUD).forEach(k => stopClip(k)); themeSync(); });
+  if (introStop) introStop(); Object.keys(AUD).forEach(k => stopClip(k)); stopPhrase(0.05); clearTimeout(tapWait); themeSync(); });
 /* a page of the book turning: a paper leaf lifts from the right edge and swings over the spine (left) */
 function pageTurn(v){
   if (REDUCED) return;
@@ -1190,7 +1226,7 @@ function pageTurn(v){
 }
 function sfx(k){ try { SFX[k] && SFX[k](); } catch(e){} }
 /* browsers only allow sound after the first tap or key: unlock then */
-["pointerdown","keydown"].forEach(ev => document.addEventListener(ev, () => { if (FX().sound) ac(); }, {once:true, passive:true}));
+["pointerdown","keydown"].forEach(ev => document.addEventListener(ev, () => { if (FX().sound) { ac(); loadSprite(); } }, {once:true, passive:true}));
 const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const OPENINGS = [
  ["Call me Ishmael.","Herman Melville, Moby-Dick (1851)"],
@@ -1207,14 +1243,19 @@ const OPENINGS = [
 ];
 const tod = () => { const h = new Date().getHours(); return h>=5&&h<8 ? "tod-dawn" : h>=8&&h<17 ? "tod-day" : h>=17&&h<19 ? "tod-dusk" : "tod-night"; };
 function emblemNow(cls){ return KK.emblem({stars: Math.min(KK.emblemStars, 2 + (S.streak.count||0)), cls}); }
-/* The opening is cued by the signature tune. Cue times are seconds of music:
-   kqd-opening.mp3 (first ever opening, and once a week): soft onset 0.19, the big hit 0.84, accent 1.28, quiet beats, second rise 3.97–4.8, accent 5.71, fade to 6.2.
-   kqd-mark.mp3 (the 2.35 s sound logo for other sessions): hit 0.14, accent 0.58, fade 1.5–2.3. kqd-levelup.mp3: the theme's second rise (onsets 0.02, 0.38, 0.72, 1.1).
+/* The opening is cued by the signature tune (a calm piece, ~92 BPM, key C). Cue times are seconds of music:
+   kqd-opening.mp3 (first ever opening, and once a week, 6.41 s): the first hit 0.12 (the picture rises), ~95 BPM slowing after the lift, no drums: the stars follow
+   the main beats (onsets 0.80 … 5.53), the gold light the clearest accents (0.12 hit, 1.27, 2.22, 3.35 lift); the music lifts at 3.35 (name, subtitle), fades from 5.6. kqd-mark.mp3 (2.84 s sound logo for other sessions) = the opening's first 2.84 s, same times.
+   kqd-levelup.mp3 = 3.32–5.52 s of the opening (its lift): times there are the opening's minus 3.32.
+   beats: each beat lights the next star and makes the lit ones twinkle. flash: a soft gold light over the nib (≥0.6 s apart: gentle, never a strobe).
    While the music plays, the clock IS the music's currentTime, so a slow phone never drifts; with sound off or blocked the same cues run on a timer. */
 const CUTS = {
-  full:  {clip:"open",  book:0.19, arrive:0.84, nib:1.28, star0:1.63, starEnd:3.8,  name:3.97, sub:4.46, typeEnd:5.2,  close:5.71},
-  short: {clip:"mark",  book:0,    arrive:0.14, nib:0.58, star0:0.76, starEnd:1.3,  name:0.93, sub:1.27, typeEnd:1.85, close:2.25},
-  level: {clip:"level", book:0,    arrive:0.02, nib:0.38, star0:0.72, starEnd:1.8,  name:0.72, sub:1.1,  typeEnd:1.9,  close:3.4}
+  full:  {clip:"open",  book:0, arrive:0.12, nib:1.27, name:3.35, sub:3.68, typeEnd:5.0, close:5.53, fade:0.75,
+          beats:[0.80,1.27,1.91,2.55,3.35,3.68,4.19,4.82,5.53], flash:[0.12,1.27,2.22,3.35]},
+  short: {clip:"mark",  book:0, arrive:0.12, nib:1.27, name:0.80, sub:1.59, typeEnd:2.0, close:2.26, fade:0.55,
+          beats:[0.31,0.80,1.27,1.91,2.22], flash:[0.12,1.27]},
+  level: {clip:"level", book:0, arrive:0.03, nib:0.35, name:0.19, sub:0.86, typeEnd:1.6, close:2.2, fade:0.5,
+          beats:[0.19,0.86,1.48,1.92], flash:[0.03,1.25]}
 };
 function introClock(){ let mode = "timer", base = 0, bw = performance.now(), a = null, last = -1, lw = 0;
   const c = { now(){ const w = performance.now();
@@ -1234,26 +1275,33 @@ function showIntro(opt){
   el.innerHTML = `<div class="box">${emblemNow("intro")}<div class="kq-name">Kagaz Qalam Dawaat</div>
     <div class="kq-sub">${HI?"काग़ज़ · क़लम · दवात":"WRITING TECHNIQUES PLATFORM"}</div>
     ${opt.levelUp?`<div class="lvl-up">${esc(opt.levelUp)}</div>`:""}<div class="kq-once"></div></div><button type="button" class="kq-snd" hidden>♪ ${HI?"आवाज़ के लिए टैप करें":"Tap for sound"}</button><div class="kq-skip">${HI?"छोड़ने के लिए टैप करें":"tap to skip"}</div>`;
-  $(".kq-emblem", el).insertAdjacentHTML("beforeend", '<i class="kq-ink"></i>');
+  $(".kq-emblem", el).insertAdjacentHTML("beforeend", '<i class="kq-ink"></i><i class="kq-flash"></i>');
   el.className = "on wait";
   const a = musicOn ? clip(cut.clip) : null; /* made now, so the file loads while the picture decodes */
-  const o = $(".kq-once", el), hint = $(".kq-snd", el), stars = $$(".kq-sp", el), half = BEAT/2;
-  const step = Math.min(2*BEAT, Math.max(1, Math.round((cut.starEnd - cut.star0)/Math.max(1, stars.length-1)/half))*half);
+  const o = $(".kq-once", el), hint = $(".kq-snd", el), stars = $$(".kq-sp", el);
   const cues = [[cut.book,"p-book"],[cut.arrive,"p-arrive"],[cut.nib,"p-nib"],[cut.name,"p-name"],[cut.sub,"p-sub"]].map(([t,c]) => [t, () => el.classList.add(c)]);
-  stars.forEach((s, i) => cues.push([cut.star0 + i*step, () => s.classList.add("on")]));
+  /* stars on the beat: each beat lights the next star(s) (all of them by the last beat) and the stars already lit twinkle with it */
+  const per = Math.max(1, Math.ceil(stars.length / cut.beats.length)); let lit = 0;
+  cut.beats.forEach((t, i) => cues.push([t, () => { el.dataset.beat = i + 1;
+    stars.slice(0, lit).forEach(s => { s.dataset.tw = (+s.dataset.tw || 0) + 1; if (!REDUCED && s.animate) s.animate([{opacity:.9, transform:"scale(1)"},{opacity:1, transform:"scale(2.1)", offset:.3},{opacity:.9, transform:"scale(1)"}], {duration:420, easing:"ease-out"}); });
+    stars.slice(lit, lit + per).forEach(s => s.classList.add("on")); lit = Math.min(stars.length, lit + per); }]));
+  /* soft gold light over the nib on the strongest notes (~260 ms each) */
+  cut.flash.forEach(t => cues.push([t, () => { if (el.classList.contains("fl")) { el.classList.remove("fl"); void el.offsetWidth; } el.classList.add("fl"); el.dataset.flash = (+el.dataset.flash || 0) + 1;
+    clearTimeout(el._fl); el._fl = setTimeout(() => el.classList.remove("fl"), 280); }]));
   cues.push([cut.close, () => close(false)]); cues.sort((x, y) => x[0] - y[0]);
-  const per = Math.min(0.045, (cut.typeEnd - cut.sub)/Math.max(1, once.length));
+  el.style.setProperty("--out", (cut.fade || 0.5) + "s");
+  const cps = Math.min(0.045, (cut.typeEnd - cut.sub)/Math.max(1, once.length));
   let clk = null, raf = 0, done = false, started = false, playing = false;
   const close = skipped => { if (done) return; done = true; introStop = null; cancelAnimationFrame(raf); clearTimeout(el._w); clearTimeout(el._cap);
     if (a && playing) { if (skipped) fadeAudio(a, 300); } else if (a) a.pause(); /* a natural end: the tune fades out by itself as the app appears */
     el.dataset.ended = clk ? clk.now().toFixed(2) : "0";
-    el.classList.add("out"); el.onclick = null; document.removeEventListener("keydown", onKey);
-    setTimeout(() => { if (el._tok !== tok) return; el.className = ""; el.innerHTML = ""; const f = afterIntro; afterIntro = null; if (f) f(); }, 500); };
+    if (skipped) el.style.setProperty("--out", ".5s"); el.classList.add("out"); el.onclick = null; document.removeEventListener("keydown", onKey);
+    setTimeout(() => { if (el._tok !== tok) return; el.className = ""; el.innerHTML = ""; el.removeAttribute("data-beat"); el.removeAttribute("data-flash"); const f = afterIntro; afterIntro = null; if (f) f(); }, (skipped ? 0.5 : (cut.fade || 0.5))*1000); };
   const onKey = () => close(true);
   el.onclick = () => close(true); document.addEventListener("keydown", onKey, {once:true}); introStop = () => close(true);
   const tick = () => { if (done) return; const t = clk.now();
     while (cues.length && cues[0][0] <= t) { cues.shift()[1](); if (done) return; }
-    if (t >= cut.sub) { const k = Math.min(once.length, Math.floor((t - cut.sub)/per) + 1); if (o.textContent.length !== k) o.textContent = once.slice(0, k); }
+    if (t >= cut.sub) { const k = Math.min(once.length, Math.floor((t - cut.sub)/cps) + 1); if (o.textContent.length !== k) o.textContent = once.slice(0, k); }
     raf = requestAnimationFrame(tick); };
   const music = at => playClip(cut.clip, at).then(x => { if (done) { x.pause(); return; } playing = true; hint.hidden = true; if (!clk) clk = introClock(); clk.follow(x); run(); });
   /* the story starts on the music's first frame (or at once when there is no music, or after 0.6 s if the file is slow to arrive) */
@@ -1285,8 +1333,17 @@ function inkDrop(x, y){
 document.addEventListener("pointerdown", e => {
   lastPt = [e.clientX, e.clientY];
   if (!e.target.closest("a,button,.card.click,summary,label,input[type=checkbox],.opt")) return;
-  const now = Date.now(); if (now - lastDrop < 140) return; lastDrop = now; sfx("tap"); inkDrop(e.clientX, e.clientY);
+  const now = Date.now(); if (now - lastDrop < 140) return; lastDrop = now; buzz(8); inkDrop(e.clientX, e.clientY);
 }, {passive:true});
+const TAPPY = "a,button,.card.click,summary,label,input[type=checkbox],.opt";
+/* the note plays on click (also from the keyboard), after the element's own handler: a link or button that turns the page gets the page sound instead */
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest(TAPPY); if (!t || $("#intro").classList.contains("on")) return;
+  const a = t.closest("a[href]"), h = a && a.getAttribute("href");
+  if (h && h.startsWith("#") && !a.target) { const b = (h.replace(/^#\/?/,"").split("?")[0] || "home"); if (b !== go._last) return; }
+  if ((route().split("?")[0]) !== go._last) return; /* the handler already moved to another page */
+  tapSound(); /* a label and its checkbox both send a click: the short wait in tapSound keeps it to one note */
+});
 function spark(){
   if (REDUCED) return;
   const tgt = [$("#topXp"), $("#sideLvl")].find(t => t && t.offsetParent !== null && t.getBoundingClientRect().width); if (!tgt) return;
