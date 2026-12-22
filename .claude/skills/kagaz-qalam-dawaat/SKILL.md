@@ -104,8 +104,10 @@ reminder `.ics`, Writing Desk with Language Lens analyser, Beat Board, sprints, 
 Read & Watch, Writers of the World (236, Voices filter: `KK.voicesIdx` + `w.vo`), Top 100 Translated (India +
 World, `docs/top100/*.json` → `build_top100.py` → `data-top100.js`; `v:"src"` = source-checked count, Hindi fields
 `regionHi/honHi/yHi`, link label `r[3]`), Forms Academy, guides (incl. "Rasa, chhand and alankar" toolkit, id
-`toolkit` in data3.js), talks/podcasts, badges, backup import/export + backup nudge, feedback page (`#/feedback`,
-WhatsApp/email/copy; set `KK.feedbackTo` / `KK.feedbackForm` for a recipient), Grammar check in the Writing Desk
+`toolkit` in data3.js), talks/podcasts, badges, backup import/export + backup nudge, feedback page (`#/feedback`: built-in form posted to
+Netlify Forms, form name `feedback`, form detection enabled on the site; submissions in the Netlify dashboard → Forms;
+offline queue `kq.fbq`; hidden static copy of the form before `</body>` in index.html must list every field; Netlify also
+stores IP and user agent with each submission; copy fallback, and the only option in the offline file), Grammar check in the Writing Desk
 (`data-grammar.js`: origins, hiErrors, enErrors — precision over coverage, test for false alarms), sound & vibration
 (effects are WebAudio synth retuned to the theme key, D mixolydian; `FX()` = music/sound/haptic/vol; `sfx("tap"|"page"|"xp"|"level"|"ok"|"no"|"intro")`), page-turn
 leaf (`pageTurn()`), first-load splash in index.html (theme + language painted before load).
