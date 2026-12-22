@@ -110,7 +110,6 @@ Serve: `cd kathakaar && python3 -m http.server 8765 &` then, from `.claude/skill
 - `node compass.js`: welcome → Compass → plan → Home → sparks → `.ics` → Saathi, en/hi, desktop/phone
 - `node animation.js`: opening, stars per streak, ink drop, XP spark, scroll, level-up, reduced motion
 - `node serviceworker.js`: SW cache + quotes in the worker + offline file
-- `node ambience.js`: writing ambience on the desk and sprints, en/hi, offline file hides it
 - `node live.js`: checks the live site after a deploy
 Screenshots go to `$SHOTS` (default `<tmp>/kqd-shots/`). Look at them before reporting.
 
@@ -132,12 +131,9 @@ The owner's signature tune (made with Suno; source upload not in the repo) is cu
 0.84 s hit: every other session), `kqd-levelup.mp3` (second rise), `kqd-close.mp3` (ending: Compass result, track finished),
 `kqd-theme.mp3` (full 16.8 s, "Play our theme" in Settings and the logo story). The opening's cues live in `CUTS` in app.js
 and follow the music's `currentTime` (`introClock`), with a timer fallback when sound is off or autoplay is blocked
-("♪ Tap for sound" hint). `kqd-desk.mp3` is the writing ambience (Writing Desk and the sprint card, `ambBar()`/`ambPlay()`/`ambStop()`, off until the
-writer turns it on, stops off those pages and in hidden tabs, own volume `FX().ambVol`): the theme paulstretched into a pad +
-a tanpura drone on D/A at 86 BPM, -23 LUFS, made by `docs/audio/make_ambience.py`. The file is periodic with 0.75 s margins;
-Web Audio loops the 55.81 s window from 0.75 s, so there is no seam. Test: `node ambience.js`. Colours: `--gold` is a
-gradient (backgrounds only); for borders, text, sliders and checkboxes use `--accent`.
-Offline file embeds opening, mark and level-up only. Rights, sonic-branding research and
+("♪ Tap for sound" hint). Offline file embeds opening, mark and level-up only. A writing-ambience loop (theme slowed into a pad + tanpura drone)
+was tried for the Writing Desk and NOT approved by the owner (commit 7c89c22, reverted): don't bring it back unless asked.
+Colours: `--gold` is a gradient (backgrounds only); for borders, text, sliders and checkboxes use `--accent`. Rights, sonic-branding research and
 next ideas: `docs/musical-identity.md` (check the Suno plan the song was made on before any commercial use).
 
 ## Reviews and plans

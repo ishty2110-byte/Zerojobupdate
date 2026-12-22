@@ -136,7 +136,6 @@ function go(){
   else v.innerHTML = (VIEWS[r] || VIEWS.home)();
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
   if (turned) pageTurn(v);
-  if (!AMB_PAGES.includes(base)) ambStop(); else if (FX().amb) ambPlay(); else ambSync();
   $$(".card.click,[data-jump]", v).forEach(c => { if (!c.hasAttribute("tabindex") && c.tagName!=="BUTTON" && c.tagName!=="A") { c.tabIndex=0; c.setAttribute("role","button"); } });
   $$("label:not([for])", v).forEach(l => { const n = l.nextElementSibling; if (n && n.id && /^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName) && !l.querySelector("input,select,textarea")) l.htmlFor = n.id; }); /* screen readers: name each field by the label above it */
   renderSide(); window.scrollTo(0,0);
@@ -566,7 +565,7 @@ VIEWS.tests = () => {
   <div class="grid g2" style="margin-top:14px">
    <div class="card"><h3>Knowledge quiz</h3><div class="tabs" id="qtabs">${KK.tracks.map(t=>`<button data-qt="${t.id}" class="${t.id===sel?"on":""}">${ICO(t.id, t.icon)} ${esc(t.name.split(" ")[0])}</button>`).join("")}</div><div id="quiz"></div></div>
    <div class="card"><h3>⏱️ Creative sprint</h3>
-    <p class="small muted">Write against the clock, no editing. Then score yourself honestly.</p>${ambBar()}
+    <p class="small muted">Write against the clock, no editing. Then score yourself honestly.</p>
     <label for="sprompt">Prompt</label><div class="row"><input type="text" id="sprompt" value="${esc(sessionStorage.getItem("kk.sprint") || pick(KK.prompts))}" style="flex:1"><button class="btn sm" id="snew" title="New prompt">🎲</button></div>
     <div class="row" style="margin-top:10px"><select id="smin" style="width:auto">${[5,10,15,25].map(m=>`<option value="${m}" ${m===10?"selected":""}>${m} min</option>`).join("")}</select>
     <button class="btn pri" id="sgo">Start sprint</button><span class="timer" id="stime" style="margin-left:auto">10:00</span></div>
@@ -598,7 +597,6 @@ AFTER.tests = () => {
   $("#smin").onchange = () => { $("#stime").textContent = fmt(+$("#smin").value*60); };
   $("#sgo").onclick = () => {
     if (sprintT) return finish();
-    if (FX().amb) ambPlay();
     let left = +$("#smin").value*60; const ta=$("#stext"); ta.disabled=false; ta.focus(); $("#sgo").textContent=Lh("Finish now","अभी ख़त्म करें"); $("#srubric").innerHTML="";
     sprintT = setInterval(()=>{ left--; $("#stime").textContent=fmt(Math.max(0,left)); if (left<=0) finish(); }, 1000);
   };
@@ -618,7 +616,6 @@ VIEWS.desk = () => {
   const m = S.desk.mode;
   return `<h1>${ICO("desk","✍️")} Writing Desk</h1><p class="muted">A distraction-free desk with prose, screenplay and stand-up modes, plus idea tools. Autosaves on this device.</p>
   <div class="tabs" style="margin-top:12px">${[["prose","📖 Prose / Story"],["screen","🎬 Screenplay"],["standup","🎤 Stand-up bits"]].map(([k,l])=>`<button data-mode="${k}" class="${m===k?"on":""}">${l}</button>`).join("")}</div>
-  ${ambBar()}
   <div class="desk">
    <div>
     <div class="fontbar"><label class="tiny" for="dfont">${HI?"फ़ॉन्ट":"Font"}</label><select id="dfont">${fontOptions(S.font.desk[m])}</select>
@@ -1107,8 +1104,7 @@ AFTER.talks = () => {
 const FX = () => { /* fills gaps too: old saved state or a backup may have no fx, or only part of it */
   const f = (S.fx && typeof S.fx === "object") ? S.fx : (S.fx = {});
   if (typeof f.sound !== "boolean") f.sound = true; if (typeof f.haptic !== "boolean") f.haptic = true; if (!(f.vol > 0 && f.vol <= 1)) f.vol = 0.5;
-  if (typeof f.music !== "boolean") f.music = f.sound;
-  if (typeof f.amb !== "boolean") f.amb = false; if (!(f.ambVol > 0 && f.ambVol <= 1)) f.ambVol = 0.6; /* writing ambience: off until the writer turns it on */ /* the old "soft sounds" switch also covered the logo opening: someone who turned it off keeps a silent opening */
+  if (typeof f.music !== "boolean") f.music = f.sound; /* the old "soft sounds" switch also covered the logo opening: someone who turned it off keeps a silent opening */
   return f; };
 FX();
 let AC = null;
@@ -1176,48 +1172,9 @@ function themeSync(){ $$("[data-kqtheme]").forEach(b => { b.textContent = themeL
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-kqtheme]"); if (!b) return; e.preventDefault();
   if (AUD.theme && !AUD.theme.paused) { stopClip("theme", 300); setTimeout(themeSync, 340); return; }
   playClip("theme", 0).then(a => { a.onended = a.onpause = themeSync; themeSync(); }, () => {}); });
-/* ---- writing ambience: a 55.8 s loop made from the theme (slowed into a soft pad, with a tanpura drone on D and A).
-   The file is periodic: 0.75 s of margin on each side copies the other end, so looping any 55.8 s window has no seam,
-   whatever padding the MP3 decoder adds. Plays only on the writing pages, by the writer's choice; fetched on first use. ---- */
-const AMB = {src:"audio/kqd-desk.mp3", start:0.75, len:55.813945578, buf:null, load:null, node:null, gain:null, busy:false};
-const AMB_PAGES = ["desk", "tests"];
-const ambVol = () => Math.min(1, FX().vol * 1.4 * FX().ambVol);
-function actx(){ try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); } catch(e){ return null; } return AC; } /* ambience is the writer's own choice, so it does not depend on the effects switch */
-async function ambPlay(){
-  if (SINGLE_FILE || AMB.node || document.hidden) return !!AMB.node;
-  const c = actx(); if (!c) return false;
-  if (c.state !== "running") { try { await c.resume(); } catch(e){} if (c.state !== "running") return false; } /* the browser wants a tap first */
-  if (!AMB.buf) { AMB.busy = true; ambSync();
-    AMB.load = AMB.load || fetch(AMB.src).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => c.decodeAudioData(b, ok, no)));
-    try { AMB.buf = await AMB.load; } catch(e) { AMB.load = null; AMB.busy = false; ambSync(); toast(Lh("The ambience could not load. Check your connection and try again.","माहौल-संगीत लोड नहीं हुआ। इंटरनेट देखकर फिर कोशिश करें।")); return false; }
-    AMB.busy = false; }
-  if (AMB.node || document.hidden || !AMB_PAGES.includes(go._last)) { ambSync(); return !!AMB.node; }
-  const sN = c.createBufferSource(), g = c.createGain(), t = c.currentTime;
-  sN.buffer = AMB.buf; sN.loop = true; sN.loopStart = AMB.start; sN.loopEnd = AMB.start + AMB.len;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(ambVol(), t + 2.5); /* fades in gently */
-  sN.connect(g).connect(c.destination); sN.start(t, AMB.start);
-  AMB.node = sN; AMB.gain = g; ambSync(); return true; }
-function ambStop(ms){
-  const c = AC; if (!AMB.node || !c) return;
-  const sN = AMB.node, g = AMB.gain, t = c.currentTime, d = (ms == null ? 900 : ms)/1000;
-  try { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + d); sN.stop(t + d + 0.05); } catch(e){}
-  AMB.node = null; AMB.gain = null; ambSync(); }
-const ambLbl = () => AMB.busy ? "… " + Lh("Loading the ambience","माहौल-संगीत आ रहा है")
-  : AMB.node ? "■ " + Lh("Stop the ambience","माहौल-संगीत बंद करें") : "♪ " + Lh("Writing ambience","लिखते समय धीमा संगीत");
-const ambBar = () => SINGLE_FILE ? "" : `<div class="ambbar"><button class="btn sm" type="button" data-kqamb aria-pressed="${!!AMB.node}">${ambLbl()}</button>
-  <input type="range" data-kqambv min="0.1" max="1" step="0.1" value="${FX().ambVol}" aria-label="${Lh("Ambience volume","माहौल-संगीत की आवाज़")}">
-  <span class="tiny muted">${Lh("Our theme, slowed down, with a tanpura drone: to help you settle in and write.","हमारी धुन का धीमा, शांत रूप, तानपुरे के साथ: मन लगाकर लिखने के लिए।")}</span></div>`;
-function ambSync(){ $$("[data-kqamb]").forEach(b => { b.textContent = ambLbl(); b.setAttribute("aria-pressed", !!AMB.node); b.disabled = AMB.busy; }); }
-document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-kqamb]"); if (!b) return; e.preventDefault();
-  if (AMB.node) { FX().amb = false; save(); ambStop(); return; }
-  FX().amb = true; save(); ambPlay(); });
-document.addEventListener("input", e => { if (!e.target.matches || !e.target.matches("[data-kqambv]")) return;
-  FX().ambVol = +e.target.value; save(); $$("[data-kqambv]").forEach(x => { if (x !== e.target) x.value = e.target.value; });
-  if (AMB.gain && AC) { const t = AC.currentTime; AMB.gain.gain.cancelScheduledValues(t); AMB.gain.gain.setTargetAtTime(ambVol(), t, 0.1); } });
 let introStop = null;
 document.addEventListener("visibilitychange", () => { if (!document.hidden) return; /* never play music in a hidden tab */
-  if (introStop) introStop(); Object.keys(AUD).forEach(k => stopClip(k)); themeSync(); ambStop(300); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && FX().amb && AMB_PAGES.includes(go._last)) ambPlay(); });
+  if (introStop) introStop(); Object.keys(AUD).forEach(k => stopClip(k)); themeSync(); });
 /* a page of the book turning: a paper leaf lifts from the right edge and swings over the spine (left) */
 function pageTurn(v){
   if (REDUCED) return;
