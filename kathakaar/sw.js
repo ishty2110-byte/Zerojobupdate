@@ -1,5 +1,5 @@
 /* Kagaz Qalam Dawaat service worker: caches the app so it works offline after the first visit. */
-const C = "kqd-v33";
+const C = "kqd-v34";
 /* SHELL: what the first screen needs, cached when the worker installs. REST: every other file, cached in the background
    ("warm-up") once the page asks, after its first screen is up: small batches at low priority, so the first visit stays fast.
    A file the old cache already holds is checked with the server first (ETag / Last-Modified): unchanged files are copied, not downloaded again. */

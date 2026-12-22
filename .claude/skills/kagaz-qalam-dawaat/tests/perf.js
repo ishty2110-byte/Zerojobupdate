@@ -1,4 +1,5 @@
 const APP=process.env.APP_DIR||require("path").resolve(__dirname,"../../../../kathakaar")+"/"; const SHOTS=process.env.SHOTS||require("os").tmpdir()+"/kqd-shots/"; require("fs").mkdirSync(SHOTS,{recursive:true});
+const CURV=(require('fs').readFileSync(require('path').join(__dirname,'../../../../kathakaar/sw.js'),'utf8').match(/const C = "(kqd-v\d+)"/)||[])[1];
 /* First-visit speed on slow 4G (1.6 Mbps down, 150 ms) + lazy-loading safety checks.
    usage: node perf.js                 timings for this build + all the checks
           OLD_DIR=/path/to/old/kathakaar node perf.js   also times an older build (before vs after) and tests the upgrade from it
@@ -90,7 +91,7 @@ const fmt=m=>`splash ${(m.fcp/1000).toFixed(1)}s · usable ${m.usable?(m.usable/
     const v0=await swIdle();
     s.kill(); await sleep(400); s=spawn('python3',[path.join(__dirname,'perfserve.py'),APP,String(up),'--gzip','--kbps','1600','--latency','150'],{stdio:'ignore'}); srv.push(s); await sleep(600); /* the new version goes live */
     await p.reload(); await p.waitForSelector('#view h1'); /* the old worker answers this one; the browser finds the new sw.js */
-    await swIdle('kqd-v33'); /* the new worker installed and took over */
+    await swIdle(CURV); /* the new worker installed and took over */
     await p.reload(); await p.waitForSelector('#view h1'); const lazyNow=await p.evaluate(()=>!!(window.KQ&&window.KQ.lazy));
     const mid=await p.evaluate(async()=>(await caches.keys()).join(','));
     /* offline before the new warm-up has finished: pages come from the old cache */
@@ -101,8 +102,8 @@ const fmt=m=>`splash ${(m.fcp/1000).toFixed(1)}s · usable ${m.usable?(m.usable/
     const end=await p.evaluate(async()=>(await caches.keys()).join(','));
     await c.setOffline(true); const fails=[]; for(const r of ROUTES){ await p.evaluate(r=>location.hash='#/'+r,r); const ok=await p.waitForFunction(()=>{const v=document.querySelector('#view');return v&&v.querySelector('h1')&&!v.querySelector('.kq-loading,.kq-loadfail');},null,{timeout:8000,polling:50}).then(()=>true,()=>false); if(!ok)fails.push(r); }
     const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('kathakaar.v1')));
-    log(`upgrade ${v0}→kqd-v33: new app ${lazyNow} · caches mid-way [${mid}] · offline mid-way ${midOk} · warm-up ${warm?(warm/1000).toFixed(0)+' s':'FAIL'} · caches after [${end}] · offline ${ROUTES.length-fails.length}/${ROUTES.length} · progress kept xp=${st.xp} done=${JSON.stringify(st.done)}${errs.length?' ERR '+errs.join('|'):''}`);
-    if(!v0||!lazyNow||!midOk||!warm||end.split(',').filter(k=>/^kqd-v/.test(k)).join()!=='kqd-v33'||fails.length||st.xp!==120||errs.length)bad.push('upgrade '+fails.join(','));
+    log(`upgrade ${v0}→${CURV}: new app ${lazyNow} · caches mid-way [${mid}] · offline mid-way ${midOk} · warm-up ${warm?(warm/1000).toFixed(0)+' s':'FAIL'} · caches after [${end}] · offline ${ROUTES.length-fails.length}/${ROUTES.length} · progress kept xp=${st.xp} done=${JSON.stringify(st.done)}${errs.length?' ERR '+errs.join('|'):''}`);
+    if(!v0||!lazyNow||!midOk||!warm||end.split(',').filter(k=>/^kqd-v/.test(k)).join()!==CURV||fails.length||st.xp!==120||errs.length)bad.push('upgrade '+fails.join(','));
     await c.close(); }
   /* 5. single file from file:// with no network at all */
   { const c=await b.newContext({offline:true}); await c.addInitScript(()=>{sessionStorage.setItem('kq.intro','1');localStorage.setItem('kathakaar.v1',JSON.stringify({name:'Asha',welcomed:true,themeV:2,modV:1,lang:'en'}));}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
