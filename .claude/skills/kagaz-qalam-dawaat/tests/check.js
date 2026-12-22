@@ -1,5 +1,5 @@
 const APP=process.env.APP_DIR||require("path").resolve(__dirname,"../../../../kathakaar")+"/"; const SHOTS=process.env.SHOTS||require("os").tmpdir()+"/kqd-shots/"; require("fs").mkdirSync(SHOTS,{recursive:true});
-// usage: node check.js <track>   (track = content|story|novel|film|radio|creative|poetry|copy|reels|viral|old)
+// usage: node check.js <track>   (examples may carry an optional Hindi source: x[4], stepEx[3])   (track = content|story|novel|film|radio|creative|poetry|copy|reels|viral|old)
 const D=APP; global.window=global; const t=process.argv[2];
 const req=f=>{delete require.cache[require.resolve(D+f)];require(D+f)};
 try{ req("data.js"); req("data-modules.js");
@@ -16,9 +16,9 @@ try{ req("data.js"); req("data-modules.js");
   if(!(m.t&&m.t.length===2&&m.t.every(s)))bad.push(i+" t"); if(!(m.w&&m.w.length===2&&m.w.every(s)))bad.push(i+" w"); if(!(m.y&&m.y.length===2&&m.y.every(s)))bad.push(i+" y");
   if(!(m.f&&m.f.length===6&&m.f.every(s)))bad.push(i+" f"); if(!(m.l&&m.l[0].length===5&&m.l[1].length===5&&m.l.flat().every(s)))bad.push(i+" l (need 5 en + 5 hi steps)");
   if(!(m.c&&m.c[0].length===m.c[1].length&&m.c.flat().every(s)))bad.push(i+" c"); if(!(m.q&&m.q[2].length===m.q[3].length&&m.q[4]<m.q[2].length&&s(m.q[0])&&s(m.q[1])))bad.push(i+" q");
-  if(!(m.x&&m.x.length>=3&&m.x.every(e=>e.length===4&&["in","gl","lo"].includes(e[0])&&e.slice(1).every(s))))bad.push(i+" x");
+  if(!(m.x&&m.x.length>=3&&m.x.every(e=>(e.length===4||e.length===5)&&["in","gl","lo"].includes(e[0])&&e.slice(1).every(s))))bad.push(i+" x");
   if(!(m.r&&m.r.length>=2&&m.r.every(r=>r.length===3&&s(r[0])&&["free","paid"].includes(r[1])&&/^(https?:\/\/|#)/.test(r[2]))))bad.push(i+" r");
-  if(E&&E[i]){ if(E[i].length!==5)bad.push(i+" stepEx count "+E[i].length); E[i].forEach((x,j)=>{if(!(x.length===3&&x.every(s)))bad.push(`${i}.${j} stepEx`)});}});
+  if(E&&E[i]){ if(E[i].length!==5)bad.push(i+" stepEx count "+E[i].length); E[i].forEach((x,j)=>{if(!((x.length===3||x.length===4)&&x.every(s)))bad.push(`${i}.${j} stepEx`)});}});
  if(lv.b!==5||lv.a!==5||lv.p!==5)bad.push("levels "+JSON.stringify(lv));
  console.log(bad.length?"FAIL\n"+bad.join("\n"):"OK "+t); process.exit(bad.length?1:0);
 }catch(e){console.log("FAIL (syntax/load): "+e.message);process.exit(1)}

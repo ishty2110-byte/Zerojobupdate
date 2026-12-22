@@ -1,8 +1,42 @@
-# Phase 2 readiness: human testing and trial (22 Dec 2026)
+# Phase 2 readiness: human testing and trial (22 Dec 2026, re-scored in the evening)
 
-App: Kagaz Qalam Dawaat, https://kathakaar-writers-school.netlify.app. This is a read-only review. Method and full tester checklist stay in `docs/human-trial-plan.md` (referenced, not repeated). Updates to that plan are in section 4.
+App: Kagaz Qalam Dawaat, https://kathakaar-writers-school.netlify.app. This is a read-only review. Method and full tester checklist stay in `docs/human-trial-plan.md` (referenced, not repeated). Updates to that plan are in section 4. Evidence for the re-score: `docs/qa/ux-audit-3.md` (3 personas, desktop + iPhone 13 + 360 px Android, English + Hindi).
 
-## 1. Verdict: READY WITH CONDITIONS
+## 0. Re-score (evening, 22 Dec)
+
+**Verdict: READY for a small guided trial (8-15 people) once 4 quick fixes are done (about half a day of work), deployed with the user's yes, and checked on one real Android and one real iPhone. Not ready today as-is:** testers could not send feedback to anyone, and a Hindi-first tester's first screen is English.
+
+Status of this morning's must-fix list:
+
+| # | Item | Status now | Evidence |
+|---|---|---|---|
+| 1 | Feedback route | ⚠️ Mostly done | `#/feedback` page (rating + 3 questions, WhatsApp / email / copy), in the menu, fully Hindi. **But it has no recipient:** `wa.me/?text=` has no number, `mailto:` has no address, `KK.feedbackForm` is not set |
+| 2 | Commit, test, deploy pending work | ⚠️ Committed and tested, not deployed | Commits `fcac11a` (Grammar Lens) and `383211f` (logo styles, page turn, feedback, backup reminder, offline notice). `routes.js` ERRORS [], `qa_verify.js` 0 fail / 24 tonight. Live is still `kqd-v23` (local `kqd-v26`). About 30 files are being edited by other agents right now: re-run the tests after they finish. No real-phone check yet |
+| 3 | Novel fact-check | ✅ Done, with one new error to fix | `factcheck/novel.md` passes 2-4: about 61 confirmed, about 27 corrected; about 9-10 low-risk interpretive items still pending. **The softening pass introduced one error:** The Godfather example says Michael's plan was "agreed to with Sollozzo and McCluskey" (it was agreed with his family). The file's top summary still says "0 web-confirmed" (stale). `viral.md`: 9 items "not re-verified" |
+| 4 | First load lighter or honest | ❌ Not done | "Ready offline" toast after caching (good). On 1.6 Mbps the first content appears at about 8 s (1.59 MB brotli, 67 requests), with a blank paper-coloured page until then and no loading message. Then it flips to the dark theme. On-demand loading not started |
+| 5 | Data-safety note + backup nudge | ✅ Done for new users | Home nudge after day 3 if there is no backup in 14 days; the text says clearing data erases progress. **Bug:** old saves get `firstDay = today` on first load, so existing users with the most progress see no nudge for 3 days |
+| 6 | Hindi re-run + field labels | ⚠️ Partly done | Compass, Planner, Tests, Desk, Settings, Feedback, Methods, Forms, History: 0 English strings left. Still English: the welcome box text (first screen), module example-card titles ("Everyday India" and others), Library descriptions, Talks, Top-100 language labels. Placeholder-only fields remain (Compass goals, Desk, module answer boxes, Beat Board) |
+| - | Page-turn transition | ✅ Done | The leaf plays and cleans up; no pile-up on fast taps; none with reduced motion; the sound plays on navigation and can be switched off in Settings. On a slow phone Writers/Top 100 freeze about 1 s before the turn starts (P2) |
+| - | Grammar Lens wiring | ✅ Done | Track + Writing Desk "Check grammar" + Saathi/Compass links work in en/hi. The word-origin meter recognises too few words (0/18, 4/19) to be meaningful, and it misses मैने/कहा की (P2) |
+| - | Offline / install | ✅ Offline ✅, install ⚠️ | All tested routes open in airplane mode after the first visit (108 cached files). Manifest and icons OK. No install button and no iPhone "Share → Add to Home Screen" steps |
+
+**Fix before inviting testers (in this order):**
+1. Put the owner's WhatsApp number and email (and a Google Form, `KK.feedbackForm`) into the feedback page.
+2. Welcome box in Hindi when हिन्दी is chosen or guessed (the box itself stays).
+3. Loading splash in `index.html` (logo + "पहली बार एक बार डाउनलोड होता है… · first visit downloads once") and `data-theme="dark"` set before paint. Tell testers to open the link once on Wi-Fi.
+4. Fix the Godfather sentence in `ex-novel.js` (en+hi). Also fix the old-save `firstDay` so returning users see the backup reminder (a 1-line change).
+
+Then: wait for the other agents' edits to settle → rebuild the offline file → run all tests → preview to the user → deploy only on their yes → `live.js` → open it on one budget Android and one iPhone (install, airplane mode, page turn + sound).
+
+**Can wait until during the trial (P2):** 360-px header (language switch clipped), the "App icon" label (it changes only the logo inside the app), Saathi button covering content on desktop, Hindi example titles and Library/Talks text, the grammar meter threshold, field labels, Install button and iPhone steps, the "welcome back" card for returning users, render speed on Writers/Top 100.
+
+**Trial-plan change:** do not ask testers to send their backup file. It contains all their writing. Ask for a screenshot of their progress instead, or add a "progress only" export.
+
+---
+
+## Morning review (kept for the record)
+
+## 1. Verdict (morning): READY WITH CONDITIONS
 
 The app is ready for a small, guided trial (8-15 people, 2 weeks), not for a public launch. Automated health is good (`routes.js`: ERRORS []; `qa_verify.js`: 0 fail / 24), the content is deep (18 tracks x 15 modules, en+hi, 197+ writers), it works offline, and a Writer Compass onboarding exists. Four gaps would waste tester time or hurt trust: there is no way for a tester to send feedback, one big track (Novel) has not been web-fact-checked at all, the first load is heavy on slow 4G, and the latest work (new icon, page-turn transition, Grammar Lens wiring) is uncommitted and not yet tested on the live site. Fix those six items (section 3), then invite people. None needs a rewrite.
 

@@ -31,6 +31,14 @@ Works fully offline; progress lives in the browser.
   Use the user's own logo artwork (`img/logo-emblem.jpg`, `img/logo-full.jpg`), never a redrawn one.
 - Copyright: short credited lines and links only; our own translations; never copy scripts or books.
 - Plain, friendly user-facing text; no jargon.
+- **Sensitive topics, softly.** Never mention suicide, self-harm or ways of dying (deaths only as "died in YEAR");
+  use "emotional wellbeing / difficult feelings" wording; no lynching, riots, genocide, blasphemy or religious
+  controversy; beliefs are celebrated as literature, never ranked. No helpline numbers inside lessons.
+- **Balance of voices.** Keep women, Dalit/Adivasi, LGBTQ+ (only writers who publicly identified) and translated
+  writers visible (`docs/gender-check.md`; Voices filter on Writers of the World).
+- **Save limits.** Use agents in parallel on separate files (content agents: data files only; code agents: app.js /
+  index.html), give each a search budget (15–40), resume a stopped agent with SendMessage instead of restarting,
+  and do quick checks yourself.
 
 ## Architecture
 
@@ -78,7 +86,21 @@ Writer Compass (`#/compass`, 5 MCQs → 9 writer types, tracks, level, 3 editabl
 planner; Home card; Saathi greets by type), Daily Sparks (`#/sparks`; Hindi users see Hindi/Urdu originals or Hindi
 translation, English users see original + English), planner + wall-calendar PDF + `.ics` with alarms, 60-day spark
 reminder `.ics`, Writing Desk with Language Lens analyser, Beat Board, sprints, Money Desk, Methods Atlas,
-Read & Watch, Writers of the World (197), Forms Academy, guides, talks/podcasts, badges, backup import/export.
+Read & Watch, Writers of the World (236, Voices filter: `KK.voicesIdx` + `w.vo`), Top 100 Translated (India +
+World, `docs/top100/*.json` → `build_top100.py` → `data-top100.js`; `v:"src"` = source-checked count, Hindi fields
+`regionHi/honHi/yHi`, link label `r[3]`), Forms Academy, guides (incl. "Rasa, chhand and alankar" toolkit, id
+`toolkit` in data3.js), talks/podcasts, badges, backup import/export + backup nudge, feedback page (`#/feedback`,
+WhatsApp/email/copy; set `KK.feedbackTo` / `KK.feedbackForm` for a recipient), Grammar check in the Writing Desk
+(`data-grammar.js`: origins, hiErrors, enErrors — precision over coverage, test for false alarms), sound & vibration
+(WebAudio, no files; `FX()` settings in Settings; `sfx("tap"|"page"|"xp"|"level"|"ok"|"no"|"intro")`), page-turn
+leaf (`pageTurn()`), first-load splash in index.html (theme + language painted before load).
+Hindi content fields: research pages via `KK.resHi` (`build_research_hi.py` from `docs/hi-research/`), new writers carry
+`nh/gh/lifeHi/kHi`; module examples may carry a Hindi source `x[4]`, step examples a Hindi title `stepEx[3]`;
+Arabic `dh/nh/yh/fh`; Money Desk rates `r[9..11]`.
+Icons: `icons.js` → `KK.ico`, `KK.icoFor(key, fallbackEmoji)`: 24×24 gold line icons for nav, tracks, cards, levels;
+emoji stay only inside content text.
+Tracks (19): story novel creative poetry film tv radio micro doc short standup indian copy reels viral content lang
+grammar (Grammar Lens) society (Words & the World).
 
 ## Test (Playwright + Chromium are preinstalled)
 Serve: `cd kathakaar && python3 -m http.server 8765 &` then, from `.claude/skills/kagaz-qalam-dawaat/tests/`:
@@ -98,9 +120,18 @@ Screenshots go to `$SHOTS` (default `<tmp>/kqd-shots/`). Look at them before rep
 4. `node tests/live.js`. Site-wide password protection is off for this site; the cloud environment allows
    `mcp.netlify.com`, `api.netlify.com` and the site host.
 
+## Address
+Live: **https://kagaz-qalam-dawaat.netlify.app** (renamed from kathakaar-writers-school, same site id). The old address
+is a separate redirect site built from `kathakaar-redirect/` (301 to the new name, plus a `sw.js` that clears old
+installed copies and moves open windows). Installed home-screen apps from the old address must be re-added.
+
+## Reviews and plans
+`docs/qa/ux-audit-3.md` (latest UX audit), `docs/phase2-readiness.md` (human-trial verdict),
+`docs/human-trial-plan.md`, `docs/grammar-lens-design.md`, `docs/society/` (evidence bank + outline).
+
 ## Open items (as of Dec 2026)
-- Top-100 most-translated writers lists, India and world (`docs/top100-translated-writers-plan.md`), to run with agents.
-- Hindi for research pages (writer life stories, Methods Atlas, Read & Watch, timelines).
+- Feedback recipient (WhatsApp number / email / Google Form) from the user, then human trial (8–15 people, 2 weeks).
+- Top-100 work titles and Arabic work titles in Hindi; some Rekhta `?lang=hi` links not individually opened.
 - Slow first load on 4G (~2.5 MB): load track files on demand.
 - Exact-time push notifications need a server (Netlify scheduled functions + web-push); suggested WhatsApp Channel.
 - Custom domain; Play Store via PWABuilder; monetisation plan in `kathakaar/LAUNCH_AND_EARN.md`.

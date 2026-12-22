@@ -38,27 +38,34 @@
    [
     "Gitanjali (English, free)",
     "https://www.gutenberg.org/ebooks/7164",
-    "free"
+    "free",
+    "गीतांजलि (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "The Home and the World (English, free)",
     "https://www.gutenberg.org/ebooks/7166",
-    "free"
+    "free",
+    "घरे बाइरे / द होम ऐंड द वर्ल्ड (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All Tagore books on Gutenberg",
     "https://www.gutenberg.org/ebooks/author/942",
-    "free"
+    "free",
+    "गुटेनबर्ग पर टैगोर की सभी किताबें"
    ],
    [
     "Aatmatraan and other poems in Hindi (Hindwi, free)",
     "https://www.hindwi.org/kavita/atmatran-rabindranath-tagore-kavita",
-    "free"
+    "free",
+    "आत्मत्राण और दूसरी कविताएँ हिंदी में (हिंदवी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 40,
-  "v": "known"
+  "v": "known",
+  "regionHi": "बंगाल, भारत",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1913 (पहले ग़ैर-यूरोपीय)",
+  "yHi": "1861–1941"
  },
  {
   "rank": 2,
@@ -91,22 +98,27 @@
    [
     "Bhagavad Gita, Arnold's verse translation (free)",
     "https://www.gutenberg.org/ebooks/2388",
-    "free"
+    "free",
+    "भगवद्गीता, आर्नल्ड का पद्य-अनुवाद (मुफ़्त)"
    ],
    [
     "Bhagavad Gita, chapter-wise (sacred-texts)",
     "https://sacred-texts.com/hin/gita/bg01.htm",
-    "free"
+    "free",
+    "भगवद्गीता, अध्याय-वार (sacred-texts)"
    ],
    [
     "Bhagavad Gita with Hindi translations (IIT Kanpur Gita Supersite, free)",
     "https://gitasupersite.iitk.ac.in/srimad",
-    "free"
+    "free",
+    "हिंदी अनुवाद के साथ भगवद्गीता (आईआईटी कानपुर गीता सुपरसाइट, मुफ़्त)"
    ]
   ],
   "mod": "indian",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "प्राचीन भारत",
+  "yHi": "लगभग 400 ई.पू.–400 ई. (संकलन; परंपरा के अनुसार)"
  },
  {
   "rank": 3,
@@ -135,27 +147,33 @@
    [
     "About the Panchatantra & its versions (Wikipedia)",
     "https://en.wikipedia.org/wiki/Panchatantra",
-    "free"
+    "free",
+    "पंचतंत्र और उसके रूपांतरों के बारे में (विकिपीडिया)"
    ],
    [
     "Indian fables note (sacred-texts)",
     "https://sacred-texts.com/hin/ift/ift31.htm",
-    "free"
+    "free",
+    "भारतीय नीति-कथाओं पर टिप्पणी (sacred-texts)"
    ],
    [
     "Panchatantra stories in Hindi (Hindwi, free)",
     "https://www.hindwi.org/authors/vishnu-sharma/all",
-    "free"
+    "free",
+    "पंचतंत्र की कहानियाँ हिंदी में (हिंदवी, मुफ़्त)"
    ],
    [
     "Panchatantra in Hindi (Gadya Kosh, free)",
     "https://gadyakosh.org/gk/%E0%A4%AA%E0%A4%82%E0%A4%9A%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0_%E0%A4%95%E0%A5%80_%E0%A4%B0%E0%A4%9A%E0%A4%A8%E0%A4%BE_%E0%A4%95%E0%A4%BE_%E0%A4%87%E0%A4%A4%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B8_/_%E0%A4%AA%E0%A4%82%E0%A4%9A%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0",
-    "free"
+    "free",
+    "पंचतंत्र हिंदी में (गद्य कोश, मुफ़्त)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "प्राचीन भारत",
+  "yHi": "लगभग 300 ई.पू.–300 ई. (परंपरा के अनुसार)"
  },
  {
   "rank": 4,
@@ -184,12 +202,16 @@
    [
     "Ramayan of Valmiki, Griffith translation (free)",
     "https://www.gutenberg.org/ebooks/24869",
-    "free"
+    "free",
+    "वाल्मीकि रामायण, ग्रिफ़िथ का अनुवाद (मुफ़्त)"
    ]
   ],
   "mod": "indian",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "प्राचीन भारत",
+  "honHi": "आदिकवि (पहले कवि) कहलाते हैं",
+  "yHi": "लगभग 500–100 ई.पू. (परंपरा के अनुसार)"
  },
  {
   "rank": 5,
@@ -219,17 +241,21 @@
    [
     "Tirukkural translations list (Wikipedia)",
     "https://en.wikipedia.org/wiki/Tirukkural_translations",
-    "free"
+    "free",
+    "तिरुक्कुरल के अनुवादों की सूची (विकिपीडिया)"
    ],
    [
     "Tirukkural chapters in Hindi (Hindwi, free)",
     "https://www.hindwi.org/kavita/atithi-satkar-thiruvalluvar-kavita",
-    "free"
+    "free",
+    "तिरुक्कुरल के अध्याय हिंदी में (हिंदवी, मुफ़्त)"
    ]
   ],
   "mod": "micro",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "तमिलनाडु, भारत",
+  "yHi": "लगभग 300 ई.पू.–500 ई. (तिथियाँ विवादित)"
  },
  {
   "rank": 6,
@@ -267,22 +293,28 @@
    [
     "Shakuntala and other works, Ryder translation (free)",
     "https://www.gutenberg.org/ebooks/16659",
-    "free"
+    "free",
+    "शकुंतला और दूसरी रचनाएँ, राइडर का अनुवाद (मुफ़्त)"
    ],
    [
     "Kalidasa on Gutenberg",
     "https://www.gutenberg.org/ebooks/author/4247",
-    "free"
+    "free",
+    "गुटेनबर्ग पर कालिदास"
    ],
    [
     "Meghdoot in Hindi (Kavita Kosh, free)",
     "https://kavitakosh.org/kk/%E0%A4%AE%E0%A5%87%E0%A4%98%E0%A4%A6%E0%A5%82%E0%A4%A4_/_%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%A6%E0%A4%BE%E0%A4%B8",
-    "free"
+    "free",
+    "मेघदूत हिंदी में (कविता कोश, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 46,
-  "v": "src"
+  "v": "src",
+  "regionHi": "उज्जैन (मालवा), भारत",
+  "honHi": "संस्कृत के सबसे महान शास्त्रीय कवि माने जाते हैं",
+  "yHi": "लगभग चौथी–पाँचवीं सदी ई."
  },
  {
   "rank": 7,
@@ -316,22 +348,27 @@
    [
     "Autobiography, English (Standard Ebooks, free)",
     "https://standardebooks.org/ebooks/mahatma-gandhi/the-story-of-my-experiments-with-truth/mahadev-desai",
-    "free"
+    "free",
+    "आत्मकथा, अंग्रेज़ी (स्टैंडर्ड ई-बुक्स, मुफ़्त)"
    ],
    [
     "Autobiography online (mkgandhi.org)",
     "https://mkgandhi.org/linktoautobio.php",
-    "free"
+    "free",
+    "आत्मकथा ऑनलाइन (mkgandhi.org)"
    ],
    [
     "Satya ke Prayog, full Hindi autobiography (mkgandhi.org PDF, free)",
     "https://www.mkgandhi.org/ebks/hindi/gandhi-autobiography-hindi.pdf",
-    "free"
+    "free",
+    "सत्य के प्रयोग, पूरी आत्मकथा हिंदी में (mkgandhi.org PDF, मुफ़्त)"
    ]
   ],
   "mod": "creative",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "गुजरात, भारत",
+  "yHi": "1869–1948"
  },
  {
   "rank": 8,
@@ -365,17 +402,21 @@
    [
     "Kabir on Hindwi (Hindi, free)",
     "https://www.hindwi.org/poets/kabir/profile",
-    "free"
+    "free",
+    "हिंदवी पर कबीर (हिंदी, मुफ़्त)"
    ],
    [
     "Songs of Kabir, Tagore's English (free)",
     "https://www.gutenberg.org/ebooks/6519",
-    "free"
+    "free",
+    "कबीर के गीत, टैगोर का अंग्रेज़ी अनुवाद (मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "वाराणसी, उत्तर प्रदेश",
+  "yHi": "लगभग 1398–1518 (तिथियाँ अनिश्चित)"
  },
  {
   "rank": 9,
@@ -413,22 +454,28 @@
    [
     "Premchand on Hindwi (Hindi, free)",
     "https://www.hindwi.org/authors/premchand-1/profile",
-    "free"
+    "free",
+    "हिंदवी पर प्रेमचंद (हिंदी, मुफ़्त)"
    ],
    [
     "Premchand's stories on Rekhta (Hindi script, free)",
     "https://www.rekhta.org/poets/premchand/stories?lang=hi",
-    "free"
+    "free",
+    "रेख़्ता पर प्रेमचंद की कहानियाँ (देवनागरी, मुफ़्त)"
    ],
    [
     "Premchand books (Penguin India)",
     "https://www.penguin.co.in/tag/premchand/",
-    "paid"
+    "paid",
+    "प्रेमचंद की किताबें (पेंगुइन इंडिया)"
    ]
   ],
   "mod": "short",
   "wid": 18,
-  "v": "known"
+  "v": "known",
+  "regionHi": "लमही, वाराणसी, उत्तर प्रदेश",
+  "honHi": "उपन्यास सम्राट कहलाते हैं",
+  "yHi": "1880–1936"
  },
  {
   "rank": 10,
@@ -462,22 +509,27 @@
    [
     "All writings of Ghalib on Rekhta (Urdu/Hindi/English, free)",
     "https://www.rekhta.org/poets/mirza-ghalib/all",
-    "free"
+    "free",
+    "रेख़्ता पर ग़ालिब की सारी रचनाएँ (उर्दू/हिंदी/अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Ghalib profile (Rekhta)",
     "https://www.rekhta.org/poets/mirza-ghalib/profile",
-    "free"
+    "free",
+    "ग़ालिब का परिचय (रेख़्ता)"
    ],
    [
     "A Ghalib ghazal in Hindi script (Rekhta, free)",
     "https://www.rekhta.org/ghazals/dard-minnat-kash-e-davaa-na-huaa-mirza-ghalib-ghazals?lang=hi",
-    "free"
+    "free",
+    "देवनागरी में ग़ालिब की एक ग़ज़ल (रेख़्ता, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 33,
-  "v": "known"
+  "v": "known",
+  "regionHi": "आगरा / दिल्ली",
+  "yHi": "1797–1869"
  },
  {
   "rank": 11,
@@ -515,17 +567,21 @@
    [
     "All writings of Iqbal on Rekhta (Urdu/Hindi/English, free)",
     "https://www.rekhta.org/poets/allama-iqbal/all",
-    "free"
+    "free",
+    "रेख़्ता पर इक़बाल की सारी रचनाएँ (उर्दू/हिंदी/अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Iqbal's ghazals in Hindi script (Rekhta, free)",
     "https://www.rekhta.org/poets/allama-iqbal/ghazals?lang=hi",
-    "free"
+    "free",
+    "देवनागरी में इक़बाल की ग़ज़लें (रेख़्ता, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 34,
-  "v": "src"
+  "v": "src",
+  "regionHi": "सियालकोट, पंजाब (अविभाजित भारत; अब पाकिस्तान)",
+  "yHi": "1877–1938"
  },
  {
   "rank": 12,
@@ -563,12 +619,16 @@
    [
     "Midnight's Children (Penguin Random House)",
     "https://www.penguinrandomhouse.com/books/158932/midnights-children-by-salman-rushdie/",
-    "paid"
+    "paid",
+    "मिडनाइट्स चिल्ड्रन (पेंगुइन रैंडम हाउस)"
    ]
   ],
   "mod": "novel",
   "wid": 15,
-  "v": "src"
+  "v": "src",
+  "regionHi": "मुंबई, भारत (अमेरिका में रहते हैं)",
+  "honHi": "बुकर पुरस्कार 1981; बुकर ऑफ़ बुकर्स 1993 और बेस्ट ऑफ़ द बुकर 2008",
+  "yHi": "जन्म 1947"
  },
  {
   "rank": 13,
@@ -602,17 +662,22 @@
    [
     "The God of Small Things (Penguin India)",
     "https://penguin.co.in/?p=75013",
-    "paid"
+    "paid",
+    "द गॉड ऑफ़ स्मॉल थिंग्स (पेंगुइन इंडिया)"
    ],
    [
     "Mamuli Cheezon ka Devta, Hindi edition (Rajkamal; bookshop listing)",
     "https://www.exoticindiaart.com/book/details/god-of-small-things-haa270/",
-    "paid"
+    "paid",
+    "मामूली चीज़ों का देवता, हिंदी संस्करण (राजकमल; किताब-दुकान पर)"
    ]
   ],
   "mod": "novel",
   "wid": 16,
-  "v": "src"
+  "v": "src",
+  "regionHi": "केरल / दिल्ली, भारत",
+  "honHi": "बुकर पुरस्कार 1997",
+  "yHi": "जन्म 1961"
  },
  {
   "rank": 14,
@@ -649,22 +714,28 @@
    [
     "Kulliyat-e-Faiz, e-book on Rekhta (free)",
     "https://www.rekhta.org/ebook-detail/kulliyat-e-faiz-faiz-ahmad-faiz-ebooks",
-    "free"
+    "free",
+    "कुल्लियात-ए-फ़ैज़, रेख़्ता पर ई-बुक (मुफ़्त)"
    ],
    [
     "Faiz poems with translations (SOAS MULOSIGE)",
     "https://mulosige.soas.ac.uk/poems-by-author/faiz-ahmed-faiz/",
-    "free"
+    "free",
+    "अनुवाद के साथ फ़ैज़ की नज़्में (SOAS MULOSIGE)"
    ],
    [
     "Faiz on Kavita Kosh (Hindi script, free)",
     "https://kavitakosh.org/kk/%E0%A4%AB%E0%A4%BC%E0%A5%88%E0%A4%9C%E0%A4%BC_%E0%A4%85%E0%A4%B9%E0%A4%AE%E0%A4%A6_%E0%A4%AB%E0%A4%BC%E0%A5%88%E0%A4%9C%E0%A4%BC",
-    "free"
+    "free",
+    "कविता कोश पर फ़ैज़ (देवनागरी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 37,
-  "v": "known"
+  "v": "known",
+  "regionHi": "सियालकोट, पंजाब (अविभाजित भारत; अब पाकिस्तान)",
+  "honHi": "लेनिन शांति पुरस्कार 1962",
+  "yHi": "1911–1984"
  },
  {
   "rank": 15,
@@ -703,17 +774,21 @@
    [
     "All writings of Manto on Rekhta (Urdu/Hindi, free)",
     "https://www.rekhta.org/authors/saadat-hasan-manto/all",
-    "free"
+    "free",
+    "रेख़्ता पर मंटो की सारी रचनाएँ (उर्दू/हिंदी, मुफ़्त)"
    ],
    [
     "Toba Tek Singh in Hindi (Gadya Kosh, free)",
     "https://gadyakosh.org/gk/%E0%A4%9F%E0%A5%8B%E0%A4%AC%E0%A4%BE_%E0%A4%9F%E0%A5%87%E0%A4%95_%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9_/_%E0%A4%B8%E0%A4%86%E0%A4%A6%E0%A4%A4_%E0%A4%B9%E0%A4%B8%E0%A4%A8_%E0%A4%AE%E0%A4%82%E0%A4%9F%E0%A5%8B",
-    "free"
+    "free",
+    "टोबा टेक सिंह हिंदी में (गद्य कोश, मुफ़्त)"
    ]
   ],
   "mod": "short",
   "wid": 35,
-  "v": "known"
+  "v": "known",
+  "regionHi": "समराला, लुधियाना, पंजाब (1948 में लाहौर गए)",
+  "yHi": "1912–1955"
  },
  {
   "rank": 16,
@@ -751,17 +826,22 @@
    [
     "Amrita Pritam on Rekhta (free)",
     "https://www.rekhta.org/authors/amrita-pritam/profile",
-    "free"
+    "free",
+    "रेख़्ता पर अमृता प्रीतम (मुफ़्त)"
    ],
    [
     "Amrita Pritam on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%85%E0%A4%AE%E0%A5%83%E0%A4%A4%E0%A4%BE_%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A4%E0%A4%AE",
-    "free"
+    "free",
+    "कविता कोश पर अमृता प्रीतम (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 63,
-  "v": "src"
+  "v": "src",
+  "regionHi": "गुजरांवाला, पंजाब (अविभाजित भारत) / दिल्ली",
+  "honHi": "ज्ञानपीठ पुरस्कार 1982; साहित्य अकादमी पुरस्कार 1956; पद्म विभूषण 2004",
+  "yHi": "1919–2005"
  },
  {
   "rank": 17,
@@ -799,12 +879,16 @@
    [
     "Malgudi Days (Penguin Classics)",
     "https://www.penguinrandomhouse.com/books/322341/malgudi-days-by-r-k-narayan/",
-    "paid"
+    "paid",
+    "मालगुडी डेज़ (पेंगुइन क्लासिक्स)"
    ]
   ],
   "mod": "short",
   "wid": 12,
-  "v": "known"
+  "v": "known",
+  "regionHi": "मैसूर / चेन्नई, तमिलनाडु–कर्नाटक",
+  "honHi": "साहित्य अकादमी पुरस्कार 1960; पद्म विभूषण 2000",
+  "yHi": "1906–2001"
  },
  {
   "rank": 18,
@@ -842,12 +926,16 @@
    [
     "Vikram Seth (British Council Literature)",
     "https://literature.britishcouncil.org/writer/vikram-seth",
-    "free"
+    "free",
+    "विक्रम सेठ (ब्रिटिश काउंसिल लिटरेचर)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "कोलकाता / दिल्ली, भारत",
+  "honHi": "कॉमनवेल्थ राइटर्स पुरस्कार 1994; साहित्य अकादमी पुरस्कार 1988; पद्म श्री 2007",
+  "yHi": "जन्म 1952"
  },
  {
   "rank": 19,
@@ -885,12 +973,16 @@
    [
     "Amitav Ghosh, official site",
     "https://www.amitavghosh.com/",
-    "free"
+    "free",
+    "अमिताव घोष, आधिकारिक साइट"
    ]
   ],
   "mod": "novel",
   "wid": 17,
-  "v": "src"
+  "v": "src",
+  "regionHi": "कोलकाता, पश्चिम बंगाल",
+  "honHi": "ज्ञानपीठ पुरस्कार 2018 (अंग्रेज़ी में लिखने वाले पहले लेखक); साहित्य अकादमी पुरस्कार 1989; पद्म श्री 2007; इरैस्मस पुरस्कार 2024",
+  "yHi": "जन्म 1956"
  },
  {
   "rank": 20,
@@ -929,22 +1021,28 @@
    [
     "Mahasweta Devi (Booker Library page)",
     "https://thebookerprizes.com/the-booker-library/authors/mahasweta-devi",
-    "free"
+    "free",
+    "महाश्वेता देवी (बुकर लाइब्रेरी पेज)"
    ],
    [
     "Mahasweta Devi in translation (Parabaas)",
     "https://www.parabaas.com/translation/database/authors/texts/mahasweta.html",
-    "free"
+    "free",
+    "अनुवाद में महाश्वेता देवी (परबास)"
    ],
    [
     "Mahasweta Devi's stories in Hindi (Gadya Kosh, free)",
     "https://gadyakosh.org/gk/%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A4%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80",
-    "free"
+    "free",
+    "महाश्वेता देवी की कहानियाँ हिंदी में (गद्य कोश, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 45,
-  "v": "src"
+  "v": "src",
+  "regionHi": "ढाका (जन्म) / कोलकाता, पश्चिम बंगाल",
+  "honHi": "ज्ञानपीठ पुरस्कार 1996; साहित्य अकादमी पुरस्कार 1979; रेमन मैग्सेसे पुरस्कार 1997; पद्म विभूषण 2006",
+  "yHi": "1926–2016"
  },
  {
   "rank": 21,
@@ -982,12 +1080,16 @@
    [
     "Chemmeen (Wikipedia, about the book)",
     "https://en.wikipedia.org/wiki/Chemmeen_(novel)",
-    "free"
+    "free",
+    "चेम्मीन (विकिपीडिया, किताब के बारे में)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "आलप्पुझा (कुट्टनाड), केरल",
+  "honHi": "ज्ञानपीठ पुरस्कार 1984; पद्म भूषण 1985",
+  "yHi": "1912–1999"
  },
  {
   "rank": 22,
@@ -1025,17 +1127,22 @@
    [
     "Basheer: freedom fighting into fiction (OpenEdition, free essay)",
     "https://books.openedition.org/ifp/7616",
-    "free"
+    "free",
+    "बशीर: आज़ादी की लड़ाई से कथा तक (OpenEdition, मुफ़्त लेख)"
    ],
    [
     "Pathummayude Aadu (about the book)",
     "https://en.wikipedia.org/wiki/Pathummayude_Aadu",
-    "free"
+    "free",
+    "पात्तुम्मा की बकरी (किताब के बारे में)"
    ]
   ],
   "mod": "short",
   "wid": 50,
-  "v": "src"
+  "v": "src",
+  "regionHi": "वैकम, केरल",
+  "honHi": "पद्म श्री 1982; साहित्य अकादमी फ़ेलोशिप 1970",
+  "yHi": "1908–1994"
  },
  {
   "rank": 23,
@@ -1073,17 +1180,21 @@
    [
     "Saratchandra Omnibus Vol. 1 (Penguin India)",
     "https://www.penguin.co.in/book/saratchandra-omnibus-volume-1/",
-    "paid"
+    "paid",
+    "शरतचंद्र ऑम्निबस भाग 1 (पेंगुइन इंडिया)"
    ],
    [
     "Sarat Chandra in Hindi (Gadya Kosh, free)",
     "https://gadyakosh.org/gk/%E0%A4%B6%E0%A4%B0%E0%A4%A4%E0%A4%9A%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%8D%E0%A4%B0_%E0%A4%9A%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF",
-    "free"
+    "free",
+    "शरतचंद्र हिंदी में (गद्य कोश, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 42,
-  "v": "known"
+  "v": "known",
+  "regionHi": "हुगली, पश्चिम बंगाल",
+  "yHi": "1876–1938"
  },
  {
   "rank": 24,
@@ -1120,12 +1231,16 @@
    [
     "The Inheritance of Loss (Booker Library)",
     "https://thebookerprizes.com/the-booker-library/books/the-inheritance-of-loss",
-    "free"
+    "free",
+    "द इनहेरिटेंस ऑफ़ लॉस (बुकर लाइब्रेरी)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "दिल्ली, भारत (अमेरिका में रहती हैं)",
+  "honHi": "बुकर पुरस्कार 2006; नेशनल बुक क्रिटिक्स सर्कल पुरस्कार 2006; बुकर शॉर्टलिस्ट 2025",
+  "yHi": "जन्म 1971"
  },
  {
   "rank": 25,
@@ -1163,12 +1278,16 @@
    [
     "Anita Desai (Booker Library)",
     "https://thebookerprizes.com/the-booker-library/authors/anita-desai",
-    "free"
+    "free",
+    "अनीता देसाई (बुकर लाइब्रेरी)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "मसूरी / दिल्ली, भारत",
+  "honHi": "साहित्य अकादमी पुरस्कार 1978; पद्म भूषण 2014; बुकर शॉर्टलिस्ट (3 बार)",
+  "yHi": "जन्म 1937"
  },
  {
   "rank": 26,
@@ -1202,17 +1321,22 @@
    [
     "How Tomb of Sand travelled (Booker Prizes)",
     "https://thebookerprizes.com/the-booker-library/features/the-international-booker-prize-effect-how-tomb-of-sand-made-literary",
-    "free"
+    "free",
+    "'रेत समाधि' ने दुनिया का सफ़र कैसे किया (बुकर प्राइज़ेज़)"
    ],
    [
     "Interview with Geetanjali Shree (Asymptote)",
     "https://asymptotejournal.com/interview/an-interview-with-geetanjali-shree",
-    "free"
+    "free",
+    "गीतांजलि श्री से बातचीत (एसिम्टोट)"
    ]
   ],
   "mod": "novel",
   "wid": 30,
-  "v": "src"
+  "v": "src",
+  "regionHi": "मैनपुरी, उत्तर प्रदेश / दिल्ली",
+  "honHi": "इंटरनेशनल बुकर पुरस्कार 2022 (किसी हिंदी किताब को पहली बार)",
+  "yHi": "जन्म 1957"
  },
  {
   "rank": 27,
@@ -1247,17 +1371,22 @@
    [
     "Heart Lamp wins the Booker (Penguin India)",
     "https://www.penguin.co.in/newsroom/penguin-title-heart-lamp-by-banu-mushtaq-and-deepa-bhasthi-awarded-the-international-booker-prize-2025/",
-    "paid"
+    "paid",
+    "'हार्ट लैंप' को बुकर (पेंगुइन इंडिया)"
    ],
    [
     "International Booker 2025 page",
     "https://thebookerprizes.com/ibp2025",
-    "free"
+    "free",
+    "इंटरनेशनल बुकर 2025 पेज"
    ]
   ],
   "mod": "short",
   "wid": 55,
-  "v": "src"
+  "v": "src",
+  "regionHi": "हासन, कर्नाटक",
+  "honHi": "इंटरनेशनल बुकर पुरस्कार 2025 (कन्नड़ और किसी कहानी-संग्रह को पहली बार)",
+  "yHi": "जन्म 1948"
  },
  {
   "rank": 28,
@@ -1295,22 +1424,28 @@
    [
     "The Poison Tree (English, free)",
     "https://www.gutenberg.org/ebooks/17455",
-    "free"
+    "free",
+    "विषवृक्ष / द पॉइज़न ट्री (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Bankim on Gutenberg",
     "https://www.gutenberg.org/ebooks/author/7399",
-    "free"
+    "free",
+    "गुटेनबर्ग पर बंकिम"
    ],
    [
     "Anandmath in Hindi (Gadya Kosh, free)",
     "https://gadyakosh.org/gk/%E0%A4%86%E0%A4%A8%E0%A4%82%E0%A4%A6%E0%A4%AE%E0%A4%A0_/_%E0%A4%AC%E0%A4%82%E0%A4%95%E0%A4%BF%E0%A4%AE_%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A5%8D%E0%A4%B0_%E0%A4%9A%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF",
-    "free"
+    "free",
+    "आनंदमठ हिंदी में (गद्य कोश, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 41,
-  "v": "known"
+  "v": "known",
+  "regionHi": "नैहाटी, पश्चिम बंगाल",
+  "honHi": "भारत का राष्ट्रगीत 'वंदे मातरम्' लिखा",
+  "yHi": "1838–1894"
  },
  {
   "rank": 29,
@@ -1349,17 +1484,22 @@
    [
     "Bidrohi, annotated English translation (Anuvada)",
     "https://anuvada.substack.com/p/an-annotated-translation",
-    "free"
+    "free",
+    "विद्रोही, टिप्पणी सहित अंग्रेज़ी अनुवाद (अनुवाद)"
    ],
    [
     "Nazrul's poems in Hindi (Kavita Kosh, free)",
     "https://kavitakosh.org/kk/%E0%A4%95%E0%A4%BE%E0%A4%9C%E0%A5%80_%E0%A4%A8%E0%A4%9C%E0%A4%BC%E0%A4%B0%E0%A5%81%E0%A4%B2_%E0%A4%87%E0%A4%B8%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%AE",
-    "free"
+    "free",
+    "नज़रुल की कविताएँ हिंदी में (कविता कोश, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 43,
-  "v": "src"
+  "v": "src",
+  "regionHi": "चुरुलिया, पश्चिम बंगाल (बाद में बांग्लादेश के राष्ट्रकवि)",
+  "honHi": "बांग्लादेश के राष्ट्रकवि; पद्म भूषण 1960",
+  "yHi": "1899–1976"
  },
  {
   "rank": 30,
@@ -1398,17 +1538,22 @@
    [
     "The Complete Adventures of Feluda Vol. 1 (Penguin India)",
     "https://www.penguin.co.in/book/the-complete-adventures-of-feluda-vol-1/",
-    "paid"
+    "paid",
+    "फेलुदा के सारे कारनामे भाग 1 (पेंगुइन इंडिया)"
    ],
    [
     "Satyajit Ray in Hindi: Feluda and Shonku books (Rajkamal Prakashan)",
     "https://rajkamalprakashan.com/author/satyajit-ray",
-    "paid"
+    "paid",
+    "सत्यजित राय हिंदी में: फेलुदा और शंकु की किताबें (राजकमल प्रकाशन)"
    ]
   ],
   "mod": "film",
   "wid": 44,
-  "v": "src"
+  "v": "src",
+  "regionHi": "कोलकाता, पश्चिम बंगाल",
+  "honHi": "मानद ऑस्कर पुरस्कार 1992; भारत रत्न 1992",
+  "yHi": "1921–1992"
  },
  {
   "rank": 31,
@@ -1446,22 +1591,28 @@
    [
     "Bharathiyar songs, Tamil (Project Madurai, free)",
     "https://www.projectmadurai.org/index_en.html",
-    "free"
+    "free",
+    "भारतियार के गीत, तमिल (प्रोजेक्ट मदुरै, मुफ़्त)"
    ],
    [
     "Poems of Subramania Bharati, Tamil + English (Internet Archive)",
     "https://archive.org/stream/in.ernet.dli.2015.231768/2015.231768.Poems-Subramania_djvu.txt",
-    "free"
+    "free",
+    "सुब्रमण्य भारती की कविताएँ, तमिल + अंग्रेज़ी (इंटरनेट आर्काइव)"
    ],
    [
     "Bharati's poems in Hindi (Kavita Kosh, free)",
     "https://kavitakosh.org/kk/%E0%A4%B8%E0%A5%81%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A4%AE_%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80",
-    "free"
+    "free",
+    "भारती की कविताएँ हिंदी में (कविता कोश, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 47,
-  "v": "src"
+  "v": "src",
+  "regionHi": "एट्टयपुरम, तमिलनाडु",
+  "honHi": "महाकवि कहलाते हैं; तमिलनाडु ने रचनाओं का राष्ट्रीयकरण किया (सार्वजनिक डोमेन)",
+  "yHi": "1882–1921"
  },
  {
   "rank": 32,
@@ -1501,17 +1652,22 @@
    [
     "All writings of Gulzar on Rekhta (free)",
     "https://www.rekhta.org/poets/gulzar/all",
-    "free"
+    "free",
+    "रेख़्ता पर गुलज़ार की सारी रचनाएँ (मुफ़्त)"
    ],
    [
     "Gulzar on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A4%9C%E0%A4%BC%E0%A4%BE%E0%A4%B0",
-    "free"
+    "free",
+    "कविता कोश पर गुलज़ार (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "film",
   "wid": 31,
-  "v": "known"
+  "v": "known",
+  "regionHi": "दीना, पंजाब (अविभाजित भारत) / मुंबई",
+  "honHi": "ज्ञानपीठ पुरस्कार 2023; साहित्य अकादमी पुरस्कार 2002; ऑस्कर पुरस्कार (जय हो) 2009; दादासाहेब फाल्के पुरस्कार 2013",
+  "yHi": "जन्म 1934"
  },
  {
   "rank": 33,
@@ -1541,12 +1697,15 @@
    [
     "Mirabai on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%AE%E0%A5%80%E0%A4%B0%E0%A4%BE%E0%A4%AC%E0%A4%BE%E0%A4%88",
-    "free"
+    "free",
+    "कविता कोश पर मीराबाई (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "मेड़ता / चित्तौड़गढ़, राजस्थान",
+  "yHi": "लगभग 1498–1547"
  },
  {
   "rank": 34,
@@ -1584,17 +1743,21 @@
    [
     "Tulsidas on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%A4%E0%A5%81%E0%A4%B2%E0%A4%B8%E0%A5%80%E0%A4%A6%E0%A4%BE%E0%A4%B8",
-    "free"
+    "free",
+    "कविता कोश पर तुलसीदास (हिंदी, मुफ़्त)"
    ],
    [
     "Tulsidas's dohe (Hindwi, free)",
     "https://www.hindwi.org/poets/tulsidas/dohe",
-    "free"
+    "free",
+    "तुलसीदास के दोहे (हिंदवी, मुफ़्त)"
    ]
   ],
   "mod": "indian",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "राजापुर, उत्तर प्रदेश",
+  "yHi": "1532–1623"
  },
  {
   "rank": 35,
@@ -1629,12 +1792,16 @@
    [
     "Amir Khusrau on Rekhta (Hindi script, free)",
     "https://www.rekhta.org/poets/ameer-khusrau/all?lang=hi",
-    "free"
+    "free",
+    "रेख़्ता पर अमीर ख़ुसरो (देवनागरी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "पटियाली, उत्तर प्रदेश / दिल्ली",
+  "honHi": "'तूती-ए-हिंद' (भारत का तोता) कहलाते हैं",
+  "yHi": "1253–1325"
  },
  {
   "rank": 36,
@@ -1667,17 +1834,22 @@
    [
     "All writings of Meer Taqi Meer on Rekhta (free)",
     "https://www.rekhta.org/poets/meer-taqi-meer/all",
-    "free"
+    "free",
+    "रेख़्ता पर मीर तक़ी मीर की सारी रचनाएँ (मुफ़्त)"
    ],
    [
     "Meer in Hindi script (Rekhta, free)",
     "https://www.rekhta.org/poets/meer-taqi-meer/all?lang=hi",
-    "free"
+    "free",
+    "देवनागरी में मीर (रेख़्ता, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 32,
-  "v": "known"
+  "v": "known",
+  "regionHi": "आगरा / दिल्ली / लखनऊ",
+  "honHi": "ख़ुदा-ए-सुख़न (शायरी के ख़ुदा) कहलाते हैं",
+  "yHi": "1723–1810"
  },
  {
   "rank": 37,
@@ -1715,17 +1887,22 @@
    [
     "Ismat Chughtai on Rekhta (free)",
     "https://www.rekhta.org/authors/ismat-chughtai/profile",
-    "free"
+    "free",
+    "रेख़्ता पर इस्मत चुग़ताई (मुफ़्त)"
    ],
    [
     "Ismat Chughtai in Hindi script (Rekhta, free)",
     "https://www.rekhta.org/authors/ismat-chughtai/profile?lang=hi",
-    "free"
+    "free",
+    "देवनागरी में इस्मत चुग़ताई (रेख़्ता, मुफ़्त)"
    ]
   ],
   "mod": "short",
   "wid": 36,
-  "v": "known"
+  "v": "known",
+  "regionHi": "बदायूँ, उत्तर प्रदेश / मुंबई",
+  "honHi": "पद्म श्री 1976; ग़ालिब पुरस्कार",
+  "yHi": "1915–1991"
  },
  {
   "rank": 38,
@@ -1763,17 +1940,22 @@
    [
     "All writings of Qurratulain Hyder on Rekhta (free)",
     "https://www.rekhta.org/authors/qurratulain-hyder/all",
-    "free"
+    "free",
+    "रेख़्ता पर क़ुर्रतुलऐन हैदर की सारी रचनाएँ (मुफ़्त)"
    ],
    [
     "Qurratulain Hyder in Hindi script (Rekhta, free)",
     "https://www.rekhta.org/authors/qurratulain-hyder/all?lang=hi",
-    "free"
+    "free",
+    "देवनागरी में क़ुर्रतुलऐन हैदर (रेख़्ता, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 38,
-  "v": "known"
+  "v": "known",
+  "regionHi": "अलीगढ़, उत्तर प्रदेश",
+  "honHi": "ज्ञानपीठ पुरस्कार 1989; साहित्य अकादमी पुरस्कार 1967; पद्म भूषण 2005",
+  "yHi": "1927–2007"
  },
  {
   "rank": 39,
@@ -1812,15 +1994,83 @@
    [
     "Bhisham Sahni stories on Hindwi (Hindi, free)",
     "https://www.hindwi.org/poets/bhisham-sahani/story",
-    "free"
+    "free",
+    "हिंदवी पर भीष्म साहनी की कहानियाँ (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 23,
-  "v": "src"
+  "v": "src",
+  "regionHi": "रावलपिंडी (अविभाजित भारत) / दिल्ली",
+  "honHi": "साहित्य अकादमी पुरस्कार 1975; पद्म भूषण 1998",
+  "yHi": "1915–2003"
  },
  {
   "rank": 40,
+  "n": "Kunwar Narain",
+  "nh": "कुँवर नारायण",
+  "y": "1927–2017",
+  "lang": "Hindi",
+  "region": "Faizabad (Ayodhya), Uttar Pradesh / Lucknow",
+  "f": [
+   "poet",
+   "critic",
+   "short-story writer"
+  ],
+  "w": [
+   [
+    "Atmajayi",
+    "1965"
+   ],
+   [
+    "Koi Doosra Nahin",
+    "1993"
+   ],
+   [
+    "Vajashravas ke Bahane",
+    "2008"
+   ],
+   [
+    "Aaj aur Aaj se Pehle (criticism)",
+    "1998"
+   ]
+  ],
+  "tr": "35",
+  "trs": "\"Translated into about thirty-five languages\" (Center for the Art of Translation profile, catranslation.org/?p=10223). Confirmed books include a Polish selection, Wiersze (tr. Danuta Stasik, 2013), Italian translations (Premio Feronia), and English selections No Other World (Arc) and Witnesses of Remembrance (Penguin), both tr. Apurva Narain. Single-source figure.",
+  "hon": "Jnanpith Award 2005; Sahitya Akademi Award 1995; Padma Bhushan 2009",
+  "why": [
+   "Retell an old story to ask a new question; calm, exact words can hold deep thought.",
+   "पुरानी कथा दोबारा कहकर नया सवाल पूछो; शांत और सटीक शब्द भी गहरी बात कह सकते हैं।"
+  ],
+  "read": [
+   [
+    "Kunwar Narain's poems on Hindwi (Hindi, free)",
+    "https://www.hindwi.org/poets/kunwar-narayan/kavita",
+    "free",
+    "हिंदवी पर कुँवर नारायण की कविताएँ (हिंदी, मुफ़्त)"
+   ],
+   [
+    "Kunwar Narain on Kavita Kosh (Hindi, free)",
+    "https://kavitakosh.org/kk/%E0%A4%95%E0%A5%81%E0%A4%82%E0%A4%B5%E0%A4%B0_%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%A3",
+    "free",
+    "कविता कोश पर कुँवर नारायण (हिंदी, मुफ़्त)"
+   ],
+   [
+    "No Other World, selected poems (Arc Publications)",
+    "https://www.arcpublications.co.uk/writers/kunwar-narain",
+    "paid",
+    "नो अदर वर्ल्ड, चुनी हुई कविताएँ (आर्क पब्लिकेशंस)"
+   ]
+  ],
+  "mod": "poetry",
+  "wid": 194,
+  "v": "src",
+  "regionHi": "फ़ैज़ाबाद (अयोध्या), उत्तर प्रदेश / लखनऊ",
+  "honHi": "ज्ञानपीठ पुरस्कार 2005; साहित्य अकादमी पुरस्कार 1995; पद्म भूषण 2009",
+  "yHi": "1927–2017"
+ },
+ {
+  "rank": 41,
   "n": "Ruskin Bond",
   "nh": "रस्किन बॉन्ड",
   "y": "b. 1934",
@@ -1856,15 +2106,19 @@
    [
     "Ruskin Bond books (Penguin India)",
     "https://www.penguin.co.in/tag/ruskin-bond/",
-    "paid"
+    "paid",
+    "रस्किन बॉन्ड की किताबें (पेंगुइन इंडिया)"
    ]
   ],
   "mod": "short",
   "wid": 14,
-  "v": "known"
+  "v": "known",
+  "regionHi": "कसौली (जन्म) / मसूरी, उत्तराखंड",
+  "honHi": "साहित्य अकादमी पुरस्कार 1992; पद्म भूषण 2014",
+  "yHi": "जन्म 1934"
  },
  {
-  "rank": 41,
+  "rank": 42,
   "n": "Mulk Raj Anand",
   "nh": "मुल्क राज आनंद",
   "y": "1905–2004",
@@ -1899,15 +2153,19 @@
    [
     "Untouchable (Penguin India)",
     "https://www.penguin.co.in/book/untouchable-the-penguin-premium-classic-edition/",
-    "paid"
+    "paid",
+    "अनटचेबल (पेंगुइन इंडिया)"
    ]
   ],
   "mod": "novel",
   "wid": 13,
-  "v": "src"
+  "v": "src",
+  "regionHi": "पेशावर (अविभाजित भारत) / मुंबई",
+  "honHi": "साहित्य अकादमी पुरस्कार 1971; पद्म भूषण 1968",
+  "yHi": "1905–2004"
  },
  {
-  "rank": 42,
+  "rank": 43,
   "n": "Chetan Bhagat",
   "nh": "चेतन भगत",
   "y": "b. 1974",
@@ -1943,15 +2201,18 @@
    [
     "Chetan Bhagat (Penguin Random House author page)",
     "https://penguinrandomhouse.com/authors/74828/chetan-bhagat",
-    "paid"
+    "paid",
+    "चेतन भगत (पेंगुइन रैंडम हाउस लेखक पेज)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "दिल्ली / मुंबई",
+  "yHi": "जन्म 1974"
  },
  {
-  "rank": 43,
+  "rank": 44,
   "n": "Aravind Adiga",
   "nh": "अरविंद अडिगा",
   "y": "b. 1974",
@@ -1985,15 +2246,19 @@
    [
     "Aravind Adiga (Penguin Random House author page)",
     "https://penguinrandomhouse.com/authors/119893/aravind-adiga",
-    "paid"
+    "paid",
+    "अरविंद अडिगा (पेंगुइन रैंडम हाउस लेखक पेज)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "चेन्नई / मंगलुरु, भारत",
+  "honHi": "बुकर पुरस्कार 2008",
+  "yHi": "जन्म 1974"
  },
  {
-  "rank": 44,
+  "rank": 45,
   "n": "U. R. Ananthamurthy",
   "nh": "यू. आर. अनंतमूर्ति",
   "y": "1932–2014",
@@ -2029,15 +2294,19 @@
    [
     "Samskara, tr. A. K. Ramanujan (Penguin Random House)",
     "https://penguinrandomhouse.com/books/539753/samskara-by-ur-ananthamurthy-translated-from-the-kannada-by-a-k-ramanujan",
-    "paid"
+    "paid",
+    "संस्कार, अनुवाद ए. के. रामानुजन (पेंगुइन रैंडम हाउस)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "शिमोगा, कर्नाटक",
+  "honHi": "ज्ञानपीठ पुरस्कार 1994; पद्म भूषण 1998; मैन बुकर इंटरनेशनल शॉर्टलिस्ट 2013",
+  "yHi": "1932–2014"
  },
  {
-  "rank": 45,
+  "rank": 46,
   "n": "Perumal Murugan",
   "nh": "पेरुमल मुरुगन",
   "y": "b. 1966",
@@ -2073,20 +2342,25 @@
    [
     "Penguin's new Murugan translations (Penguin India)",
     "https://www.penguin.co.in/newsroom/unlocking-murugans-magic-penguin-unveils-5-new-english-translations-of-tamil-maestros-best/",
-    "paid"
+    "paid",
+    "मुरुगन के नए अनुवाद (पेंगुइन इंडिया)"
    ],
    [
     "Perumal Murugan (Kalachuvadu, Tamil publisher)",
     "https://www.kalachuvadu.in/contemporary-fiction-perumal-murugan/",
-    "paid"
+    "paid",
+    "पेरुमल मुरुगन (कालच्चुवडु, तमिल प्रकाशक)"
    ]
   ],
   "mod": "novel",
   "wid": 49,
-  "v": "known"
+  "v": "known",
+  "regionHi": "तिरुचेंगोडु, तमिलनाडु",
+  "honHi": "जेसीबी साहित्य पुरस्कार 2023 (फ़ायर बर्ड); इंटरनेशनल बुकर लॉन्गलिस्ट 2023 (पायर)",
+  "yHi": "जन्म 1966"
  },
  {
-  "rank": 46,
+  "rank": 47,
   "n": "Kamala Das (Madhavikutty)",
   "nh": "कमला दास (माधवीकुट्टी)",
   "y": "1934–2009",
@@ -2122,25 +2396,31 @@
    [
     "Kamala Das (Penguin India author page)",
     "https://www.penguin.co.in/book_author/kamala-das/",
-    "paid"
+    "paid",
+    "कमला दास (पेंगुइन इंडिया लेखक पेज)"
    ],
    [
     "My Story, study chapter (INFLIBNET e-PG Pathshala, free)",
     "https://ebooks.inflibnet.ac.in/engp14/chapter/kamala-das-my-story",
-    "free"
+    "free",
+    "माई स्टोरी, अध्ययन-अध्याय (इनफ़्लिबनेट ई-पीजी पाठशाला, मुफ़्त)"
    ],
    [
     "Kamala Das's poems in Hindi (Kavita Kosh, free)",
     "https://kavitakosh.org/kk/%E0%A4%95%E0%A4%AE%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A4%BE%E0%A4%B8",
-    "free"
+    "free",
+    "कमला दास की कविताएँ हिंदी में (कविता कोश, मुफ़्त)"
    ]
   ],
   "mod": "creative",
   "wid": 52,
-  "v": "src"
+  "v": "src",
+  "regionHi": "पुन्नयूरकुलम, केरल",
+  "honHi": "साहित्य अकादमी पुरस्कार 1985; वयलार पुरस्कार",
+  "yHi": "1934–2009"
  },
  {
-  "rank": 47,
+  "rank": 48,
   "n": "Khushwant Singh",
   "nh": "ख़ुशवंत सिंह",
   "y": "1915–2014",
@@ -2176,15 +2456,19 @@
    [
     "Train to Pakistan (Penguin India)",
     "https://www.penguin.co.in/book/train-to-pakistan/",
-    "paid"
+    "paid",
+    "ट्रेन टू पाकिस्तान (पेंगुइन इंडिया)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "हडाली, पंजाब (अविभाजित भारत) / दिल्ली",
+  "honHi": "पद्म विभूषण 2007",
+  "yHi": "1915–2014"
  },
  {
-  "rank": 48,
+  "rank": 49,
   "n": "Sarojini Naidu",
   "nh": "सरोजिनी नायडू",
   "y": "1879–1949",
@@ -2218,15 +2502,19 @@
    [
     "The Golden Threshold (English, free)",
     "https://www.gutenberg.org/ebooks/680",
-    "free"
+    "free",
+    "द गोल्डन थ्रेशोल्ड (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "हैदराबाद, तेलंगाना",
+  "honHi": "'भारत कोकिला' कहलाती हैं; किसी भारतीय राज्य की पहली महिला राज्यपाल",
+  "yHi": "1879–1949"
  },
  {
-  "rank": 49,
+  "rank": 50,
   "n": "Bibhutibhushan Bandyopadhyay",
   "nh": "विभूतिभूषण बंद्योपाध्याय",
   "y": "1894–1950",
@@ -2260,25 +2548,31 @@
    [
     "Pather Panchali (Penguin India)",
     "https://www.penguin.co.in/book/pather-panchali/",
-    "paid"
+    "paid",
+    "पथेर पांचाली (पेंगुइन इंडिया)"
    ],
    [
     "An excerpt from Pather Panchali (Penguin India, free)",
     "https://www.penguin.co.in/an-excerpt-from-the-timeless-pather-panchali/",
-    "free"
+    "free",
+    "पथेर पांचाली का एक अंश (पेंगुइन इंडिया, मुफ़्त)"
    ],
    [
     "Pather Panchali in Hindi (bookshop listing)",
     "https://www.exoticindiaart.com/book/details/pather-panchali-bab316/",
-    "paid"
+    "paid",
+    "पथेर पांचाली हिंदी में (किताब-दुकान पर)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "बैरकपुर, पश्चिम बंगाल",
+  "honHi": "रवींद्र पुरस्कार 1951 (मरणोपरांत)",
+  "yHi": "1894–1950"
  },
  {
-  "rank": 50,
+  "rank": 51,
   "n": "Krishan Chander",
   "nh": "कृष्ण चंदर",
   "y": "1914–1977",
@@ -2314,20 +2608,25 @@
    [
     "All writings of Krishn Chander on Rekhta (free)",
     "https://www.rekhta.org/authors/krishn-chander/all",
-    "free"
+    "free",
+    "रेख़्ता पर कृशन चंदर की सारी रचनाएँ (मुफ़्त)"
    ],
    [
     "Krishan Chander's stories in Hindi script (Rekhta, free)",
     "https://rekhta.org/authors/krishn-chander/stories?lang=hi",
-    "free"
+    "free",
+    "देवनागरी में कृशन चंदर की कहानियाँ (रेख़्ता, मुफ़्त)"
    ]
   ],
   "mod": "short",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "भरतपुर, राजस्थान (परिवार वज़ीराबाद से) / मुंबई",
+  "honHi": "पद्म भूषण",
+  "yHi": "1914–1977"
  },
  {
-  "rank": 51,
+  "rank": 52,
   "n": "Rajinder Singh Bedi",
   "nh": "राजिंदर सिंह बेदी",
   "y": "1915–1984",
@@ -2363,20 +2662,25 @@
    [
     "All writings of Rajinder Singh Bedi on Rekhta (free)",
     "https://www.rekhta.org/authors/rajinder-singh-bedi/all",
-    "free"
+    "free",
+    "रेख़्ता पर राजिंदर सिंह बेदी की सारी रचनाएँ (मुफ़्त)"
    ],
    [
     "Bedi in Hindi script (Rekhta, free)",
     "https://www.rekhta.org/authors/rajinder-singh-bedi/all?lang=hi",
-    "free"
+    "free",
+    "देवनागरी में बेदी (रेख़्ता, मुफ़्त)"
    ]
   ],
   "mod": "short",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "लाहौर / सियालकोट (अविभाजित भारत) / मुंबई",
+  "honHi": "साहित्य अकादमी पुरस्कार 1965",
+  "yHi": "1915–1984"
  },
  {
-  "rank": 52,
+  "rank": 53,
   "n": "Sahir Ludhianvi",
   "nh": "साहिर लुधियानवी",
   "y": "1921–1980",
@@ -2411,20 +2715,25 @@
    [
     "All writings of Sahir Ludhianvi on Rekhta (free)",
     "https://www.rekhta.org/poets/sahir-ludhianvi/all",
-    "free"
+    "free",
+    "रेख़्ता पर साहिर लुधियानवी की सारी रचनाएँ (मुफ़्त)"
    ],
    [
     "Sahir in Hindi script (Rekhta, free)",
     "https://www.rekhta.org/poets/sahir-ludhianvi/all?lang=hi",
-    "free"
+    "free",
+    "देवनागरी में साहिर (रेख़्ता, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 39,
-  "v": "known"
+  "v": "known",
+  "regionHi": "लुधियाना, पंजाब / मुंबई",
+  "honHi": "पद्म श्री 1971; गीतों के लिए फ़िल्मफ़ेयर पुरस्कार",
+  "yHi": "1921–1980"
  },
  {
-  "rank": 53,
+  "rank": 54,
   "n": "Firaq Gorakhpuri",
   "nh": "फ़िराक़ गोरखपुरी",
   "y": "1896–1982",
@@ -2459,20 +2768,25 @@
    [
     "Firaq Gorakhpuri on Rekhta (free)",
     "https://www.rekhta.org/poets/firaq-gorakhpuri/profile",
-    "free"
+    "free",
+    "रेख़्ता पर फ़िराक़ गोरखपुरी (मुफ़्त)"
    ],
    [
     "Firaq e-books (Rekhta, Hindi)",
     "https://www.rekhta.org/poets/firaq-gorakhpuri/ebooks?lang=hi",
-    "free"
+    "free",
+    "फ़िराक़ की ई-बुक्स (रेख़्ता, हिंदी)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "गोरखपुर, उत्तर प्रदेश",
+  "honHi": "ज्ञानपीठ पुरस्कार 1969 (उर्दू को पहली बार); साहित्य अकादमी पुरस्कार 1960; पद्म भूषण 1968",
+  "yHi": "1896–1982"
  },
  {
-  "rank": 54,
+  "rank": 55,
   "n": "Mirza Hadi Ruswa",
   "nh": "मिर्ज़ा हादी रुसवा",
   "y": "1857–1931",
@@ -2499,20 +2813,24 @@
    [
     "All writings of Mirza Hadi Ruswa on Rekhta (free)",
     "https://www.rekhta.org/poets/mirza-hadi-ruswa/all",
-    "free"
+    "free",
+    "रेख़्ता पर मिर्ज़ा हादी रुसवा की सारी रचनाएँ (मुफ़्त)"
    ],
    [
     "Ruswa in Hindi script (Rekhta, free)",
     "https://www.rekhta.org/poets/mirza-hadi-ruswa/all?lang=hi",
-    "free"
+    "free",
+    "देवनागरी में रुसवा (रेख़्ता, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "लखनऊ, उत्तर प्रदेश",
+  "yHi": "1857–1931"
  },
  {
-  "rank": 55,
+  "rank": 56,
   "n": "Krishna Sobti",
   "nh": "कृष्णा सोबती",
   "y": "1925–2019",
@@ -2547,15 +2865,19 @@
    [
     "Krishna Sobti on Hindwi (Hindi, free)",
     "https://www.hindwi.org/poets/krishna-sobti-1/profile",
-    "free"
+    "free",
+    "हिंदवी पर कृष्णा सोबती (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 27,
-  "v": "known"
+  "v": "known",
+  "regionHi": "गुजरात, पंजाब (अविभाजित भारत) / दिल्ली",
+  "honHi": "ज्ञानपीठ पुरस्कार 2017; साहित्य अकादमी पुरस्कार 1980",
+  "yHi": "1925–2019"
  },
  {
-  "rank": 56,
+  "rank": 57,
   "n": "Nirmal Verma",
   "nh": "निर्मल वर्मा",
   "y": "1929–2005",
@@ -2591,20 +2913,25 @@
    [
     "All writings of Nirmal Verma on Hindwi (Hindi, free)",
     "https://www.hindwi.org/authors/nirmal-verma/all",
-    "free"
+    "free",
+    "हिंदवी पर निर्मल वर्मा की सारी रचनाएँ (हिंदी, मुफ़्त)"
    ],
    [
     "Parinde, full story (Hindwi, free)",
     "https://www.hindwi.org/story/parinde-nirmal-verma-story",
-    "free"
+    "free",
+    "परिंदे, पूरी कहानी (हिंदवी, मुफ़्त)"
    ]
   ],
   "mod": "short",
   "wid": 29,
-  "v": "src"
+  "v": "src",
+  "regionHi": "शिमला, हिमाचल प्रदेश",
+  "honHi": "ज्ञानपीठ पुरस्कार 1999; साहित्य अकादमी पुरस्कार 1985; पद्म भूषण 2002",
+  "yHi": "1929–2005"
  },
  {
-  "rank": 57,
+  "rank": 58,
   "n": "Harivansh Rai Bachchan",
   "nh": "हरिवंश राय बच्चन",
   "y": "1907–2003",
@@ -2640,20 +2967,25 @@
    [
     "Madhushala on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%AE%E0%A4%A7%E0%A5%81%E0%A4%B6%E0%A4%BE%E0%A4%B2%E0%A4%BE_/_%E0%A4%B9%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%82%E0%A4%B6%E0%A4%B0%E0%A4%BE%E0%A4%AF_%E0%A4%AC%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%A8",
-    "free"
+    "free",
+    "कविता कोश पर मधुशाला (हिंदी, मुफ़्त)"
    ],
    [
     "Bachchan on Kavita Kosh",
     "https://kavitakosh.org/kk/%E0%A4%B9%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%82%E0%A4%B6%E0%A4%B0%E0%A4%BE%E0%A4%AF_%E0%A4%AC%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%A8",
-    "free"
+    "free",
+    "कविता कोश पर बच्चन"
    ]
   ],
   "mod": "poetry",
   "wid": 19,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इलाहाबाद (प्रयागराज), उत्तर प्रदेश",
+  "honHi": "साहित्य अकादमी पुरस्कार 1968; पद्म भूषण 1976; सरस्वती सम्मान 1991",
+  "yHi": "1907–2003"
  },
  {
-  "rank": 58,
+  "rank": 59,
   "n": "Mahadevi Varma",
   "nh": "महादेवी वर्मा",
   "y": "1907–1987",
@@ -2689,20 +3021,25 @@
    [
     "Mahadevi Varma on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE",
-    "free"
+    "free",
+    "कविता कोश पर महादेवी वर्मा (हिंदी, मुफ़्त)"
    ],
    [
     "Mahadevi Varma on Hindwi",
     "https://www.hindwi.org/poets/mahadevi-varma/profile",
-    "free"
+    "free",
+    "हिंदवी पर महादेवी वर्मा"
    ]
   ],
   "mod": "poetry",
   "wid": 20,
-  "v": "known"
+  "v": "known",
+  "regionHi": "फ़र्रुख़ाबाद, उत्तर प्रदेश / इलाहाबाद",
+  "honHi": "ज्ञानपीठ पुरस्कार 1982; पद्म विभूषण 1988",
+  "yHi": "1907–1987"
  },
  {
-  "rank": 59,
+  "rank": 60,
   "n": "Suryakant Tripathi 'Nirala'",
   "nh": "सूर्यकांत त्रिपाठी 'निराला'",
   "y": "1896–1961",
@@ -2738,15 +3075,18 @@
    [
     "Nirala on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%A4_%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%80_%22%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%BE%22",
-    "free"
+    "free",
+    "कविता कोश पर निराला (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 21,
-  "v": "known"
+  "v": "known",
+  "regionHi": "मेदिनीपुर, बंगाल (जन्म) / इलाहाबाद",
+  "yHi": "1896–1961"
  },
  {
-  "rank": 60,
+  "rank": 61,
   "n": "Ramdhari Singh 'Dinkar'",
   "nh": "रामधारी सिंह 'दिनकर'",
   "y": "1908–1974",
@@ -2781,20 +3121,25 @@
    [
     "Rashmirathi on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%B0%E0%A4%B6%E0%A5%8D%E0%A4%AE%E0%A4%BF%E0%A4%B0%E0%A4%A5%E0%A5%80_/_%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A5%80_%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9_%22%E0%A4%A6%E0%A4%BF%E0%A4%A8%E0%A4%95%E0%A4%B0%22",
-    "free"
+    "free",
+    "कविता कोश पर रश्मिरथी (हिंदी, मुफ़्त)"
    ],
    [
     "Dinkar on Kavita Kosh",
     "https://kavitakosh.org/kk/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A5%80_%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9_%22%E0%A4%A6%E0%A4%BF%E0%A4%A8%E0%A4%95%E0%A4%B0%22",
-    "free"
+    "free",
+    "कविता कोश पर दिनकर"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "सिमरिया, बेगूसराय, बिहार",
+  "honHi": "ज्ञानपीठ पुरस्कार 1972; साहित्य अकादमी पुरस्कार 1959; पद्म भूषण 1959",
+  "yHi": "1908–1974"
  },
  {
-  "rank": 61,
+  "rank": 62,
   "n": "Agyeya (S. H. Vatsyayan)",
   "nh": "अज्ञेय (सच्चिदानंद हीरानंद वात्स्यायन)",
   "y": "1911–1987",
@@ -2830,15 +3175,19 @@
    [
     "Agyeya on Hindwi (Hindi, free)",
     "https://www.hindwi.org/poets/agyeya",
-    "free"
+    "free",
+    "हिंदवी पर अज्ञेय (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "कुशीनगर, उत्तर प्रदेश",
+  "honHi": "ज्ञानपीठ पुरस्कार 1978; साहित्य अकादमी पुरस्कार 1964",
+  "yHi": "1911–1987"
  },
  {
-  "rank": 62,
+  "rank": 63,
   "n": "Shrilal Shukla",
   "nh": "श्रीलाल शुक्ल",
   "y": "1925–2011",
@@ -2873,15 +3222,19 @@
    [
     "Shrilal Shukla on Hindwi (Hindi, free)",
     "https://www.hindwi.org/poets/shrilal-shukla/profile",
-    "free"
+    "free",
+    "हिंदवी पर श्रीलाल शुक्ल (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 28,
-  "v": "src"
+  "v": "src",
+  "regionHi": "लखनऊ, उत्तर प्रदेश",
+  "honHi": "ज्ञानपीठ पुरस्कार 2009 (साझा); साहित्य अकादमी पुरस्कार 1970",
+  "yHi": "1925–2011"
  },
  {
-  "rank": 63,
+  "rank": 64,
   "n": "Phanishwar Nath 'Renu'",
   "nh": "फणीश्वरनाथ 'रेणु'",
   "y": "1921–1977",
@@ -2916,15 +3269,19 @@
    [
     "Hindwi: where to start in Hindi literature (lists Renu, free)",
     "https://hindwi.org/bela/hindi-diwas-par-janiye-hindi-sahitya-kahan-se-shuru-karein",
-    "free"
+    "free",
+    "हिंदवी: हिंदी साहित्य कहाँ से शुरू करें (रेणु भी शामिल, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 22,
-  "v": "known"
+  "v": "known",
+  "regionHi": "पूर्णिया (अररिया), बिहार",
+  "honHi": "पद्म श्री 1970 (आपातकाल के दौर में विरोध में लौटा दिया)",
+  "yHi": "1921–1977"
  },
  {
-  "rank": 64,
+  "rank": 65,
   "n": "Mannu Bhandari",
   "nh": "मन्नू भंडारी",
   "y": "1931–2021",
@@ -2959,20 +3316,25 @@
    [
     "Mahabhoj, full e-book (Hindwi, free)",
     "https://hindwi.org/ebooks/mahabhoj-mannu-bhandari-ebooks",
-    "free"
+    "free",
+    "महाभोज, पूरी ई-बुक (हिंदवी, मुफ़्त)"
    ],
    [
     "Mannu Bhandari on Hindwi",
     "https://www.hindwi.org/poets/mannu-bhandari/profile",
-    "free"
+    "free",
+    "हिंदवी पर मन्नू भंडारी"
    ]
   ],
   "mod": "short",
   "wid": 26,
-  "v": "known"
+  "v": "known",
+  "regionHi": "भानपुरा, मध्य प्रदेश / दिल्ली",
+  "honHi": "व्यास सम्मान 2008",
+  "yHi": "1931–2021"
  },
  {
-  "rank": 65,
+  "rank": 66,
   "n": "Uday Prakash",
   "nh": "उदय प्रकाश",
   "y": "b. 1952",
@@ -3008,15 +3370,19 @@
    [
     "Uday Prakash (UWA Publishing)",
     "https://uwap.uwa.edu.au/collections/uday-prakash",
-    "paid"
+    "paid",
+    "उदय प्रकाश (UWA पब्लिशिंग)"
    ]
   ],
   "mod": "short",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "शहडोल (अनूपपुर), मध्य प्रदेश / दिल्ली",
+  "honHi": "साहित्य अकादमी पुरस्कार 2010",
+  "yHi": "जन्म 1952"
  },
  {
-  "rank": 66,
+  "rank": 67,
   "n": "Vinod Kumar Shukla",
   "nh": "विनोद कुमार शुक्ल",
   "y": "1937–2025",
@@ -3051,15 +3417,19 @@
    [
     "Vinod Kumar Shukla poems in English (Poets.org, free)",
     "https://poets.org/poet/vinod-kumar-shukla",
-    "free"
+    "free",
+    "विनोद कुमार शुक्ल की कविताएँ अंग्रेज़ी में (Poets.org, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "राजनांदगाँव / रायपुर, छत्तीसगढ़",
+  "honHi": "ज्ञानपीठ पुरस्कार 2024; साहित्य अकादमी पुरस्कार 1999; पेन/नाबोकोव पुरस्कार 2023",
+  "yHi": "1937–2025"
  },
  {
-  "rank": 67,
+  "rank": 68,
   "n": "Girish Karnad",
   "nh": "गिरीश कर्नाड",
   "y": "1938–2019",
@@ -3095,20 +3465,25 @@
    [
     "Hayavadana (Oxford University Press India)",
     "https://www.india.oup.com/product/hayavadana-9780195603828",
-    "paid"
+    "paid",
+    "हयवदन (ऑक्सफ़ोर्ड यूनिवर्सिटी प्रेस इंडिया)"
    ],
    [
     "Girish Karnad's plays in Hindi (Rajkamal Prakashan)",
     "https://www.rajkamalprakashan.com/authors/girish-karnad",
-    "paid"
+    "paid",
+    "गिरीश कर्नाड के नाटक हिंदी में (राजकमल प्रकाशन)"
    ]
   ],
   "mod": "film",
   "wid": 54,
-  "v": "src"
+  "v": "src",
+  "regionHi": "माथेरान (जन्म) / धारवाड़ और बेंगलुरु, कर्नाटक",
+  "honHi": "ज्ञानपीठ पुरस्कार 1998; पद्म भूषण 1992",
+  "yHi": "1938–2019"
  },
  {
-  "rank": 68,
+  "rank": 69,
   "n": "Vijay Tendulkar",
   "nh": "विजय तेंदुलकर",
   "y": "1928–2008",
@@ -3143,15 +3518,19 @@
    [
     "Collected Plays in Translation (OUP India)",
     "https://india.oup.com/?p=73788",
-    "paid"
+    "paid",
+    "अनूदित नाटकों का संग्रह (OUP इंडिया)"
    ]
   ],
   "mod": "film",
   "wid": 57,
-  "v": "known"
+  "v": "known",
+  "regionHi": "कोल्हापुर / मुंबई, महाराष्ट्र",
+  "honHi": "संगीत नाटक अकादमी पुरस्कार 1970; पद्म भूषण 1984; राष्ट्रीय फ़िल्म पुरस्कार (मंथन) 1977",
+  "yHi": "1928–2008"
  },
  {
-  "rank": 69,
+  "rank": 70,
   "n": "S. L. Bhyrappa",
   "nh": "एस. एल. भैरप्पा",
   "y": "1931–2025",
@@ -3185,15 +3564,19 @@
    [
     "S. L. Bhyrappa (Rupa Publications)",
     "https://rupapublications.co.in/authors/s-l-bhyrappa",
-    "paid"
+    "paid",
+    "एस. एल. भैरप्पा (रूपा पब्लिकेशंस)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "हासन, कर्नाटक",
+  "honHi": "सरस्वती सम्मान 2010; पद्म भूषण 2023",
+  "yHi": "1931–2025"
  },
  {
-  "rank": 70,
+  "rank": 71,
   "n": "Kuvempu",
   "nh": "कुवेम्पु",
   "y": "1904–1994",
@@ -3229,20 +3612,25 @@
    [
     "Sri Ramayana Darshanam, English (Open Library record)",
     "https://openlibrary.org/books/OL1369812M",
-    "free"
+    "free",
+    "श्री रामायण दर्शनम्, अंग्रेज़ी (ओपन लाइब्रेरी रिकॉर्ड)"
    ],
    [
     "Kuvempu's poems in Hindi (Hindwi, free)",
     "https://www.hindwi.org/poets/kuvempu/kavita",
-    "free"
+    "free",
+    "कुवेम्पु की कविताएँ हिंदी में (हिंदवी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 53,
-  "v": "known"
+  "v": "known",
+  "regionHi": "कुप्पळ्ळि, शिवमोग्गा, कर्नाटक",
+  "honHi": "ज्ञानपीठ पुरस्कार 1967 (कन्नड़ को पहली बार); पद्म विभूषण 1988; राष्ट्रकवि",
+  "yHi": "1904–1994"
  },
  {
-  "rank": 71,
+  "rank": 72,
   "n": "M. T. Vasudevan Nair",
   "nh": "एम. टी. वासुदेवन नायर",
   "y": "1933–2024",
@@ -3278,20 +3666,25 @@
    [
     "Bhima: Lone Warrior, review (Complete Review, free)",
     "https://complete-review.com/reviews/indiareg/vasudevan_nair.htm",
-    "free"
+    "free",
+    "भीम: अकेला योद्धा, समीक्षा (कम्प्लीट रिव्यू, मुफ़्त)"
    ],
    [
     "Bhima: Lone Warrior (Oxford Bookstore)",
     "https://oxfordbookstore.com/products/bhima-lone-warrior",
-    "paid"
+    "paid",
+    "भीम: अकेला योद्धा (ऑक्सफ़ोर्ड बुकस्टोर)"
    ]
   ],
   "mod": "novel",
   "wid": 51,
-  "v": "known"
+  "v": "known",
+  "regionHi": "कूडल्लूर, पालक्काड, केरल",
+  "honHi": "ज्ञानपीठ पुरस्कार 1995; पद्म विभूषण 2025 (मरणोपरांत); पद्म भूषण 2005; पटकथा के लिए राष्ट्रीय फ़िल्म पुरस्कार",
+  "yHi": "1933–2024"
  },
  {
-  "rank": 72,
+  "rank": 73,
   "n": "O. V. Vijayan",
   "nh": "ओ. वी. विजयन",
   "y": "1930–2005",
@@ -3326,15 +3719,19 @@
    [
     "The Legends of Khasak (Penguin India)",
     "https://www.penguin.co.in/book/the-legends-of-khasak/",
-    "paid"
+    "paid",
+    "ख़साक की कथा / द लेजेंड्स ऑफ़ ख़साक (पेंगुइन इंडिया)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "पालक्काड, केरल",
+  "honHi": "पद्म भूषण 2003; साहित्य अकादमी पुरस्कार 1990",
+  "yHi": "1930–2005"
  },
  {
-  "rank": 73,
+  "rank": 74,
   "n": "Benyamin",
   "nh": "बेन्यामिन",
   "y": "b. 1971",
@@ -3364,15 +3761,19 @@
    [
     "Benyamin's books (Google Play)",
     "https://play.google.com/store/info/name/Benyamin?id=0hhr_cz",
-    "paid"
+    "paid",
+    "बेन्यामिन की किताबें (गूगल प्ले)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "कुलनडा, पतनमतिट्टा, केरल",
+  "honHi": "केरल साहित्य अकादमी पुरस्कार 2009; जेसीबी पुरस्कार 2018 (जैस्मिन डेज़)",
+  "yHi": "जन्म 1971"
  },
  {
-  "rank": 74,
+  "rank": 75,
   "n": "Kalki Krishnamurthy",
   "nh": "कल्कि कृष्णमूर्ति",
   "y": "1899–1954",
@@ -3407,15 +3808,19 @@
    [
     "Kalki's novels in Tamil (Project Madurai, free)",
     "https://www.projectmadurai.org/index_en.html",
-    "free"
+    "free",
+    "कल्कि के उपन्यास तमिल में (प्रोजेक्ट मदुरै, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 48,
-  "v": "known"
+  "v": "known",
+  "regionHi": "पुत्तमंगलम, तमिलनाडु",
+  "honHi": "साहित्य अकादमी पुरस्कार 1956 (मरणोपरांत)",
+  "yHi": "1899–1954"
  },
  {
-  "rank": 75,
+  "rank": 76,
   "n": "Ilango Adigal",
   "nh": "इलंगो अडिगल",
   "y": "c. 2nd–5th century CE",
@@ -3441,15 +3846,18 @@
    [
     "Silappadikaram, Dikshitar translation (National Virtual Library of India)",
     "https://ic.nvli.in/stories/silappadikaram-tale-anklet",
-    "free"
+    "free",
+    "शिलप्पदिकारम, दीक्षितर का अनुवाद (नेशनल वर्चुअल लाइब्रेरी ऑफ़ इंडिया)"
    ]
   ],
   "mod": "indian",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "तमिलनाडु (चेर प्रदेश)",
+  "yHi": "लगभग दूसरी–पाँचवीं सदी ई."
  },
  {
-  "rank": 76,
+  "rank": 77,
   "n": "Jayadeva",
   "nh": "जयदेव",
   "y": "12th century",
@@ -3475,20 +3883,24 @@
    [
     "Gita Govinda in Arnold's 'Indian Poetry' (English, free)",
     "https://www.gutenberg.org/ebooks/25965",
-    "free"
+    "free",
+    "आर्नल्ड की 'इंडियन पोएट्री' में गीत गोविंद (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Jayadeva on Hindwi (free)",
     "https://www.hindwi.org/poets/jayadeva/all",
-    "free"
+    "free",
+    "हिंदवी पर जयदेव (मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "केंदुली (ओडिशा / बंगाल)",
+  "yHi": "12वीं सदी"
  },
  {
-  "rank": 77,
+  "rank": 78,
   "n": "Lal Ded (Lalleshwari)",
   "nh": "लल्लेश्वरी (लल देद)",
   "y": "c. 1320–1392",
@@ -3515,25 +3927,31 @@
    [
     "'I, Lalla' excerpts (The Caravan, free)",
     "https://caravanmagazine.in/poetry/i-lalla",
-    "free"
+    "free",
+    "'आई, लल्ला' के अंश (द कारवाँ, मुफ़्त)"
    ],
    [
     "Lalla-vakyani, Grierson & Barnett 1920 (HathiTrust record)",
     "https://catalog.hathitrust.org/Record/100324960",
-    "free"
+    "free",
+    "लल्ल-वाक्यानि, ग्रियर्सन और बार्नेट 1920 (हाथीट्रस्ट रिकॉर्ड)"
    ],
    [
     "Lal Ded's vakhs in Hindi (Hindwi, free)",
     "https://www.hindwi.org/poets/lalleshwari/all",
-    "free"
+    "free",
+    "लल्लेश्वरी के वाख हिंदी में (हिंदवी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "कश्मीर",
+  "honHi": "कश्मीरी साहित्य की आदि-कवयित्री",
+  "yHi": "लगभग 1320–1392"
  },
  {
-  "rank": 78,
+  "rank": 79,
   "n": "Gurajada Apparao",
   "nh": "गुरजाड अप्पाराव",
   "y": "1862–1915",
@@ -3565,20 +3983,25 @@
    [
     "Kanyasulkam, Telugu text (Andhrabharati, free)",
     "https://www.andhrabharati.com/nATakamulu/kanyASulkamu/Preface2.html",
-    "free"
+    "free",
+    "कन्याशुल्कम, तेलुगु पाठ (आंध्रभारती, मुफ़्त)"
    ],
    [
     "Kanyasulkam study chapter (INFLIBNET e-PG Pathshala, free)",
     "https://ebooks.inflibnet.ac.in/engp09/chapter/118/",
-    "free"
+    "free",
+    "कन्याशुल्कम अध्ययन-अध्याय (इनफ़्लिबनेट ई-पीजी पाठशाला, मुफ़्त)"
    ]
   ],
   "mod": "film",
   "wid": 56,
-  "v": "known"
+  "v": "known",
+  "regionHi": "विजयनगरम, आंध्र प्रदेश",
+  "honHi": "'महाकवि' कहलाते हैं; आधुनिक तेलुगु के अग्रदूत",
+  "yHi": "1862–1915"
  },
  {
-  "rank": 79,
+  "rank": 80,
   "n": "Sri Sri (Srirangam Srinivasa Rao)",
   "nh": "श्री श्री (श्रीरंगम श्रीनिवास राव)",
   "y": "1910–1983",
@@ -3609,20 +4032,25 @@
    [
     "Maha Prasthanam (about the book)",
     "https://en.wikipedia.org/wiki/Maha_Prasthanam",
-    "free"
+    "free",
+    "महाप्रस्थानम (किताब के बारे में)"
    ],
    [
     "Sri Sri on Kavita Kosh (Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80",
-    "free"
+    "free",
+    "कविता कोश पर श्री श्री (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "विशाखापत्तनम, आंध्र प्रदेश",
+  "honHi": "साहित्य अकादमी पुरस्कार 1972",
+  "yHi": "1910–1983"
  },
  {
-  "rank": 80,
+  "rank": 81,
   "n": "Volga (Popuri Lalitha Kumari)",
   "nh": "वोल्गा (पोपुरी ललिता कुमारी)",
   "y": "b. 1950",
@@ -3654,20 +4082,25 @@
    [
     "The Liberation of Sita (about the book)",
     "https://en.wikipedia.org/wiki/The_Liberation_of_Sita",
-    "free"
+    "free",
+    "द लिबरेशन ऑफ़ सीता (किताब के बारे में)"
    ],
    [
     "Review of The Liberation of Sita (The Wire)",
     "https://thewire.in/books/the-liberation-of-sita-review",
-    "free"
+    "free",
+    "द लिबरेशन ऑफ़ सीता की समीक्षा (द वायर)"
    ]
   ],
   "mod": "short",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "गुंटूर, आंध्र प्रदेश",
+  "honHi": "साहित्य अकादमी पुरस्कार 2015",
+  "yHi": "जन्म 1950"
  },
  {
-  "rank": 81,
+  "rank": 82,
   "n": "Bulleh Shah",
   "nh": "बुल्ले शाह",
   "y": "1680–1757",
@@ -3694,25 +4127,30 @@
    [
     "Three classic Sufi poets, with translations (Poetry International, free)",
     "https://poetryinternational.com/en/poets-poems/article/104-23608_Three-classic-sufi-poets-from-Pakistan",
-    "free"
+    "free",
+    "तीन क्लासिक सूफ़ी कवि, अनुवाद सहित (पोएट्री इंटरनेशनल, मुफ़्त)"
    ],
    [
     "Four poems by Bulleh Shah, new translations (free)",
     "https://razarumi.com/four-poems-by-bulleh-shah-new-translations/",
-    "free"
+    "free",
+    "बुल्ले शाह की चार कविताएँ, नए अनुवाद (मुफ़्त)"
    ],
    [
     "Bulleh Shah on Kavita Kosh (Devanagari + Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%87_%E0%A4%B6%E0%A4%BE%E0%A4%B9",
-    "free"
+    "free",
+    "कविता कोश पर बुल्ले शाह (देवनागरी + हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "क़सूर, पंजाब (अविभाजित भारत; अब पाकिस्तान)",
+  "yHi": "1680–1757"
  },
  {
-  "rank": 82,
+  "rank": 83,
   "n": "Tukaram",
   "nh": "तुकाराम",
   "y": "c. 1608–1649",
@@ -3739,20 +4177,24 @@
    [
     "Psalms of the Marathas: Tukaram in English (Macnicol 1919, Internet Archive, free)",
     "https://archive.org/download/psalmsofmarathas00macnrich/psalmsofmarathas00macnrich_bw.pdf",
-    "free"
+    "free",
+    "साम्स ऑफ़ द मराठाज़: तुकाराम अंग्रेज़ी में (मैकनिकॉल 1919, इंटरनेट आर्काइव, मुफ़्त)"
    ],
    [
     "Tukaram on Hindwi (Hindi, free)",
     "https://www.hindwi.org/poets/sant-tukaram/all",
-    "free"
+    "free",
+    "हिंदवी पर तुकाराम (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "देहू, पुणे, महाराष्ट्र",
+  "yHi": "लगभग 1608–1649"
  },
  {
-  "rank": 83,
+  "rank": 84,
   "n": "Shah Abdul Latif Bhittai",
   "nh": "शाह अब्दुल लतीफ़ भिटाई",
   "y": "1689–1752",
@@ -3779,25 +4221,31 @@
    [
     "Risalo, Sindhi + English (Murty Classical Library)",
     "https://murtylibrary.com/books/risalo",
-    "paid"
+    "paid",
+    "रिसालो, सिंधी + अंग्रेज़ी (मूर्ति क्लासिकल लाइब्रेरी)"
    ],
    [
     "Sufi poetry of Shah Latif now in English (Scroll, free)",
     "https://scroll.in/article/887759/sufi-poetry-is-luminous-in-sindhi-poet-shah-abdul-latifs-works-now-translated-into-english",
-    "free"
+    "free",
+    "शाह लतीफ़ की सूफ़ी कविता अब अंग्रेज़ी में (स्क्रॉल, मुफ़्त)"
    ],
    [
     "Shah Latif on Hindwi (Hindi, free)",
     "https://hindwi.org/poets/shah-abdul-lateef-bhitai",
-    "free"
+    "free",
+    "हिंदवी पर शाह लतीफ़ (हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "सिंध (अविभाजित भारत; अब पाकिस्तान); सिंधी भारत की अनुसूचित भाषा है",
+  "honHi": "सिंध के राष्ट्रकवि",
+  "yHi": "1689–1752"
  },
  {
-  "rank": 84,
+  "rank": 85,
   "n": "Akka Mahadevi",
   "nh": "अक्का महादेवी",
   "y": "c. 1130–1160",
@@ -3824,25 +4272,30 @@
    [
     "Speaking of Siva, book notes (IIT Kanpur Book Excerptise, free)",
     "https://www.cse.iitk.ac.in/~amit/books/ramanujan-1973-speaking-of-siva.html",
-    "free"
+    "free",
+    "स्पीकिंग ऑफ़ शिव, किताब के नोट्स (आईआईटी कानपुर बुक एक्सर्प्टाइज़, मुफ़्त)"
    ],
    [
     "Akka Mahadevi (Wikipedia)",
     "https://en.wikipedia.org/wiki/Akka_Mahadevi",
-    "free"
+    "free",
+    "अक्क महादेवी (विकिपीडिया)"
    ],
    [
     "Akka Mahadevi in Hindi (Hindwi, free)",
     "https://www.hindwi.org/poets/aakkmahadevi/all",
-    "free"
+    "free",
+    "अक्क महादेवी हिंदी में (हिंदवी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "उडुतडी, शिवमोग्गा, कर्नाटक",
+  "yHi": "लगभग 1130–1160"
  },
  {
-  "rank": 85,
+  "rank": 86,
   "n": "Vidyapati",
   "nh": "विद्यापति",
   "y": "c. 1352–1448",
@@ -3872,15 +4325,19 @@
    [
     "Vidyapati on Kavita Kosh (free)",
     "https://kavitakosh.org/kk/%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AA%E0%A4%A4%E0%A4%BF",
-    "free"
+    "free",
+    "कविता कोश पर विद्यापति (मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "बिसफी, मधुबनी, बिहार (मिथिला)",
+  "honHi": "'मैथिल कवि कोकिल' कहलाते हैं",
+  "yHi": "लगभग 1352–1448"
  },
  {
-  "rank": 86,
+  "rank": 87,
   "n": "Srimanta Sankardev",
   "nh": "श्रीमंत शंकरदेव",
   "y": "c. 1449–1568",
@@ -3917,20 +4374,25 @@
    [
     "Borgeets translated into Hindi (Assam Tribune, free)",
     "https://assamtribune.com/borgeets-translated-into-hindi",
-    "free"
+    "free",
+    "बरगीतों का हिंदी अनुवाद (असम ट्रिब्यून, मुफ़्त)"
    ],
    [
     "Sankardev (Wikipedia)",
     "https://en.wikipedia.org/wiki/Sankardev",
-    "free"
+    "free",
+    "शंकरदेव (विकिपीडिया)"
    ]
   ],
   "mod": "indian",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "नगाँव, असम",
+  "honHi": "असमिया संस्कृति के जनक; सत्रीया परंपरा के संस्थापक",
+  "yHi": "लगभग 1449–1568"
  },
  {
-  "rank": 87,
+  "rank": 88,
   "n": "V. S. Khandekar",
   "nh": "वि. स. खांडेकर",
   "y": "1898–1976",
@@ -3965,15 +4427,19 @@
    [
     "Sahitya Akademi English translations catalogue",
     "https://sahitya-akademi.gov.in/publications/english-catalogue.jsp",
-    "paid"
+    "paid",
+    "साहित्य अकादमी के अंग्रेज़ी अनुवादों की सूची"
    ]
   ],
   "mod": "novel",
   "wid": 59,
-  "v": "src"
+  "v": "src",
+  "regionHi": "सांगली, महाराष्ट्र",
+  "honHi": "ज्ञानपीठ पुरस्कार 1974 (मराठी को पहली बार); पद्म भूषण 1968",
+  "yHi": "1898–1976"
  },
  {
-  "rank": 88,
+  "rank": 89,
   "n": "Zaverchand Meghani",
   "nh": "झवेरचंद मेघाणी",
   "y": "1897–1947",
@@ -4009,15 +4475,19 @@
    [
     "Folk Tales of Gujarat and Meghani (Wisdom Library, free)",
     "https://www.wisdomlib.org/history/essay/folk-tales-of-gujarat/d/doc826692.html",
-    "free"
+    "free",
+    "गुजरात की लोककथाएँ और मेघाणी (विज़डम लाइब्रेरी, मुफ़्त)"
    ]
   ],
   "mod": "story",
   "wid": 60,
-  "v": "known"
+  "v": "known",
+  "regionHi": "चोटीला, सौराष्ट्र, गुजरात",
+  "honHi": "गांधी जी ने 'राष्ट्रीय शायर' कहा",
+  "yHi": "1897–1947"
  },
  {
-  "rank": 89,
+  "rank": 90,
   "n": "K. M. Munshi",
   "nh": "के. एम. मुंशी",
   "y": "1887–1971",
@@ -4052,15 +4522,19 @@
    [
     "The Glory of Patan (Penguin India)",
     "https://penguin.co.in/book/the-glory-of-patan/",
-    "paid"
+    "paid",
+    "पाटन का गौरव / द ग्लोरी ऑफ़ पाटन (पेंगुइन इंडिया)"
    ]
   ],
   "mod": "novel",
   "wid": 61,
-  "v": "known"
+  "v": "known",
+  "regionHi": "भरूच, गुजरात",
+  "honHi": "भारतीय विद्या भवन के संस्थापक",
+  "yHi": "1887–1971"
  },
  {
-  "rank": 90,
+  "rank": 91,
   "n": "Pannalal Patel",
   "nh": "पन्नालाल पटेल",
   "y": "1912–1989",
@@ -4091,15 +4565,19 @@
    [
     "Sahitya Akademi English translations catalogue (incl. Endurance)",
     "https://sahitya-akademi.gov.in/publications/english-catalogue.jsp",
-    "paid"
+    "paid",
+    "साहित्य अकादमी के अंग्रेज़ी अनुवादों की सूची ('एंड्योरेंस' सहित)"
    ]
   ],
   "mod": "novel",
   "wid": 62,
-  "v": "known"
+  "v": "known",
+  "regionHi": "मांडली, डूंगरपुर (राजस्थान) / गुजरात",
+  "honHi": "ज्ञानपीठ पुरस्कार 1985",
+  "yHi": "1912–1989"
  },
  {
-  "rank": 91,
+  "rank": 92,
   "n": "Fakir Mohan Senapati",
   "nh": "फ़क़ीर मोहन सेनापति",
   "y": "1843–1918",
@@ -4131,20 +4609,25 @@
    [
     "Six Acres and a Third (Penguin India)",
     "https://www.penguin.co.in/book/six-acres-and-a-third/",
-    "paid"
+    "paid",
+    "छ माण आठ गुंठ / सिक्स एकर्स ऐंड अ थर्ड (पेंगुइन इंडिया)"
    ],
    [
     "Six Acres and a Third (University of California Press)",
     "https://www.ucpress.edu/flyer/books/six-acres-and-a-third/paper",
-    "paid"
+    "paid",
+    "सिक्स एकर्स ऐंड अ थर्ड (यूनिवर्सिटी ऑफ़ कैलिफ़ोर्निया प्रेस)"
    ]
   ],
   "mod": "novel",
   "wid": 65,
-  "v": "known"
+  "v": "known",
+  "regionHi": "बालेश्वर, ओडिशा",
+  "honHi": "'ओड़िया कथा-साहित्य के जनक' कहलाते हैं",
+  "yHi": "1843–1918"
  },
  {
-  "rank": 92,
+  "rank": 93,
   "n": "Gopinath Mohanty",
   "nh": "गोपीनाथ मोहंती",
   "y": "1914–1991",
@@ -4178,15 +4661,19 @@
    [
     "The Oriya novel, scholarly book (Univ. of Venice open access, free)",
     "https://open.unive.it/hitrade/books/MohapatraOriyaNovel.pdf",
-    "free"
+    "free",
+    "ओड़िया उपन्यास, शोध-ग्रंथ (वेनिस विश्वविद्यालय, ओपन एक्सेस, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "कटक / कोरापुट, ओडिशा",
+  "honHi": "ज्ञानपीठ पुरस्कार 1973 (साझा); साहित्य अकादमी पुरस्कार 1955",
+  "yHi": "1914–1991"
  },
  {
-  "rank": 93,
+  "rank": 94,
   "n": "Pratibha Ray",
   "nh": "प्रतिभा राय",
   "y": "b. 1943",
@@ -4217,20 +4704,25 @@
    [
     "Pratibha Ray author page (Sahitya Akademi Sanskrit/ASSP, free)",
     "https://sanskrit.nic.in/ASSP/writer/PratibhaR.html",
-    "free"
+    "free",
+    "प्रतिभा राय लेखक पेज (साहित्य अकादमी संस्कृत/ASSP, मुफ़्त)"
    ],
    [
     "Yajnaseni (about the novel)",
     "https://en.wikipedia.org/wiki/Yajnaseni_(novel)",
-    "free"
+    "free",
+    "याज्ञसेनी (उपन्यास के बारे में)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "बालिकुडा, जगतसिंहपुर, ओडिशा",
+  "honHi": "ज्ञानपीठ पुरस्कार 2011; मूर्तिदेवी पुरस्कार 1991; पद्म श्री 2007; पद्म भूषण 2022",
+  "yHi": "जन्म 1943"
  },
  {
-  "rank": 94,
+  "rank": 95,
   "n": "Indira Goswami (Mamoni Raisom Goswami)",
   "nh": "इंदिरा गोस्वामी (मामोनी रायसम गोस्वामी)",
   "y": "1942–2011",
@@ -4265,20 +4757,25 @@
    [
     "The Bronze Sword of Thengphakhri Tehsildar, review (GLLI, free)",
     "https://glli-us.org/2020/12/06/south-asian-literature-in-translation-the-bronze-sword-of-thengphakhri-tehsildar/",
-    "free"
+    "free",
+    "थेंगफाखरी तहसीलदार की ताम्र तलवार, समीक्षा (GLLI, मुफ़्त)"
    ],
    [
     "On translating Goswami's Five Novellas (DesiBooks, free)",
     "https://desibooks.co/2021/10/29/desibooks10qa-dibyajyoti-sarma/",
-    "free"
+    "free",
+    "गोस्वामी के 'पाँच लघु उपन्यास' के अनुवाद पर (DesiBooks, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "गुवाहाटी, असम",
+  "honHi": "ज्ञानपीठ पुरस्कार 2000; प्रिंसिपल प्रिंस क्लॉस पुरस्कार 2008",
+  "yHi": "1942–2011"
  },
  {
-  "rank": 95,
+  "rank": 96,
   "n": "Shiv Kumar Batalvi",
   "nh": "शिव कुमार बटालवी",
   "y": "1936–1973",
@@ -4308,15 +4805,19 @@
    [
     "Shiv Kumar Batalvi on Kavita Kosh (Punjabi in Devanagari + Hindi, free)",
     "https://kavitakosh.org/kk/%E0%A4%B6%E0%A4%BF%E0%A4%B5_%E0%A4%95%E0%A5%81%E0%A4%AE%E0%A4%BE%E0%A4%B0_%E0%A4%AC%E0%A4%9F%E0%A4%BE%E0%A4%B2%E0%A4%B5%E0%A5%80",
-    "free"
+    "free",
+    "कविता कोश पर शिव कुमार बटालवी (देवनागरी में पंजाबी + हिंदी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 64,
-  "v": "known"
+  "v": "known",
+  "regionHi": "बड़ा पिंड लोहटियां, सियालकोट (अविभाजित भारत) / बटाला, पंजाब",
+  "honHi": "साहित्य अकादमी पुरस्कार 1967 (सबसे कम उम्र के विजेता)",
+  "yHi": "1936–1973"
  },
  {
-  "rank": 96,
+  "rank": 97,
   "n": "Ashapurna Devi",
   "nh": "आशापूर्णा देवी",
   "y": "1909–1995",
@@ -4352,15 +4853,19 @@
    [
     "The First Promise (Parabaas bookstore page)",
     "https://www.parabaas.com/bookstore/bookpage/ashapurna_firstpromise.html",
-    "paid"
+    "paid",
+    "प्रथम प्रतिश्रुति / द फ़र्स्ट प्रॉमिस (परबास बुकस्टोर पेज)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "कोलकाता, पश्चिम बंगाल",
+  "honHi": "ज्ञानपीठ पुरस्कार 1976; पद्म श्री 1976",
+  "yHi": "1909–1995"
  },
  {
-  "rank": 97,
+  "rank": 98,
   "n": "Mohan Rakesh",
   "nh": "मोहन राकेश",
   "y": "1925–1972",
@@ -4396,20 +4901,25 @@
    [
     "Mohan Rakesh on Hindwi (Hindi, free)",
     "https://www.hindwi.org/authors/mohan-rakesh/profile",
-    "free"
+    "free",
+    "हिंदवी पर मोहन राकेश (हिंदी, मुफ़्त)"
    ],
    [
     "Ek Aur Zindagi, full story (Hindwi, free)",
     "https://www.hindwi.org/story/ek-aur-zindagi-mohan-rakesh-story",
-    "free"
+    "free",
+    "एक और ज़िंदगी, पूरी कहानी (हिंदवी, मुफ़्त)"
    ]
   ],
   "mod": "film",
   "wid": 25,
-  "v": "known"
+  "v": "known",
+  "regionHi": "अमृतसर, पंजाब",
+  "honHi": "संगीत नाटक अकादमी पुरस्कार 1968",
+  "yHi": "1925–1972"
  },
  {
-  "rank": 98,
+  "rank": 99,
   "n": "Damodar Mauzo",
   "nh": "दामोदर मावजो",
   "y": "b. 1944",
@@ -4444,15 +4954,19 @@
    [
     "Damodar Mauzo in translation (Asymptote, free)",
     "https://asymptotejournal.com/blog/writer/damodar-mauzo",
-    "free"
+    "free",
+    "अनुवाद में दामोदर मावज़ो (एसिम्टोट, मुफ़्त)"
    ]
   ],
   "mod": "short",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "मजोर्डा, गोवा",
+  "honHi": "ज्ञानपीठ पुरस्कार 2021 (कोंकणी को दूसरी बार); साहित्य अकादमी पुरस्कार 1983",
+  "yHi": "जन्म 1944"
  },
  {
-  "rank": 99,
+  "rank": 100,
   "n": "Temsula Ao",
   "nh": "तेमसुला आओ",
   "y": "1945–2022",
@@ -4484,47 +4998,15 @@
    [
     "Temsula Ao (Zubaan Books)",
     "https://zubaanbooks.com/bookauthor/temsula-ao/",
-    "paid"
+    "paid",
+    "तेमसुला आओ (ज़ुबान बुक्स)"
    ]
   ],
   "mod": "short",
   "wid": null,
-  "v": "known"
- },
- {
-  "rank": 100,
-  "n": "M. K. Binodini Devi",
-  "nh": "एम. के. बिनोदिनी देवी",
-  "y": "1922–2011",
-  "lang": "Manipuri (Meitei)",
-  "region": "Imphal, Manipur",
-  "f": [
-   "novelist",
-   "short-story writer",
-   "screenwriter"
-  ],
-  "w": [
-   [
-    "Boro Saheb Ongbi Sanatombi (The Princess and the Political Agent)",
-    "1976"
-   ]
-  ],
-  "tr": "3+",
-  "trs": "Estimate. English (L. Somi Roy, Penguin Modern Classics 2020) and some Indian languages; no count found.",
-  "hon": "Sahitya Akademi Award 1979; Padma Shri 1976",
-  "why": [
-   "A royal love story can show a whole colonial history from the inside.",
-   "एक शाही प्रेम कहानी अंदर से पूरा औपनिवेशिक इतिहास दिखा सकती है।"
-  ],
-  "read": [
-   [
-    "The Princess and the Political Agent (Penguin India)",
-    "https://www.penguin.co.in/book/the-princess-and-the-political-agent/",
-    "paid"
-   ]
-  ],
-  "mod": "novel",
-  "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "जोरहाट (जन्म) / नागालैंड",
+  "honHi": "साहित्य अकादमी पुरस्कार 2013; पद्म श्री 2007",
+  "yHi": "1945–2022"
  }
 ]

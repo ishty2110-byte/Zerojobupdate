@@ -85,6 +85,10 @@ function totalLessons(){ return KK.tracks.reduce((a,t)=>a+t.lessons.length,0); }
 function doneLessons(){ return KK.tracks.reduce((a,t)=>a+(S.done[t.id]||[]).length,0); }
 
 /* ---------------- navigation ---------------- */
+/* UI icons (icons.js): svg line icons for chrome; the emoji stays as fallback. lvName stays emoji (it goes into toasts and the log) */
+const ICO = (k, fb) => (KK.icoFor ? KK.icoFor(k, fb) : fb);
+const lvI = k => ICO("lv-"+k, KK.levelsMeta[k].i);
+const lvNameI = k => `${lvI(k)} ${KK.levelsMeta[k][HI?"hi":"en"]}`;
 const NAV = [
  ["Start", [["home","🏠","Home"],["compass","🧭","Writer Compass"],["planner","🗓️","My Plan & Wall Calendar"],["weekly","✅","Weekly Tasks"]]],
  ["Learn", KK.tracks.filter(t=>!t.digital).map(t=>["track/"+t.id, t.icon, t.name]).concat([["genres","🎭","Genre Lab"]])],
@@ -99,13 +103,13 @@ function renderNav(){
   const r = route();
   $("#nav").innerHTML = NAV.map(([g,items]) => `<div class="nav-group">${g}</div>` + items.map(([id,ic,label]) => {
     const pc = id.startsWith("track/") ? `<span class="pc">${trackPct(id.slice(6))}%</span>` : "";
-    return `<a href="#/${id}" class="${r===id?"on":""}"><span class="ic">${ic}</span>${esc(label)}${pc}</a>`;
+    return `<a href="#/${id}" class="${r===id?"on":""}"><span class="ic">${ICO(id, ic)}</span>${esc(label)}${pc}</a>`;
   }).join("")).join("");
 }
 function renderSide(){
   const {cur,next} = level();
   const pct = next ? Math.round((S.xp-cur[0])/(next[0]-cur[0])*100) : 100;
-  $("#sideLvl").innerHTML = `<div class="row between"><b>${esc(cur[1])}</b><span>🔥 ${S.streak.count||0}</span></div>
+  $("#sideLvl").innerHTML = `<div class="row between"><b>${esc(cur[1])}</b><span>${ICO("flame","🔥")} ${S.streak.count||0}</span></div>
    <div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div>
    <div class="tiny muted">${S.xp} XP${next?` · ${next[0]-S.xp} to ${esc(next[1].split(" ")[0])}`:" · max level!"}</div>`;
   $("#topXp").textContent = `${S.xp} XP · 🔥${S.streak.count||0}`;
@@ -126,11 +130,12 @@ function go(){
   stopSprint();
   const mq = (location.hash.match(/[?&]m=(\d+)/)||[])[1];
   if (r.startsWith("track/") && mq!=null && T[r.slice(6)] && T[r.slice(6)].mods && T[r.slice(6)].mods[+mq]) sessionStorage.setItem("kq.lv."+r.slice(6), T[r.slice(6)].mods[+mq].lv);
+  const base = r.split("?")[0], turned = go._n++ && base !== go._last; go._last = base;
+  if (turned) sfx("page"); /* start the page sound before a heavy page renders, so the tap never feels ignored */
   if (r.startsWith("track/") && T[r.slice(6)]) v.innerHTML = vTrack(r.slice(6));
   else v.innerHTML = (VIEWS[r] || VIEWS.home)();
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
-  const base = r.split("?")[0], turned = go._n++ && base !== go._last; go._last = base;
-  if (turned) { pageTurn(v); sfx("page"); }
+  if (turned) pageTurn(v);
   $$(".card.click,[data-jump]", v).forEach(c => { if (!c.hasAttribute("tabindex") && c.tagName!=="BUTTON" && c.tagName!=="A") { c.tabIndex=0; c.setAttribute("role","button"); } });
   $$("label:not([for])", v).forEach(l => { const n = l.nextElementSibling; if (n && n.id && /^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName) && !l.querySelector("input,select,textarea")) l.htmlFor = n.id; }); /* screen readers: name each field by the label above it */
   renderSide(); window.scrollTo(0,0);
@@ -223,7 +228,7 @@ function weekOf(pd, dateStr){ const d = pd.days.find(x=>x.date===dateStr); retur
 const VIEWS = {}, AFTER = {};
 
 /* ---- Feedback (no server: the tester sends it by WhatsApp, email or a form the owner sets in KK.feedbackForm) ---- */
-VIEWS.feedback = () => `<h1>💬 ${Lh("Send feedback","अपनी राय भेजें")}</h1>
+VIEWS.feedback = () => `<h1>${ICO("feedback","💬")} ${Lh("Send feedback","अपनी राय भेजें")}</h1>
   <p class="muted">${Lh("Tell us what helped, what confused you and what broke. Nothing is sent automatically — you choose how to send it.","बताइए क्या काम आया, क्या उलझा और क्या टूटा। कुछ भी अपने-आप नहीं भेजा जाता — भेजने का तरीक़ा आप चुनते हैं।")}</p>
   <div class="card" style="max-width:720px">
    <label for="fbr">${Lh("How much does this app feel made for you? (1–5)","यह ऐप कितना आपके लिए बना लगता है? (1–5)")}</label>
@@ -247,7 +252,7 @@ AFTER.feedback = () => {
   $("#fbcpy").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(() => toast(Lh("Copied","कॉपी हो गया")), () => toast(Lh("Select and copy the text manually","टेक्स्ट ख़ुद चुनकर कॉपी करें"))); };
 };
 function backupNow(){ S.lastBackup = today(); saveNow(); download(`kagaz-qalam-dawaat-backup-${today()}.json`, JSON.stringify(S,null,1), "application/json"); toast(Lh("Backup saved to your Downloads","बैकअप आपके डाउनलोड में सेव हो गया")); }
-if (!S.firstDay) S.firstDay = today();
+if (!S.firstDay) S.firstDay = (S.log && S.log.length && S.log[S.log.length-1].d) || ((S.xp > 0 || Object.keys(S.done||{}).length) ? ymd(addDays(new Date(), -30)) : today()); /* old saves: date from history so returning users get the backup nudge */
 function backupNudge(){
   const old = S.firstDay <= ymd(addDays(new Date(), -3)), stale = !S.lastBackup || S.lastBackup <= ymd(addDays(new Date(), -14));
   if (!old || !stale || !(S.xp > 0) || S.ticks["nudge:"+today()]) return "";
@@ -274,7 +279,7 @@ VIEWS.home = () => {
   ${backupNudge()}
   <div class="grid g4" style="margin-top:16px">
     <div class="card"><div class="muted small">XP</div><div class="stat">${S.xp}</div></div>
-    <div class="card"><div class="muted small">Day streak</div><div class="stat">🔥 ${S.streak.count||0}</div></div>
+    <div class="card"><div class="muted small">Day streak</div><div class="stat">${ICO("flame","🔥")} ${S.streak.count||0}</div></div>
     <div class="card"><div class="muted small">Modules done</div><div class="stat">${doneLessons()}<span class="muted" style="font-size:1rem">/${totalLessons()}</span></div></div>
     <div class="card"><div class="muted small">Writing sprints</div><div class="stat">${S.sprints.length}</div></div>
   </div>
@@ -282,26 +287,26 @@ VIEWS.home = () => {
     <div class="card wk">
       <div class="muted small">TODAY</div>
       ${td ? `<h3>${td.ic} ${esc(td.lab)}</h3><p>${esc(td.txt)}</p><a class="btn sm" href="#/weekly">Go to weekly tasks →</a>`
-           : `<h3>Continue: ${next[0].icon} ${esc(next[0].lessons[Math.max(0,next[1])].t)}</h3><p class="muted small">${esc(next[0].name)}</p><a class="btn sm pri" href="#/track/${next[0].id}">Open lesson →</a>`}
+           : `<h3>Continue: ${ICO(next[0].id, next[0].icon)} ${esc(next[0].lessons[Math.max(0,next[1])].t)}</h3><p class="muted small">${esc(next[0].name)}</p><a class="btn sm pri" href="#/track/${next[0].id}">Open lesson →</a>`}
     </div>
-    <div class="card"><div class="row between"><div class="muted small">✨ ${Lh("TODAY'S SPARK","आज की चिंगारी")}</div><a class="tiny" href="#/sparks">${Lh("All sparks →","सभी चिंगारियाँ →")}</a></div>${sparkHTML(sp, true)}</div>
+    <div class="card"><div class="row between"><div class="muted small">${ICO("sparks","✨")} ${Lh("TODAY'S SPARK","आज की चिंगारी")}</div><a class="tiny" href="#/sparks">${Lh("All sparks →","सभी चिंगारियाँ →")}</a></div>${sparkHTML(sp, true)}</div>
   </div>
   ${compassHome()}
   <div class="section-title"><h2>Learning tracks</h2><span class="muted small">Pick any. Mix freely.</span></div>
   <div class="grid auto">${KK.tracks.map(t=>`
     <a class="card click" href="#/track/${t.id}" style="text-decoration:none;color:inherit">
-      <div class="row between"><span style="font-size:2rem">${t.icon}</span><div class="ring" style="--p:${trackPct(t.id)};--c:${t.color}"><span>${trackPct(t.id)}%</span></div></div>
+      <div class="row between"><span class="kq-cardico">${ICO(t.id, t.icon)}</span><div class="ring" style="--p:${trackPct(t.id)};--c:${t.color}"><span>${trackPct(t.id)}%</span></div></div>
       <h3 style="margin-top:8px">${esc(t.name)}</h3><p class="small muted" style="margin:0">${esc(t.tag)}</p>
       <div class="tiny muted" style="margin-top:8px">${t.mods?`${t.mods.length} ${HI?"गहन मॉड्यूल · 3 स्तर":"in-depth modules · 3 levels"}`:`${t.lessons.length} lessons · quiz · references`}</div>
     </a>`).join("")}
-    <a class="card click" href="#/genres" style="text-decoration:none;color:inherit"><span style="font-size:2rem">🎭</span><h3 style="margin-top:8px">Genre Lab</h3><p class="small muted" style="margin:0">${KK.genres.length} genres with conventions, rasa, Indian & global examples and prompts.</p></a>
+    <a class="card click" href="#/genres" style="text-decoration:none;color:inherit"><span class="kq-cardico">${ICO("genres","🎭")}</span><h3 style="margin-top:8px">Genre Lab</h3><p class="small muted" style="margin:0">${KK.genres.length} genres with conventions, rasa, Indian & global examples and prompts.</p></a>
   </div>
   <div class="section-title"><h2>Research library</h2><span class="muted small">The world of storytelling</span></div>
-  <div class="grid auto">${[["methods","🧭","Methods Atlas",KK.methods.length+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",KK.read.length+" works + "+KK.freeLibs.length+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",KK.writers.length+" life stories, 30+ languages"],["top100","🌐",Lh("Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक"),Lh("India 100 + World 100, with where to read them free","भारत के 100 + दुनिया के 100, मुफ़्त कहाँ पढ़ें")],["arabic","🌙","Arabic Storytelling","Hakawati, 1001 Nights, maqama, Mahfouz → today"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span style="font-size:1.6rem">${i}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
+  <div class="grid auto">${[["methods","🧭","Methods Atlas",KK.methods.length+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",KK.read.length+" works + "+KK.freeLibs.length+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",KK.writers.length+" life stories, 30+ languages"],["top100","🌐",Lh("Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक"),Lh("India 100 + World 100, with where to read them free","भारत के 100 + दुनिया के 100, मुफ़्त कहाँ पढ़ें")],["arabic","🌙","Arabic Storytelling","Hakawati, 1001 Nights, maqama, Mahfouz → today"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span class="kq-cardico">${ICO(h, i)}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
   <div class="section-title"><h2>Grow your career</h2><span class="muted small">Skills, money, rights, courses, events</span></div>
   <div class="grid auto">${[["forms","🖋️","Forms Academy",KK.forms.length+(HI?" लेखन-रूप: अकादमिक, पत्रकारिता, प्रोफ़ेशनल, रचनात्मक":" forms of writing: academic, journalism, professional, creative")],
     ...KK.guides.map(g=>["guides?"+g.id,g.i,tx(g).t,tx(g).d.slice(0,90)+"…"]),
-    ["talks","🎙️","Conferences, Lectures & Podcasts",KK.talks.length+(HI?" — SWA, महोत्सव, व्याख्यान, पॉडकास्ट":" — SWA, festivals, lectures, podcasts")]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span style="font-size:1.6rem">${i}</span><h3 style="margin:6px 0 2px">${esc(t)}</h3><p class="small muted" style="margin:0">${esc(d)}</p></a>`).join("")}</div>
+    ["talks","🎙️","Conferences, Lectures & Podcasts",KK.talks.length+(HI?" — SWA, महोत्सव, व्याख्यान, पॉडकास्ट":" — SWA, festivals, lectures, podcasts")]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span class="kq-cardico">${ICO(h, i)}</span><h3 style="margin:6px 0 2px">${esc(t)}</h3><p class="small muted" style="margin:0">${esc(d)}</p></a>`).join("")}</div>
   ${brandStory()}
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><div class="muted small">PROMPT OF THE DAY</div><p class="quote" style="font-style:normal">${esc(prompt)}</p><a class="btn sm" href="#/tests">Write it as a 10-minute sprint →</a></div>
@@ -318,7 +323,7 @@ function vTrack(id){
   const refs = KK.library.filter(b=>b.t.includes(id));
   const works = KK.works.filter(w=>w.t===id).slice(0,12);
   return `
-  <section class="thead" style="background:linear-gradient(120deg,${t.color},#0B1430 75%)"><div class="big">${t.icon}</div>
+  <section class="thead" style="background:linear-gradient(120deg,${t.color},#0B1430 75%)"><div class="big">${ICO(t.id, t.icon)}</div>
     <div class="small" style="opacity:.85">LEARNING TRACK</div><h1>${esc(t.name)}</h1><p style="max-width:640px;margin:.3em 0 0">${esc(t.tag)}</p>
     <div class="row" style="margin-top:14px"><div class="bar" style="width:220px;background:rgba(255,255,255,.25)"><i style="width:${trackPct(id)}%;background:#fff"></i></div><span class="small">${done.length}/${t.lessons.length} lessons</span>
     <a class="btn sm" style="margin-left:auto" href="#/tests?${id}">Take the ${esc(t.name)} quiz</a></div>
@@ -326,10 +331,10 @@ function vTrack(id){
   ${psychCard(id)}
   ${lensCard(id)}
   ${["b","a","p"].map(lv=>{ const OL=(KK.oldLevels||{})[id]||[], idx=t.lessons.map((_,i)=>i).filter(i=>(OL[i]||"b")===lv); if(!idx.length) return ""; const me=KK.levelsMeta[lv];
-  return `<div class="card lvintro" style="margin-top:16px"><div><b>${me.i} ${me[HI?"hi":"en"]}</b> · <span class="small">${esc(me.sub[HI?"hi":"en"])}</span><div class="tiny muted">${idx.length} ${HI?"पाठ":"lessons"} · ${HI?"हर पाठ में भारतीय और विश्व की असली रचनाओं से उदाहरण":"each lesson has examples from real Indian and global works"}</div></div></div>`
+  return `<div class="card lvintro" style="margin-top:16px"><div><b>${lvI(lv)} ${me[HI?"hi":"en"]}</b> · <span class="small">${esc(me.sub[HI?"hi":"en"])}</span><div class="tiny muted">${idx.length} ${HI?"पाठ":"lessons"} · ${HI?"हर पाठ में भारतीय और विश्व की असली रचनाओं से उदाहरण":"each lesson has examples from real Indian and global works"}</div></div></div>`
   + idx.map(i=>{const L=t.lessons[i]; return `
   <details class="lesson ${done.includes(i)?"done":""}" data-i="${i}">
-    <summary><span class="num">${done.includes(i)?"✓":i+1}</span><div><span class="lvbadge lv-${lv}">${me.i} ${me[HI?"hi":"en"]}</span><b>${esc(L.t)}</b><div class="tiny muted">${esc(L.core.slice(0,90))}…</div></div></summary>
+    <summary><span class="num">${done.includes(i)?"✓":i+1}</span><div><span class="lvbadge lv-${lv}">${lvI(lv)} ${me[HI?"hi":"en"]}</span><b>${esc(L.t)}</b><div class="tiny muted">${esc(L.core.slice(0,90))}…</div></div></summary>
     <div class="body">
       <p>${esc(L.core)}</p>
       <div class="lens"><b>🪔 Indian example</b>${esc(L.in)}</div>
@@ -365,7 +370,7 @@ function refreshTrackHead(id){
   const sp=$(".thead .bar + .small"); if (sp) sp.textContent = `${n}/${tot} ${t.mods?(HI?"मॉड्यूल":"modules"):"lessons"}`;
   if (t.mods) $$(".lvtabs [data-lv]").forEach(btn=>{ const [a,b2]=lvDone(id,btn.dataset.lv); btn.querySelector(".tiny").textContent=`${a}/${b2} ${HI?"पूरे":"done"}`; btn.querySelector("i").style.width=(b2?Math.round(a/b2*100):0)+"%";
     if (btn.dataset.lv===curLevel(id) && a===b2) { const nx=LVK[LVK.indexOf(btn.dataset.lv)+1]; if (nx && !$("#lvnext")) { const c=document.createElement("div"); c.className="card"; c.id="lvnext"; c.style.marginTop="12px";
-      c.innerHTML=`🎉 <b>${lvName(btn.dataset.lv)} ${HI?"पूरा!":"complete!"}</b> <button class="btn sm pri" style="margin-left:8px">${HI?"अगला स्तर":"Go to"} ${lvName(nx)} →</button>`;
+      c.innerHTML=`🎉 <b>${lvNameI(btn.dataset.lv)} ${HI?"पूरा!":"complete!"}</b> <button class="btn sm pri" style="margin-left:8px">${HI?"अगला स्तर":"Go to"} ${lvNameI(nx)} →</button>`;
       c.querySelector("button").onclick=()=>{ sessionStorage.setItem("kq.lv."+id, nx); go(); }; $(".lvtabs").after(c); } } });
 }
 function cardRes(b){
@@ -376,7 +381,7 @@ function cardRes(b){
 
 /* ---- genres ---- */
 VIEWS.genres = () => `
-  <h1>🎭 Genre Lab</h1><p class="muted">Every genre is a promise to the audience. Learn its conventions, its core rasa, and how Indian and global writers deliver it. Tap a genre for a writing prompt.</p>
+  <h1>${ICO("genres","🎭")} Genre Lab</h1><p class="muted">Every genre is a promise to the audience. Learn its conventions, its core rasa, and how Indian and global writers deliver it. Tap a genre for a writing prompt.</p>
   <div class="grid auto" style="margin-top:14px">${KK.genres.map((g,i)=>`
    <div class="card click" data-g="${i}"><div class="row between"><h3 style="margin:0">${esc(g.n)}</h3><span class="chip">${esc(g.r)}</span></div>
    <p class="small">${esc(g.c)}</p><div class="tiny"><b>🪔</b> ${esc(g.in)}</div><div class="tiny" style="margin-top:4px"><b>🌍</b> ${esc(g.gl)}</div></div>`).join("")}</div>`;
@@ -391,7 +396,7 @@ AFTER.genres = () => $$("[data-g]").forEach(c => c.onclick = () => {
 /* ---- library ---- */
 let LF = {q:"", ty:"", c:"", r:"", t:""};
 VIEWS.library = () => `
-  <h1>📚 Library</h1><p class="muted">Hand-picked books, scripts, courses, video channels and podcasts — free and paid, Indian and global. Links open online; everything else in this app works offline.</p>
+  <h1>${ICO("library","📚")} Library</h1><p class="muted">Hand-picked books, scripts, courses, video channels and podcasts — free and paid, Indian and global. Links open online; everything else in this app works offline.</p>
   <div class="card" style="margin:14px 0"><div class="grid g4">
    <div><label>Search</label><input type="search" id="lq" placeholder="McKee, documentary, Hindi…" value="${esc(LF.q)}"></div>
    <div><label>Track</label><select id="lt"><option value="">All tracks</option>${KK.tracks.map(t=>`<option value="${t.id}" ${LF.t===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div>
@@ -411,8 +416,8 @@ AFTER.library = () => {
 };
 VIEWS.works = () => {
   const groups = KK.tracks.map(t=>[t, KK.works.filter(w=>w.t===t.id)]).filter(g=>g[1].length);
-  return `<h1>⭐ Must-Study Works</h1><p class="muted">Best-selling, landmark and award-winning works to read, watch and binge — the same list that fills your wall calendar. Tick what you've finished.</p>
-  ${groups.map(([t,ws])=>`<div class="section-title"><h2>${t.icon} ${esc(t.name)}</h2><span class="small muted">${ws.filter(w=>S.ticks["w:"+w.n]).length}/${ws.length} done</span></div>
+  return `<h1>${ICO("works","⭐")} Must-Study Works</h1><p class="muted">Best-selling, landmark and award-winning works to read, watch and binge — the same list that fills your wall calendar. Tick what you've finished.</p>
+  ${groups.map(([t,ws])=>`<div class="section-title"><h2>${ICO(t.id, t.icon)} ${esc(t.name)}</h2><span class="small muted">${ws.filter(w=>S.ticks["w:"+w.n]).length}/${ws.length} done</span></div>
   <div class="grid auto">${ws.map(w=>`<label class="card row" style="margin:0;color:var(--ink);font-weight:500;cursor:pointer"><input type="checkbox" data-w="${esc(w.n)}" ${S.ticks["w:"+w.n]?"checked":""} style="width:20px;height:20px;accent-color:var(--good)">
   <span><b>${esc(w.n)}</b><br><span class="chip ${w.r==="india"?"india":"global"}">${w.r==="india"?"India":"Global"}</span><span class="chip">${esc(w.k)}</span></span></label>`).join("")}</div>`).join("")}`;
 };
@@ -424,7 +429,7 @@ VIEWS.planner = () => {
   const p = Object.assign({name:S.name, goal:"", tracks:["story","film"], start:ymd(monday(addDays(new Date(),7))), weeks:12, days:6, minutes:45}, S.plan||{},
     fromC ? {name:S.name, goal:C0.goals[1].t, tracks:C0.tracks.slice(), days:Math.max(3,C0.days), minutes:Math.max(20,C0.minutes)} : {});
   const pd = S.plan ? buildPlan(S.plan) : null;
-  return `<h1>🗓️ My Plan & Wall Calendar</h1>${fromC?`<div class="card wk" style="margin:8px 0"><p class="small" style="margin:0">🧭 ${Lh("Filled in from your Writer Compass — change anything, then press the button below.","आपके क़लम-कम्पास से भरा गया — जो चाहें बदलिए, फिर नीचे का बटन दबाइए।")}</p></div>`:""}
+  return `<h1>${ICO("planner","🗓️")} My Plan & Wall Calendar</h1>${fromC?`<div class="card wk" style="margin:8px 0"><p class="small" style="margin:0">🧭 ${Lh("Filled in from your Writer Compass — change anything, then press the button below.","आपके क़लम-कम्पास से भरा गया — जो चाहें बदलिए, फिर नीचे का बटन दबाइए।")}</p></div>`:""}
   <p class="muted">Set your goal, choose what to learn, and get a week-by-week plan with daily tasks and a best-selling work to study every week. Then export a printable wall calendar (PDF).</p>
   <div class="grid g2" style="margin-top:14px">
    <div class="card">
@@ -433,7 +438,7 @@ VIEWS.planner = () => {
     <label>My writing goal</label><input type="text" id="pgoal" value="${esc(p.goal)}" placeholder="e.g. Finish my first feature screenplay draft">
     <div class="row" style="margin-top:6px">${["Finish a short-film script","Write 10 short stories","Write a web-series pilot + bible","Build a tight 10-minute stand-up set","Make a 10-min documentary treatment","Write a feature screenplay"].map(g=>`<button class="btn sm" data-goal="${esc(g)}">${esc(g)}</button>`).join("")}</div>
     <h3 style="margin-top:18px">2 · What to learn</h3>
-    <div class="row">${KK.tracks.map(t=>`<label class="chip" style="cursor:pointer;font-size:.85rem;padding:6px 12px;color:var(--ink)"><input type="checkbox" class="ptrack" value="${t.id}" ${p.tracks.includes(t.id)?"checked":""}> ${t.icon} ${esc(t.name)}</label>`).join("")}</div>
+    <div class="row">${KK.tracks.map(t=>`<label class="chip" style="cursor:pointer;font-size:.85rem;padding:6px 12px;color:var(--ink)"><input type="checkbox" class="ptrack" value="${t.id}" ${p.tracks.includes(t.id)?"checked":""}> ${ICO(t.id, t.icon)} ${esc(t.name)}</label>`).join("")}</div>
     <h3 style="margin-top:18px">3 · Your rhythm</h3>
     <div class="grid g2">
      <div><label>Start date</label><input type="date" id="pstart" value="${p.start}"></div>
@@ -457,7 +462,7 @@ VIEWS.planner = () => {
   </div>
   ${pd?`<div class="section-title"><h2>Your weeks</h2></div><div class="grid auto">${pd.weeks.map(w=>`
     <div class="card wk" style="border-left-color:${T[w.tid].color}"><div class="tiny muted">${Lh(`WEEK ${w.i+1} · from ${nice(parse(w.start))}`,`हफ़्ता ${w.i+1} · ${nice(parse(w.start))} से`)}</div>
-    <b>${T[w.tid].icon} ${esc(w.title)}</b><div class="small" style="margin-top:6px">⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}</div><div class="tiny muted" style="margin-top:6px">🏆 ${esc(w.ch)}</div></div>`).join("")}</div>`:""}`;
+    <b>${ICO(w.tid, T[w.tid].icon)} ${esc(w.title)}</b><div class="small" style="margin-top:6px">⭐ ${esc(w.w1.n)}<br>⭐ ${esc(w.w2.n)}</div><div class="tiny muted" style="margin-top:6px">🏆 ${esc(w.ch)}</div></div>`).join("")}</div>`:""}`;
 };
 AFTER.planner = () => {
   $$("[data-goal]").forEach(b => b.onclick = () => { $("#pgoal").value = b.dataset.goal; });
@@ -516,11 +521,11 @@ function printCalendar(){
 
 /* ---- weekly ---- */
 VIEWS.weekly = () => {
-  if (!S.plan) return `<h1>✅ Weekly Tasks</h1><div class="card empty"><p>Your weekly tasks come from your learning plan.</p><a class="btn pri" href="#/planner">Create my plan (2 minutes)</a></div>`;
+  if (!S.plan) return `<h1>${ICO("weekly","✅")} Weekly Tasks</h1><div class="card empty"><p>Your weekly tasks come from your learning plan.</p><a class="btn pri" href="#/planner">Create my plan (2 minutes)</a></div>`;
   const pd = buildPlan(S.plan); let wi = +(sessionStorage.getItem("kk.wk") ?? weekOf(pd, today())); wi = Math.max(0, Math.min(pd.weeks.length-1, wi));
   const w = pd.weeks[wi], days = pd.days.filter(d=>d.week===wi);
   const doneN = days.filter(d=>S.ticks[d.date]).length;
-  return `<h1>✅ Weekly Tasks</h1>
+  return `<h1>${ICO("weekly","✅")} Weekly Tasks</h1>
   <div class="row between card" style="margin:12px 0"><button class="btn sm" id="wprev" ${wi?"":"disabled"}>← Prev</button>
    <div style="text-align:center"><div class="tiny muted">${Lh(`WEEK ${wi+1} OF ${pd.weeks.length} · from ${nice(parse(w.start))}`,`हफ़्ता ${wi+1} / ${pd.weeks.length} · ${nice(parse(w.start))} से`)}</div><b>${T[w.tid].icon} ${esc(w.title)}</b></div>
    <button class="btn sm" id="wnext" ${wi<pd.weeks.length-1?"":"disabled"}>Next →</button></div>
@@ -555,9 +560,9 @@ let sprintT = null;
 function stopSprint(){ if (sprintT) { clearInterval(sprintT); sprintT=null; const ta=$("#stext"); if (ta && ta.value.trim()) { sessionStorage.setItem("kk.sdraft", ta.value); toast("Sprint paused — your text is kept"); } } }
 VIEWS.tests = () => {
   const sel = (location.hash.split("?")[1]) || sessionStorage.getItem("kk.qt") || "story";
-  return `<h1>🏆 Tests & Sprints</h1><p class="muted">Knowledge quizzes for every track, plus timed creative sprints you score with a professional rubric.</p>
+  return `<h1>${ICO("tests","🏆")} Tests & Sprints</h1><p class="muted">Knowledge quizzes for every track, plus timed creative sprints you score with a professional rubric.</p>
   <div class="grid g2" style="margin-top:14px">
-   <div class="card"><h3>Knowledge quiz</h3><div class="tabs" id="qtabs">${KK.tracks.map(t=>`<button data-qt="${t.id}" class="${t.id===sel?"on":""}">${t.icon} ${esc(t.name.split(" ")[0])}</button>`).join("")}</div><div id="quiz"></div></div>
+   <div class="card"><h3>Knowledge quiz</h3><div class="tabs" id="qtabs">${KK.tracks.map(t=>`<button data-qt="${t.id}" class="${t.id===sel?"on":""}">${ICO(t.id, t.icon)} ${esc(t.name.split(" ")[0])}</button>`).join("")}</div><div id="quiz"></div></div>
    <div class="card"><h3>⏱️ Creative sprint</h3>
     <p class="small muted">Write against the clock, no editing. Then score yourself honestly.</p>
     <label for="sprompt">Prompt</label><div class="row"><input type="text" id="sprompt" value="${esc(sessionStorage.getItem("kk.sprint") || pick(KK.prompts))}" style="flex:1"><button class="btn sm" id="snew" title="New prompt">🎲</button></div>
@@ -608,7 +613,7 @@ AFTER.tests = () => {
 /* ---- desk ---- */
 VIEWS.desk = () => {
   const m = S.desk.mode;
-  return `<h1>✍️ Writing Desk</h1><p class="muted">A distraction-free desk with prose, screenplay and stand-up modes, plus idea tools. Autosaves on this device.</p>
+  return `<h1>${ICO("desk","✍️")} Writing Desk</h1><p class="muted">A distraction-free desk with prose, screenplay and stand-up modes, plus idea tools. Autosaves on this device.</p>
   <div class="tabs" style="margin-top:12px">${[["prose","📖 Prose / Story"],["screen","🎬 Screenplay"],["standup","🎤 Stand-up bits"]].map(([k,l])=>`<button data-mode="${k}" class="${m===k?"on":""}">${l}</button>`).join("")}</div>
   <div class="desk">
    <div>
@@ -692,7 +697,7 @@ VIEWS.beats = () => {
   const vals = B.data[B.struct]||[]; const filled = beats.filter((_,i)=>(vals[i]||"").trim()).length;
   const exs = (KK.beatEx||{})[B.struct]||[]; B.ex = B.ex||{}; const ei = B.ex[B.struct]==null ? 0 : B.ex[B.struct]; const ex = exs[ei];
   const exLine = i => ex ? `<div class="bex"><span class="tiny">💡 ${esc(ex.w)}</span><p>${esc((ex[S.lang]||ex.en)[i]||"")}</p>${(vals[i]||"").trim()?"":`<button class="bexuse" data-use="${i}">${HI?"इससे शुरू करें":"Start from this"}</button>`}</div>` : "";
-  return `<h1>🧩 Beat Board</h1><p class="muted">Plan any story on proven structures — Hollywood, Japanese, Indian masala, documentary, stand-up. Each structure keeps its own cards.</p>
+  return `<h1>${ICO("beats","🧩")} Beat Board</h1><p class="muted">Plan any story on proven structures — Hollywood, Japanese, Indian masala, documentary, stand-up. Each structure keeps its own cards.</p>
   <div class="card row" style="margin:14px 0">
    <div style="flex:2;min-width:200px"><label>Project title</label><input type="text" id="btitle" value="${esc(B.title)}" placeholder="My film / story / set"></div>
    <div style="flex:2;min-width:200px"><label>Structure</label><select id="bstruct">${names.map(n=>`<option value="${esc(n)}" ${n===B.struct?"selected":""}>${esc(bName(n))}</option>`).join("")}</select></div>
@@ -735,7 +740,7 @@ const BADGES = [
 ];
 VIEWS.me = () => {
   const ex = Object.entries(S.ex).filter(([,v])=>v.trim());
-  return `<h1>👤 Portfolio & Settings</h1>
+  return `<h1>${ICO("me","👤")} Portfolio & Settings</h1>
   <div class="grid g2" style="margin-top:12px">
    <div class="card"><h3>Profile</h3><label>Your name</label><input type="text" id="mname" value="${esc(S.name)}">
     <label>Theme</label><div class="tabs"><button data-th="light" class="${S.theme==="light"?"on":""}">📜 Kagaz (paper)</button><button data-th="dark" class="${S.theme==="dark"?"on":""}">🌙 Raat (night)</button></div>
@@ -753,7 +758,7 @@ VIEWS.me = () => {
     <h3 style="margin-top:14px">Backup (offline-safe)</h3><p class="small muted">Progress lives in this browser. Download a backup file to move to another device.</p>
     <div class="row"><button class="btn sm" id="mexp">⬇️ Export backup</button><label class="btn sm" style="margin:0;color:var(--ink)">⬆️ Import backup<input type="file" id="mimp" accept=".json" hidden></label><button class="btn sm" id="mreset">Reset all</button></div>
    </div>
-   <div class="grid" style="gap:16px">${notifCard()}<div class="card"><h3>🧭 ${Lh("Writer Compass","क़लम-कम्पास")}</h3><p class="small muted">${S.compass?Lh(`You're ${CQ.types[S.compass.type][1]} ${CQ.types[S.compass.type][0]}. Your reasons can change — retake it anytime.`,`आप ${CQ.types[S.compass.type][2]} ${CQ.types[S.compass.type][0]} हैं। वजहें बदल सकती हैं — कभी भी फिर से दीजिए।`):Lh("Five easy questions that set your path and goals.","पाँच आसान सवाल जो आपकी राह और लक्ष्य तय करते हैं।")}</p><a class="btn sm" href="#/compass" id="mcmp">${S.compass?Lh("Retake","फिर से दें"):Lh("Start","शुरू करें")}</a></div></div>
+   <div class="grid" style="gap:16px">${notifCard()}<div class="card"><h3>${ICO("compass","🧭")} ${Lh("Writer Compass","क़लम-कम्पास")}</h3><p class="small muted">${S.compass?Lh(`You're ${CQ.types[S.compass.type][1]} ${CQ.types[S.compass.type][0]}. Your reasons can change — retake it anytime.`,`आप ${CQ.types[S.compass.type][2]} ${CQ.types[S.compass.type][0]} हैं। वजहें बदल सकती हैं — कभी भी फिर से दीजिए।`):Lh("Five easy questions that set your path and goals.","पाँच आसान सवाल जो आपकी राह और लक्ष्य तय करते हैं।")}</p><a class="btn sm" href="#/compass" id="mcmp">${S.compass?Lh("Retake","फिर से दें"):Lh("Start","शुरू करें")}</a></div></div>
    <div class="card"><h3>Badges</h3><div class="grid g2" style="gap:8px">${BADGES.map(b=>{const ok=b[3](); return `<div class="row" style="opacity:${ok?1:.4}"><span style="font-size:1.6rem">${b[0]}</span><div><b class="small">${b[1]}</b><div class="tiny muted">${b[2]}</div></div></div>`;}).join("")}</div></div>
   </div>
   <div class="section-title"><h2>My writing portfolio</h2><button class="btn sm" id="mport">⬇️ Download portfolio</button></div>
@@ -795,8 +800,8 @@ let MF = {k:"", q:"", l:""};
 const LVM = () => KK.levelsMeta;
 VIEWS.methods = () => {
   const L = LVM(), cnt = l => KK.methods.filter(m=>!l||m.lv===l).length, done = l => KK.methods.filter(m=>(!l||m.lv===l)&&S.ticks["m:"+m.n]).length;
-  return `<h1>🧭 ${HI?"विधि एटलस":"Methods Atlas"}</h1><p class="muted">${HI?`दुनिया भर में पेशेवर और कलात्मक रूप से इस्तेमाल होने वाली ${KK.methods.length} कथा-विधियाँ, नाट्यशास्त्र और अरस्तू से लेकर K-ड्रामा, कॉपीराइटिंग फ़ॉर्मूले, वायरल लेखन और बीट पीढ़ी तक। हर विधि का स्तर, भारतीय और विश्व उदाहरण, आम ग़लती और अभ्यास है। (विधियों का विवरण अभी अंग्रेज़ी में है।)`:`${KK.methods.length} storytelling methods used professionally and artistically around the world, from the Natyashastra and Aristotle to K-drama, copywriting formulas, viral writing and the Beats. Each has a level, Indian and global examples, a common pitfall and a practice exercise.`}</p>
-  <div class="grid g3" style="margin:14px 0" id="ml">${["b","a","p"].map(l=>`<button class="card click lvpick ${MF.l===l?"on":""}" data-l="${l}" style="text-align:left;font:inherit;color:inherit"><b>${L[l].i} ${L[l][S.lang]||L[l].en}</b> <span class="tiny muted">${cnt(l)} ${HI?"विधियाँ":"methods"}</span>
+  return `<h1>${ICO("methods","🧭")} ${HI?"विधि एटलस":"Methods Atlas"}</h1><p class="muted">${HI?`दुनिया भर में पेशेवर और कलात्मक रूप से इस्तेमाल होने वाली ${KK.methods.length} कथा-विधियाँ, नाट्यशास्त्र और अरस्तू से लेकर K-ड्रामा, कॉपीराइटिंग फ़ॉर्मूले, वायरल लेखन और बीट पीढ़ी तक। हर विधि का स्तर, भारतीय और विश्व उदाहरण, आम ग़लती और अभ्यास है। (विधियों का विवरण अभी अंग्रेज़ी में है।)`:`${KK.methods.length} storytelling methods used professionally and artistically around the world, from the Natyashastra and Aristotle to K-drama, copywriting formulas, viral writing and the Beats. Each has a level, Indian and global examples, a common pitfall and a practice exercise.`}</p>
+  <div class="grid g3" style="margin:14px 0" id="ml">${["b","a","p"].map(l=>`<button class="card click lvpick ${MF.l===l?"on":""}" data-l="${l}" style="text-align:left;font:inherit;color:inherit"><b>${lvI(l)} ${L[l][S.lang]||L[l].en}</b> <span class="tiny muted">${cnt(l)} ${HI?"विधियाँ":"methods"}</span>
     <div class="tiny muted" style="margin:4px 0 6px">${esc(L[l].sub[S.lang]||L[l].sub.en)}</div><div class="bar"><i style="width:${Math.round(done(l)/cnt(l)*100)}%"></i></div><div class="tiny">${done(l)}/${cnt(l)} ${HI?"अभ्यास किए":"practised"}</div></button>`).join("")}</div>
   <div class="card row" style="margin:0 0 14px"><input type="search" id="mq" placeholder="${HI?"खोजें: जापान, कॉमेडी, विज्ञापन, बीट…":"Search: Japan, comedy, ads, Beat, structure…"}" value="${esc(MF.q)}" style="flex:2;min-width:200px">
    <div class="tabs" style="margin:0" id="mk">${["","Structure","Craft","Form","Industry","Artistic"].map(k=>`<button data-k="${k}" class="${MF.k===k?"on":""}">${k||(HI?"सभी":"All")}</button>`).join("")}</div>
@@ -833,7 +838,7 @@ AFTER.methods = () => {
 let RF = {q:"", f:"", l:"", c:""};
 VIEWS.readroom = () => {
   const forms=[...new Set(KK.read.map(r=>r.f))].sort(), langs=[...new Set(KK.read.map(r=>r.l.split(/[\/(]/)[0].trim()))].sort();
-  return `<h1>📖 ${Lh("Read & Watch Room","पढ़ें और देखें")}</h1><p class="muted">${HI?`${KK.read.length} ज़रूरी रचनाएँ — महाकाव्य, उपन्यास, कहानियाँ और कविता से लेकर नाटक, रंगमंच, टीवी, OTT और फ़िल्में तक। हिंदी, अंग्रेज़ी, उर्दू और हर भारतीय भाषा से, साथ में फ़ारसी, अरबी, रूसी, फ़्रांसीसी, जर्मन, स्पेनिश, डच, जापानी, कोरियाई, चीनी, थाई, मलय और कई भाषाओं से अनूदित रचनाएँ। हर एक के साथ बताया गया है कि उसे कहाँ पढ़ें या देखें, मुफ़्त या सशुल्क।`:`${KK.read.length} essential works, from epics, novels, stories and poetry to plays, theatre, TV, OTT and films. They come from Hindi, English, Urdu and every Indian language, plus works translated from Persian, Arabic, Russian, French, German, Spanish, Dutch, Japanese, Korean, Chinese, Thai, Malay and more. Each one says where to read or watch it, free or paid.`}</p>
+  return `<h1>${ICO("readroom","📖")} ${Lh("Read & Watch Room","पढ़ें और देखें")}</h1><p class="muted">${HI?`${KK.read.length} ज़रूरी रचनाएँ — महाकाव्य, उपन्यास, कहानियाँ और कविता से लेकर नाटक, रंगमंच, टीवी, OTT और फ़िल्में तक। हिंदी, अंग्रेज़ी, उर्दू और हर भारतीय भाषा से, साथ में फ़ारसी, अरबी, रूसी, फ़्रांसीसी, जर्मन, स्पेनिश, डच, जापानी, कोरियाई, चीनी, थाई, मलय और कई भाषाओं से अनूदित रचनाएँ। हर एक के साथ बताया गया है कि उसे कहाँ पढ़ें या देखें, मुफ़्त या सशुल्क।`:`${KK.read.length} essential works, from epics, novels, stories and poetry to plays, theatre, TV, OTT and films. They come from Hindi, English, Urdu and every Indian language, plus works translated from Persian, Arabic, Russian, French, German, Spanish, Dutch, Japanese, Korean, Chinese, Thai, Malay and more. Each one says where to read or watch it, free or paid.`}</p>
   <div class="section-title"><h2>Free libraries by language</h2></div>
   <div class="grid auto">${KK.freeLibs.map(l=>`<a class="card click" href="${esc(l[2])}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;padding:12px 14px"><b>${esc(l.nh||l[0])} ↗</b><div class="tiny muted">${esc(l[1])}</div></a>`).join("")}</div>
   <div class="section-title"><h2>The list</h2><span class="tiny muted">Streaming availability changes by country; "Find where to watch" opens JustWatch.</span></div>
@@ -859,7 +864,7 @@ AFTER.readroom = () => {
 /* ---- research: history ---- */
 let HF = "";
 VIEWS.history = () => `
-  <h1>⏳ ${Lh("History of Storytelling","क़िस्सागोई का इतिहास")}</h1><p class="muted">${Lh("From cave walls to OTT and AI: the past, present and future of how humans tell stories, in India and around the world.","गुफ़ा की दीवारों से OTT और AI तक: इंसान के कहानी कहने का अतीत, वर्तमान और भविष्य — भारत में और दुनिया भर में।")}</p>
+  <h1>${ICO("history","⏳")} ${Lh("History of Storytelling","क़िस्सागोई का इतिहास")}</h1><p class="muted">${Lh("From cave walls to OTT and AI: the past, present and future of how humans tell stories, in India and around the world.","गुफ़ा की दीवारों से OTT और AI तक: इंसान के कहानी कहने का अतीत, वर्तमान और भविष्य — भारत में और दुनिया भर में।")}</p>
   <div class="tabs" id="hf" style="margin-top:12px">${[["",Lh("All","सभी")],["india","🪔 "+Lh("India","भारत")],["global","🌍 "+Lh("World","दुनिया")],["future","🚀 "+Lh("Future","भविष्य")]].map(([k,l])=>`<button data-h="${k}" class="${HF===k?"on":""}">${l}</button>`).join("")}</div>
   <div class="tl" id="tl"></div>`;
 AFTER.history = () => {
@@ -871,7 +876,7 @@ AFTER.history = () => {
 
 /* ---- research: advice ---- */
 VIEWS.advice = () => `
-  <h1>💡 Do's & Don'ts for Beginner Writers</h1><p class="muted">Practical rules for aspiring writers in any language or format, for both craft and career.</p>
+  <h1>${ICO("advice","💡")} Do's & Don'ts for Beginner Writers</h1><p class="muted">Practical rules for aspiring writers in any language or format, for both craft and career.</p>
   <div class="grid g2" style="margin-top:14px">
    <div><h2 style="color:var(--good)">✅ Do</h2>${KK.dos.map(d=>`<div class="card" style="margin-bottom:10px;border-left:5px solid var(--good)"><b>${esc(d[0])}</b><p class="small" style="margin:4px 0 0">${esc(d[1])}</p></div>`).join("")}</div>
    <div><h2 style="color:var(--bad)">❌ Don't</h2>${KK.donts.map(d=>`<div class="card" style="margin-bottom:10px;border-left:5px solid var(--bad)"><b>${esc(d[0])}</b><p class="small" style="margin:4px 0 0">${esc(d[1])}</p></div>`).join("")}</div>
@@ -890,7 +895,7 @@ const VOICES = [["women","👩🏽","Women writers","महिला लेख�
 VIEWS.writers = () => {
   const pq = new URLSearchParams(location.hash.split("?")[1]||"").get("q"); if (pq) { WF.q = pq.toLowerCase(); WF.g = ""; WF.v = ""; }
   const groups=[...new Set(KK.writers.map(wgroup))];
-  return `<h1>🌏 ${Lh("Writers of the World","दुनिया के लेखक")}</h1><p class="muted">${HI?`${KK.writers.length} महान क़िस्सागोओं की जीवन-कथाएँ — भारत की अनेक भाषाओं से लेकर उर्दू, फ़ारसी, अरबी, रूसी, फ़्रांसीसी, जर्मन, स्पेनिश, डच, जापानी, कोरियाई, चीनी, थाई, मलय, इंडोनेशियाई, अफ़्रीकी और कई भाषाओं तक। हर एक के साथ उनकी ख़ास रचनाएँ और आपके लेखन के लिए एक सीख।`:`The life stories of ${KK.writers.length} great storytellers, from India's many languages to Urdu, Persian, Arabic, Russian, French, German, Spanish, Dutch, Japanese, Korean, Chinese, Thai, Malay, Indonesian, African and more. Each comes with their key works and one lesson for your own writing.`}</p>
+  return `<h1>${ICO("writers","🌏")} ${Lh("Writers of the World","दुनिया के लेखक")}</h1><p class="muted">${HI?`${KK.writers.length} महान क़िस्सागोओं की जीवन-कथाएँ — भारत की अनेक भाषाओं से लेकर उर्दू, फ़ारसी, अरबी, रूसी, फ़्रांसीसी, जर्मन, स्पेनिश, डच, जापानी, कोरियाई, चीनी, थाई, मलय, इंडोनेशियाई, अफ़्रीकी और कई भाषाओं तक। हर एक के साथ उनकी ख़ास रचनाएँ और आपके लेखन के लिए एक सीख।`:`The life stories of ${KK.writers.length} great storytellers, from India's many languages to Urdu, Persian, Arabic, Russian, French, German, Spanish, Dutch, Japanese, Korean, Chinese, Thai, Malay, Indonesian, African and more. Each comes with their key works and one lesson for your own writing.`}</p>
   <div class="card" style="margin:14px 0"><div class="grid g2">
    <div><label>Search</label><input type="search" id="wq" placeholder="Name, work, country…" value="${esc(WF.q)}"></div>
    <div><label>Language</label><select id="wg"><option value="">All languages</option><option value="@india" ${WF.g==="@india"?"selected":""}>🪔 All Indian languages</option>${groups.map(g=>`<option value="${esc(g)}" ${WF.g===g?"selected":""}>${esc(GH(g))}</option>`).join("")}</select></div>
@@ -943,7 +948,7 @@ const LOGO = KK.iconOf(S.mark || "a");
 /* ---- grow: forms academy ---- */
 let FF = {c:"", q:""};
 VIEWS.forms = () => `
-  <h1>🖋️ ${HI?"लेखन-रूप अकादमी":"Forms Academy"}</h1><p class="muted">${HI?`${KK.forms.length} लेखन-रूपों के प्रशिक्षण मॉड्यूल, जो विश्वविद्यालयों, न्यूज़रूम, एजेंसियों और स्वतंत्र लेखकों में इस्तेमाल होते हैं। हर मॉड्यूल बताता है कि रूप क्या है, कैसे बनता है, कौन-से कौशल चाहिए, कहाँ कमाई होती है, और एक अभ्यास देता है।`:`Training modules for ${KK.forms.length} forms of writing used in universities, newsrooms, agencies and by independent writers. Each module covers what the form is, how it is built, the key skills, where it pays, and a practice exercise.`}</p>
+  <h1>${ICO("forms","🖋️")} ${HI?"लेखन-रूप अकादमी":"Forms Academy"}</h1><p class="muted">${HI?`${KK.forms.length} लेखन-रूपों के प्रशिक्षण मॉड्यूल, जो विश्वविद्यालयों, न्यूज़रूम, एजेंसियों और स्वतंत्र लेखकों में इस्तेमाल होते हैं। हर मॉड्यूल बताता है कि रूप क्या है, कैसे बनता है, कौन-से कौशल चाहिए, कहाँ कमाई होती है, और एक अभ्यास देता है।`:`Training modules for ${KK.forms.length} forms of writing used in universities, newsrooms, agencies and by independent writers. Each module covers what the form is, how it is built, the key skills, where it pays, and a practice exercise.`}</p>
   <div class="card row" style="margin:14px 0"><input type="search" id="fq" placeholder="Search forms: essay, copywriting, lyrics…" value="${esc(FF.q)}" style="flex:2;min-width:200px">
    <div class="tabs" style="margin:0" id="fc"><button data-c="" class="${FF.c?"":"on"}">${HI?"सभी":"All"}</button>${Object.entries(KK.formCats).map(([k,c])=>`<button data-c="${k}" class="${FF.c===k?"on":""}">${c.i} ${esc(c[S.lang]||c.en)}</button>`).join("")}</div></div>
   <div class="small muted" id="fcount"></div><div class="grid auto" id="fres" style="margin-top:8px"></div>`;
@@ -971,9 +976,9 @@ AFTER.forms = () => {
 VIEWS.guides = () => {
   const id = location.hash.split("?")[1] || sessionStorage.getItem("kk.guide") || KK.guides[0].id;
   const g = KK.guides.find(x=>x.id===id) || KK.guides[0]; sessionStorage.setItem("kk.guide", g.id); const x = tx(g);
-  return `<h1>🗺️ ${HI?"करियर और शिल्प गाइड":"Career & Craft Guides"}</h1>
-  <div class="tabs" style="margin:12px 0">${KK.guides.map(o=>`<a class="btn sm ${o.id===g.id?"pri":""}" href="#/guides?${o.id}">${o.i} ${esc(tx(o).t)}</a>`).join("")}</div>
-  <section class="thead" style="background:linear-gradient(160deg,#0B1430,#14264A 60%,#1d3557)"><div class="big">${g.i}</div><h1>${esc(x.t)}</h1><p style="max-width:760px;margin:.3em 0 0">${esc(x.d)}</p></section>
+  return `<h1>${ICO("guides","🗺️")} ${HI?"करियर और शिल्प गाइड":"Career & Craft Guides"}</h1>
+  <div class="tabs" style="margin:12px 0">${KK.guides.map(o=>`<a class="btn sm ${o.id===g.id?"pri":""}" href="#/guides?${o.id}">${ICO("guides?"+o.id, o.i)} ${esc(tx(o).t)}</a>`).join("")}</div>
+  <section class="thead" style="background:linear-gradient(160deg,#0B1430,#14264A 60%,#1d3557)"><div class="big">${ICO("guides?"+g.id, g.i)}</div><h1>${esc(x.t)}</h1><p style="max-width:760px;margin:.3em 0 0">${esc(x.d)}</p></section>
   <div class="grid g2">${x.s.map(([h,pts])=>`<div class="card"><h3>${esc(h)}</h3><ul class="small" style="margin:0;padding-left:1.1em">${pts.map(p=>`<li style="margin:4px 0">${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div>
   ${g.id==="earn"||g.id==="clients"?`<a class="card click" href="#/money" style="display:block;margin-top:14px;text-decoration:none;color:inherit;border-color:var(--gold,#F0A93B)"><b>💰 ${HI?"पैसे की मेज़ खोलें":"Open the Money Desk"} →</b><div class="small muted">${HI?"दर गाइड, दर कैलकुलेटर, बिल बनाने का टूल, अनुबंध की शर्तें, भुगतान वसूली के ईमेल, टैक्स की बुनियादी बातें।":"Rate guide, rate calculator, invoice maker, contract terms, payment-chasing emails and tax basics."}</div></a>`:""}
   ${(KK.guideField&&KK.guideField[g.id])?`<div class="section-title"><h2>🎬 ${HI?"असली दुनिया से":"From the real world"}</h2><span class="tiny muted">${HI?"सच्ची कहानियाँ और उनसे सीख":"True stories and what they teach"}</span></div>
@@ -985,12 +990,12 @@ VIEWS.guides = () => {
 VIEWS.money = () => {
   const M = KK.money, h = HI, L = KK.levelsMeta; S.money = S.money || {}; const v = S.money;
   const sec = (t, sub) => `<div class="section-title"><h2>${t}</h2>${sub?`<span class="tiny muted">${sub}</span>`:""}</div>`;
-  return `<h1>💰 ${h?"पैसे की मेज़":"Money Desk"}</h1><p class="muted">${h?"लेखन से कमाने का व्यावहारिक हिस्सा: कितना माँगें, कैसे माँगें, लिखित में क्या लें, बिल कैसे बनाएँ, बकाया कैसे वसूलें और टैक्स की बुनियादी बातें।":"The practical side of earning from writing: what to charge, how to ask, what to get in writing, how to invoice, how to chase late payments, and tax basics."}</p>
+  return `<h1>${ICO("money","💰")} ${h?"पैसे की मेज़":"Money Desk"}</h1><p class="muted">${h?"लेखन से कमाने का व्यावहारिक हिस्सा: कितना माँगें, कैसे माँगें, लिखित में क्या लें, बिल कैसे बनाएँ, बकाया कैसे वसूलें और टैक्स की बुनियादी बातें।":"The practical side of earning from writing: what to charge, how to ask, what to get in writing, how to invoice, how to chase late payments, and tax basics."}</p>
   <div class="tabs" style="margin:12px 0">${[["mrate","📊",h?"दरें":"Rates"],["mcalc","🧮",h?"कैलकुलेटर":"Calculator"],["mterm","📝",h?"अनुबंध":"Contract"],["minv","🧾",h?"बिल":"Invoice"],["mchase","📬",h?"वसूली":"Get paid"],["mtax","🏛️",h?"टैक्स":"Tax"],["mwhere","🔎",h?"काम कहाँ":"Find work"],["mstory","🎬",h?"सच्ची कहानियाँ":"Stories"]].map(([id,i,t])=>`<a class="btn sm" href="javascript:void 0" data-jump="${id}">${i} ${t}</a>`).join("")}</div>
 
   <div id="mrate">${sec("📊 "+(h?"दर गाइड (लगभग, भारत 2026)":"Rate guide (approx., India 2026)"), h?"शहर, ग्राहक और अनुभव से बदलती हैं":"varies by city, client and experience")}
-  <div class="card" style="overflow-x:auto"><table class="mtable"><thead><tr><th>${h?"काम":"Work"}</th><th>${L.b.i} ${L.b[S.lang]||L.b.en}</th><th>${L.a.i} ${L.a[S.lang]||L.a.en}</th><th>${L.p.i} ${L.p[S.lang]||L.p.en}</th><th>${h?"आधार":"Basis"}</th></tr></thead>
-  <tbody>${M.rates.map(r=>`<tr><td><b>${esc(h?r[1]:r[0])}</b><div class="tiny muted">${esc(h?r[8]:r[7])}</div></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="tiny">${esc(h?r[6]:r[5])}</td></tr>`).join("")}</tbody></table>
+  <div class="card" style="overflow-x:auto"><table class="mtable"><thead><tr><th>${h?"काम":"Work"}</th><th>${lvI("b")} ${L.b[S.lang]||L.b.en}</th><th>${lvI("a")} ${L.a[S.lang]||L.a.en}</th><th>${lvI("p")} ${L.p[S.lang]||L.p.en}</th><th>${h?"आधार":"Basis"}</th></tr></thead>
+  <tbody>${M.rates.map(r=>`<tr><td><b>${esc(h?r[1]:r[0])}</b><div class="tiny muted">${esc(h?r[8]:r[7])}</div></td><td>${esc(h&&r[9]||r[2])}</td><td>${esc(h&&r[10]||r[3])}</td><td>${esc(h&&r[11]||r[4])}</td><td class="tiny">${esc(h?r[6]:r[5])}</td></tr>`).join("")}</tbody></table>
   <p class="tiny muted">${h?"ये शुरुआती अनुमान हैं, सर्वे नहीं: 2026 की भारतीय फ़्रीलांस दर-गाइड, एजेंसी दरों और प्रेस रिपोर्टों पर आधारित। विदेशी ग्राहक अक्सर 2–4 गुना देते हैं।":"These are starting estimates, not survey data: based on 2026 Indian freelance rate guides, agency rates and press reports. International clients often pay 2–4×."}</p></div></div>
 
   <div id="mcalc">${sec("🧮 "+(h?"अपनी दर निकालें":"Work out your rate"))}
@@ -1073,7 +1078,7 @@ AFTER.money = () => {
 /* ---- grow: conferences, lectures & podcasts ---- */
 let TF = {g:"", c:""};
 VIEWS.talks = () => `
-  <h1>🎙️ ${HI?"सम्मेलन, व्याख्यान और पॉडकास्ट":"Conferences, Lectures & Podcasts"}</h1><p class="muted">${HI?"SWA इंडिया के आयोजन, भारतीय और विश्व साहित्य महोत्सव, पटकथा-लेखन व्याख्यान, नोबेल व्याख्यान, लेखकों के वीडियो साक्षात्कार और लेखन पर मुफ़्त पॉडकास्ट — सबके लिंक के साथ।":"SWA India events, Indian and world literary festivals, screenwriting lectures, Nobel lectures, video interviews with writers, and free podcasts on writing, each with a link."}</p>
+  <h1>${ICO("talks","🎙️")} ${HI?"सम्मेलन, व्याख्यान और पॉडकास्ट":"Conferences, Lectures & Podcasts"}</h1><p class="muted">${HI?"SWA इंडिया के आयोजन, भारतीय और विश्व साहित्य महोत्सव, पटकथा-लेखन व्याख्यान, नोबेल व्याख्यान, लेखकों के वीडियो साक्षात्कार और लेखन पर मुफ़्त पॉडकास्ट — सबके लिंक के साथ।":"SWA India events, Indian and world literary festivals, screenwriting lectures, Nobel lectures, video interviews with writers, and free podcasts on writing, each with a link."}</p>
   <div class="tabs" id="tg" style="margin-top:12px"><button data-g="" class="${TF.g?"":"on"}">${HI?"सभी":"All"}</button>${Object.entries(KK.talkGroups).map(([k,c])=>`<button data-g="${k}" class="${TF.g===k?"on":""}">${c.i} ${esc(c[S.lang]||c.en)}</button>`).join("")}</div>
   <label class="small" style="cursor:pointer;color:var(--ink)"><input type="checkbox" id="tfree" ${TF.c?"checked":""}> Free only</label>
   <div id="tres"></div><p class="tiny muted">Event dates, prices and online availability change every year; check each site before you plan.</p>`;
@@ -1270,7 +1275,8 @@ function grammarCheck(text){
     : `<p>✅ ${Lh("No common slips found. Read it aloud once more — your ear is the best checker.","कोई आम ग़लती नहीं मिली। एक बार ज़ोर से पढ़ें — आपका कान सबसे अच्छा जाँचने वाला है।")}</p>`;
   if (words.length) {
     html += `<b>${Lh("Where your Hindi words come from","आपके हिंदी शब्द कहाँ से आए")}</b> <span class="tiny muted">(${Lh(`${known} of ${words.length} words recognised`,`${words.length} में से ${known} शब्द पहचाने गए`)}${en?Lh(`, plus ${en} English words`,`, साथ में ${en} अंग्रेज़ी शब्द`):""})</span>`;
-    if (known) html += `<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0" aria-hidden="true"><i style="width:${pct("tatsam")}%;background:#b98a2f"></i><i style="width:${pct("tadbhav")}%;background:#3f8f7a"></i><i style="width:${pct("urdu")}%;background:#5b7bd5"></i></div>
+    if (known && known < 8) html += `<p class="tiny muted">${Lh("Too few words recognised to show a fair mix yet — write a few more lines in Hindi.","अभी इतने कम शब्द पहचाने गए कि सही मिश्रण नहीं दिखा सकते — हिंदी में कुछ और पंक्तियाँ लिखें।")}</p>`;
+    if (known >= 8) html += `<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0" aria-hidden="true"><i style="width:${pct("tatsam")}%;background:#b98a2f"></i><i style="width:${pct("tadbhav")}%;background:#3f8f7a"></i><i style="width:${pct("urdu")}%;background:#5b7bd5"></i></div>
       <div class="tiny">🟫 ${Lh("tatsam (Sanskrit, formal)","तत्सम (संस्कृत से, औपचारिक)")} ${pct("tatsam")}% · 🟩 ${Lh("everyday Hindi (mostly tadbhav)","रोज़मर्रा की हिंदी (ज़्यादातर तद्भव)")} ${pct("tadbhav")}% · 🟦 ${Lh("Urdu-Persian","उर्दू-फ़ारसी")} ${pct("urdu")}%</div>`;
     if (heavy.size) html += `<p class="tiny" style="margin-top:6px">${Lh("Formal (tatsam) words, with their tadbhav forms and Urdu-Persian words of the same meaning. Pick whichever suits your character and voice:","औपचारिक (तत्सम) शब्द, उनके तद्भव रूप और उसी अर्थ के उर्दू-फ़ारसी शब्द। जो आपके किरदार और आवाज़ पर जँचे, वही चुनें:")} ${[...heavy].slice(0,12).map(([a,b])=>`${esc(a)} → ${esc(b)}`).join(" · ")}</p>`;
   }
@@ -1320,13 +1326,13 @@ function vModTrack(id){
   const meta = KK.levelsMeta[lv];
   const mins = M.filter(m=>m.lv===lv).reduce((a,m)=>a+m.m,0);
   return `
-  <section class="thead" style="background:linear-gradient(120deg,${t.color},#0B1430 75%)"><div class="big">${t.icon}</div>
+  <section class="thead" style="background:linear-gradient(120deg,${t.color},#0B1430 75%)"><div class="big">${ICO(t.id, t.icon)}</div>
     <div class="small" style="opacity:.85">${H?"लर्निंग ट्रैक · 3 स्तर":"LEARNING TRACK · 3 LEVELS"}</div><h1>${esc(t.name)}</h1><p style="max-width:640px;margin:.3em 0 0">${esc(t.tag)}</p>
     <div class="row" style="margin-top:14px"><div class="bar" style="width:220px;background:rgba(255,255,255,.25)"><i style="width:${trackPct(id)}%;background:#fff"></i></div><span class="small">${done.length}/${M.length} ${H?"मॉड्यूल":"modules"}</span>
     <a class="btn sm" style="margin-left:auto" href="#/tests?${id}">${H?"ट्रैक क्विज़ दें":"Take the track quiz"}</a></div>
   </section>
-  <div class="lvtabs">${LVK.map(k=>{const [a,b]=lvDone(id,k); return `<button data-lv="${k}" class="${k===lv?"on":""}"><span class="lvi">${KK.levelsMeta[k].i}</span><b>${KK.levelsMeta[k][H?"hi":"en"]}</b><span class="tiny">${a}/${b} ${H?"पूरे":"done"}</span><i style="width:${b?Math.round(a/b*100):0}%"></i></button>`;}).join("")}</div>
-  <div class="card lvintro"><div><b>${lvName(lv)}</b> · <span class="small">${esc(meta.sub[H?"hi":"en"])}</span><div class="tiny muted">${M.filter(m=>m.lv===lv).length} ${H?"मॉड्यूल":"modules"} · ~${Math.round(mins/6)/10} ${H?"घंटे":"hours"} · ${H?"हर मॉड्यूल: सीखें → उदाहरण → सुधारें → लिखें → जाँचें → क्विज़ → और पढ़ें":"each module: learn → examples → fix it → write → self-check → quiz → go deeper"}</div></div>
+  <div class="lvtabs">${LVK.map(k=>{const [a,b]=lvDone(id,k); return `<button data-lv="${k}" class="${k===lv?"on":""}"><span class="lvi">${lvI(k)}</span><b>${KK.levelsMeta[k][H?"hi":"en"]}</b><span class="tiny">${a}/${b} ${H?"पूरे":"done"}</span><i style="width:${b?Math.round(a/b*100):0}%"></i></button>`;}).join("")}</div>
+  <div class="card lvintro"><div><b>${lvNameI(lv)}</b> · <span class="small">${esc(meta.sub[H?"hi":"en"])}</span><div class="tiny muted">${M.filter(m=>m.lv===lv).length} ${H?"मॉड्यूल":"modules"} · ~${Math.round(mins/6)/10} ${H?"घंटे":"hours"} · ${H?"हर मॉड्यूल: सीखें → उदाहरण → सुधारें → लिखें → जाँचें → क्विज़ → और पढ़ें":"each module: learn → examples → fix it → write → self-check → quiz → go deeper"}</div></div>
    <button class="btn sm" id="lvcheck">🧭 ${H?"कहाँ से शुरू करूँ? 1 मिनट की जाँच":"Where should I start? 1-minute check"}</button></div>
   ${psychCard(id)}
   ${lensCard(id)}
@@ -1339,12 +1345,12 @@ function modCard(id,m,i,isDone){
   const ck = (L2([m.c[0],m.c[1]])||[]);
   const ref = r => { const int=r[2].startsWith("#"); return `<li><span class="chip ${r[1]}">${r[1]==="free"?(H?"मुफ़्त":"Free"):(H?"सशुल्क":"Paid")}</span> <a href="${esc(r[2])}" ${int?"":'target="_blank" rel="noopener"'}>${esc(r[0])}${int?" →":" ↗"}</a></li>`; };
   return `<details class="lesson mod ${isDone?"done":""}" data-i="${i}">
-   <summary><span class="num">${isDone?"✓":t_modPos(id,i).split("/")[0]}</span><div><span class="lvbadge lv-${m.lv}">${KK.levelsMeta[m.lv].i} ${KK.levelsMeta[m.lv][H?"hi":"en"]} · ${H?"मॉड्यूल":"Module"} ${t_modPos(id,i)}</span><b>${esc(L2(m.t))}</b><div class="tiny muted">⏱ ${m.m} ${H?"मिनट":"min"} · ${esc(L2(m.w).slice(0,96))}…</div></div></summary>
+   <summary><span class="num">${isDone?"✓":t_modPos(id,i).split("/")[0]}</span><div><span class="lvbadge lv-${m.lv}">${lvI(m.lv)} ${KK.levelsMeta[m.lv][H?"hi":"en"]} · ${H?"मॉड्यूल":"Module"} ${t_modPos(id,i)}</span><b>${esc(L2(m.t))}</b><div class="tiny muted">⏱ ${m.m} ${H?"मिनट":"min"} · ${esc(L2(m.w).slice(0,96))}…</div></div></summary>
    <div class="body">
     <p class="mwhy">🎯 ${esc(L2(m.w))}</p>
-    <h4 class="mh">📘 ${H?"सीखें — हर क़दम के साथ असली रचना से उदाहरण":"Learn — each step with an example from a real work"}</h4><ol class="msteps">${L2(m.l).map((s,j)=>{const e=((KK.stepEx||{})[id]||[])[i]; const x=e&&e[j]; return `<li>${esc(s)}${x?`<div class="stepex"><span class="sxw">🎬 ${esc(x[0])}</span>${esc(H?x[2]:x[1])}</div>`:""}</li>`;}).join("")}</ol>
+    <h4 class="mh">📘 ${H?"सीखें — हर क़दम के साथ असली रचना से उदाहरण":"Learn — each step with an example from a real work"}</h4><ol class="msteps">${L2(m.l).map((s,j)=>{const e=((KK.stepEx||{})[id]||[])[i]; const x=e&&e[j]; return `<li>${esc(s)}${x?`<div class="stepex"><span class="sxw">🎬 ${esc(H&&x[3]?x[3]:x[0])}</span>${esc(H?x[2]:x[1])}</div>`:""}</li>`;}).join("")}</ol>
     <h4 class="mh">👀 ${H?"उदाहरण देखें":"See it in action"}</h4>
-    <div class="mex">${m.x.map(e=>{const K=XK[e[0]]; return `<div class="mexc ${K[2]}"><span class="chip ${K[2]}">${K[0]} ${K[1]}</span><b>${esc(e[1])}</b><p>${esc(H?e[3]:e[2])}</p></div>`;}).join("")}</div>
+    <div class="mex">${m.x.map(e=>{const K=XK[e[0]]; return `<div class="mexc ${K[2]}"><span class="chip ${K[2]}">${K[0]} ${K[1]}</span><b>${esc(H&&e[4]?e[4]:e[1])}</b><p>${esc(H?e[3]:e[2])}</p></div>`;}).join("")}</div>
     <h4 class="mh">🔧 ${H?"सुधारें: कौन-सा बेहतर है?":"Fix it: which version is stronger?"}</h4>
     <div class="mfix" data-fix="${k}">${opts.map((o,j)=>`<button class="mfo" data-good="${o[2]}"><span class="tiny">${j?"B":"A"}</span>${esc(H?o[1]:o[0])}</button>`).join("")}<p class="mfwhy" hidden>💡 ${esc(H?m.f[5]:m.f[4])}</p></div>
     <h4 class="mh">✏️ ${H?"ख़ुद लिखें":"Try it"}</h4><p class="small">${esc(L2(m.y))}</p>
@@ -1395,7 +1401,7 @@ function placement(id){
   $("#plgo").onclick = () => { const v=$$("[data-pl]").map(c=>c.checked);
     const n = v.slice(0,4).filter(Boolean).length; const k = n>=3 ? "p" : n>=1 && (v[0]||v[1]) ? "a" : "b";
     S.lvPick = S.lvPick||{}; S.lvPick[id]=k; save(); sessionStorage.setItem("kq.lv."+id, k);
-    $("#plout").innerHTML = `${HI?"सुझाया स्तर":"Suggested level"}: <b>${lvName(k)}</b>. ${k==="b"?(HI?"बुनियाद पक्की करें — फिर आगे बढ़ना आसान होगा।":"Build strong basics first — everything after gets easier."):k==="a"?(HI?"आप बुनियाद जानते हैं; अब पूरा ड्राफ़्ट और गहरा शिल्प।":"You know the basics; now go deeper and finish a full draft."):(HI?"अब संशोधन, सुरक्षा, पिच और कमाई पर ध्यान दें।":"Focus on revision, protection, pitching and earning.")}${v[4]&&k==="b"?(HI?" कमाई के लिए 'प्रोफ़ेशनल' स्तर भी देखें।":" Since you want to earn, also skim the Professional level."):""}`;
+    $("#plout").innerHTML = `${HI?"सुझाया स्तर":"Suggested level"}: <b>${lvNameI(k)}</b>. ${k==="b"?(HI?"बुनियाद पक्की करें — फिर आगे बढ़ना आसान होगा।":"Build strong basics first — everything after gets easier."):k==="a"?(HI?"आप बुनियाद जानते हैं; अब पूरा ड्राफ़्ट और गहरा शिल्प।":"You know the basics; now go deeper and finish a full draft."):(HI?"अब संशोधन, सुरक्षा, पिच और कमाई पर ध्यान दें।":"Focus on revision, protection, pitching and earning.")}${v[4]&&k==="b"?(HI?" कमाई के लिए 'प्रोफ़ेशनल' स्तर भी देखें।":" Since you want to earn, also skim the Professional level."):""}`;
     $("#plout").insertAdjacentHTML("beforeend", `<br><button class="btn pri sm" id="plok" style="margin-top:10px">${HI?"इस स्तर पर जाएँ":"Go to this level"} →</button>`);
     $("#plok").onclick = () => { $("#modal").classList.remove("on"); go(); }; };
 }
@@ -1437,13 +1443,13 @@ VIEWS.arabic = () => { const A = KK.arabic;
    <p class="ar" lang="ar" dir="rtl">الحكاية · ألف ليلة وليلة · الحكواتي</p><p style="max-width:780px;margin:.3em 0 0">${esc(AT(A.intro))}</p></section>
   <div class="tabs" style="margin:12px 0">${[["atl","⏳",HI?"इतिहास":"History"],["afo","🪶",HI?"रूप":"Forms"],["ape","👤",HI?"प्रसिद्ध नाम":"Famous names"],["awo","📖",HI?"पढ़ें और देखें":"Read & watch"],["aar","🎨",HI?"कला":"Art"],["are","🔗",HI?"संदर्भ":"References"]].map(([id,i,t])=>`<a class="btn sm" href="javascript:void 0" data-jump="${id}">${i} ${t}</a>`).join("")}</div>
   <h2 id="atl">⏳ ${HI?"समय-रेखा: अतीत से आज तक":"Timeline: past to present"}</h2>
-  <div class="tl">${A.timeline.map(t=>{const x=AT(t); return `<div class="tli"><div class="era" style="margin:0;font-size:1rem">${esc(t.d)}</div><div class="card" style="padding:12px 14px"><b>${esc(x[0])}</b><p class="small" style="margin:.2em 0 0">${esc(x[1])}</p></div></div>`;}).join("")}</div>
+  <div class="tl">${A.timeline.map(t=>{const x=AT(t); return `<div class="tli"><div class="era" style="margin:0;font-size:1rem">${esc(HI&&t.dh||t.d)}</div><div class="card" style="padding:12px 14px"><b>${esc(x[0])}</b><p class="small" style="margin:.2em 0 0">${esc(x[1])}</p></div></div>`;}).join("")}</div>
   <h2 id="afo">🪶 ${HI?"अरबी कथा और लेखन के रूप":"Forms of Arabic storytelling & writing"}</h2>
-  <div class="grid auto">${A.forms.map(f=>`<div class="card"><h3>${esc(f.n)}</h3><p class="small" style="margin:0">${esc(AT(f))}</p></div>`).join("")}</div>
+  <div class="grid auto">${A.forms.map(f=>`<div class="card"><h3>${esc(HI&&f.nh||f.n)}</h3><p class="small" style="margin:0">${esc(AT(f))}</p></div>`).join("")}</div>
   <h2 id="ape">👤 ${HI?"प्रसिद्ध क़िस्सागो और लेखक":"Famous storytellers & writers"}</h2>
-  <div class="grid auto">${A.people.map(p=>`<div class="card"><h3 style="margin-bottom:0">${esc(p.n)}</h3><div class="tiny muted">${esc(p.y)}</div><p class="small" style="margin:.4em 0 0">${esc(AT(p))}</p></div>`).join("")}</div>
+  <div class="grid auto">${A.people.map(p=>`<div class="card"><h3 style="margin-bottom:0">${esc(HI&&p.nh||p.n)}</h3><div class="tiny muted">${esc(HI&&p.yh||p.y)}</div><p class="small" style="margin:.4em 0 0">${esc(AT(p))}</p></div>`).join("")}</div>
   <h2 id="awo">📖 ${HI?"प्रसिद्ध कृतियाँ: कहाँ पढ़ें और देखें":"Famous works: where to read & watch"}</h2>
-  <div class="grid auto">${A.works.map(w=>`<div class="card"><div class="row between"><span class="tiny muted">${esc(w.f)}</span>${badge(w.c)}</div><h3 style="margin:4px 0">${esc(w.n)}</h3><p class="small" style="margin:0 0 6px">${esc(AT(w))}</p>${(()=>{const u=w.u||(/film|tv|series/i.test(w.f)?"https://www.justwatch.com/in/search?q=":"https://openlibrary.org/search?q=")+encodeURIComponent(w.n.split(" · ")[0].replace(/\s*\(.*\)$/,"")); return `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${w.u?(HI?"खोलें ↗":"Open ↗"):(HI?"कहाँ मिलेगा ↗":"Find it ↗")}</a>`;})()}</div>`).join("")}</div>
+  <div class="grid auto">${A.works.map(w=>`<div class="card"><div class="row between"><span class="tiny muted">${esc(HI&&w.fh||w.f)}</span>${badge(w.c)}</div><h3 style="margin:4px 0">${esc(w.n)}</h3><p class="small" style="margin:0 0 6px">${esc(AT(w))}</p>${(()=>{const u=w.u||(/film|tv|series/i.test(w.f)?"https://www.justwatch.com/in/search?q=":"https://openlibrary.org/search?q=")+encodeURIComponent(w.n.split(" · ")[0].replace(/\s*\(.*\)$/,"")); return `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${w.u?(HI?"खोलें ↗":"Open ↗"):(HI?"कहाँ मिलेगा ↗":"Find it ↗")}</a>`;})()}</div>`).join("")}</div>
   <h2 id="aar">🎨 ${HI?"कला: सुलेख, लघुचित्र और प्रदर्शन":"Art: calligraphy, miniatures & performance"}</h2>
   <div class="grid auto">${A.art.map(a=>`<div class="card"><h3>${esc(a.n)}</h3><p class="small">${esc(AT(a))}</p><a class="btn sm" href="${esc(a.u)}" target="_blank" rel="noopener">${HI?"देखें ↗":"View ↗"}</a></div>`).join("")}</div>
   <h2 id="are">🔗 ${HI?"संदर्भ, पुस्तकें और व्याख्यान":"References, books & lectures"}</h2>
@@ -1548,7 +1554,7 @@ function sparkHTML(s, full){
    ${s.why?`<p class="small" style="margin:8px 0 0">💡 ${esc(s.why)}</p>`:""}
    ${full && s.u?`<a class="tiny" href="${esc(s.u)}" target="_blank" rel="noopener">${Lh("Read the full work ↗","पूरी रचना पढ़ें ↗")}</a>`:""}`;
 }
-VIEWS.sparks = () => `<h1>✨ ${Lh("Daily Sparks","रोज़ की चिंगारी")}</h1>
+VIEWS.sparks = () => `<h1>${ICO("sparks","✨")} ${Lh("Daily Sparks","रोज़ की चिंगारी")}</h1>
   <p class="muted">${Lh("Short lines from Hindi and Urdu poetry, Indian cinema, other Indian languages and world literature — one a day on your Home page, to keep you writing. Each one is credited, with what a writer can take from it.","हिन्दी-उर्दू कविता, भारतीय सिनेमा, दूसरी भारतीय भाषाओं और विश्व साहित्य की छोटी पंक्तियाँ — रोज़ एक, आपके होम पेज पर, ताकि आप लिखते रहें। हर पंक्ति के साथ लेखक का नाम और उससे मिलने वाली सीख।")}</p>
   <p class="tiny muted">${Lh("Translations are our own and kept short. Follow the links to read the full works by the poets and writers.","अनुवाद हमारे अपने और छोटे हैं। पूरी रचनाएँ पढ़ने के लिए लिंक खोलिए।")}</p>
   <div class="grid auto" style="margin-top:12px">${SP.map((_,i)=>`<div class="card${i===((dayIndex()%SP.length)+SP.length)%SP.length?" wk":""}">${i===((dayIndex()%SP.length)+SP.length)%SP.length?`<div class="tiny muted">${Lh("TODAY","आज")}</div>`:""}${sparkHTML(dayLine(i), true)}</div>`).join("")}</div>`;
@@ -1579,7 +1585,7 @@ VIEWS.compass = () => {
   const q = CQ.q[CP.i], sel = CP.a[q.id], isSel = v => Array.isArray(sel) ? sel.includes(v) : sel===v;
   return `<div class="cmp">
    ${CP.i===0?`<p class="small" style="margin:0 0 4px">${S.name?`${HI?"नमस्ते":"Namaste"}, ${esc(S.name)} 🙏`:`${HI?"नमस्ते":"Namaste"} 🙏`}</p>
-   <h1 style="margin-top:0">🧭 ${Lh("Your Writer Compass","आपका क़लम-कम्पास")}</h1>
+   <h1 style="margin-top:0">${ICO("compass","🧭")} ${Lh("Your Writer Compass","आपका क़लम-कम्पास")}</h1>
    <p class="muted">${Lh("Five small questions, about a minute. There are no wrong answers — your reasons are what make your writing yours. You can change everything later.","पाँच छोटे सवाल, लगभग एक मिनट। कोई ग़लत जवाब नहीं — आपकी वजहें ही आपके लेखन को आपका बनाती हैं। बाद में सब कुछ बदल सकते हैं।")}</p>`:`<h2 style="margin-top:0">🧭 ${Lh("Writer Compass","क़लम-कम्पास")}</h2>`}
    <div class="cmp-dots" aria-label="${Lh(`Question ${CP.i+1} of ${CQ.q.length}`,`सवाल ${CP.i+1} / ${CQ.q.length}`)}">${CQ.q.map((_,k)=>`<i class="${k<CP.i?"done":k===CP.i?"on":""}"></i>`).join("")}<span class="tiny muted">${CP.i+1}/${CQ.q.length}</span></div>
    <div class="card" style="margin-top:12px"><h2 style="margin:0 0 4px">${esc(q[HI?"hi":"en"])}</h2><p class="small muted" style="margin:0 0 12px">${esc(q.sub[HI?1:0])}</p>
@@ -1606,9 +1612,9 @@ AFTER.compass = () => {
 };
 function compassCard(){
   const c = S.compass, ty = CQ.types[c.type], mx = c.mix && CQ.types[c.mix];
-  const lvN = {b:Lh("🌱 Beginner","🌱 शुरुआती"),a:Lh("🔥 Advanced","🔥 उन्नत"),p:Lh("👑 Professional","👑 पेशेवर")}[c.lv];
+  const lvN = lvI(c.lv)+" "+{b:Lh("Beginner","शुरुआती"),a:Lh("Advanced","उन्नत"),p:Lh("Professional","पेशेवर")}[c.lv];
   const opt = (arr, v) => arr.map((x,k)=>`<option value="${k}" ${+v===k?"selected":""}>${esc(x[HI?1:0])}</option>`).join("");
-  return `<h1>🧭 ${Lh("Your Writer Compass","आपका क़लम-कम्पास")}</h1>
+  return `<h1>${ICO("compass","🧭")} ${Lh("Your Writer Compass","आपका क़लम-कम्पास")}</h1>
   <div class="card cmp-res"><div class="row" style="gap:14px;align-items:center"><span style="font-size:3rem">${ty[0]}</span>
    <div><div class="tiny muted">${Lh("YOU ARE","आप हैं")}</div><h2 style="margin:0">${esc(ty[1])} · ${esc(ty[2])}</h2>
    <div class="small muted">${esc(HI?ty[4]:ty[3]+" — "+ty[6])}</div>
@@ -1618,7 +1624,7 @@ function compassCard(){
    <p class="tiny muted" style="margin:4px 0 0">${Lh("This line will greet you on your Home page — on hard days, it's your reason to keep going.","यह पंक्ति आपके होम पेज पर दिखेगी — मुश्किल दिनों में यही आपको आगे बढ़ाएगी।")}</p></div>
   ${c.why.includes("heart")?`<div class="card" style="margin-top:12px;border-left:4px solid var(--gold)"><p class="small" style="margin:0">🤍 ${esc(CQ.heal[HI?1:0])}</p></div>`:""}
   <div class="section-title"><h2>${Lh("Your starting path","आपकी शुरुआती राह")}</h2><span class="muted small">${lvN} · ${c.days}×${c.minutes} ${Lh("min a week","मिनट / हफ़्ता")}</span></div>
-  <div class="grid auto">${c.tracks.map((t,k)=>`<a class="card click" href="#/track/${t}" data-ct="${t}" style="text-decoration:none;color:inherit"><div class="row between"><span style="font-size:1.8rem">${T[t].icon}</span>${k===0?`<span class="chip">${Lh("Start here","यहाँ से शुरू")}</span>`:""}</div><h3 style="margin:6px 0 2px">${esc(T[t].name)}</h3><p class="small muted" style="margin:0">${esc(T[t].tag||"")}</p><div class="tiny muted" style="margin-top:6px">${lvN}</div></a>`).join("")}</div>
+  <div class="grid auto">${c.tracks.map((t,k)=>`<a class="card click" href="#/track/${t}" data-ct="${t}" style="text-decoration:none;color:inherit"><div class="row between"><span class="kq-cardico">${ICO(t, T[t].icon)}</span>${k===0?`<span class="chip">${Lh("Start here","यहाँ से शुरू")}</span>`:""}</div><h3 style="margin:6px 0 2px">${esc(T[t].name)}</h3><p class="small muted" style="margin:0">${esc(T[t].tag||"")}</p><div class="tiny muted" style="margin-top:6px">${lvN}</div></a>`).join("")}</div>
   <div class="section-title"><h2>${Lh("My 3 goals","मेरे 3 लक्ष्य")}</h2><span class="muted small">${Lh("Edit them — they're yours.","इन्हें बदलिए — ये आपके हैं।")}</span></div>
   <div class="grid" style="gap:10px">${c.goals.map((g,k)=>`<div class="card"><div class="row" style="gap:8px;align-items:center"><input type="checkbox" data-gd="${k}" ${g.done?"checked":""} aria-label="${Lh("Done","पूरा")}"><input type="text" data-gt="${k}" value="${esc(g.t)}" style="flex:1;margin:0"></div>
     <div class="small cmp-if">${Lh("If it's","जब")} <select data-gw="${k}">${opt(CQ.when,g.when)}</select> ${Lh("I'll write","तब मैं")} <select data-gm="${k}">${[10,15,20,30,45,60,90].map(m=>`<option ${+g.min===m?"selected":""}>${m}</option>`).join("")}</select> ${Lh("minutes","मिनट लिखूँगा/लिखूँगी,")} <select data-gp="${k}">${opt(CQ.where,g.where)}</select>.</div></div>`).join("")}</div>
@@ -1649,7 +1655,7 @@ function goalTick(k, on){ const c = S.compass; c.goals[k].done = on; save();
 function compassHome(){
   const c = S.compass;
   if (!c) return `<div class="card wk cmp-cta" style="margin-top:16px"><div class="row between" style="gap:12px;flex-wrap:wrap"><div><div class="muted small">${Lh("NEW HERE?","नए हैं?")}</div>
-    <h3 style="margin:4px 0">🧭 ${Lh("Find your writing path in about a minute","लगभग एक मिनट में अपनी लेखन-राह खोजिए")}</h3>
+    <h3 style="margin:4px 0">${ICO("compass","🧭")} ${Lh("Find your writing path in about a minute","लगभग एक मिनट में अपनी लेखन-राह खोजिए")}</h3>
     <p class="small muted" style="margin:0">${Lh("Five easy questions about why and what you want to write. You'll get a starting path and three goals you can change anytime.","आप क्यों और क्या लिखना चाहते हैं, इस पर पाँच आसान सवाल। आपको शुरुआती राह और तीन लक्ष्य मिलेंगे, जिन्हें कभी भी बदल सकते हैं।")}</p></div>
     <a class="btn pri" href="#/compass">${Lh("Start my Writer Compass →","मेरा क़लम-कम्पास शुरू करें →")}</a></div></div>`;
   const ty = CQ.types[c.type];
@@ -1718,7 +1724,7 @@ VIEWS.top100 = () => {
   const pq = new URLSearchParams(location.hash.split("?")[1]||""); if (pq.get("l")) TP.l = pq.get("l")==="world" ? "world" : "india";
   const langs = [...new Set(TOPL().map(w => (w.lang||"").split(/[\/,;]| and /)[0].trim()).filter(Boolean))].sort();
   const n = l => ((KK.top100||{})[l]||[]).length;
-  return `<h1>🌐 ${Lh("Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक")}</h1>
+  return `<h1>${ICO("top100","🌐")} ${Lh("Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक")}</h1>
   <p class="muted">${Lh("Writers whose work has travelled into the most languages — 100 from India's many languages and 100 from the rest of the world. Each one comes with their key works, why they matter to you as a writer, and where to read them, free and legal links first.","वे लेखक जिनकी रचनाएँ सबसे ज़्यादा भाषाओं में पहुँचीं — भारत की अनेक भाषाओं से 100 और बाक़ी दुनिया से 100। हर लेखक के साथ उनकी ख़ास रचनाएँ, लेखक के तौर पर आपके लिए उनकी सीख, और उन्हें कहाँ पढ़ें — पहले मुफ़्त और क़ानूनी लिंक।")}</p>
   <div class="tabs" id="tpl" style="margin-top:12px"><button data-l="india" class="${TP.l==="india"?"on":""}">🪔 ${Lh("India","भारत")} (${n("india")})</button><button data-l="world" class="${TP.l==="world"?"on":""}">🌍 ${Lh("World","दुनिया")} (${n("world")})</button></div>
   <div class="card" style="margin:12px 0"><div class="grid g3">
@@ -1737,14 +1743,14 @@ AFTER.top100 = () => {
     $("#tpr").innerHTML = res.map(w => {
       const free = (w.read||[]).filter(r=>r[2]==="free"), paid = (w.read||[]).filter(r=>r[2]!=="free");
       const tr = T[w.mod];
-      return `<div class="card"><div class="row between"><span class="chip ${TP.l==="india"?"india":"global"}">#${w.rank} · ${esc(HI ? (w.lang||"").split("/").map(x=>GH(x.trim())).join("/") : w.lang)}</span><span class="tiny muted">${esc(w.y||"")}</span></div>
-       <h3 style="margin:8px 0 0">${esc(HI ? (w.nh||w.n) : w.n)}</h3><div class="tiny muted">${esc(HI ? w.n : (w.nh||""))}${w.region?` · ${esc(w.region)}`:""}</div>
+      return `<div class="card"><div class="row between"><span class="chip ${TP.l==="india"?"india":"global"}">#${w.rank} · ${esc(HI ? (w.lang||"").replace(/\s*\(also English\)/," (अंग्रेज़ी में भी)").split("/").map(x=>{const m=x.trim().match(/^(.*?)(\s*\(.*\))?$/); return GH(m[1])+(m[2]||"");}).join("/") : w.lang)}</span><span class="tiny muted">${esc(HI&&w.yHi||w.y||"")}</span></div>
+       <h3 style="margin:8px 0 0">${esc(HI ? (w.nh||w.n) : w.n)}</h3><div class="tiny muted">${esc(HI ? w.n : (w.nh||""))}${w.region?` · ${esc(HI&&w.regionHi||w.region)}`:""}</div>
        ${w.tr?`<div class="small" style="margin:6px 0 2px">🌐 ${w.v==="src"?Lh(`Translated into at least <b>${esc(w.tr)}</b> languages <span class="tiny muted">(source checked)</span>`,`कम से कम <b>${esc(w.tr)}</b> भाषाओं में अनूदित <span class="tiny muted">(स्रोत से जाँचा)</span>`):Lh(`Translated into about <b>${esc(w.tr)}</b> languages <span class="tiny muted">(estimate)</span>`,`लगभग <b>${esc(w.tr)}</b> भाषाओं में अनूदित <span class="tiny muted">(अनुमान)</span>`)}</div>`:""}
-       ${w.hon?`<div class="tiny muted">🏅 ${esc(w.hon)}</div>`:""}
+       ${w.hon?`<div class="tiny muted">🏅 ${esc(HI&&w.honHi||w.hon)}</div>`:""}
        <div class="small" style="margin:6px 0"><b>${Lh("Read","पढ़ें")}:</b> ${(w.w||[]).map(x=>`<i>${esc(x[0])}</i>${x[1]?` (${esc(x[1])})`:""}`).join(", ")}</div>
        ${w.why?`<p class="small" style="margin:6px 0">💡 ${esc(w.why[HI?1:0]||w.why[0])}</p>`:""}
-       <div class="row" style="gap:6px;margin-top:6px">${free.map(r=>`<a class="btn sm pri" href="${esc(r[1])}" target="_blank" rel="noopener">📖 ${esc(r[0])} ↗</a>`).join("")}${paid.map(r=>`<a class="btn sm" href="${esc(r[1])}" target="_blank" rel="noopener">🛒 ${esc(r[0])} ↗</a>`).join("")}</div>
-       <div class="row" style="gap:6px;margin-top:8px">${tr?`<a class="btn sm ghost" href="#/track/${w.mod}">${tr.icon} ${Lh("Learn this craft","यह हुनर सीखें")} →</a>`:""}${w.wid!=null&&KK.writers[w.wid]?`<a class="btn sm ghost" href="#/writers?q=${encodeURIComponent(KK.writers[w.wid].n)}">👤 ${Lh("Life story","जीवन-कथा")} →</a>`:""}</div></div>`;
+       <div class="row" style="gap:6px;margin-top:6px">${free.map(r=>`<a class="btn sm pri" href="${esc(r[1])}" target="_blank" rel="noopener">📖 ${esc(HI&&r[3]||r[0])} ↗</a>`).join("")}${paid.map(r=>`<a class="btn sm" href="${esc(r[1])}" target="_blank" rel="noopener">🛒 ${esc(HI&&r[3]||r[0])} ↗</a>`).join("")}</div>
+       <div class="row" style="gap:6px;margin-top:8px">${tr?`<a class="btn sm ghost" href="#/track/${w.mod}">${ICO(w.mod, tr.icon)} ${Lh("Learn this craft","यह हुनर सीखें")} →</a>`:""}${w.wid!=null&&KK.writers[w.wid]?`<a class="btn sm ghost" href="#/writers?q=${encodeURIComponent(KK.writers[w.wid].n)}">👤 ${Lh("Life story","जीवन-कथा")} →</a>`:""}</div></div>`;
     }).join("") || `<div class="empty">${Lh("No match.","कुछ नहीं मिला।")}</div>`;
   };
   $("#tpq").addEventListener("input", run); $("#tpg").onchange = run; $("#tpf").onchange = run;
@@ -1760,16 +1766,21 @@ try { if (!sessionStorage.getItem("kq.intro")) { sessionStorage.setItem("kq.intr
 /* first visit: choose language and name */
 function welcome(){
   const hiGuess = /^hi\b/i.test(navigator.language||"") || HI;
-  modal(`<h2 style="margin-top:0">🪶 Welcome · स्वागत है</h2>
-   <p class="small">${HI?"काग़ज़ क़लम दवात में आपका स्वागत है। हर लेखक की शुरुआत एक कोरे काग़ज़ और एक वजह से होती है — हमें ख़ुशी है कि आप यहाँ हैं। अपनी रफ़्तार से सीखिए, अपनी भाषा में लिखिए।":"Welcome to Kagaz Qalam Dawaat. Every writer begins with a blank page and a reason — and we're truly glad you're here. Learn at your own pace, write in your own language."}</p>
-   <label>Language · भाषा</label><div class="row"><button class="btn ${hiGuess?"":"pri"}" data-wl="en">English</button><button class="btn ${hiGuess?"pri":""}" data-wl="hi">हिन्दी</button></div>
-   <label for="wname" style="margin-top:12px">Your name · आपका नाम (optional · वैकल्पिक)</label><input type="text" id="wname" value="${esc(S.name)}" placeholder="${HI?"जैसे सीमा":"e.g. Seema"}">
-   <div class="row" style="margin-top:14px"><button class="btn pri" id="wplan">${HI?"मेरी लेखन-राह खोजें →":"Find my writing path →"}</button><button class="btn" id="wgo">${HI?"बस घूमकर देखूँ":"Just explore"}</button></div>`);
   let lang = hiGuess ? "hi" : "en";
-  $$("[data-wl]").forEach(b => b.onclick = () => { lang=b.dataset.wl; $$("[data-wl]").forEach(x=>x.classList.toggle("pri", x===b)); });
-  const done = dest => { S.name = $("#wname").value.trim() || S.name; S.welcomed = true; $("#modal").classList.remove("on");
-    if (dest) location.hash = dest; if (lang !== S.lang) setLang(lang); else { saveNow(); go(); } };
-  $("#wplan").onclick = () => done("#/compass"); $("#wgo").onclick = () => done("");
+  const W = l => l === "hi" ? {h:"🪶 स्वागत है", p:"काग़ज़ क़लम दवात में आपका स्वागत है। हर लेखक की शुरुआत एक कोरे काग़ज़ और एक वजह से होती है — हमें ख़ुशी है कि आप यहाँ हैं। अपनी रफ़्तार से सीखिए, अपनी भाषा में लिखिए।", lang:"भाषा", name:"आपका नाम (वैकल्पिक)", ph:"जैसे सीमा", plan:"मेरी लेखन-राह खोजें →", go:"बस घूमकर देखूँ"}
+                           : {h:"🪶 Welcome", p:"Welcome to Kagaz Qalam Dawaat. Every writer begins with a blank page and a reason — we're glad you're here. Learn at your own pace, write in your own language.", lang:"Language", name:"Your name (optional)", ph:"e.g. Seema", plan:"Find my writing path →", go:"Just explore"};
+  const draw = () => { const t = W(lang), nm = $("#wname") ? $("#wname").value : S.name;
+    return `<div id="wbox" lang="${lang}" data-notr><h2 style="margin-top:0">${t.h}</h2><p class="small">${t.p}</p>
+     <label>${t.lang} · ${lang==="hi"?"Language":"भाषा"}</label><div class="row"><button class="btn ${lang==="en"?"pri":""}" data-wl="en">English</button><button class="btn ${lang==="hi"?"pri":""}" data-wl="hi">हिन्दी</button></div>
+     <label for="wname" style="margin-top:12px">${t.name}</label><input type="text" id="wname" value="${esc(nm)}" placeholder="${t.ph}">
+     <div class="row" style="margin-top:14px"><button class="btn pri" id="wplan">${t.plan}</button><button class="btn" id="wgo">${t.go}</button></div></div>`; };
+  modal(draw());
+  const wire = () => {
+    $$("[data-wl]").forEach(b => b.onclick = () => { lang = b.dataset.wl; $("#wbox").outerHTML = draw(); wire(); });
+    const done = dest => { S.name = $("#wname").value.trim() || S.name; S.welcomed = true; $("#modal").classList.toggle("on", false);
+      if (dest) location.hash = dest; if (lang !== S.lang) setLang(lang); else { saveNow(); go(); } };
+    $("#wplan").onclick = () => done("#/compass"); $("#wgo").onclick = () => done(""); };
+  wire();
 }
 if (FRESH && !S.welcomed) setTimeout(welcome, introShown ? 3900 : 300);
 $("#skip").onclick = e => { e.preventDefault(); const v=$("#view"); v.focus(); v.scrollIntoView(); };

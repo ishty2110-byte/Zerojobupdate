@@ -35,22 +35,28 @@
    [
     "The Mysterious Affair at Styles (English, free)",
     "https://www.gutenberg.org/ebooks/863",
-    "free"
+    "free",
+    "द मिस्टीरियस अफ़ेयर ऐट स्टाइल्स (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All her books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/451",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ],
    [
     "मर्डर ऑन द ओरिएंट एक्सप्रेस (हिंदी)",
     "https://www.flipkart.com/murder-orient-express-hindi/p/itmf3k6tgupxttsx",
-    "paid"
+    "paid",
+    "मर्डर ऑन द ओरिएंट एक्सप्रेस (हिंदी)"
    ]
   ],
   "mod": "novel",
   "wid": 5,
-  "v": "src"
+  "v": "src",
+  "regionHi": "ब्रिटेन",
+  "honHi": "अब तक की सबसे ज़्यादा बिकने वाली उपन्यासकार (गिनीज़)",
+  "yHi": "1890–1976"
  },
  {
   "rank": 2,
@@ -88,22 +94,27 @@
    [
     "Complete Works (English, free)",
     "https://www.gutenberg.org/ebooks/100",
-    "free"
+    "free",
+    "संपूर्ण रचनाएँ (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All works on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/65",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर सारी रचनाएँ"
    ],
    [
     "मैकबेथ, अनुवाद रांगेय राघव (हिंदी)",
     "https://www.exoticindiaart.com/book/details/macbeth-play-by-shakespeare-nzz934/",
-    "paid"
+    "paid",
+    "मैकबेथ, अनुवाद रांगेय राघव (हिंदी)"
    ]
   ],
   "mod": "film",
   "wid": 0,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इंग्लैंड",
+  "yHi": "1564–1616"
  },
  {
   "rank": 3,
@@ -140,17 +151,21 @@
    [
     "Twenty Thousand Leagues Under the Sea (English, free)",
     "https://www.gutenberg.org/ebooks/164",
-    "free"
+    "free",
+    "समुद्र के नीचे बीस हज़ार लीग (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/60",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "फ़्रांस",
+  "yHi": "1828–1905"
  },
  {
   "rank": 4,
@@ -189,17 +204,21 @@
    [
     "Andersen's Fairy Tales (English, free)",
     "https://www.gutenberg.org/ebooks/1597",
-    "free"
+    "free",
+    "एंडरसन की परीकथाएँ (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/2298",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "डेनमार्क",
+  "yHi": "1805–1875"
  },
  {
   "rank": 5,
@@ -237,17 +256,22 @@
    [
     "The Little Prince (Open Library, borrow free)",
     "https://openlibrary.org/search?q=The+Little+Prince+Saint-Exupery",
-    "free"
+    "free",
+    "द लिटिल प्रिंस (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ],
    [
     "नन्हा राजकुमार, NCERT (हिंदी)",
     "https://www.exoticindiaart.com/book/details/little-prince-hbe926/",
-    "paid"
+    "paid",
+    "नन्हा राजकुमार, NCERT (हिंदी)"
    ]
   ],
   "mod": "story",
   "wid": 78,
-  "v": "src"
+  "v": "src",
+  "regionHi": "फ़्रांस",
+  "honHi": "नेशनल बुक अवॉर्ड (अमेरिका) 1939 'विंड, सैंड ऐंड स्टार्स' के लिए",
+  "yHi": "1900–1944"
  },
  {
   "rank": 6,
@@ -285,17 +309,21 @@
    [
     "Grimms' Fairy Tales (English, free)",
     "https://www.gutenberg.org/ebooks/2591",
-    "free"
+    "free",
+    "ग्रिम भाइयों की परीकथाएँ (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/971",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर किताबें"
    ]
   ],
   "mod": "story",
   "wid": 81,
-  "v": "src"
+  "v": "src",
+  "regionHi": "जर्मनी",
+  "yHi": "1785–1863 / 1786–1859"
  },
  {
   "rank": 7,
@@ -333,32 +361,39 @@
    [
     "War and Peace (English, free)",
     "https://www.gutenberg.org/ebooks/2600",
-    "free"
+    "free",
+    "युद्ध और शांति (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Anna Karenina (English, free)",
     "https://www.gutenberg.org/ebooks/1399",
-    "free"
+    "free",
+    "आन्ना करेनिना (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "टॉल्स्टाय पर पुरानी हिंदी किताब, डिजिटल लाइब्रेरी ऑफ़ इंडिया स्कैन (हिंदी)",
     "https://archive.org/details/in.ernet.dli.2015.346606",
-    "free"
+    "free",
+    "टॉल्स्टाय पर पुरानी हिंदी किताब, डिजिटल लाइब्रेरी ऑफ़ इंडिया स्कैन (हिंदी)"
    ],
    [
     "Tolstoy in Urdu (Rekhta e-books, free)",
     "https://www.rekhta.org/authors/leo-tolstoy/ebooks",
-    "free"
+    "free",
+    "उर्दू में टॉल्स्टॉय (रेख़्ता ई-बुक्स, मुफ़्त)"
    ],
    [
     "टॉल्स्टाय की कहानियाँ, अनुवाद प्रेमचंद (हिंदी)",
     "https://www.hindisamay.com/premchand%20samagra/Tolstoy/prem-main-parmeshwar.html",
-    "free"
+    "free",
+    "टॉल्स्टाय की कहानियाँ, अनुवाद प्रेमचंद (हिंदी)"
    ]
   ],
   "mod": "novel",
   "wid": 69,
-  "v": "src"
+  "v": "src",
+  "regionHi": "रूस",
+  "yHi": "1828–1910"
  },
  {
   "rank": 8,
@@ -395,22 +430,27 @@
    [
     "Crime and Punishment (English, free)",
     "https://www.gutenberg.org/ebooks/2554",
-    "free"
+    "free",
+    "अपराध और दंड (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/314",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ],
    [
     "अपराध और दंड, राजकमल (हिंदी)",
     "https://www.rajkamalprakashan.com/products/apradh-aur-dand",
-    "paid"
+    "paid",
+    "अपराध और दंड, राजकमल (हिंदी)"
    ]
   ],
   "mod": "novel",
   "wid": 68,
-  "v": "src"
+  "v": "src",
+  "regionHi": "रूस",
+  "yHi": "1821–1881"
  },
  {
   "rank": 9,
@@ -447,22 +487,27 @@
    [
     "A Christmas Carol (English, free)",
     "https://www.gutenberg.org/ebooks/46",
-    "free"
+    "free",
+    "अ क्रिसमस कैरल (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Great Expectations (English, free)",
     "https://www.gutenberg.org/ebooks/1400",
-    "free"
+    "free",
+    "ग्रेट एक्सपेक्टेशंस (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/37",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ]
   ],
   "mod": "novel",
   "wid": 2,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इंग्लैंड",
+  "yHi": "1812–1870"
  },
  {
   "rank": 10,
@@ -500,17 +545,21 @@
    [
     "Adventures of Huckleberry Finn (English, free)",
     "https://www.gutenberg.org/ebooks/76",
-    "free"
+    "free",
+    "हकलबेरी फ़िन के कारनामे (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/search/?query=Mark+Twain",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ]
   ],
   "mod": "novel",
   "wid": 176,
-  "v": "known"
+  "v": "known",
+  "regionHi": "अमेरिका",
+  "yHi": "1835–1910"
  },
  {
   "rank": 11,
@@ -547,12 +596,15 @@
    [
     "Find her books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Enid+Blyton",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इंग्लैंड",
+  "yHi": "1897–1968"
  },
  {
   "rank": 12,
@@ -589,22 +641,28 @@
    [
     "Harry Potter official site",
     "https://www.harrypotter.com/news/500-million-harry-potter-books-have-now-been-sold-worldwide",
-    "free"
+    "free",
+    "हैरी पॉटर की आधिकारिक साइट"
    ],
    [
     "Find the books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Harry+Potter+Rowling",
-    "free"
+    "free",
+    "किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ],
    [
     "हैरी पॉटर और पारस पत्थर, मंजुल (हिंदी)",
     "https://flipkart.com/harry-potter-aur-paras-patthar-part-1-hindi-philosopher-s-stone/p/itmacf4736bbad18",
-    "paid"
+    "paid",
+    "हैरी पॉटर और पारस पत्थर, मंजुल (हिंदी)"
    ]
   ],
   "mod": "novel",
   "wid": 11,
-  "v": "src"
+  "v": "src",
+  "regionHi": "ब्रिटेन",
+  "honHi": "ह्यूगो पुरस्कार 2001; ऑर्डर ऑफ़ द कम्पैनियंस ऑफ़ ऑनर",
+  "yHi": "जन्म 1965"
  },
  {
   "rank": 13,
@@ -641,17 +699,22 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Paulo+Coelho",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ],
    [
     "द अलकेमिस्ट, मंजुल (हिंदी)",
     "https://www.crossword.in/products/alchemist-hindi-paperback-paulo-coelho-and-madan-soni",
-    "paid"
+    "paid",
+    "द अलकेमिस्ट, मंजुल (हिंदी)"
    ]
   ],
   "mod": "novel",
   "wid": 93,
-  "v": "src"
+  "v": "src",
+  "regionHi": "ब्राज़ील",
+  "honHi": "गिनीज़ विश्व रिकॉर्ड (किसी जीवित लेखक की सबसे ज़्यादा अनूदित किताब)",
+  "yHi": "जन्म 1947"
  },
  {
   "rank": 14,
@@ -689,17 +752,22 @@
    [
     "Author page (Penguin Random House)",
     "https://www.penguinrandomhouse.com/authors/15737/stephen-king/",
-    "paid"
+    "paid",
+    "लेखक पेज (पेंगुइन रैंडम हाउस)"
    ],
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Stephen+King",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 10,
-  "v": "src"
+  "v": "src",
+  "regionHi": "अमेरिका",
+  "honHi": "नेशनल मेडल ऑफ़ आर्ट्स 2014",
+  "yHi": "जन्म 1947"
  },
  {
   "rank": 15,
@@ -729,17 +797,21 @@
    [
     "The Adventures of Pinocchio (English, free)",
     "https://www.gutenberg.org/ebooks/500",
-    "free"
+    "free",
+    "पिनोकियो के कारनामे (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/268",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर किताबें"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इटली",
+  "yHi": "1826–1890"
  },
  {
   "rank": 16,
@@ -777,12 +849,15 @@
    [
     "Alice's Adventures in Wonderland (English, free)",
     "https://www.gutenberg.org/ebooks/11",
-    "free"
+    "free",
+    "एलिस का अजूबों का देश (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इंग्लैंड",
+  "yHi": "1832–1898"
  },
  {
   "rank": 17,
@@ -820,17 +895,21 @@
    [
     "Don Quixote (English, free)",
     "https://www.gutenberg.org/ebooks/996",
-    "free"
+    "free",
+    "डॉन क्विक्ज़ोट (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Don Quijote (Spanish, free)",
     "https://www.gutenberg.org/ebooks/2000",
-    "free"
+    "free",
+    "डॉन क्विक्ज़ोट (स्पेनिश, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 86,
-  "v": "src"
+  "v": "src",
+  "regionHi": "स्पेन",
+  "yHi": "1547–1616"
  },
  {
   "rank": 18,
@@ -863,17 +942,21 @@
    [
     "The Odyssey (English, free)",
     "https://www.gutenberg.org/ebooks/1727",
-    "free"
+    "free",
+    "ओडिसी (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "The Iliad (English, free)",
     "https://www.gutenberg.org/ebooks/2199",
-    "free"
+    "free",
+    "इलियड (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "story",
   "wid": 142,
-  "v": "known"
+  "v": "known",
+  "regionHi": "यूनान",
+  "yHi": "लगभग 8वीं सदी ई.पू."
  },
  {
   "rank": 19,
@@ -911,22 +994,27 @@
    [
     "The Lady with the Dog and Other Stories (English, free)",
     "https://www.gutenberg.org/ebooks/13415",
-    "free"
+    "free",
+    "कुत्ते वाली महिला और दूसरी कहानियाँ (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "चेख़व की कहानियाँ, गद्य कोश (हिंदी)",
     "https://gadyakosh.org/gk/%E0%A4%85%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8B%E0%A4%A8_%E0%A4%9A%E0%A5%87%E0%A4%96%E0%A4%BC%E0%A4%B5",
-    "free"
+    "free",
+    "चेख़व की कहानियाँ, गद्य कोश (हिंदी)"
    ],
    [
     "दुख, हिंदी समय (हिंदी)",
     "https://www.hindisamay.com/content/9848/1/%E0%A4%B8%E0%A5%81%E0%A4%B6%E0%A4%BE%E0%A4%82%E0%A4%A4-%E0%A4%B8%E0%A5%81%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF-%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A4%BE-%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%A6%E0%A4%BF%E0%A4%A4-%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%81-%E0%A4%A6%E0%A5%81%E0%A4%96.cspx",
-    "free"
+    "free",
+    "दुख, हिंदी समय (हिंदी)"
    ]
   ],
   "mod": "story",
   "wid": 70,
-  "v": "src"
+  "v": "src",
+  "regionHi": "रूस",
+  "yHi": "1860–1904"
  },
  {
   "rank": 20,
@@ -964,12 +1052,15 @@
    [
     "The Adventures of Sherlock Holmes (English, free)",
     "https://www.gutenberg.org/ebooks/1661",
-    "free"
+    "free",
+    "शरलॉक होम्स के कारनामे (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "स्कॉटलैंड, ब्रिटेन",
+  "yHi": "1859–1930"
  },
  {
   "rank": 21,
@@ -1006,17 +1097,22 @@
    [
     "Astrid worldwide (official)",
     "https://www.astridlindgren.com/gb/about-astrid-lindgren/astrid-worldwide",
-    "free"
+    "free",
+    "दुनिया भर में एस्ट्रिड (आधिकारिक)"
    ],
    [
     "Translations list (official)",
     "https://www.astridlindgren.com/gb/faq/list-of-languages",
-    "free"
+    "free",
+    "अनुवादों की सूची (आधिकारिक)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "स्वीडन",
+  "honHi": "हांस क्रिश्चियन एंडरसन पुरस्कार 1958",
+  "yHi": "1907–2002"
  },
  {
   "rank": 22,
@@ -1054,17 +1150,22 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Gabriel+Garcia+Marquez",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ],
    [
     "एकाकीपन के सौ वर्ष, राजकमल ई-बुक (हिंदी)",
     "https://rajkamalprakashan.com/ekakipan-ke-sau-varsh-e-book.html",
-    "paid"
+    "paid",
+    "एकाकीपन के सौ वर्ष, राजकमल ई-बुक (हिंदी)"
    ]
   ],
   "mod": "novel",
   "wid": 91,
-  "v": "src"
+  "v": "src",
+  "regionHi": "कोलंबिया",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1982",
+  "yHi": "1927–2014"
  },
  {
   "rank": 23,
@@ -1101,17 +1202,21 @@
    [
     "Pride and Prejudice (English, free)",
     "https://www.gutenberg.org/ebooks/1342",
-    "free"
+    "free",
+    "प्राइड ऐंड प्रेजुडिस (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Complete works (English, free)",
     "https://www.gutenberg.org/ebooks/31100",
-    "free"
+    "free",
+    "संपूर्ण रचनाएँ (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 1,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इंग्लैंड",
+  "yHi": "1775–1817"
  },
  {
   "rank": 24,
@@ -1150,12 +1255,15 @@
    [
     "Les Misérables (English, free)",
     "https://www.gutenberg.org/ebooks/135",
-    "free"
+    "free",
+    "ले मिज़रेबल (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 74,
-  "v": "known"
+  "v": "known",
+  "regionHi": "फ़्रांस",
+  "yHi": "1802–1885"
  },
  {
   "rank": 25,
@@ -1189,17 +1297,21 @@
    [
     "The Count of Monte Cristo (English, free)",
     "https://www.gutenberg.org/ebooks/1184",
-    "free"
+    "free",
+    "मोंटे क्रिस्टो का काउंट (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "The Three Musketeers (English, free)",
     "https://www.gutenberg.org/ebooks/1257",
-    "free"
+    "free",
+    "तीन बंदूक़ची / द थ्री मस्केटियर्स (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 75,
-  "v": "src"
+  "v": "src",
+  "regionHi": "फ़्रांस",
+  "yHi": "1802–1870"
  },
  {
   "rank": 26,
@@ -1238,12 +1350,16 @@
    [
     "The Sun Also Rises (English, free)",
     "https://www.gutenberg.org/ebooks/67138",
-    "free"
+    "free",
+    "द सन ऑलसो राइज़ेज़ (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 6,
-  "v": "known"
+  "v": "known",
+  "regionHi": "अमेरिका",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1954; पुलित्ज़र पुरस्कार 1953",
+  "yHi": "1899–1961"
  },
  {
   "rank": 27,
@@ -1272,17 +1388,21 @@
    [
     "Tao Te Ching (English, free)",
     "https://www.gutenberg.org/ebooks/216",
-    "free"
+    "free",
+    "ताओ ते चिंग (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "道德經 (Chinese, free)",
     "https://www.gutenberg.org/ebooks/7337",
-    "free"
+    "free",
+    "道德經 (चीनी, मुफ़्त)"
    ]
   ],
   "mod": "micro",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "चीन",
+  "yHi": "लगभग छठी–चौथी सदी ई.पू."
  },
  {
   "rank": 28,
@@ -1315,17 +1435,21 @@
    [
     "The Mesnevi, selections (English, free)",
     "https://www.gutenberg.org/ebooks/61724",
-    "free"
+    "free",
+    "मसनवी, चुने हुए अंश (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "The Persian Mystics: Rumi (English, free)",
     "https://www.gutenberg.org/ebooks/45159",
-    "free"
+    "free",
+    "फ़ारसी सूफ़ी: रूमी (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 104,
-  "v": "known"
+  "v": "known",
+  "regionHi": "फ़ारस (जन्म बल्ख़; रहे कोन्या, तुर्की)",
+  "yHi": "1207–1273"
  },
  {
   "rank": 29,
@@ -1355,22 +1479,27 @@
    [
     "Rubaiyat, FitzGerald (English, free)",
     "https://www.gutenberg.org/ebooks/246",
-    "free"
+    "free",
+    "रुबाइयात, फ़िट्ज़जेराल्ड (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Rubaiyat, Dulac illustrated (English, free)",
     "https://www.gutenberg.org/ebooks/35260",
-    "free"
+    "free",
+    "रुबाइयात, दुलाक के चित्रों सहित (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "मधुशाला — ख़य्याम से प्रेरित बच्चन की कविता, कविता कोश (हिंदी)",
     "https://kavitakosh.org/kk/%E0%A4%AE%E0%A4%A7%E0%A5%81%E0%A4%B6%E0%A4%BE%E0%A4%B2%E0%A4%BE_/_%E0%A4%B9%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%82%E0%A4%B6%E0%A4%B0%E0%A4%BE%E0%A4%AF_%E0%A4%AC%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%A8",
-    "free"
+    "free",
+    "मधुशाला — ख़य्याम से प्रेरित बच्चन की कविता, कविता कोश (हिंदी)"
    ]
   ],
   "mod": "poetry",
   "wid": 103,
-  "v": "src"
+  "v": "src",
+  "regionHi": "फ़ारस (ईरान)",
+  "yHi": "1048–1131"
  },
  {
   "rank": 30,
@@ -1409,22 +1538,27 @@
    [
     "The Prophet (English, free)",
     "https://www.gutenberg.org/ebooks/58585",
-    "free"
+    "free",
+    "द प्रॉफ़ेट (पैग़म्बर) (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/1813",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ],
    [
     "पैग़म्बर, पेंगुइन (हिंदी)",
     "https://www.penguin.co.in/book/paigamber-2/",
-    "paid"
+    "paid",
+    "पैग़म्बर, पेंगुइन (हिंदी)"
    ]
   ],
   "mod": "poetry",
   "wid": 110,
-  "v": "src"
+  "v": "src",
+  "regionHi": "लेबनान / अमेरिका",
+  "yHi": "1883–1931"
  },
  {
   "rank": 31,
@@ -1462,22 +1596,27 @@
    [
     "Metamorphosis (English, free)",
     "https://www.gutenberg.org/ebooks/5200",
-    "free"
+    "free",
+    "कायांतरण / मेटामॉर्फ़ोसिस (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/1735",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर किताबें"
    ],
    [
     "काफ़्का की कहानियाँ, गद्य कोश (हिंदी)",
     "https://gadyakosh.org/gk/%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%82%E0%A4%9C_%E0%A4%95%E0%A4%BE%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%95%E0%A4%BE",
-    "free"
+    "free",
+    "काफ़्का की कहानियाँ, गद्य कोश (हिंदी)"
    ]
   ],
   "mod": "story",
   "wid": 82,
-  "v": "src"
+  "v": "src",
+  "regionHi": "प्राग, बोहेमिया (चेक गणराज्य)",
+  "yHi": "1883–1924"
  },
  {
   "rank": 32,
@@ -1515,12 +1654,15 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=George+Orwell",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 4,
-  "v": "src"
+  "v": "src",
+  "regionHi": "ब्रिटेन (जन्म मोतिहारी, भारत)",
+  "yHi": "1903–1950"
  },
  {
   "rank": 33,
@@ -1549,22 +1691,27 @@
    [
     "About the diary (Anne Frank House)",
     "https://www.annefrank.org/en/anne-frank/diary/",
-    "free"
+    "free",
+    "डायरी के बारे में (ऐन फ़्रैंक हाउस)"
    ],
    [
     "एक किशोरी की डायरी, फ़िंगरप्रिंट (हिंदी)",
     "https://rekhtabooks.com/products/the-diary-of-a-young-girl-hindi",
-    "paid"
+    "paid",
+    "एक किशोरी की डायरी, फ़िंगरप्रिंट (हिंदी)"
    ],
    [
     "ऐन फ़्रैंक की डायरी, ऐन फ़्रैंक हाउस (हिंदी)",
     "https://webshop.annefrank.org/en/go/product/82610423",
-    "paid"
+    "paid",
+    "ऐन फ़्रैंक की डायरी, ऐन फ़्रैंक हाउस (हिंदी)"
    ]
   ],
   "mod": "creative",
   "wid": 97,
-  "v": "src"
+  "v": "src",
+  "regionHi": "नीदरलैंड (जन्म जर्मनी)",
+  "yHi": "1929–1945"
  },
  {
   "rank": 34,
@@ -1602,22 +1749,28 @@
    [
     "Siddhartha (English, free)",
     "https://www.gutenberg.org/ebooks/2500",
-    "free"
+    "free",
+    "सिद्धार्थ (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Siddhartha (German, free)",
     "https://www.gutenberg.org/ebooks/2499",
-    "free"
+    "free",
+    "सिद्धार्थ (जर्मन, मुफ़्त)"
    ],
    [
     "सिद्धार्थ, हरमन हेस सोसाइटी ऑफ़ इंडिया (हिंदी)",
     "https://www.flipkart.com/hindi-translation-siddhartha/p/itmf9uz9zwcftbfh",
-    "paid"
+    "paid",
+    "सिद्धार्थ, हरमन हेस सोसाइटी ऑफ़ इंडिया (हिंदी)"
    ]
   ],
   "mod": "novel",
   "wid": 84,
-  "v": "src"
+  "v": "src",
+  "regionHi": "जर्मनी / स्विट्ज़रलैंड",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1946",
+  "yHi": "1877–1962"
  },
  {
   "rank": 35,
@@ -1656,17 +1809,21 @@
    [
     "The Works of Edgar Allan Poe, Raven Edition (English, free)",
     "https://www.gutenberg.org/ebooks/25525",
-    "free"
+    "free",
+    "एडगर ऐलन पो की रचनाएँ, रेवन संस्करण (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "The Raven (English, free)",
     "https://www.gutenberg.org/ebooks/1065",
-    "free"
+    "free",
+    "द रेवन (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "story",
   "wid": 177,
-  "v": "known"
+  "v": "known",
+  "regionHi": "अमेरिका",
+  "yHi": "1809–1849"
  },
  {
   "rank": 36,
@@ -1704,17 +1861,21 @@
    [
     "Treasure Island (English, free)",
     "https://www.gutenberg.org/ebooks/120",
-    "free"
+    "free",
+    "ट्रेज़र आइलैंड (ख़ज़ाने का द्वीप) (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/35",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "स्कॉटलैंड, ब्रिटेन",
+  "yHi": "1850–1894"
  },
  {
   "rank": 37,
@@ -1753,12 +1914,15 @@
    [
     "The Picture of Dorian Gray (English, free)",
     "https://www.gutenberg.org/ebooks/174",
-    "free"
+    "free",
+    "डोरियन ग्रे की तस्वीर (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "creative",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "आयरलैंड / ब्रिटेन",
+  "yHi": "1854–1900"
  },
  {
   "rank": 38,
@@ -1797,12 +1961,15 @@
    [
     "Faust, Part 1 (English, free)",
     "https://www.gutenberg.org/ebooks/14591",
-    "free"
+    "free",
+    "फ़ाउस्ट, भाग 1 (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 80,
-  "v": "known"
+  "v": "known",
+  "regionHi": "जर्मनी",
+  "yHi": "1749–1832"
  },
  {
   "rank": 39,
@@ -1835,12 +2002,15 @@
    [
     "Divine Comedy, Longfellow translation (English, free)",
     "https://www.gutenberg.org/ebooks/1004",
-    "free"
+    "free",
+    "डिवाइन कॉमेडी, लॉन्गफ़ेलो का अनुवाद (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 95,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इटली",
+  "yHi": "1265–1321"
  },
  {
   "rank": 40,
@@ -1869,12 +2039,15 @@
    [
     "Aesop's Fables, Rackham illustrated (English, free)",
     "https://www.gutenberg.org/ebooks/11339",
-    "free"
+    "free",
+    "ईसप की कहानियाँ, रैकहम के चित्रों सहित (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "micro",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "यूनान",
+  "yHi": "लगभग 620–564 ई.पू."
  },
  {
   "rank": 41,
@@ -1912,17 +2085,22 @@
    [
     "Novelist as a Vocation (Penguin Random House)",
     "https://www.penguinrandomhouse.com/books/547926/novelist-as-a-vocation-by-haruki-murakami/",
-    "paid"
+    "paid",
+    "नॉवेलिस्ट ऐज़ अ वोकेशन (पेंगुइन रैंडम हाउस)"
    ],
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Haruki+Murakami",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 123,
-  "v": "src"
+  "v": "src",
+  "regionHi": "जापान",
+  "honHi": "फ़्रांज़ काफ़्का पुरस्कार 2006; येरुशलम पुरस्कार 2009",
+  "yHi": "जन्म 1949"
  },
  {
   "rank": 42,
@@ -1960,17 +2138,21 @@
    [
     "The Call of the Wild (English, free)",
     "https://www.gutenberg.org/ebooks/215",
-    "free"
+    "free",
+    "द कॉल ऑफ़ द वाइल्ड (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/120",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "अमेरिका",
+  "yHi": "1876–1916"
  },
  {
   "rank": 43,
@@ -2008,12 +2190,15 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=J.+R.+R.+Tolkien",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "ब्रिटेन (जन्म दक्षिण अफ़्रीका)",
+  "yHi": "1892–1973"
  },
  {
   "rank": 44,
@@ -2051,12 +2236,15 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Roald+Dahl",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "ब्रिटेन",
+  "yHi": "1916–1990"
  },
  {
   "rank": 45,
@@ -2093,12 +2281,15 @@
    [
     "Find her books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Danielle+Steel",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "अमेरिका",
+  "yHi": "जन्म 1947"
  },
  {
   "rank": 46,
@@ -2136,12 +2327,16 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Sidney+Sheldon",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "अमेरिका",
+  "honHi": "ऑस्कर पुरस्कार (पटकथा) 1948",
+  "yHi": "1917–2007"
  },
  {
   "rank": 47,
@@ -2178,12 +2373,15 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Dan+Brown",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "अमेरिका",
+  "yHi": "जन्म 1964"
  },
  {
   "rank": 48,
@@ -2220,17 +2418,22 @@
    [
     "Guinness record page",
     "https://www.guinnessworldrecords.com/world-records/88737-most-translated-comic-book",
-    "free"
+    "free",
+    "गिनीज़ रिकॉर्ड पेज"
    ],
    [
     "Find Asterix (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Asterix+Goscinny",
-    "free"
+    "free",
+    "एस्टेरिक्स खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "फ़्रांस",
+  "honHi": "गिनीज़ रिकॉर्ड: सबसे ज़्यादा अनूदित कॉमिक (एस्टेरिक्स)",
+  "yHi": "1926–1977"
  },
  {
   "rank": 49,
@@ -2268,22 +2471,27 @@
    [
     "Mother (English, free)",
     "https://www.gutenberg.org/ebooks/3783",
-    "free"
+    "free",
+    "माँ (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Maa and more in Urdu (Rekhta, free)",
     "https://www.rekhta.org/ebooks/detail/maa-maxim-gorky-ebooks",
-    "free"
+    "free",
+    "'माँ' और दूसरी रचनाएँ उर्दू में (रेख़्ता, मुफ़्त)"
    ],
    [
     "मैक्सिम गोर्की की लोकप्रिय कहानियाँ, राजकमल (हिंदी)",
     "https://rajkamalprakashan.com/maxim-gorki-ki-lokpriya-kahaniyan.html",
-    "paid"
+    "paid",
+    "मैक्सिम गोर्की की लोकप्रिय कहानियाँ, राजकमल (हिंदी)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "रूस",
+  "yHi": "1868–1936"
  },
  {
   "rank": 50,
@@ -2322,17 +2530,21 @@
    [
     "Eugene Onegin (English, free)",
     "https://www.gutenberg.org/ebooks/23997",
-    "free"
+    "free",
+    "येवगेनी ओनेगिन (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Works index on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/59194",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर रचनाओं की सूची"
    ]
   ],
   "mod": "poetry",
   "wid": 66,
-  "v": "known"
+  "v": "known",
+  "regionHi": "रूस",
+  "yHi": "1799–1837"
  },
  {
   "rank": 51,
@@ -2371,17 +2583,22 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Albert+Camus",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ],
    [
     "कामू की चुनी हुई किताबें, राजकमल (हिंदी)",
     "https://rajkamalprakashan.com/albert-camus-best-collection-nirvasan-aur-aadhipatya-arthdosh-caligula-nyayapriya.html",
-    "paid"
+    "paid",
+    "कामू की चुनी हुई किताबें, राजकमल (हिंदी)"
    ]
   ],
   "mod": "novel",
   "wid": 77,
-  "v": "src"
+  "v": "src",
+  "regionHi": "फ़्रांस (जन्म अल्जीरिया)",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1957",
+  "yHi": "1913–1960"
  },
  {
   "rank": 52,
@@ -2418,12 +2635,15 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Khaled+Hosseini",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "अमेरिका (जन्म अफ़ग़ानिस्तान)",
+  "yHi": "जन्म 1965"
  },
  {
   "rank": 53,
@@ -2461,12 +2681,15 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=C.+S.+Lewis+Narnia",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "ब्रिटेन (जन्म बेलफ़ास्ट)",
+  "yHi": "1898–1963"
  },
  {
   "rank": 54,
@@ -2503,17 +2726,22 @@
    [
     "Nobel bibliography",
     "https://nobelprize.org/prizes/literature/2006/pamuk/bibliography",
-    "free"
+    "free",
+    "नोबेल ग्रंथ-सूची"
    ],
    [
     "My Name Is Red (Penguin Random House)",
     "https://www.penguinrandomhouse.com/books/126388/my-name-is-red-by-written-and-introduced-by-orhan-pamuk-translated-by-maureen-freely/",
-    "paid"
+    "paid",
+    "माई नेम इज़ रेड (पेंगुइन रैंडम हाउस)"
    ]
   ],
   "mod": "novel",
   "wid": 144,
-  "v": "src"
+  "v": "src",
+  "regionHi": "तुर्की",
+  "honHi": "साहित्य का नोबेल पुरस्कार 2006",
+  "yHi": "जन्म 1952"
  },
  {
   "rank": 55,
@@ -2551,12 +2779,16 @@
    [
     "Find her books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Isabel+Allende",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 92,
-  "v": "src"
+  "v": "src",
+  "regionHi": "चिली / अमेरिका",
+  "honHi": "चिली का राष्ट्रीय साहित्य पुरस्कार 2010; अमेरिका का प्रेसिडेंशियल मेडल ऑफ़ फ़्रीडम 2014",
+  "yHi": "जन्म 1942"
  },
  {
   "rank": 56,
@@ -2593,17 +2825,21 @@
    [
     "A Doll's House (English, free)",
     "https://www.gutenberg.org/ebooks/2542",
-    "free"
+    "free",
+    "गुड़िया का घर / अ डॉल्स हाउस (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his plays on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/861",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनके सारे नाटक"
    ]
   ],
   "mod": "creative",
   "wid": 99,
-  "v": "known"
+  "v": "known",
+  "regionHi": "नॉर्वे",
+  "yHi": "1828–1906"
  },
  {
   "rank": 57,
@@ -2636,17 +2872,22 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Jostein+Gaarder",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ],
    [
     "Sophie's World (Hachette)",
     "https://www.hachette.co.uk/titles/jostein-gaarder/sophies-world/9781474602280",
-    "paid"
+    "paid",
+    "सोफ़ी का संसार / सोफ़ीज़ वर्ल्ड (हैशेट)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "नॉर्वे",
+  "honHi": "जर्मन बाल-युवा साहित्य पुरस्कार 1994",
+  "yHi": "जन्म 1952"
  },
  {
   "rank": 58,
@@ -2685,12 +2926,16 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Umberto+Eco",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इटली",
+  "honHi": "स्त्रेगा पुरस्कार 1981",
+  "yHi": "1932–2016"
  },
  {
   "rank": 59,
@@ -2728,12 +2973,16 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Milan+Kundera",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 145,
-  "v": "src"
+  "v": "src",
+  "regionHi": "चेकोस्लोवाकिया / फ़्रांस",
+  "honHi": "येरुशलम पुरस्कार 1985",
+  "yHi": "1929–2023"
  },
  {
   "rank": 60,
@@ -2771,17 +3020,22 @@
    [
     "Nobel Prize facts page",
     "https://www.nobelprize.org/prizes/literature/1988/mahfouz/facts/",
-    "free"
+    "free",
+    "नोबेल पुरस्कार तथ्य पेज"
    ],
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Naguib+Mahfouz",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 112,
-  "v": "src"
+  "v": "src",
+  "regionHi": "मिस्र",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1988",
+  "yHi": "1911–2006"
  },
  {
   "rank": 61,
@@ -2820,12 +3074,16 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Jorge+Luis+Borges",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "story",
   "wid": 88,
-  "v": "known"
+  "v": "known",
+  "regionHi": "अर्जेंटीना",
+  "honHi": "सर्वांतेस पुरस्कार 1979",
+  "yHi": "1899–1986"
  },
  {
   "rank": 62,
@@ -2862,17 +3120,22 @@
    [
     "Poems and biography (Poetry Foundation)",
     "https://www.poetryfoundation.org/poets/pablo-neruda",
-    "free"
+    "free",
+    "कविताएँ और जीवनी (पोएट्री फ़ाउंडेशन)"
    ],
    [
     "नेरूदा की कविताएँ, कविता कोश (हिंदी)",
     "https://kavitakosh.org/kk/%E0%A4%AA%E0%A4%BE%E0%A4%AC%E0%A5%8D%E0%A4%B2%E0%A5%8B_%E0%A4%A8%E0%A5%87%E0%A4%B0%E0%A5%82%E0%A4%A6%E0%A4%BE",
-    "free"
+    "free",
+    "नेरूदा की कविताएँ, कविता कोश (हिंदी)"
    ]
   ],
   "mod": "poetry",
   "wid": 89,
-  "v": "known"
+  "v": "known",
+  "regionHi": "चिली",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1971",
+  "yHi": "1904–1973"
  },
  {
   "rank": 63,
@@ -2909,12 +3172,16 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Jose+Saramago",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 94,
-  "v": "src"
+  "v": "src",
+  "regionHi": "पुर्तगाल",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1998",
+  "yHi": "1922–2010"
  },
  {
   "rank": 64,
@@ -2953,17 +3220,22 @@
    [
     "About the translations (Brittle Paper)",
     "https://brittlepaper.com/2019/11/they-say-there-are-over-50-translations-of-things-fall-apart-here-are-61/",
-    "free"
+    "free",
+    "अनुवादों के बारे में (ब्रिटल पेपर)"
    ],
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Chinua+Achebe",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 9,
-  "v": "src"
+  "v": "src",
+  "regionHi": "नाइजीरिया",
+  "honHi": "मैन बुकर इंटरनेशनल पुरस्कार 2007",
+  "yHi": "1930–2013"
  },
  {
   "rank": 65,
@@ -2996,12 +3268,16 @@
    [
     "Find her books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Barbara+Cartland",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "ब्रिटेन",
+  "honHi": "डेम कमांडर ऑफ़ द ऑर्डर ऑफ़ द ब्रिटिश एम्पायर (DBE), 1991",
+  "yHi": "1901–2000"
  },
  {
   "rank": 66,
@@ -3034,12 +3310,15 @@
    [
     "Frankenstein (English, free)",
     "https://www.gutenberg.org/ebooks/84",
-    "free"
+    "free",
+    "फ़्रैंकनस्टाइन (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "इंग्लैंड",
+  "yHi": "1797–1851"
  },
  {
   "rank": 67,
@@ -3076,12 +3355,15 @@
    [
     "Jane Eyre (English, free)",
     "https://www.gutenberg.org/ebooks/1260",
-    "free"
+    "free",
+    "जेन आयर (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "इंग्लैंड",
+  "yHi": "1816–1855"
  },
  {
   "rank": 68,
@@ -3120,17 +3402,21 @@
    [
     "Dead Souls (English, free)",
     "https://www.gutenberg.org/ebooks/1081",
-    "free"
+    "free",
+    "मृत आत्माएँ / डेड सोल्स (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/531",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी सभी किताबें"
    ]
   ],
   "mod": "story",
   "wid": 67,
-  "v": "known"
+  "v": "known",
+  "regionHi": "रूस (जन्म यूक्रेन)",
+  "yHi": "1809–1852"
  },
  {
   "rank": 69,
@@ -3167,12 +3453,15 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Erich+Maria+Remarque",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "जर्मनी",
+  "yHi": "1898–1970"
  },
  {
   "rank": 70,
@@ -3202,17 +3491,21 @@
    [
     "About Švejk (Library of Congress)",
     "https://blogs.loc.gov/international-collections/2018/03/the-good-soldier-vejk/",
-    "free"
+    "free",
+    "श्वेक के बारे में (लाइब्रेरी ऑफ़ कांग्रेस)"
    ],
    [
     "Find the book (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Good+Soldier+Svejk",
-    "free"
+    "free",
+    "किताब खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "चेक गणराज्य",
+  "yHi": "1883–1923"
  },
  {
   "rank": 71,
@@ -3241,17 +3534,21 @@
    [
     "Heidi (English, free)",
     "https://www.gutenberg.org/ebooks/20781",
-    "free"
+    "free",
+    "हाइडी (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Heidis Lehr- und Wanderjahre (German original, free)",
     "https://www.gutenberg.org/ebooks/7500",
-    "free"
+    "free",
+    "हाइडी (मूल जर्मन, मुफ़्त)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "स्विट्ज़रलैंड",
+  "yHi": "1827–1901"
  },
  {
   "rank": 72,
@@ -3289,12 +3586,16 @@
    [
     "Tove Jansson (official Moomin site)",
     "https://www.moomin.com/en/tove-jansson/",
-    "free"
+    "free",
+    "टोवे यानसन (मूमिन की आधिकारिक साइट)"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "फ़िनलैंड",
+  "honHi": "हांस क्रिश्चियन एंडरसन पुरस्कार 1966",
+  "yHi": "1914–2001"
  },
  {
   "rank": 73,
@@ -3332,12 +3633,16 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Stieg+Larsson",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "स्वीडन",
+  "honHi": "ग्लास की पुरस्कार 2006",
+  "yHi": "1954–2004"
  },
  {
   "rank": 74,
@@ -3374,17 +3679,22 @@
    [
     "Where to start (Booker Prizes)",
     "https://thebookerprizes.com/the-booker-library/features/where-to-start-with-elena-ferrante-a-guide-to-her-best-books",
-    "free"
+    "free",
+    "कहाँ से शुरू करें (बुकर प्राइज़ेज़)"
    ],
    [
     "My Brilliant Friend (Europa Editions)",
     "https://www.europaeditions.com/book/9781609450786/my-brilliant-friend",
-    "paid"
+    "paid",
+    "माई ब्रिलियंट फ़्रेंड (यूरोपा एडिशंस)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इटली",
+  "honHi": "इंटरनेशनल बुकर पुरस्कार की शॉर्टलिस्ट 2016",
+  "yHi": "जन्म 1943 (उपनाम)"
  },
  {
   "rank": 75,
@@ -3413,12 +3723,15 @@
    [
     "Poems from the Divan of Hafiz (English, free)",
     "https://www.gutenberg.org/ebooks/74883",
-    "free"
+    "free",
+    "हाफ़िज़ के दीवान से कविताएँ (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": 106,
-  "v": "known"
+  "v": "known",
+  "regionHi": "फ़ारस (ईरान)",
+  "yHi": "लगभग 1325–1390"
  },
  {
   "rank": 76,
@@ -3452,17 +3765,22 @@
    [
     "Poems and biography (Poetry Foundation)",
     "https://www.poetryfoundation.org/poets/nazim-hikmet",
-    "free"
+    "free",
+    "कविताएँ और जीवनी (पोएट्री फ़ाउंडेशन)"
    ],
    [
     "नाज़िम हिक़मत की कविताएँ, कविता कोश (हिंदी)",
     "https://kavitakosh.org/kk/%E0%A4%A8%E0%A4%BE%E0%A4%9C%E0%A4%BC%E0%A4%BF%E0%A4%AE_%E0%A4%B9%E0%A4%BF%E0%A4%95%E0%A4%BC%E0%A4%AE%E0%A4%A4",
-    "free"
+    "free",
+    "नाज़िम हिक़मत की कविताएँ, कविता कोश (हिंदी)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "तुर्की",
+  "honHi": "अंतरराष्ट्रीय शांति पुरस्कार 1950",
+  "yHi": "1902–1963"
  },
  {
   "rank": 77,
@@ -3499,17 +3817,22 @@
    [
     "Poems (Poetry Foundation)",
     "https://www.poetryfoundation.org/poems/52551/in-jerusalem",
-    "free"
+    "free",
+    "कविताएँ (पोएट्री फ़ाउंडेशन)"
    ],
    [
     "महमूद दरवेश की कविताएँ, कविता कोश (हिंदी)",
     "https://kavitakosh.org/kk/%E0%A4%AE%E0%A4%B9%E0%A4%AE%E0%A5%82%E0%A4%A6_%E0%A4%A6%E0%A4%B0%E0%A4%B5%E0%A5%87%E0%A4%B6",
-    "free"
+    "free",
+    "महमूद दरवेश की कविताएँ, कविता कोश (हिंदी)"
    ]
   ],
   "mod": "poetry",
   "wid": 114,
-  "v": "src"
+  "v": "src",
+  "regionHi": "फ़िलिस्तीन",
+  "honHi": "लोटस पुरस्कार 1969; लैनन कल्चरल फ़्रीडम पुरस्कार 2001",
+  "yHi": "1941–2008"
  },
  {
   "rank": 78,
@@ -3547,17 +3870,21 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Lu+Xun",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ],
    [
     "阿Q正傳, The True Story of Ah Q (Chinese, free)",
     "https://www.gutenberg.org/ebooks/25332",
-    "free"
+    "free",
+    "阿Q正傳, आ क्यू की सच्ची कहानी (चीनी, मुफ़्त)"
    ]
   ],
   "mod": "story",
   "wid": 130,
-  "v": "known"
+  "v": "known",
+  "regionHi": "चीन",
+  "yHi": "1881–1936"
  },
  {
   "rank": 79,
@@ -3594,12 +3921,16 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Mo+Yan",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 132,
-  "v": "src"
+  "v": "src",
+  "regionHi": "चीन",
+  "honHi": "साहित्य का नोबेल पुरस्कार 2012",
+  "yHi": "जन्म 1955"
  },
  {
   "rank": 80,
@@ -3628,17 +3959,21 @@
    [
     "Hung Lou Meng, Book I (English, free)",
     "https://www.gutenberg.org/ebooks/9603",
-    "free"
+    "free",
+    "लाल हवेली का सपना (हुंग लौ मेंग), भाग 1 (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Hung Lou Meng, Book II (English, free)",
     "https://www.gutenberg.org/ebooks/9604",
-    "free"
+    "free",
+    "लाल हवेली का सपना (हुंग लौ मेंग), भाग 2 (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 129,
-  "v": "known"
+  "v": "known",
+  "regionHi": "चीन",
+  "yHi": "लगभग 1715–1763"
  },
  {
   "rank": 81,
@@ -3673,12 +4008,15 @@
    [
     "The Tale of Genji, Waley (English, free)",
     "https://www.gutenberg.org/ebooks/66057",
-    "free"
+    "free",
+    "गेंजी की कथा, वेली का अनुवाद (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "novel",
   "wid": 116,
-  "v": "src"
+  "v": "src",
+  "regionHi": "जापान",
+  "yHi": "लगभग 973–लगभग 1014"
  },
  {
   "rank": 82,
@@ -3711,12 +4049,15 @@
    [
     "Biography and poems (Poetry Foundation)",
     "https://www.poetryfoundation.org/poets/basho",
-    "free"
+    "free",
+    "जीवनी और कविताएँ (पोएट्री फ़ाउंडेशन)"
    ]
   ],
   "mod": "poetry",
   "wid": 117,
-  "v": "known"
+  "v": "known",
+  "regionHi": "जापान",
+  "yHi": "1644–1694"
  },
  {
   "rank": 83,
@@ -3754,12 +4095,16 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Yasunari+Kawabata",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 120,
-  "v": "known"
+  "v": "known",
+  "regionHi": "जापान",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1968",
+  "yHi": "1899–1972"
  },
  {
   "rank": 84,
@@ -3797,17 +4142,22 @@
    [
     "Nobel bio-bibliography",
     "https://www.nobelprize.org/prizes/literature/2024/bio-bibliography/",
-    "free"
+    "free",
+    "नोबेल जीवनी और ग्रंथ-सूची"
    ],
    [
     "Find her books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Han+Kang",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 125,
-  "v": "src"
+  "v": "src",
+  "regionHi": "दक्षिण कोरिया",
+  "honHi": "साहित्य का नोबेल पुरस्कार 2024; इंटरनेशनल बुकर पुरस्कार 2016",
+  "yHi": "जन्म 1970"
  },
  {
   "rank": 85,
@@ -3845,12 +4195,16 @@
    [
     "Find her books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Toni+Morrison",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 7,
-  "v": "known"
+  "v": "known",
+  "regionHi": "अमेरिका",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1993; पुलित्ज़र पुरस्कार 1988",
+  "yHi": "1931–2019"
  },
  {
   "rank": 86,
@@ -3888,17 +4242,21 @@
    [
     "Mrs. Dalloway (English, free)",
     "https://www.gutenberg.org/ebooks/71865",
-    "free"
+    "free",
+    "मिसेज़ डैलोवे (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Her books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/89",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी किताबें"
    ]
   ],
   "mod": "novel",
   "wid": 3,
-  "v": "known"
+  "v": "known",
+  "regionHi": "इंग्लैंड",
+  "yHi": "1882–1941"
  },
  {
   "rank": 87,
@@ -3936,12 +4294,16 @@
    [
     "Find her books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Maya+Angelou",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "poetry",
   "wid": 8,
-  "v": "known"
+  "v": "known",
+  "regionHi": "अमेरिका",
+  "honHi": "अमेरिका का प्रेसिडेंशियल मेडल ऑफ़ फ़्रीडम 2011",
+  "yHi": "1928–2014"
  },
  {
   "rank": 88,
@@ -3974,12 +4336,16 @@
    [
     "Find her books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Harper+Lee",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 171,
-  "v": "src"
+  "v": "src",
+  "regionHi": "अमेरिका",
+  "honHi": "पुलित्ज़र पुरस्कार 1961",
+  "yHi": "1926–2016"
  },
  {
   "rank": 89,
@@ -4018,12 +4384,15 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Ngugi+wa+Thiong%27o",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "lang",
   "wid": 147,
-  "v": "known"
+  "v": "known",
+  "regionHi": "केन्या",
+  "yHi": "1938–2025"
  },
  {
   "rank": 90,
@@ -4057,17 +4426,22 @@
    [
     "The Wonderful Adventures of Nils (English, free)",
     "https://www.gutenberg.org/ebooks/10935",
-    "free"
+    "free",
+    "नील्स के अद्भुत कारनामे (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Her books on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/1717",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनकी किताबें"
    ]
   ],
   "mod": "story",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "स्वीडन",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1909 (पहली महिला)",
+  "yHi": "1858–1940"
  },
  {
   "rank": 91,
@@ -4105,12 +4479,16 @@
    [
     "Poems and biography (Poetry Foundation)",
     "https://www.poetryfoundation.org/poets/wisaawa-szymborska",
-    "free"
+    "free",
+    "कविताएँ और जीवनी (पोएट्री फ़ाउंडेशन)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "पोलैंड",
+  "honHi": "साहित्य का नोबेल पुरस्कार 1996",
+  "yHi": "1923–2012"
  },
  {
   "rank": 92,
@@ -4147,17 +4525,21 @@
    [
     "Official Lem site (FAQ)",
     "https://english.lem.pl/faq",
-    "free"
+    "free",
+    "लेम की आधिकारिक साइट (सवाल-जवाब)"
    ],
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Stanislaw+Lem",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "पोलैंड",
+  "yHi": "1921–2006"
  },
  {
   "rank": 93,
@@ -4195,12 +4577,16 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Amos+Oz",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": null,
-  "v": "src"
+  "v": "src",
+  "regionHi": "इज़राइल",
+  "honHi": "गोएथे पुरस्कार 2005; इज़राइल पुरस्कार 1998",
+  "yHi": "1939–2018"
  },
  {
   "rank": 94,
@@ -4237,12 +4623,15 @@
    [
     "Oedipus the King, Oedipus at Colonus, Antigone (English, free)",
     "https://www.gutenberg.org/ebooks/31",
-    "free"
+    "free",
+    "राजा ईडिपस, कोलोनस में ईडिपस, एंटिगनी (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "creative",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "यूनान",
+  "yHi": "लगभग 497–406 ई.पू."
  },
  {
   "rank": 95,
@@ -4275,17 +4664,21 @@
    [
     "Metamorphoses I–VII (English, free)",
     "https://www.gutenberg.org/ebooks/21765",
-    "free"
+    "free",
+    "मेटामॉर्फ़ोसीज़ I–VII (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "Metamorphoses VIII–XV (English, free)",
     "https://www.gutenberg.org/ebooks/26073",
-    "free"
+    "free",
+    "मेटामॉर्फ़ोसीज़ VIII–XV (अंग्रेज़ी, मुफ़्त)"
    ]
   ],
   "mod": "poetry",
   "wid": null,
-  "v": "known"
+  "v": "known",
+  "regionHi": "रोम (इटली)",
+  "yHi": "43 ई.पू.–17/18 ई."
  },
  {
   "rank": 96,
@@ -4323,17 +4716,21 @@
    [
     "Tartuffe (English, free)",
     "https://www.gutenberg.org/ebooks/2027",
-    "free"
+    "free",
+    "तारतूफ़ (अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "All his plays on Project Gutenberg",
     "https://www.gutenberg.org/ebooks/author/791",
-    "free"
+    "free",
+    "प्रोजेक्ट गुटेनबर्ग पर उनके सारे नाटक"
    ]
   ],
   "mod": "creative",
   "wid": 73,
-  "v": "known"
+  "v": "known",
+  "regionHi": "फ़्रांस",
+  "yHi": "1622–1673"
  },
  {
   "rank": 97,
@@ -4367,17 +4764,21 @@
    [
     "The Gulistan, James Ross translation (Persian Literature vol. 2, English, free)",
     "https://www.gutenberg.org/ebooks/13060",
-    "free"
+    "free",
+    "गुलिस्तां, जेम्स रॉस का अनुवाद (पर्शियन लिटरेचर भाग 2, अंग्रेज़ी, मुफ़्त)"
    ],
    [
     "गुलिस्तां-ए-सादी, अनुवाद आचार्य धर्मेंद्र नाथ, रेख़्ता (हिंदी)",
     "https://www.rekhta.org/ebooks/gulistan-e-saadi-acharya-dharmendra-nath-ebooks?lang=hi",
-    "free"
+    "free",
+    "गुलिस्तां-ए-सादी, अनुवाद आचार्य धर्मेंद्र नाथ, रेख़्ता (हिंदी)"
    ]
   ],
   "mod": "micro",
   "wid": 105,
-  "v": "known"
+  "v": "known",
+  "regionHi": "फ़ारस (ईरान)",
+  "yHi": "लगभग 1210–1291"
  },
  {
   "rank": 98,
@@ -4415,12 +4816,15 @@
    [
     "Biography and poems (Poetry Foundation)",
     "https://www.poetryfoundation.org/poets/federico-garcia-lorca",
-    "free"
+    "free",
+    "जीवनी और कविताएँ (पोएट्री फ़ाउंडेशन)"
    ]
   ],
   "mod": "poetry",
   "wid": 87,
-  "v": "known"
+  "v": "known",
+  "regionHi": "स्पेन",
+  "yHi": "1898–1936"
  },
  {
   "rank": 99,
@@ -4458,12 +4862,15 @@
    [
     "Find his books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Mikhail+Bulgakov",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 71,
-  "v": "known"
+  "v": "known",
+  "regionHi": "रूस (जन्म कीव)",
+  "yHi": "1891–1940"
  },
  {
   "rank": 100,
@@ -4500,11 +4907,15 @@
    [
     "Find her books (Open Library, borrow free)",
     "https://openlibrary.org/search?q=Shin+Kyung-sook",
-    "free"
+    "free",
+    "उनकी किताबें खोजें (ओपन लाइब्रेरी, मुफ़्त उधार)"
    ]
   ],
   "mod": "novel",
   "wid": 126,
-  "v": "src"
+  "v": "src",
+  "regionHi": "दक्षिण कोरिया",
+  "honHi": "मैन एशियन लिटरेरी पुरस्कार 2011",
+  "yHi": "जन्म 1963"
  }
 ]

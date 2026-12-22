@@ -71,6 +71,9 @@ origins: [
 ],
 
 hiErrors: [
+ /* added after the UX audit: two very common slips */
+ {find:W("मैने"), fix:"मैंने", why:SP("'मैंने' always takes the bindu (anusvar) on 'मैं'.","'मैंने' में 'मैं' पर बिंदु (अनुस्वार) हमेशा लगता है।")},
+ {find:B+"(कहा|बताया) की"+E, fix:"कहा कि / बताया कि", why:SP("To join a reported clause, use 'कि' (that), not 'की' (of): उसने कहा कि वह आएगा।","बात जोड़ने के लिए 'कि' लगता है, 'की' नहीं: उसने कहा कि वह आएगा।")},
  /* chandrabindu (ँ) where the standard needs it — only unambiguous words */
  {find:S("आंख"), fix:"आँख…", why:CH},
  {find:S("आंसू"), fix:"आँसू", why:CH},
