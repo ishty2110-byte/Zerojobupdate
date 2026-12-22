@@ -1,0 +1,2310 @@
+{
+ "methods": [
+  {
+   "i": 0,
+   "n": "Natyashastra & the five sandhis",
+   "o": "India · c. 200 BCE–200 CE",
+   "k": "Structure",
+   "how": "Bharata's treatise sets out rasa (audience emotion) and five sandhis, or junctures, of a play: mukha (opening/seed), pratimukha (progression), garbha (development), vimarsha (crisis/pause), nirvahana (resolution). It is a full dramatic arc, two millennia old.",
+   "use": "Indian theatre, classical dance-drama, and the emotional design of masala cinema.",
+   "ex": "Outline a story in the five sandhis and name the dominant rasa of each.",
+   "eg": [
+    "Most masala films follow the five sandhis: 'Sholay' plants the seed (Thakur's plan), complicates it, reaches crisis (Thakur's family massacre revealed) and resolves in the final fight.",
+    "Shakespeare's five-act plays follow a similar five-part arc."
+   ],
+   "pit": "Treating it as a rigid formula instead of a map of rising emotional stakes."
+  },
+  {
+   "i": 1,
+   "n": "Rasa theory (navarasa)",
+   "o": "India",
+   "k": "Craft",
+   "how": "Design a work by the emotion the audience should taste: love, laughter, compassion, anger, heroism, fear, disgust, wonder, peace. One rasa dominates; others support it.",
+   "use": "Classical arts, Indian cinema, songs and scene design anywhere.",
+   "ex": "Rewrite one scene three times, each aiming for a different rasa.",
+   "eg": [
+    "'Taare Zameen Par' moves from karuna (compassion) to adbhuta (wonder) as Ishaan's art is revealed.",
+    "Pixar's 'Up' opening montage is pure karuna; the rest mixes hasya and adbhuta."
+   ],
+   "pit": "Mixing so many rasas that none dominates and the audience feels nothing strongly."
+  },
+  {
+   "i": 2,
+   "n": "Aristotle's Poetics",
+   "o": "Greece · c. 335 BCE",
+   "k": "Structure",
+   "how": "Plot comes first. A complete action has a beginning, middle and end, linked by necessity. The key ideas are reversal (peripeteia), recognition (anagnorisis), the tragic flaw (hamartia) and catharsis.",
+   "use": "Western drama and the base of most screenwriting manuals.",
+   "ex": "Find the reversal and the recognition in a film you love.",
+   "eg": [
+    "'Devdas' is a tragedy of hamartia (pride and indecision) ending in catharsis.",
+    "'Oedipus Rex' has the textbook reversal and recognition."
+   ],
+   "pit": "Forgetting that recognition must change the hero's understanding, not just reveal a fact."
+  },
+  {
+   "i": 3,
+   "n": "Frame narrative (story within story)",
+   "o": "India → Persia → Arabia → Europe",
+   "k": "Structure",
+   "how": "An outer story contains inner stories. In the Panchatantra a teacher instructs princes; in the Thousand and One Nights Scheherazade tells tales to survive; in the Decameron ten young people shelter from the plague.",
+   "use": "Anthologies, nested mysteries, anthology series, films like Rashomon.",
+   "ex": "Write a 1-page outer story that gives a reason to tell three inner stories.",
+   "eg": [
+    "The Panchatantra and 'Kathasaritsagara'; in film, 'Barfi!' is told through a narrator's frame.",
+    "The Thousand and One Nights, 'The Princess Bride'."
+   ],
+   "pit": "An outer story that is only an excuse and has no stakes of its own."
+  },
+  {
+   "i": 4,
+   "n": "Oral-formulaic epic",
+   "o": "Global (Homer, South Slavic guslars, griots, Pandavani)",
+   "k": "Artistic",
+   "how": "Bards compose in performance, using repeated epithets, refrains, set scenes and rhythm so that huge epics can be remembered. This is the Parry–Lord theory of Homeric composition.",
+   "use": "Spoken word, podcasts, audio series, performance storytelling.",
+   "ex": "Write a 2-minute tale with a refrain that returns three times.",
+   "eg": [
+    "Pandavani (Teejan Bai's Mahabharata performances) and Alha-Udal recitations.",
+    "Homer's 'Iliad' and West African griot epics like Sundiata."
+   ],
+   "pit": "Repetition without variation, which becomes boring rather than musical."
+  },
+  {
+   "i": 5,
+   "n": "Kishōtenketsu",
+   "o": "China → Japan, Korea",
+   "k": "Structure",
+   "how": "Four movements: ki (introduction), shō (development), ten (an unexpected turn), ketsu (reconciliation). The turn comes from juxtaposition, not conflict.",
+   "use": "Yonkoma (4-panel manga), slice-of-life anime, gentle literary fiction, Studio Ghibli-style stories.",
+   "ex": "Write a 4-paragraph story with no villain where paragraph 3 recontextualises everything.",
+   "eg": [
+    "Quiet, slice-of-life films in the 'Lunchbox' mould can work through juxtaposition rather than conflict.",
+    "Studio Ghibli's 'My Neighbor Totoro'; four-panel yonkoma manga."
+   ],
+   "pit": "Making the third part (ten) too mild, so there is no surprise to reconcile."
+  },
+  {
+   "i": 6,
+   "n": "Jo-ha-kyū",
+   "o": "Japan · Noh theatre (Zeami)",
+   "k": "Structure",
+   "how": "A rhythm of slow beginning (jo), break and acceleration (ha), and swift climax (kyū). It applies at every scale: a gesture, a scene, a whole play.",
+   "use": "Pacing in film editing, action scenes, music, and Kurosawa's staging.",
+   "ex": "Re-pace one scene as slow–faster–sudden.",
+   "eg": [
+    "Rajamouli's action set-pieces build slowly, accelerate, then end in a burst.",
+    "Kurosawa's 'Seven Samurai' battle scenes."
+   ],
+   "pit": "Starting too fast, so there is nowhere to accelerate to."
+  },
+  {
+   "i": 7,
+   "n": "Ghazal",
+   "o": "Arabic → Persian → Urdu/Hindi",
+   "k": "Form",
+   "how": "Self-contained couplets (sher) that share a rhyme (qafia) and a refrain (radif). The poet often names themselves (takhallus) in the last couplet. Each couplet is a complete world.",
+   "use": "Poetry, film lyrics and dialogue rhythm in Hindi-Urdu cinema.",
+   "ex": "Write 5 couplets with the same radif.",
+   "eg": [
+    "Ghalib, Faiz, Dushyant Kumar's Hindi ghazals; film ghazals by Jagjit Singh.",
+    "Agha Shahid Ali's English ghazals."
+   ],
+   "pit": "Calling any rhyming poem a ghazal without matla, qafia and radif."
+  },
+  {
+   "i": 8,
+   "n": "Haiku & haibun",
+   "o": "Japan · Bashō",
+   "k": "Form",
+   "how": "Haiku is a 5-7-5 moment in nature with a seasonal word and a 'cut'. Haibun mixes prose with haiku, as in Bashō's travel journals.",
+   "use": "Image-based writing, micro-fiction, visual scene description.",
+   "ex": "Describe your street in three haiku, then join them with prose.",
+   "eg": [
+    "Hindi haiku movement (writers such as Satyabhushan Verma promoted it).",
+    "Bashō's 'The Narrow Road to the Deep North' (haibun)."
+   ],
+   "pit": "Counting syllables but forgetting the seasonal image and the cut."
+  },
+  {
+   "i": 9,
+   "n": "Masnavi / dastan tradition",
+   "o": "Persia · Rumi, Nizami; Urdu dastangoi",
+   "k": "Artistic",
+   "how": "Long rhymed couplet narratives and oral romances that wander into fables and moral tales, carried by the teller's personality.",
+   "use": "Spoken storytelling, epic fantasy, digressive literary novels.",
+   "ex": "Tell a 3-minute tale that digresses once into a fable and returns.",
+   "eg": [
+    "Dastangoi revived in Delhi by Mahmood Farooqui; 'Tilism-e-Hoshruba'.",
+    "Rumi's Masnavi; Nizami's 'Layla and Majnun'."
+   ],
+   "pit": "Long digressions without a returning thread for listeners."
+  },
+  {
+   "i": 10,
+   "n": "Freytag's Pyramid",
+   "o": "Germany · 1863",
+   "k": "Structure",
+   "how": "Five parts: exposition, rising action, climax, falling action, dénouement (catastrophe in tragedy). Based on five-act drama.",
+   "use": "School analysis, plays, classical tragedies.",
+   "ex": "Map a Shakespeare play onto the pyramid.",
+   "eg": [
+    "'Dangal' rises to the final bout and falls into resolution.",
+    "Classical five-act tragedy."
+   ],
+   "pit": "A climax that arrives too early, leaving a long flat 'falling action'."
+  },
+  {
+   "i": 11,
+   "n": "Propp's 31 functions",
+   "o": "Russia · 1928",
+   "k": "Structure",
+   "how": "Vladimir Propp analysed Russian folktales into 31 recurring functions (absentation, interdiction, violation, villainy, departure, donor, struggle, return…) and 7 character roles (hero, villain, donor, helper, princess, dispatcher, false hero).",
+   "use": "Fairy tales, fantasy, children's stories, game quests.",
+   "ex": "Assign Propp's 7 roles to characters in a film you know.",
+   "eg": [
+    "Indian folk and fairy tales fit many functions (villainy, departure, donor, magic helper).",
+    "Russian wonder tales; 'Star Wars'."
+   ],
+   "pit": "Forcing all 31 functions in; most stories use a selection."
+  },
+  {
+   "i": 12,
+   "n": "Fabula vs syuzhet",
+   "o": "Russian Formalism · Shklovsky",
+   "k": "Craft",
+   "how": "Fabula is the events in chronological order; syuzhet is the order in which you tell them. Art lives in the gap: flashbacks, withheld information, 'making the familiar strange' (ostranenie).",
+   "use": "Nonlinear films, mysteries, literary fiction.",
+   "ex": "List your events chronologically, then reorder them for maximum suspense.",
+   "eg": [
+    "'Kahaani' tells events out of order to hide the truth; 'Andhadhun' plays with what we know when.",
+    "'Memento', 'Pulp Fiction'."
+   ],
+   "pit": "Scrambling order for style without changing what the audience learns."
+  },
+  {
+   "i": 13,
+   "n": "Polti's 36 dramatic situations",
+   "o": "France · Georges Polti, 1895",
+   "k": "Craft",
+   "how": "A catalogue of conflict types such as supplication, deliverance, vengeance, pursuit, disaster, revolt, rivalry, adultery and sacrifice for an ideal.",
+   "use": "Idea generation when stuck.",
+   "ex": "Combine two random situations into one logline.",
+   "eg": [
+    "'Deewaar' (brothers on opposite sides of the law: 'enmity of kinsmen').",
+    "Greek and French classical drama."
+   ],
+   "pit": "Using the list as a plot generator without characters who care."
+  },
+  {
+   "i": 14,
+   "n": "Lajos Egri's premise",
+   "o": "Hungary/USA · 1942 (revised 1946)",
+   "k": "Craft",
+   "how": "In The Art of Dramatic Writing (first published in 1942 as How to Write a Play), every play proves a premise (e.g. 'Great love defies even death'). Characters drive plot through conflict that grows out of who they are.",
+   "use": "Theme-driven drama, character-led stories.",
+   "ex": "Write your story's premise as 'X leads to Y'.",
+   "eg": [
+    "'Pink' premise: 'No means no.'",
+    "'Macbeth': ruthless ambition leads to destruction."
+   ],
+   "pit": "A premise that is a topic ('women's rights') rather than a provable statement."
+  },
+  {
+   "i": 15,
+   "n": "The Hero's Journey (monomyth)",
+   "o": "USA · Campbell 1949, Vogler 1992",
+   "k": "Structure",
+   "how": "A hero leaves the ordinary world, faces trials with mentors and allies, survives an ordeal and returns transformed. Vogler adapted it into 12 stages for Hollywood.",
+   "use": "Adventure, fantasy, myth retellings, franchise films.",
+   "ex": "Fill the 12 stages in the Beat Board.",
+   "eg": [
+    "'Baahubali', 'Lagaan', 'Swades'.",
+    "'Star Wars', 'The Lion King', 'Harry Potter'."
+   ],
+   "pit": "Ticking all 12 stages mechanically; the inner change matters more than the stages."
+  },
+  {
+   "i": 16,
+   "n": "Three-act paradigm",
+   "o": "USA · Syd Field 1979",
+   "k": "Structure",
+   "how": "Setup, confrontation and resolution, with plot points at about 25% and 75%.",
+   "use": "The industry default for features worldwide.",
+   "ex": "Write the two plot points of your idea in one line each.",
+   "eg": [
+    "Most Hindi films adapt it around an interval: 'Queen', 'Jab We Met'.",
+    "'Die Hard', 'The Godfather'."
+   ],
+   "pit": "A sagging second act with no midpoint turn."
+  },
+  {
+   "i": 17,
+   "n": "Sequence approach",
+   "o": "Czech/USA · Frank Daniel",
+   "k": "Structure",
+   "how": "A feature is eight roughly 12-minute sequences, each with its own mini goal and tension, which are easier to plan than three huge acts.",
+   "use": "Features, long OTT episodes.",
+   "ex": "Name your eight sequences.",
+   "eg": [
+    "'Andhadhun' plays as tight 10–15 minute sequences, each with its own mini-goal.",
+    "Hollywood classics from 'Lawrence of Arabia' to 'Toy Story'."
+   ],
+   "pit": "Sequences that repeat the same tension instead of escalating."
+  },
+  {
+   "i": 18,
+   "n": "McKee's Story",
+   "o": "USA · 1997",
+   "k": "Craft",
+   "how": "Every scene turns a value from positive to negative or back. Story grows out of the 'gap' between what a character expects and what happens. Robert McKee sets out a hierarchy: beat, scene, sequence, act, story.",
+   "use": "Scene-level rewriting.",
+   "ex": "Label the value shift of each scene in your outline.",
+   "eg": [
+    "Scene-level value shifts in 'Gangs of Wasseypur' (each scene turns power).",
+    "'Chinatown', 'Casablanca'."
+   ],
+   "pit": "Scenes where nothing changes: McKee's 'non-events'."
+  },
+  {
+   "i": 19,
+   "n": "Truby's 22 steps",
+   "o": "USA · 2007",
+   "k": "Structure",
+   "how": "Organic structure built from character: weakness and need, desire, opponent, plan, battle, self-revelation, new equilibrium. It stresses the moral argument and the character web.",
+   "use": "Complex dramas, ensemble stories.",
+   "ex": "Write the weakness, need and self-revelation of your hero.",
+   "eg": [
+    "'Masaan' (moral argument, self-revelation).",
+    "'The Godfather', 'Tootsie'."
+   ],
+   "pit": "Getting lost in steps and losing the story's spine."
+  },
+  {
+   "i": 20,
+   "n": "Save the Cat! beat sheet",
+   "o": "USA · Blake Snyder 2005",
+   "k": "Industry",
+   "how": "15 beats with page targets, plus 10 genre types (Monster in the House, Golden Fleece, Buddy Love…).",
+   "use": "Studio comedies, family films, commercial novels.",
+   "ex": "Decide which of Snyder's genres your idea is.",
+   "eg": [
+    "'Queen', 'Chak De! India'.",
+    "'Legally Blonde', 'Miss Congeniality'."
+   ],
+   "pit": "Hitting beats on exact page numbers so everything feels formulaic."
+  },
+  {
+   "i": 21,
+   "n": "Dan Harmon's Story Circle",
+   "o": "USA · TV (Community, Rick and Morty)",
+   "k": "Structure",
+   "how": "8 steps: you, need, go, search, find, take, return, change. It works inside a 22-minute episode.",
+   "use": "TV episodes, short stories, YouTube scripts.",
+   "ex": "Break one episode of your series on the circle.",
+   "eg": [
+    "Episodes of 'Panchayat' circle: Abhishek wants, goes, adapts, returns changed.",
+    "'Rick and Morty', 'Community'."
+   ],
+   "pit": "A circle where the character returns unchanged."
+  },
+  {
+   "i": 22,
+   "n": "Story Spine",
+   "o": "USA · improv (Kenn Adams), popularised via Pixar's story artists",
+   "k": "Craft",
+   "how": "'Once upon a time… Every day… One day… Because of that… Because of that… Until finally… And ever since then…' It forces causality.",
+   "use": "Animation, kids' stories, pitches.",
+   "ex": "Write your story in the spine in 7 sentences.",
+   "eg": [
+    "Children's stories and 60-second reels.",
+    "Pixar story development; improv theatre."
+   ],
+   "pit": "Too many 'because of that' steps for a short form."
+  },
+  {
+   "i": 23,
+   "n": "Seven Basic Plots",
+   "o": "UK · Christopher Booker 2004",
+   "k": "Structure",
+   "how": "Overcoming the monster, rags to riches, the quest, voyage and return, comedy, tragedy, rebirth.",
+   "use": "Quick genre diagnosis.",
+   "ex": "Which basic plot is your idea, and which second plot could you blend in?",
+   "eg": [
+    "'Bunty Aur Babli' (comedy), 'Lagaan' (overcoming the monster), 'Zindagi Na Milegi Dobara' (voyage and return).",
+    "Booker's examples from Greek myth to Hollywood."
+   ],
+   "pit": "Arguing which box a story fits instead of using it to find its shape."
+  },
+  {
+   "i": 24,
+   "n": "Vonnegut's shapes of stories",
+   "o": "USA · Kurt Vonnegut",
+   "k": "Craft",
+   "how": "Plot the hero's fortune over time: 'man in hole' (down then up), 'boy meets girl', Cinderella, Kafka (down and down).",
+   "use": "Emotional mapping, pitching.",
+   "ex": "Draw the fortune curve of your protagonist.",
+   "eg": [
+    "'Man in hole' shape: '3 Idiots', 'Dil Chahta Hai'.",
+    "Cinderella, Kafka's 'Metamorphosis'."
+   ],
+   "pit": "Plotting the shape but forgetting the character's fortune must feel earned."
+  },
+  {
+   "i": 25,
+   "n": "Snowflake method",
+   "o": "USA · Randy Ingermanson",
+   "k": "Craft",
+   "how": "Grow a novel from one sentence to a paragraph, then character sheets, a page synopsis and a scene list. It expands like a fractal.",
+   "use": "Planners (plotters) writing novels.",
+   "ex": "Write your novel as one sentence, then five sentences.",
+   "eg": [
+    "Useful for long Indian web-serials on Pratilipi.",
+    "Randy Ingermanson's own novels; many genre novelists."
+   ],
+   "pit": "Over-planning so the draft never starts."
+  },
+  {
+   "i": 26,
+   "n": "Discovery writing (pantsing)",
+   "o": "Global",
+   "k": "Artistic",
+   "how": "Write without an outline to find the story, then restructure in revision. Stephen King describes this as uncovering a fossil.",
+   "use": "Literary fiction, first drafts, poetry.",
+   "ex": "Write 1,000 words starting from a single image, with no plan.",
+   "eg": [
+    "Many Hindi short-story writers write to find the story, then revise.",
+    "Stephen King's 'On Writing' describes situation-first discovery."
+   ],
+   "pit": "Never revising, so the discovery draft becomes the final draft."
+  },
+  {
+   "i": 27,
+   "n": "MICE quotient",
+   "o": "USA · Orson Scott Card",
+   "k": "Craft",
+   "how": "Every story thread is a Milieu, Idea, Character or Event thread. Threads must close in the reverse order they open, like nested brackets (a refinement popularised by Mary Robinette Kowal, who renamed Idea as Inquiry).",
+   "use": "Fantasy, SF, multi-plot novels.",
+   "ex": "Label the threads in your story and check they close in order.",
+   "eg": [
+    "'Kahaani' is an Idea (Inquiry) story; 'Piku' a Character story; 'Lagaan' an Event story.",
+    "Card's examples from fantasy and SF."
+   ],
+   "pit": "Opening one kind of thread and closing another."
+  },
+  {
+   "i": 28,
+   "n": "Iceberg theory",
+   "o": "USA · Hemingway",
+   "k": "Craft",
+   "how": "Omit what both writer and reader know; implication carries the emotion.",
+   "use": "Short stories, subtle drama.",
+   "ex": "Cut every sentence that explains a feeling.",
+   "eg": [
+    "Nirmal Verma's stories leave the main grief unspoken.",
+    "Hemingway's 'Hills Like White Elephants'."
+   ],
+   "pit": "Omitting so much the reader cannot feel what is beneath."
+  },
+  {
+   "i": 29,
+   "n": "Chekhov's gun & Chekhovian realism",
+   "o": "Russia · Chekhov",
+   "k": "Craft",
+   "how": "Every element must pay off. Chekhov's plays also keep the big events offstage, so the drama lives in what people fail to say.",
+   "use": "Setups and payoffs, ensemble dramas.",
+   "ex": "Plant one object in page 1 that changes the ending.",
+   "eg": [
+    "'Drishyam' plants details (the bus trip, the dates) that pay off.",
+    "Chekhov's plays; 'The Sixth Sense'."
+   ],
+   "pit": "Planting a gun and forgetting it, or firing one that was never shown."
+  },
+  {
+   "i": 30,
+   "n": "Stream of consciousness",
+   "o": "UK/Ireland · Woolf, Joyce; also Dorothy Richardson",
+   "k": "Artistic",
+   "how": "Render the flow of a mind: associations, memories and sensations, often without conventional punctuation.",
+   "use": "Literary fiction, interior monologue in film voice-over.",
+   "ex": "Write 300 words of a character's mind during a 10-second moment.",
+   "eg": [
+    "Some of Krishna Baldev Vaid's Hindi fiction; Arundhati Roy's interior passages.",
+    "Woolf's 'Mrs Dalloway', Joyce's 'Ulysses'."
+   ],
+   "pit": "Confusing readers without a clear anchor in time and place."
+  },
+  {
+   "i": 31,
+   "n": "Magical realism",
+   "o": "Latin America · García Márquez, Borges; also Indian (Rushdie)",
+   "k": "Artistic",
+   "how": "The fantastic is narrated as ordinary, with a deadpan voice, so it can carry history, politics and memory.",
+   "use": "Literary novels, art films, folklore cinema (e.g. Tumbbad-like worlds).",
+   "ex": "Write a family scene where one impossible thing is treated as normal.",
+   "eg": [
+    "'Midnight's Children'; Vinod Kumar Shukla's 'Deewar Mein Ek Khirkee Rehti Thi' lets the extraordinary sit inside the everyday.",
+    "García Márquez, 'One Hundred Years of Solitude'."
+   ],
+   "pit": "Treating magic as fantasy with rules instead of as ordinary in the world."
+  },
+  {
+   "i": 32,
+   "n": "Unreliable narrator",
+   "o": "Global",
+   "k": "Craft",
+   "how": "The narrator misleads through bias, madness, lies or limited understanding, and the reader discovers the truth.",
+   "use": "Thrillers (Gone Girl), literary fiction, twist films.",
+   "ex": "Write a confession where the narrator reveals more than they intend.",
+   "eg": [
+    "'Andhadhun' (is he blind?), 'Talaash'.",
+    "'Gone Girl', 'Fight Club'."
+   ],
+   "pit": "A twist that cheats rather than rereads differently."
+  },
+  {
+   "i": 33,
+   "n": "In medias res & nonlinear (hyperlink) structure",
+   "o": "Classical → modern cinema",
+   "k": "Structure",
+   "how": "Start in the middle of the action, or interweave timelines and characters linked by chance (Pulp Fiction, Amores Perros, Super Deluxe).",
+   "use": "Crime, ensemble and anthology films.",
+   "ex": "Open your story at its most dangerous moment, then rewind.",
+   "eg": [
+    "'Life in a... Metro' and 'Yuva' interweave linked stories; many reels start mid-action.",
+    "'Pulp Fiction', 'Babel'."
+   ],
+   "pit": "Nonlinear for show, so the audience is lost rather than intrigued."
+  },
+  {
+   "i": 34,
+   "n": "Epic theatre & alienation (Verfremdung)",
+   "o": "Germany · Brecht",
+   "k": "Artistic",
+   "how": "Break the illusion with songs, placards, direct address and episodic scenes, so the audience thinks critically instead of only feeling.",
+   "use": "Political theatre, street theatre (nukkad natak), satire.",
+   "ex": "Write a scene where a character steps out and addresses the audience.",
+   "eg": [
+    "Habib Tanvir's 'Charandas Chor'; street theatre by Jana Natya Manch.",
+    "Brecht's 'Mother Courage'."
+   ],
+   "pit": "Alienating the audience so much that they stop caring."
+  },
+  {
+   "i": 35,
+   "n": "Theatre of the Absurd",
+   "o": "France/Europe · Beckett, Ionesco",
+   "k": "Artistic",
+   "how": "Illogical situations, repetitive language and circular structures that express a meaningless or uncertain universe.",
+   "use": "Experimental theatre, dark comedy.",
+   "ex": "Two people wait for something that never comes. Write 2 pages.",
+   "eg": [
+    "Badal Sircar's 'Evam Indrajit'.",
+    "Beckett's 'Waiting for Godot'."
+   ],
+   "pit": "Absurdity without an emotional truth underneath."
+  },
+  {
+   "i": 36,
+   "n": "Constraint writing (Oulipo)",
+   "o": "France · Queneau, Perec",
+   "k": "Artistic",
+   "how": "Impose rules (no letter 'e', a fixed number of words, a mathematical structure) to provoke invention.",
+   "use": "Experimental fiction, writing exercises, micro-fiction.",
+   "ex": "Write a 100-word story with no letter 'a'.",
+   "eg": [
+    "Six-word stories and 100-word laghukatha contests.",
+    "Perec's 'A Void' (no letter e)."
+   ],
+   "pit": "A constraint that becomes a gimmick rather than a spark."
+  },
+  {
+   "i": 37,
+   "n": "Masala & the interval structure",
+   "o": "India · Hindi, Tamil, Telugu cinema",
+   "k": "Industry",
+   "how": "Genre blending, songs at emotional peaks, a two-half film with an interval bang, and big family emotion.",
+   "use": "Mainstream Indian cinema.",
+   "ex": "Plan your interval twist first, then build the halves around it.",
+   "eg": [
+    "'Amar Akbar Anthony', 'Pathaan', 'RRR'.",
+    "Global audiences now study it through 'RRR'."
+   ],
+   "pit": "A weak interval block; the twist before the break must flip the story."
+  },
+  {
+   "i": 38,
+   "n": "Saas-bahu daily soap",
+   "o": "India · TV",
+   "k": "Industry",
+   "how": "An open-ended family melodrama with daily cliffhangers, reaction shots, generational leaps, and rewrites driven by ratings (TRP).",
+   "use": "Daily TV, many audio and micro-drama apps.",
+   "ex": "Write 5 one-line daily cliffhangers for one family.",
+   "eg": [
+    "'Kyunki Saas Bhi Kabhi Bahu Thi', 'Anupamaa'.",
+    "Telenovelas and British soaps like 'EastEnders'."
+   ],
+   "pit": "Stretching conflict until characters act against their nature."
+  },
+  {
+   "i": 39,
+   "n": "Telenovela",
+   "o": "Latin America",
+   "k": "Industry",
+   "how": "A daily melodrama with a closed ending (often 100–200 episodes), built on a central love story, class divides and secret identities.",
+   "use": "Spanish and Portuguese TV, formats remade worldwide (Betty la fea → Ugly Betty, Jassi Jaissi Koi Nahin).",
+   "ex": "Design a telenovela's central secret and its reveal episode.",
+   "eg": [
+    "'Jassi Jaissi Koi Nahin' was India's remake of 'Betty la fea'.",
+    "'Betty la fea' (remade worldwide)."
+   ],
+   "pit": "Melodrama without the finite ending that gives telenovelas their shape."
+  },
+  {
+   "i": 40,
+   "n": "K-drama mini-series format",
+   "o": "South Korea",
+   "k": "Industry",
+   "how": "Usually a 12–16 episode single-season arc, written mostly by a star writer (jakga). It is romance- or genre-driven with a planned ending, and often written or shot close to broadcast.",
+   "use": "Korean TV, now global OTT.",
+   "ex": "Plan a 16-episode arc in 4 blocks of 4 episodes.",
+   "eg": [
+    "Indian OTT adaptations and remakes of K-dramas.",
+    "'Crash Landing on You', 'Goblin' (16 episodes each)."
+   ],
+   "pit": "Padding the middle episodes; K-drama 16-episode arcs are tightly planned."
+  },
+  {
+   "i": 41,
+   "n": "Chinese web-novel serialisation",
+   "o": "China · online platforms",
+   "k": "Industry",
+   "how": "Daily chapters paid per chapter, with long-running genres (cultivation, transmigration, 'system' stories), cliffhanger endings, and reader comments that shape the story.",
+   "use": "Web fiction worldwide, adapted into dramas and anime.",
+   "ex": "Write 3 chapter endings that each force the next click.",
+   "eg": [
+    "Pratilipi and Pocket FM serials, India's micro-drama apps.",
+    "Chinese platforms like Qidian; Korean webtoons."
+   ],
+   "pit": "Chapters without hooks; readers pay chapter by chapter."
+  },
+  {
+   "i": 42,
+   "n": "Manga & Tezuka's cinematic paneling",
+   "o": "Japan · Osamu Tezuka",
+   "k": "Artistic",
+   "how": "Film-like framing, a 'star system' of recurring character designs, and long serialized arcs.",
+   "use": "Comics, storyboards, animation.",
+   "ex": "Storyboard one page of your script in 6 panels.",
+   "eg": [
+    "Indian graphic novels like Amruta Patil's 'Kari'; Raj Comics.",
+    "Tezuka's 'Astro Boy'."
+   ],
+   "pit": "Panels that describe instead of moving the eye and the story."
+  },
+  {
+   "i": 43,
+   "n": "Iranian poetic realism",
+   "o": "Iran · Kiarostami, Majidi, Panahi",
+   "k": "Artistic",
+   "how": "Simple situations, often with child or non-professional actors, real locations, open endings and allegory under censorship.",
+   "use": "Art cinema, festival shorts.",
+   "ex": "Write a short where a child pursues one small goal across a city.",
+   "eg": [
+    "Indian parallel cinema shares its spirit: 'Gaman', 'Masaan'.",
+    "Kiarostami's 'Where Is the Friend's House?', Majidi's 'Children of Heaven'."
+   ],
+   "pit": "Slowness without a simple, gripping want driving it."
+  },
+  {
+   "i": 44,
+   "n": "Nollywood speed model",
+   "o": "Nigeria",
+   "k": "Industry",
+   "how": "Fast, low-budget, high-volume production built on family drama, faith, morality tales and direct-to-audience distribution.",
+   "use": "Indie and low-budget filmmaking.",
+   "ex": "Write a 10-page story you could shoot in 2 days.",
+   "eg": [
+    "India's micro-drama and YouTube web-series economy works at similar speed and budget.",
+    "Nigerian home-video industry."
+   ],
+   "pit": "Speed without craft; quality still decides who lasts."
+  },
+  {
+   "i": 45,
+   "n": "Documentary modes",
+   "o": "USA · Bill Nichols",
+   "k": "Structure",
+   "how": "Poetic, expository, observational, participatory, reflexive and performative.",
+   "use": "Documentary, docu-series, video essays.",
+   "ex": "Choose a mode for your doc idea and justify it.",
+   "eg": [
+    "'Writing with Fire' (observational), 'Period. End of Sentence.' (participatory/expository).",
+    "Nichols's six modes."
+   ],
+   "pit": "Mixing modes without a clear relationship to the audience."
+  },
+  {
+   "i": 46,
+   "n": "Joke structure (assumption–reinterpretation)",
+   "o": "USA · Greg Dean; global comedy",
+   "k": "Craft",
+   "how": "The setup builds an assumption and the punchline reveals a hidden second meaning. Comics add tags, callbacks and act-outs.",
+   "use": "Stand-up, sitcom, advertising.",
+   "ex": "Write 10 jokes on one topic.",
+   "eg": [
+    "Indian stand-up from Zakir Khan to Kenny Sebastian.",
+    "Greg Dean's 'Step by Step to Stand-Up Comedy'."
+   ],
+   "pit": "Revealing the punch word too early."
+  },
+  {
+   "i": 47,
+   "n": "Writers' room A/B/C plotting",
+   "o": "USA TV → global OTT",
+   "k": "Industry",
+   "how": "Each episode weaves an A plot (main), a B plot (secondary) and a C runner (small, often comic). A season is 'broken' on index cards.",
+   "use": "TV and web series.",
+   "ex": "Break one episode into A, B and C stories.",
+   "eg": [
+    "'Panchayat', 'Kota Factory' interweave plots.",
+    "'Friends', 'The Office', 'Succession'."
+   ],
+   "pit": "B and C plots that never echo the A plot's theme."
+  },
+  {
+   "i": 48,
+   "n": "Improv 'Yes, and…'",
+   "o": "USA · Chicago improv",
+   "k": "Craft",
+   "how": "Accept the offer and build on it. It is useful for dialogue, brainstorming and collaboration.",
+   "use": "Comedy, writers' rooms, ideation.",
+   "ex": "Brainstorm with a friend by saying only 'Yes, and…'",
+   "eg": [
+    "Indian improv troupes; writers' room brainstorming.",
+    "Second City, UCB."
+   ],
+   "pit": "'Yes, but…': blocking ideas before they grow."
+  },
+  {
+   "i": 49,
+   "n": "Interactive & branching narrative",
+   "o": "Games, Bandersnatch, visual novels",
+   "k": "Industry",
+   "how": "Choices create branches. Writers design state, consequences and multiple endings in tools like Twine or Ink.",
+   "use": "Games, interactive films, ed-tech, chat stories.",
+   "ex": "Write a 3-choice story with 4 endings.",
+   "eg": [
+    "Indian interactive-fiction and choose-your-path story apps.",
+    "'Bandersnatch', 'Detroit: Become Human'."
+   ],
+   "pit": "Branches that don't matter, so choices feel fake."
+  },
+  {
+   "i": 50,
+   "n": "AIDA (Attention–Interest–Desire–Action)",
+   "o": "USA · usually credited to E. St. Elmo Lewis, c. 1898",
+   "k": "Industry",
+   "how": "A four-step path for persuasive copy: grab attention, build interest, create desire for the result, ask for one action. Still the most taught model in advertising and sales.",
+   "use": "Ads, landing pages, emails, video scripts.",
+   "ex": "Write an 80-word ad for a local tiffin service in AIDA, labelling each step.",
+   "eg": [
+    "Indian coaching and course ads: hook, results, success stories, 'Enrol now'.",
+    "Classic mail-order ads; modern landing pages."
+   ],
+   "pit": "Skipping 'desire' and jumping from interest straight to 'Buy now'."
+  },
+  {
+   "i": 51,
+   "n": "PAS (Problem–Agitate–Solution)",
+   "o": "Direct-response copywriting",
+   "k": "Industry",
+   "how": "Name the reader's problem, make it vivid (agitate), then present your solution. Works best for pain-driven products and services.",
+   "use": "Ads, emails, reels, sales pages.",
+   "ex": "Write a PAS post for a budgeting app aimed at people whose salary runs out by the 20th.",
+   "eg": [
+    "Insurance and health ads in India.",
+    "Software sales pages worldwide."
+   ],
+   "pit": "Agitating so much it feels manipulative or fear-mongering."
+  },
+  {
+   "i": 52,
+   "n": "Before–After–Bridge",
+   "o": "Copywriting",
+   "k": "Industry",
+   "how": "Show life now (before), life with the result (after), and how the product gets them there (bridge). Aspirational rather than fearful.",
+   "use": "Courses, fitness, lifestyle, D2C products.",
+   "ex": "Write a BAB caption for a spoken-English course.",
+   "eg": [
+    "Indian ed-tech 'from fresher to job-ready' ads.",
+    "Fitness transformation ads."
+   ],
+   "pit": "An 'after' so exaggerated that readers stop believing."
+  },
+  {
+   "i": 53,
+   "n": "Feature–Benefit ladder",
+   "o": "Sales & copywriting",
+   "k": "Craft",
+   "how": "Ask 'so what?' repeatedly: feature (what it is) → benefit (what it does) → feeling (why it matters). Lead with the feeling, prove with the feature.",
+   "use": "Product pages, ads, pitches.",
+   "ex": "Ladder five features of your phone into benefits and feelings.",
+   "eg": [
+    "Fevicol's 'strong bond' humour.",
+    "Apple's '1,000 songs in your pocket'."
+   ],
+   "pit": "Leading with specifications nobody understands."
+  },
+  {
+   "i": 54,
+   "n": "Brand voice: this, not that",
+   "o": "Brand & UX writing",
+   "k": "Industry",
+   "how": "Define a brand's personality in 3–4 traits written as contrasts ('friendly, not silly'), with word lists and examples of tone shifts for celebration, apology and error.",
+   "use": "Social media, apps, websites, customer support.",
+   "ex": "Write a voice chart for a chai brand.",
+   "eg": [
+    "Playful Hinglish voices of Indian consumer apps.",
+    "Mailchimp's public style guide."
+   ],
+   "pit": "Keeping the same jokey tone during complaints and crises."
+  },
+  {
+   "i": 55,
+   "n": "Hook–Retain–Reward",
+   "o": "Short-form video",
+   "k": "Industry",
+   "how": "Hook in the first ~3 seconds, retain with a pattern change every few seconds and a promise still open, reward with a payoff that makes the viewer save, share or rewatch.",
+   "use": "Reels, Shorts, TikTok, ads.",
+   "ex": "Script a 30-second reel and mark hook, retention beats and reward.",
+   "eg": [
+    "Indian explainer and job reels.",
+    "Global storytime creators."
+   ],
+   "pit": "A strong hook with a weak payoff: viewers feel cheated and don't share."
+  },
+  {
+   "i": 56,
+   "n": "The two-column A/V script",
+   "o": "TV news & advertising",
+   "k": "Craft",
+   "how": "Left column: visuals (shots, text, B-roll). Right column: audio (voice-over, dialogue, music, effects). Count about 2.5 spoken words per second.",
+   "use": "Reels, ads, documentaries, explainers.",
+   "ex": "Convert a 100-word voice-over into a two-column script with 8 shots.",
+   "eg": [
+    "Faceless Hindi explainer channels.",
+    "Broadcast commercials."
+   ],
+   "pit": "Writing only the voice-over and leaving visuals to chance."
+  },
+  {
+   "i": 57,
+   "n": "STEPPS (why things spread)",
+   "o": "USA · Jonah Berger, 2013",
+   "k": "Craft",
+   "how": "Social currency, Triggers, Emotion, Public, Practical value, Stories: six research-based reasons people share. Design content to hit several.",
+   "use": "Social posts, campaigns, newsletters.",
+   "ex": "Analyse 3 viral posts with STEPPS, then write one that uses three elements.",
+   "eg": [
+    "'Why This Kolaveri Di'.",
+    "ALS Ice Bucket Challenge."
+   ],
+   "pit": "Chasing shareability with false or exaggerated claims."
+  },
+  {
+   "i": 58,
+   "n": "SUCCESs (made to stick)",
+   "o": "USA · Chip & Dan Heath, 2007",
+   "k": "Craft",
+   "how": "Simple, Unexpected, Concrete, Credible, Emotional, Stories: what makes ideas memorable.",
+   "use": "Campaigns, speeches, teaching, public messages.",
+   "ex": "Rewrite a dull public-service message using all six.",
+   "eg": [
+    "'Jaago Grahak Jaago'.",
+    "Urban legends analysed in 'Made to Stick'."
+   ],
+   "pit": "Making it emotional but not concrete, so it is felt and forgotten."
+  },
+  {
+   "i": 59,
+   "n": "The repurposing pyramid",
+   "o": "Content marketing",
+   "k": "Industry",
+   "how": "Write one deep 'pillar' piece, then slice it into smaller formats (carousel, reel, thread, quote cards, newsletter section) for each platform over weeks.",
+   "use": "Creators, brands, newsletters.",
+   "ex": "Turn one interview into six pieces for four platforms.",
+   "eg": [
+    "Indian creators turning a YouTube video into reels and carousels.",
+    "Podcasts clipped into Shorts."
+   ],
+   "pit": "Copy-pasting the same text everywhere instead of adapting to each format."
+  },
+  {
+   "i": 60,
+   "n": "Inverted pyramid",
+   "o": "Journalism · 19th century onwards",
+   "k": "Craft",
+   "how": "Most important facts first (who, what, when, where, why), then details in decreasing importance. Readers can stop at any point and still have the essentials.",
+   "use": "News, press releases, social posts, emails.",
+   "ex": "Rewrite a long event announcement as an inverted pyramid in 100 words.",
+   "eg": [
+    "Indian newspaper front pages.",
+    "Wire services like Reuters and AP."
+   ],
+   "pit": "Burying the key fact in the third paragraph."
+  },
+  {
+   "i": 61,
+   "n": "Freewriting & morning pages",
+   "o": "USA · Peter Elbow, Julia Cameron",
+   "k": "Craft",
+   "how": "Write continuously for a set time without editing, to separate creating from judging. Morning pages: three longhand pages daily.",
+   "use": "Overcoming blocks, finding ideas, journals.",
+   "ex": "Do 7 days of 10-minute freewrites and mark the best lines.",
+   "eg": [
+    "Writers' diaries like Mohan Rakesh's.",
+    "Julia Cameron's 'The Artist's Way'."
+   ],
+   "pit": "Treating freewrites as finished work instead of raw material."
+  },
+  {
+   "i": 62,
+   "n": "Imitation & pastiche",
+   "o": "Classical rhetoric → Franklin → Queneau",
+   "k": "Craft",
+   "how": "Copy a master's passage by hand, write your own content in their style, then the opposite style, to discover your own voice.",
+   "use": "Voice development, style range for professional writers.",
+   "ex": "Write one paragraph in the style of Premchand and one in the style of Parsai.",
+   "eg": [
+    "Hindi writers trained on Premchand's prose.",
+    "Franklin's 'Spectator' exercises; Queneau's 'Exercises in Style'."
+   ],
+   "pit": "Staying in imitation and never moving to your own voice."
+  },
+  {
+   "i": 63,
+   "n": "Satire by escalation",
+   "o": "Swift → Parsai → modern comedy",
+   "k": "Artistic",
+   "how": "Take a real absurd logic, keep a straight face, and push it one step further than reality until the truth becomes visible.",
+   "use": "Columns, sketches, stand-up, social posts.",
+   "ex": "Write a mock official circular about a real absurdity.",
+   "eg": [
+    "Harishankar Parsai's satirical essays; Shrilal Shukla's 'Raag Darbari'.",
+    "Swift's 'A Modest Proposal', 'The Onion'."
+   ],
+   "pit": "Punching down at the weak instead of up at power."
+  },
+  {
+   "i": 64,
+   "n": "Chhand & matra (Hindi meter)",
+   "o": "India · Sanskrit/Prakrit prosody → Hindi",
+   "k": "Form",
+   "how": "Count matras (short = 1, long = 2) in fixed patterns: doha (13+11 per line), chaupai (16 per quarter), soratha and more. Gives poetry and lyrics their singable rhythm.",
+   "use": "Poetry, lyrics, jingles, devotional writing.",
+   "ex": "Write two dohe on modern life, counting matras.",
+   "eg": [
+    "Kabir, Tulsidas, Rahim.",
+    "Comparable to English accentual-syllabic meter."
+   ],
+   "pit": "Forcing meter by using unnatural word order."
+  },
+  {
+   "i": 65,
+   "n": "Mukhda–antara song structure",
+   "o": "Indian film & light music",
+   "k": "Form",
+   "how": "A mukhda (opening hook that returns) and antaras (verses that develop the situation). The equivalent of chorus and verse.",
+   "use": "Film songs, indie music, jingles, devotional albums.",
+   "ex": "Write a mukhda and two antaras for a farewell scene.",
+   "eg": [
+    "Shailendra, Sahir, Gulzar, Irshad Kamil.",
+    "Verse–chorus–bridge in Western pop."
+   ],
+   "pit": "A mukhda too long or complex to sing back."
+  },
+  {
+   "i": 66,
+   "n": "Confessional poetry",
+   "o": "USA · Lowell, Plath, Sexton, 1950s–60s",
+   "k": "Artistic",
+   "how": "Turning private experience (illness, family, desire, grief) into tightly controlled poems, often in the first person.",
+   "use": "Poetry, personal essays, spoken word.",
+   "ex": "Write a poem about a family memory using strict line breaks and one central image.",
+   "eg": [
+    "Kamala Das's frank poems of the self.",
+    "Plath's 'Ariel', Sexton's 'Live or Die'."
+   ],
+   "pit": "Mistaking raw confession for poetry; control of form is what makes it art."
+  },
+  {
+   "i": 67,
+   "n": "Beat spontaneous prose & breath line",
+   "o": "USA · Kerouac, Ginsberg, 1950s",
+   "k": "Artistic",
+   "how": "Draft fast in long, breath-length lines to capture energy and voice, then revise. Ginsberg measured lines by breath; Kerouac typed 'On the Road' on a scroll.",
+   "use": "Spoken word, poetry, first drafts.",
+   "ex": "Write a 3-minute breath-line poem and read it aloud.",
+   "eg": [
+    "Hungry Generation poets in 1960s Bengal.",
+    "Ginsberg's 'Howl'."
+   ],
+   "pit": "Believing the first draft is sacred; Kerouac revised for years."
+  },
+  {
+   "i": 68,
+   "n": "Dirty realism & minimalism",
+   "o": "USA · Carver, Ford, Wolff (named by Granta, 1983); Bukowski as forerunner",
+   "k": "Artistic",
+   "how": "Plain language about working-class lives, jobs, drink and money; short sentences, little explanation, the important thing left unsaid.",
+   "use": "Short stories, poetry, screenplays about everyday life.",
+   "ex": "Write a 500-word story set during one shift at a job you've done, with no adjectives of emotion.",
+   "eg": [
+    "Hindi Nayi Kahani writers on middle-class urban lives.",
+    "Bukowski's 'Post Office', Carver's 'Cathedral'."
+   ],
+   "pit": "Bleakness without detail or compassion."
+  },
+  {
+   "i": 69,
+   "n": "Gonzo & New Journalism",
+   "o": "USA · Wolfe, Thompson, Didion, 1960s–70s",
+   "k": "Artistic",
+   "how": "True stories told with scene, dialogue, point of view and a strong reporter's voice; in gonzo, the reporter becomes a character.",
+   "use": "Long-form journalism, documentaries, essays, creator storytelling.",
+   "ex": "Report an event you attend and write it as 4 scenes with yourself as a minor character.",
+   "eg": [
+    "Indian long-form magazines and PARI reportage.",
+    "Wolfe's 'The Right Stuff', Thompson's 'Hell's Angels'."
+   ],
+   "pit": "Letting style override facts."
+  }
+ ],
+ "history": [
+  {
+   "i": 0,
+   "e": "Before writing",
+   "d": "51,000+ years ago",
+   "t": "Stories on cave walls",
+   "x": "A cave painting at Leang Karampuang in Sulawesi, Indonesia, dated in 2024 to at least 51,200 years old, shows human-like figures with a wild pig: the oldest known narrative scene. Lascaux (France) is about 17,000 years old."
+  },
+  {
+   "i": 1,
+   "e": "Before writing",
+   "d": "Thousands of years ago",
+   "t": "Bhimbetka rock shelters",
+   "x": "In Madhya Pradesh, India, rock paintings of hunts, dances and processions span thousands of years. They are a UNESCO World Heritage Site and among the earliest records of Indian storytelling."
+  },
+  {
+   "i": 2,
+   "e": "Before writing",
+   "d": "Always",
+   "t": "Oral tradition",
+   "x": "For most of human history stories lived in memory: myths, lullabies, genealogies, epics. Griots in West Africa, bards in Greece and Vedic reciters in India kept them alive with rhythm and repetition."
+  },
+  {
+   "i": 3,
+   "e": "Ancient",
+   "d": "c. 3200 BCE",
+   "t": "Writing is invented",
+   "x": "Cuneiform in Mesopotamia and hieroglyphs in Egypt. The Indus Valley script (c. 2600 BCE) remains undeciphered."
+  },
+  {
+   "i": 4,
+   "e": "Ancient",
+   "d": "c. 2100–1200 BCE",
+   "t": "Epic of Gilgamesh",
+   "x": "A king's quest for immortality, often called the oldest surviving great work of literature."
+  },
+  {
+   "i": 5,
+   "e": "Ancient",
+   "d": "c. 1500–1000 BCE",
+   "t": "The Rigveda",
+   "x": "Hymns composed and transmitted orally with astonishing precision for centuries. Vedic chanting is on UNESCO's intangible heritage list."
+  },
+  {
+   "i": 6,
+   "e": "Ancient",
+   "d": "c. 8th century BCE",
+   "t": "Homer",
+   "x": "The Iliad and the Odyssey: war, homecoming, the hero's journey."
+  },
+  {
+   "i": 7,
+   "e": "Classical",
+   "d": "5th–4th century BCE",
+   "t": "Greek theatre & Aristotle",
+   "x": "Aeschylus, Sophocles, Euripides and Aristophanes. Aristotle's Poetics (c. 335 BCE) became the West's first story manual."
+  },
+  {
+   "i": 8,
+   "e": "Classical",
+   "d": "c. 500 BCE–400 CE",
+   "t": "Ramayana & Mahabharata",
+   "x": "India's great epics took shape over centuries. The Mahabharata, with about 100,000 couplets, is among the longest poems ever composed. The Jataka tales of the Buddha's past lives spread across Asia."
+  },
+  {
+   "i": 9,
+   "e": "Classical",
+   "d": "c. 300 BCE–300 CE",
+   "t": "Sangam literature",
+   "x": "Tamil poetry of love (akam) and war and public life (puram): sophisticated, secular, still read today."
+  },
+  {
+   "i": 10,
+   "e": "Classical",
+   "d": "c. 200 BCE–200 CE",
+   "t": "Natyashastra",
+   "x": "Bharata's encyclopedic treatise on drama, music and dance, the source of rasa theory."
+  },
+  {
+   "i": 11,
+   "e": "Classical",
+   "d": "c. 300 BCE–300 CE",
+   "t": "Panchatantra",
+   "x": "Animal fables for teaching statecraft. Translated into Pahlavi (6th c.) and Arabic as Kalila wa Dimna (8th c.), it travelled into Persian, Hebrew, Latin and European fables."
+  },
+  {
+   "i": 12,
+   "e": "Classical",
+   "d": "4th–5th century CE",
+   "t": "Kalidasa",
+   "x": "Abhijnanashakuntalam and Meghaduta, the peak of Sanskrit drama and poetry. Goethe admired Shakuntala in translation."
+  },
+  {
+   "i": 13,
+   "e": "Medieval",
+   "d": "c. 1010",
+   "t": "Tale of Genji & Shahnameh",
+   "x": "In Japan, Murasaki Shikibu writes what is often called the world's first novel. In Persia, Ferdowsi completes the Shahnameh, preserving the Persian language and its myths."
+  },
+  {
+   "i": 14,
+   "e": "Medieval",
+   "d": "8th–14th century",
+   "t": "The Thousand and One Nights",
+   "x": "Persian, Indian and Arabic tales gathered around Scheherazade, the ultimate frame story: telling stories to stay alive."
+  },
+  {
+   "i": 15,
+   "e": "Medieval",
+   "d": "1200s–1300s",
+   "t": "Rumi, Saadi, Hafez",
+   "x": "Persian poetry reaches its height and spreads across Central and South Asia, shaping Urdu and Hindustani poetry later."
+  },
+  {
+   "i": 16,
+   "e": "Medieval",
+   "d": "1300s–1500s",
+   "t": "Noh theatre, Decameron, Canterbury Tales",
+   "x": "Zeami writes the craft of Noh (jo-ha-kyū). Boccaccio and Chaucer build frame narratives in everyday language."
+  },
+  {
+   "i": 17,
+   "e": "Medieval",
+   "d": "1400s–1600s",
+   "t": "Bhakti poetry",
+   "x": "Kabir, Mirabai, Surdas, Tulsidas (Ramcharitmanas, 1570s), Guru Nanak and Narsinh Mehta write devotion in the people's languages, not Sanskrit, a democratic revolution in Indian storytelling."
+  },
+  {
+   "i": 18,
+   "e": "Print",
+   "d": "1040s / 1377 / 1440s",
+   "t": "Printing changes everything",
+   "x": "Bi Sheng's movable type in China, then Korea's Jikji (1377), the oldest surviving book printed with metal type, then Gutenberg's press (Germany, 1440s). Stories become mass media."
+  },
+  {
+   "i": 19,
+   "e": "Print",
+   "d": "1590s–1616",
+   "t": "Shakespeare & Cervantes",
+   "x": "Shakespeare transforms drama and the English language. Don Quixote (1605/1615) is often called the first modern novel. Both men died in 1616."
+  },
+  {
+   "i": 20,
+   "e": "Print",
+   "d": "1700s–1800s",
+   "t": "Rise of the novel & the serial",
+   "x": "Robinson Crusoe (1719), then Austen, Dickens (monthly instalments), Hugo, Tolstoy and Dostoevsky. Newspapers serialise fiction for mass audiences."
+  },
+  {
+   "i": 21,
+   "e": "Print",
+   "d": "1865–1936",
+   "t": "The modern Indian novel & short story",
+   "x": "Bankim's Durgeshnandini (1865, Bengali), Pariksha Guru (1882, often called the first Hindi novel), Tagore's Nobel (1913), and Premchand's realist Hindi-Urdu fiction."
+  },
+  {
+   "i": 22,
+   "e": "Screen",
+   "d": "1895",
+   "t": "Cinema is born",
+   "x": "The Lumière brothers screen films in Paris. A year later their films are shown in Bombay (1896)."
+  },
+  {
+   "i": 23,
+   "e": "Screen",
+   "d": "1913 / 1931",
+   "t": "Indian cinema begins",
+   "x": "Dadasaheb Phalke's Raja Harishchandra (1913), the first full-length Indian feature. Alam Ara (1931), the first Indian talkie, sets the song-filled template."
+  },
+  {
+   "i": 24,
+   "e": "Screen",
+   "d": "1920s–1950s",
+   "t": "Radio drama & the studio era",
+   "x": "Radio brings serial drama into homes (All India Radio named 1936). Hollywood's studio system codifies three-act screenwriting."
+  },
+  {
+   "i": 25,
+   "e": "Screen",
+   "d": "1950s–1960s",
+   "t": "Golden age of Indian cinema",
+   "x": "Satyajit Ray, Guru Dutt, Raj Kapoor, Bimal Roy, Ritwik Ghatak and Mehboob Khan. Pather Panchali (1955) wins a special prize at Cannes in 1956."
+  },
+  {
+   "i": 26,
+   "e": "Screen",
+   "d": "1959–1990",
+   "t": "Doordarshan & Indian TV",
+   "x": "Doordarshan starts in 1959. Hum Log (1984), Buniyaad, Malgudi Days, Ramayan (1987) and Mahabharat (1988) gather the whole nation at once."
+  },
+  {
+   "i": 27,
+   "e": "Screen",
+   "d": "1970s",
+   "t": "Writers as stars",
+   "x": "Salim–Javed are often called the first Indian screenwriters to become star names, and they push writers' credits onto film posters."
+  },
+  {
+   "i": 28,
+   "e": "Digital",
+   "d": "1990s–2000s",
+   "t": "Cable, satellite & the 'Golden Age of TV'",
+   "x": "Indian private channels and daily soaps. In the US, The Sopranos (1999) and The Wire make TV writing prestigious."
+  },
+  {
+   "i": 29,
+   "e": "Digital",
+   "d": "2005–2016",
+   "t": "YouTube, streaming & smartphones",
+   "x": "YouTube (2005) and Netflix streaming (2007) arrive. Indian web series (TVF Permanent Roommates, 2014) appear, Netflix launches in India (2016) and Jio's cheap data (2016) puts video in every pocket."
+  },
+  {
+   "i": 30,
+   "e": "Digital",
+   "d": "2018–2020s",
+   "t": "The OTT boom",
+   "x": "Sacred Games (2018), Netflix's first Indian original series, followed by Scam 1992, Panchayat and Paatal Lok. Squid Game, Money Heist and Dark prove non-English stories travel globally."
+  },
+  {
+   "i": 31,
+   "e": "Digital",
+   "d": "2020s",
+   "t": "Audio, micro-drama, translation wins",
+   "x": "Audio-series apps and vertical micro-dramas boom. Translated literature wins big: Tomb of Sand (Hindi, International Booker 2022), Han Kang (Nobel 2024), Heart Lamp (Kannada, International Booker 2025)."
+  },
+  {
+   "i": 32,
+   "e": "Digital",
+   "d": "2023",
+   "t": "Writers vs. AI",
+   "x": "The Writers Guild of America strike wins protections on AI use in scriptwriting. The rights of human authors become a global debate."
+  },
+  {
+   "i": 33,
+   "e": "Future",
+   "d": "Next 10 years",
+   "t": "AI as a tool, human voice as the value",
+   "x": "(A forecast.) AI will draft, translate and research faster. Lived experience, original voice and taste become the scarce skills. Know copyright and disclosure rules."
+  },
+  {
+   "i": 34,
+   "e": "Future",
+   "d": "Next 10 years",
+   "t": "Regional is global",
+   "x": "(A forecast.) Dubbing, subtitles and translation let Indian regional stories in Malayalam, Kannada, Gujarati and other languages reach world audiences directly."
+  },
+  {
+   "i": 35,
+   "e": "Future",
+   "d": "Next 10 years",
+   "t": "Interactive & immersive stories",
+   "x": "(A forecast.) Games, branching shows, VR and AR experiences, and story-driven creator content will need writers who can design worlds and choices, not just plots."
+  },
+  {
+   "i": 36,
+   "e": "Future",
+   "d": "Next 10 years",
+   "t": "The creator-writer",
+   "x": "(A forecast.) More writers will own their audience through newsletters, YouTube, podcasts and serial apps, and use that audience to sell books, films and shows."
+  }
+ ],
+ "read": [
+  {
+   "i": 0,
+   "n": "Epic of Gilgamesh",
+   "f": "Epic",
+   "l": "Akkadian",
+   "w": "Wikisource / Internet Archive (older translations)"
+  },
+  {
+   "i": 1,
+   "n": "The Iliad & The Odyssey",
+   "f": "Epic",
+   "l": "Greek",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 2,
+   "n": "The Mahabharata (K. M. Ganguli trans.)",
+   "f": "Epic",
+   "l": "Sanskrit",
+   "w": "Project Gutenberg / Internet Archive"
+  },
+  {
+   "i": 3,
+   "n": "The Ramayana (Griffith trans.)",
+   "f": "Epic",
+   "l": "Sanskrit",
+   "w": "Project Gutenberg / Internet Archive"
+  },
+  {
+   "i": 4,
+   "n": "Ramcharitmanas",
+   "f": "Epic",
+   "l": "Awadhi",
+   "w": "Internet Archive (Gita Press editions)"
+  },
+  {
+   "i": 5,
+   "n": "Shakuntala (Abhijnanashakuntalam)",
+   "f": "Play",
+   "l": "Sanskrit",
+   "w": "Project Gutenberg (Ryder trans.)"
+  },
+  {
+   "i": 6,
+   "n": "Panchatantra",
+   "f": "Stories",
+   "l": "Sanskrit",
+   "w": "Internet Archive (Ryder trans., 1925)"
+  },
+  {
+   "i": 7,
+   "n": "The Thousand and One Nights",
+   "f": "Stories",
+   "l": "Arabic",
+   "w": "Project Gutenberg (Lane/Burton/Lang trans.)"
+  },
+  {
+   "i": 8,
+   "n": "Shahnameh (The Book of Kings)",
+   "f": "Epic",
+   "l": "Persian",
+   "w": "Internet Archive (Warner brothers' trans., 9 vols) · Ganjoor (Persian)"
+  },
+  {
+   "i": 9,
+   "n": "Masnavi",
+   "f": "Poetry",
+   "l": "Persian",
+   "w": "Wikisource / Sacred Texts (Whinfield abridged trans.) · Ganjoor (Persian)"
+  },
+  {
+   "i": 10,
+   "n": "Rubaiyat of Omar Khayyam",
+   "f": "Poetry",
+   "l": "Persian",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 11,
+   "n": "The Tale of Genji (Waley trans.)",
+   "f": "Novel",
+   "l": "Japanese",
+   "w": "Project Gutenberg (Arthur Waley trans.)"
+  },
+  {
+   "i": 12,
+   "n": "Romance of the Three Kingdoms",
+   "f": "Novel",
+   "l": "Chinese",
+   "w": "Project Gutenberg (Brewitt-Taylor trans., vol. 1) · ctext.org (Chinese)"
+  },
+  {
+   "i": 13,
+   "n": "Dream of the Red Chamber (Hung Lou Meng)",
+   "f": "Novel",
+   "l": "Chinese",
+   "w": "Project Gutenberg (Joly partial trans.)"
+  },
+  {
+   "i": 14,
+   "n": "Divine Comedy",
+   "f": "Poetry",
+   "l": "Italian",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 15,
+   "n": "The Decameron",
+   "f": "Stories",
+   "l": "Italian",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 16,
+   "n": "Don Quixote",
+   "f": "Novel",
+   "l": "Spanish",
+   "w": "Project Gutenberg · Biblioteca Virtual Cervantes"
+  },
+  {
+   "i": 17,
+   "n": "Complete plays & sonnets",
+   "f": "Play",
+   "l": "English",
+   "w": "Folger Shakespeare Library (free, annotated)"
+  },
+  {
+   "i": 18,
+   "n": "Oedipus the King",
+   "f": "Play",
+   "l": "Greek",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 19,
+   "n": "Pride and Prejudice",
+   "f": "Novel",
+   "l": "English",
+   "w": "Project Gutenberg · Standard Ebooks"
+  },
+  {
+   "i": 20,
+   "n": "Great Expectations",
+   "f": "Novel",
+   "l": "English",
+   "w": "Project Gutenberg · LibriVox audio"
+  },
+  {
+   "i": 21,
+   "n": "Frankenstein",
+   "f": "Novel",
+   "l": "English",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 22,
+   "n": "Les Misérables",
+   "f": "Novel",
+   "l": "French",
+   "w": "Project Gutenberg · Gallica (French)"
+  },
+  {
+   "i": 23,
+   "n": "The Count of Monte Cristo",
+   "f": "Novel",
+   "l": "French",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 24,
+   "n": "Madame Bovary",
+   "f": "Novel",
+   "l": "French",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 25,
+   "n": "Faust",
+   "f": "Play",
+   "l": "German",
+   "w": "Project Gutenberg · Projekt Gutenberg-DE"
+  },
+  {
+   "i": 26,
+   "n": "Grimms' Fairy Tales",
+   "f": "Stories",
+   "l": "German",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 27,
+   "n": "The Metamorphosis",
+   "f": "Novella",
+   "l": "German",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 28,
+   "n": "Crime and Punishment",
+   "f": "Novel",
+   "l": "Russian",
+   "w": "Project Gutenberg (Garnett trans.)"
+  },
+  {
+   "i": 29,
+   "n": "War and Peace",
+   "f": "Novel",
+   "l": "Russian",
+   "w": "Project Gutenberg (Maude trans.)"
+  },
+  {
+   "i": 30,
+   "n": "Anna Karenina",
+   "f": "Novel",
+   "l": "Russian",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 31,
+   "n": "The Cherry Orchard & other plays",
+   "f": "Play",
+   "l": "Russian",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 32,
+   "n": "Dead Souls & The Overcoat",
+   "f": "Novel",
+   "l": "Russian",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 33,
+   "n": "A Doll's House",
+   "f": "Play",
+   "l": "Norwegian",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 34,
+   "n": "Max Havelaar",
+   "f": "Novel",
+   "l": "Dutch",
+   "w": "Project Gutenberg · DBNL (Dutch)"
+  },
+  {
+   "i": 35,
+   "n": "Ulysses",
+   "f": "Novel",
+   "l": "English",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 36,
+   "n": "The Great Gatsby",
+   "f": "Novel",
+   "l": "English",
+   "w": "Project Gutenberg (US public domain since 2021)"
+  },
+  {
+   "i": 37,
+   "n": "The Prophet",
+   "f": "Poetry",
+   "l": "English (Lebanese author)",
+   "w": "Project Gutenberg (US public domain since 2019)"
+  },
+  {
+   "i": 38,
+   "n": "Godaan, Nirmala & short stories (Kafan, Idgah, Shatranj ke Khiladi)",
+   "f": "Novel",
+   "l": "Hindi/Urdu",
+   "w": "Hindi Samay · Gadya Kosh · Rekhta · Hindi Wikisource"
+  },
+  {
+   "i": 39,
+   "n": "Gitanjali, The Home and the World, short stories",
+   "f": "Poetry",
+   "l": "Bengali",
+   "w": "Project Gutenberg"
+  },
+  {
+   "i": 40,
+   "n": "Devdas, Parineeta, Srikanta",
+   "f": "Novel",
+   "l": "Bengali",
+   "w": "Internet Archive (Bengali originals & older translations)"
+  },
+  {
+   "i": 41,
+   "n": "Anandamath",
+   "f": "Novel",
+   "l": "Bengali",
+   "w": "Internet Archive"
+  },
+  {
+   "i": 42,
+   "n": "Diwan-e-Ghalib & letters",
+   "f": "Poetry",
+   "l": "Urdu",
+   "w": "Rekhta (Urdu, Devanagari, Roman)"
+  },
+  {
+   "i": 43,
+   "n": "Manto's short stories (Urdu/Hindi)",
+   "f": "Stories",
+   "l": "Urdu",
+   "w": "Rekhta"
+  },
+  {
+   "i": 44,
+   "n": "Madhushala",
+   "f": "Poetry",
+   "l": "Hindi",
+   "w": "Bookstores (still in copyright; poet d. 2003)"
+  },
+  {
+   "i": 45,
+   "n": "Ponniyin Selvan (Tamil)",
+   "f": "Novel",
+   "l": "Tamil",
+   "w": "Project Madurai"
+  },
+  {
+   "i": 46,
+   "n": "Thirukkural",
+   "f": "Poetry",
+   "l": "Tamil",
+   "w": "Project Madurai (Tamil) · Standard Ebooks (V. V. S. Aiyar trans.)"
+  },
+  {
+   "i": 47,
+   "n": "Kanyasulkam (play)",
+   "f": "Play",
+   "l": "Telugu",
+   "w": "Internet Archive"
+  },
+  {
+   "i": 48,
+   "n": "Saurashtra ni Rasdhar (folk tales)",
+   "f": "Stories",
+   "l": "Gujarati",
+   "w": "Rekhta Gujarati / Internet Archive"
+  },
+  {
+   "i": 49,
+   "n": "Chha Mana Atha Guntha",
+   "f": "Novel",
+   "l": "Odia",
+   "w": "Odia Wikisource"
+  },
+  {
+   "i": 50,
+   "n": "Midnight's Children",
+   "f": "Novel",
+   "l": "English",
+   "w": "Bookstores / Kindle / libraries"
+  },
+  {
+   "i": 51,
+   "n": "The God of Small Things",
+   "f": "Novel",
+   "l": "English",
+   "w": "Bookstores / Kindle"
+  },
+  {
+   "i": 52,
+   "n": "Malgudi Days & The Guide",
+   "f": "Stories",
+   "l": "English",
+   "w": "Indian Thought Publications / Penguin"
+  },
+  {
+   "i": 53,
+   "n": "Tomb of Sand (Ret Samadhi)",
+   "f": "Novel",
+   "l": "Hindi",
+   "w": "Rajkamal (Hindi) / Penguin (English)"
+  },
+  {
+   "i": 54,
+   "n": "Heart Lamp",
+   "f": "Stories",
+   "l": "Kannada",
+   "w": "Penguin / And Other Stories"
+  },
+  {
+   "i": 55,
+   "n": "Raag Darbari",
+   "f": "Novel",
+   "l": "Hindi",
+   "w": "Rajkamal Prakashan / Penguin (trans.)"
+  },
+  {
+   "i": 56,
+   "n": "Tamas",
+   "f": "Novel",
+   "l": "Hindi",
+   "w": "Rajkamal Prakashan / Penguin (trans.)"
+  },
+  {
+   "i": 57,
+   "n": "Gunahon Ka Devta",
+   "f": "Novel",
+   "l": "Hindi",
+   "w": "Bharatiya Jnanpith"
+  },
+  {
+   "i": 58,
+   "n": "Maila Anchal",
+   "f": "Novel",
+   "l": "Hindi",
+   "w": "Rajkamal Prakashan"
+  },
+  {
+   "i": 59,
+   "n": "Aag Ka Darya (River of Fire)",
+   "f": "Novel",
+   "l": "Urdu",
+   "w": "New Directions / Kali for Women (trans.)"
+  },
+  {
+   "i": 60,
+   "n": "Pinjar",
+   "f": "Novel",
+   "l": "Punjabi",
+   "w": "Bookstores (Hindi/English trans.)"
+  },
+  {
+   "i": 61,
+   "n": "Samskara",
+   "f": "Novel",
+   "l": "Kannada",
+   "w": "Oxford University Press (trans.)"
+  },
+  {
+   "i": 62,
+   "n": "Randamoozham (Second Turn / Bhima)",
+   "f": "Novel",
+   "l": "Malayalam",
+   "w": "DC Books / HarperCollins (trans.)"
+  },
+  {
+   "i": 63,
+   "n": "Pathummayude Aadu & Balyakalasakhi",
+   "f": "Novel",
+   "l": "Malayalam",
+   "w": "DC Books / Penguin (trans.)"
+  },
+  {
+   "i": 64,
+   "n": "Mother of 1084 (Hajar Churashir Maa)",
+   "f": "Novel",
+   "l": "Bengali",
+   "w": "Seagull Books (trans.)"
+  },
+  {
+   "i": 65,
+   "n": "Yayati",
+   "f": "Novel",
+   "l": "Marathi",
+   "w": "Mehta Publishing House"
+  },
+  {
+   "i": 66,
+   "n": "Manvi ni Bhavai",
+   "f": "Novel",
+   "l": "Gujarati",
+   "w": "Bookstores (Gujarati)"
+  },
+  {
+   "i": 67,
+   "n": "One Part Woman",
+   "f": "Novel",
+   "l": "Tamil",
+   "w": "Penguin (trans. Aniruddhan Vasudevan)"
+  },
+  {
+   "i": 68,
+   "n": "Things Fall Apart",
+   "f": "Novel",
+   "l": "English",
+   "w": "Bookstores / Kindle"
+  },
+  {
+   "i": 69,
+   "n": "One Hundred Years of Solitude",
+   "f": "Novel",
+   "l": "Spanish",
+   "w": "Bookstores; series on Netflix (2024)"
+  },
+  {
+   "i": 70,
+   "n": "Ficciones",
+   "f": "Stories",
+   "l": "Spanish",
+   "w": "Penguin"
+  },
+  {
+   "i": 71,
+   "n": "The Alchemist",
+   "f": "Novel",
+   "l": "Portuguese",
+   "w": "HarperCollins"
+  },
+  {
+   "i": 72,
+   "n": "The Master and Margarita",
+   "f": "Novel",
+   "l": "Russian",
+   "w": "Penguin / Vintage"
+  },
+  {
+   "i": 73,
+   "n": "The Stranger",
+   "f": "Novel",
+   "l": "French",
+   "w": "Vintage"
+  },
+  {
+   "i": 74,
+   "n": "The Little Prince",
+   "f": "Novella",
+   "l": "French",
+   "w": "Bookstores (public domain in some countries)"
+  },
+  {
+   "i": 75,
+   "n": "The Diary of a Young Girl",
+   "f": "Diary",
+   "l": "Dutch",
+   "w": "Bookstores / Anne Frank House"
+  },
+  {
+   "i": 76,
+   "n": "Siddhartha",
+   "f": "Novel",
+   "l": "German",
+   "w": "Project Gutenberg (German original + free volunteer English translation)"
+  },
+  {
+   "i": 77,
+   "n": "Cairo Trilogy",
+   "f": "Novel",
+   "l": "Arabic",
+   "w": "Anchor / AUC Press"
+  },
+  {
+   "i": 78,
+   "n": "The Blind Owl",
+   "f": "Novella",
+   "l": "Persian",
+   "w": "Grove Press (trans.)"
+  },
+  {
+   "i": 79,
+   "n": "Kokoro & I Am a Cat",
+   "f": "Novel",
+   "l": "Japanese",
+   "w": "Aozora Bunko (Japanese original) · paid translations"
+  },
+  {
+   "i": 80,
+   "n": "Rashōmon & In a Grove",
+   "f": "Stories",
+   "l": "Japanese",
+   "w": "Aozora Bunko (Japanese original)"
+  },
+  {
+   "i": 81,
+   "n": "Snow Country",
+   "f": "Novel",
+   "l": "Japanese",
+   "w": "Vintage"
+  },
+  {
+   "i": 82,
+   "n": "Norwegian Wood & Kafka on the Shore",
+   "f": "Novel",
+   "l": "Japanese",
+   "w": "Vintage"
+  },
+  {
+   "i": 83,
+   "n": "The Vegetarian & Human Acts",
+   "f": "Novel",
+   "l": "Korean",
+   "w": "Portobello / Hogarth"
+  },
+  {
+   "i": 84,
+   "n": "Korean modern classics in translation",
+   "f": "Stories",
+   "l": "Korean",
+   "w": "LTI Korea Library (membership; e-books on loan, some classics free)"
+  },
+  {
+   "i": 85,
+   "n": "The True Story of Ah Q & A Madman's Diary",
+   "f": "Stories",
+   "l": "Chinese",
+   "w": "Chinese Wikisource (original) · paid translations"
+  },
+  {
+   "i": 86,
+   "n": "The Three-Body Problem",
+   "f": "Novel",
+   "l": "Chinese",
+   "w": "Tor; series on Netflix & Tencent"
+  },
+  {
+   "i": 87,
+   "n": "To Live",
+   "f": "Novel",
+   "l": "Chinese",
+   "w": "Anchor"
+  },
+  {
+   "i": 88,
+   "n": "Four Reigns (Si Phaendin)",
+   "f": "Novel",
+   "l": "Thai",
+   "w": "Silkworm Books (trans.)"
+  },
+  {
+   "i": 89,
+   "n": "Salina",
+   "f": "Novel",
+   "l": "Malay",
+   "w": "Dewan Bahasa dan Pustaka"
+  },
+  {
+   "i": 90,
+   "n": "This Earth of Mankind (Buru Quartet)",
+   "f": "Novel",
+   "l": "Indonesian",
+   "w": "Penguin"
+  },
+  {
+   "i": 91,
+   "n": "My Name Is Red",
+   "f": "Novel",
+   "l": "Turkish",
+   "w": "Vintage / Faber"
+  },
+  {
+   "i": 92,
+   "n": "Andha Yug",
+   "f": "Play",
+   "l": "Hindi",
+   "w": "Kitab Mahal / Oxford (trans.)"
+  },
+  {
+   "i": 93,
+   "n": "Ashadh Ka Ek Din",
+   "f": "Play",
+   "l": "Hindi",
+   "w": "Rajpal & Sons"
+  },
+  {
+   "i": 94,
+   "n": "Tughlaq, Hayavadana, Nagamandala",
+   "f": "Play",
+   "l": "Kannada/English",
+   "w": "Oxford University Press"
+  },
+  {
+   "i": 95,
+   "n": "Ghashiram Kotwal & Sakharam Binder",
+   "f": "Play",
+   "l": "Marathi",
+   "w": "Oxford / Seagull (trans.)"
+  },
+  {
+   "i": 96,
+   "n": "Waiting for Godot",
+   "f": "Play",
+   "l": "French/English",
+   "w": "Faber"
+  },
+  {
+   "i": 97,
+   "n": "Death of a Salesman",
+   "f": "Play",
+   "l": "English",
+   "w": "Penguin"
+  },
+  {
+   "i": 98,
+   "n": "Mother Courage and Her Children",
+   "f": "Play",
+   "l": "German",
+   "w": "Methuen Drama"
+  },
+  {
+   "i": 99,
+   "n": "National Theatre at Home (filmed productions)",
+   "f": "Theatre",
+   "l": "English",
+   "w": "ntathome.com: subscription or per-play rental"
+  },
+  {
+   "i": 100,
+   "n": "Digital Theatre / Globe Player",
+   "f": "Theatre",
+   "l": "English",
+   "w": "Filmed plays (check current consumer offer) · Globe Player is the Globe's own paid service"
+  },
+  {
+   "i": 101,
+   "n": "Marquee TV",
+   "f": "Theatre",
+   "l": "Various",
+   "w": "Theatre, ballet & opera streaming"
+  },
+  {
+   "i": 102,
+   "n": "Indian theatre & nukkad natak recordings",
+   "f": "Theatre",
+   "l": "Hindi/regional",
+   "w": "YouTube search"
+  },
+  {
+   "i": 103,
+   "n": "Ramayan (1987), Mahabharat (1988), Hum Log, Byomkesh Bakshi & other DD classics",
+   "f": "TV",
+   "l": "Hindi",
+   "w": "WAVES OTT (Prasar Bharati): most content free, some premium · check app for other titles"
+  },
+  {
+   "i": 104,
+   "n": "Sacred Games · Delhi Crime · Kota Factory",
+   "f": "OTT",
+   "l": "Hindi",
+   "w": "Netflix"
+  },
+  {
+   "i": 105,
+   "n": "Scam 1992 · Gullak",
+   "f": "OTT",
+   "l": "Hindi/Gujarati",
+   "w": "SonyLIV"
+  },
+  {
+   "i": 106,
+   "n": "Panchayat · Paatal Lok · The Family Man",
+   "f": "OTT",
+   "l": "Hindi",
+   "w": "Prime Video"
+  },
+  {
+   "i": 107,
+   "n": "TVF early web series (Permanent Roommates, Pitchers)",
+   "f": "OTT",
+   "l": "Hindi",
+   "w": "Permanent Roommates S1 premiered free on YouTube (2014); now mostly Prime Video / TVFPlay / ZEE5 (check)"
+  },
+  {
+   "i": 108,
+   "n": "Humsafar · Zindagi Gulzar Hai · Dhoop Kinare",
+   "f": "TV",
+   "l": "Urdu",
+   "w": "Search official HUM TV / PTV YouTube channels (full-episode availability varies)"
+  },
+  {
+   "i": 109,
+   "n": "Breaking Bad · Succession · Fleabag",
+   "f": "OTT",
+   "l": "English",
+   "w": "Netflix / JioHotstar / Prime (by country)"
+  },
+  {
+   "i": 110,
+   "n": "Squid Game · Crash Landing on You",
+   "f": "OTT",
+   "l": "Korean",
+   "w": "Netflix"
+  },
+  {
+   "i": 111,
+   "n": "Dark · Money Heist",
+   "f": "OTT",
+   "l": "German/Spanish",
+   "w": "Netflix"
+  },
+  {
+   "i": 112,
+   "n": "Yo soy Betty, la fea",
+   "f": "TV",
+   "l": "Spanish",
+   "w": "Prime Video (selected regions; no longer on Netflix)"
+  },
+  {
+   "i": 113,
+   "n": "Pather Panchali · Charulata",
+   "f": "Film",
+   "l": "Bengali",
+   "w": "Criterion Channel / rentals"
+  },
+  {
+   "i": 114,
+   "n": "Pyaasa · Mughal-e-Azam · Sholay · Deewaar",
+   "f": "Film",
+   "l": "Hindi",
+   "w": "Prime Video / YouTube rentals"
+  },
+  {
+   "i": 115,
+   "n": "Mayabazar (1957)",
+   "f": "Film",
+   "l": "Telugu",
+   "w": "Streaming (check)"
+  },
+  {
+   "i": 116,
+   "n": "Nayakan · Super Deluxe",
+   "f": "Film",
+   "l": "Tamil",
+   "w": "Prime / Netflix (by country)"
+  },
+  {
+   "i": 117,
+   "n": "Elippathayam · Kumbalangi Nights · Drishyam",
+   "f": "Film",
+   "l": "Malayalam",
+   "w": "Prime / others"
+  },
+  {
+   "i": 118,
+   "n": "Hellaro (2019)",
+   "f": "Film",
+   "l": "Gujarati",
+   "w": "Streaming (check)"
+  },
+  {
+   "i": 119,
+   "n": "Sairat · Court",
+   "f": "Film",
+   "l": "Marathi",
+   "w": "ZEE5 / Netflix (by country)"
+  },
+  {
+   "i": 120,
+   "n": "Rashomon · Seven Samurai · Tokyo Story",
+   "f": "Film",
+   "l": "Japanese",
+   "w": "Criterion Channel / rentals"
+  },
+  {
+   "i": 121,
+   "n": "Spirited Away",
+   "f": "Film",
+   "l": "Japanese",
+   "w": "Netflix / Max (varies by country)"
+  },
+  {
+   "i": 122,
+   "n": "Parasite · Oldboy · Memories of Murder",
+   "f": "Film",
+   "l": "Korean",
+   "w": "Various"
+  },
+  {
+   "i": 123,
+   "n": "Farewell My Concubine · In the Mood for Love",
+   "f": "Film",
+   "l": "Chinese",
+   "w": "Various"
+  },
+  {
+   "i": 124,
+   "n": "A Separation · Children of Heaven · Taste of Cherry",
+   "f": "Film",
+   "l": "Persian",
+   "w": "Various"
+  },
+  {
+   "i": 125,
+   "n": "Wadjda · Capernaum",
+   "f": "Film",
+   "l": "Arabic",
+   "w": "Various"
+  },
+  {
+   "i": 126,
+   "n": "The 400 Blows · Amélie",
+   "f": "Film",
+   "l": "French",
+   "w": "Various"
+  },
+  {
+   "i": 127,
+   "n": "Metropolis · Nosferatu · Battleship Potemkin · The Kid",
+   "f": "Film",
+   "l": "Silent",
+   "w": "Internet Archive (public domain)"
+  },
+  {
+   "i": 128,
+   "n": "The Lives of Others · Run Lola Run",
+   "f": "Film",
+   "l": "German",
+   "w": "Various"
+  },
+  {
+   "i": 129,
+   "n": "Pan's Labyrinth · Roma · Amores Perros",
+   "f": "Film",
+   "l": "Spanish",
+   "w": "Netflix (Roma) / various"
+  },
+  {
+   "i": 130,
+   "n": "Stalker · Come and See",
+   "f": "Film",
+   "l": "Russian",
+   "w": "Mosfilm's official YouTube channel (check availability in your region)"
+  },
+  {
+   "i": 131,
+   "n": "Uncle Boonmee Who Can Recall His Past Lives",
+   "f": "Film",
+   "l": "Thai",
+   "w": "MUBI / rentals"
+  },
+  {
+   "i": 132,
+   "n": "Character (Karakter, 1997)",
+   "f": "Film",
+   "l": "Dutch",
+   "w": "Rentals"
+  }
+ ],
+ "freeLibs": [
+  {
+   "i": 0,
+   "n": "Project Gutenberg",
+   "d": "Global · 75,000+ public-domain e-books"
+  },
+  {
+   "i": 1,
+   "n": "Standard Ebooks",
+   "d": "Beautifully formatted public-domain books"
+  },
+  {
+   "i": 2,
+   "n": "Internet Archive & Open Library",
+   "d": "Borrow books, films, old radio"
+  },
+  {
+   "i": 3,
+   "n": "LibriVox",
+   "d": "Free public-domain audiobooks"
+  },
+  {
+   "i": 4,
+   "n": "Wikisource",
+   "d": "Original texts in dozens of languages"
+  },
+  {
+   "i": 5,
+   "n": "National Digital Library of India",
+   "d": "Indian academic & literary resources"
+  },
+  {
+   "i": 6,
+   "n": "Hindi Samay",
+   "d": "Hindi literature (prose, plays, poetry)"
+  },
+  {
+   "i": 7,
+   "n": "Kavita Kosh & Gadya Kosh",
+   "d": "Hindi poetry & prose encyclopedia"
+  },
+  {
+   "i": 8,
+   "n": "Rekhta / Hindwi / Rekhta Gujarati",
+   "d": "Urdu, Hindi, Gujarati literature"
+  },
+  {
+   "i": 9,
+   "n": "Project Madurai",
+   "d": "Tamil classics e-texts"
+  },
+  {
+   "i": 10,
+   "n": "Pratilipi",
+   "d": "Read & publish in 12 Indian languages"
+  },
+  {
+   "i": 11,
+   "n": "Folger Shakespeare",
+   "d": "All Shakespeare, free & annotated"
+  },
+  {
+   "i": 12,
+   "n": "Poetry Foundation",
+   "d": "Poems & essays in English"
+  },
+  {
+   "i": 13,
+   "n": "Aozora Bunko",
+   "d": "Japanese public-domain literature"
+  },
+  {
+   "i": 14,
+   "n": "LTI Korea Digital Library",
+   "d": "Korean literature in translation"
+  },
+  {
+   "i": 15,
+   "n": "Chinese Text Project",
+   "d": "Classical Chinese texts"
+  },
+  {
+   "i": 16,
+   "n": "Ganjoor",
+   "d": "Persian poetry (Ferdowsi, Rumi, Hafez, Saadi…)"
+  },
+  {
+   "i": 17,
+   "n": "Hindawi",
+   "d": "Free Arabic books"
+  },
+  {
+   "i": 18,
+   "n": "Gallica (BnF)",
+   "d": "French national library digital collection"
+  },
+  {
+   "i": 19,
+   "n": "Projekt Gutenberg-DE",
+   "d": "German literature"
+  },
+  {
+   "i": 20,
+   "n": "Biblioteca Virtual Miguel de Cervantes",
+   "d": "Spanish & Latin American literature"
+  },
+  {
+   "i": 21,
+   "n": "DBNL",
+   "d": "Dutch literature library"
+  },
+  {
+   "i": 22,
+   "n": "FEB (Fundamental Electronic Library)",
+   "d": "Russian literature"
+  },
+  {
+   "i": 23,
+   "n": "Vajirayana Digital Library",
+   "d": "Thai literature & historical texts"
+  },
+  {
+   "i": 24,
+   "n": "WAVES (Prasar Bharati)",
+   "d": "Doordarshan & Akashvani archives"
+  },
+  {
+   "i": 25,
+   "n": "JustWatch",
+   "d": "Find where any film/series streams in your country"
+  }
+ ]
+}

@@ -1,0 +1,688 @@
+[
+ {
+  "i": 99,
+  "n": "Henrik Ibsen",
+  "g": "Norwegian",
+  "life": "A pharmacist's apprentice who became a theatre director, he lived in self-imposed exile in Italy and Germany for 27 years. He is called the father of modern realist drama.",
+  "k": "One door slam can start a revolution."
+ },
+ {
+  "i": 100,
+  "n": "James Joyce",
+  "g": "English (Ireland)",
+  "life": "He left Dublin for Trieste, Zurich and Paris, taught English, survived on patrons and suffered serious eye disease. Ulysses (1922) was banned for years in the US and UK.",
+  "k": "One city, one day, total attention."
+ },
+ {
+  "i": 101,
+  "n": "Samuel Beckett",
+  "g": "French/English (Ireland)",
+  "life": "An Irishman in Paris who served in the French Resistance and wrote mostly in French. Waiting for Godot (1953) changed theatre. He won the Nobel in 1969.",
+  "k": "Less: fewer words, more silence."
+ },
+ {
+  "i": 102,
+  "n": "Ferdowsi",
+  "g": "Persian (Iran)",
+  "life": "A landowner from Tus who spent about 30 years composing the Shahnameh, roughly 50,000 couplets of Persian myth and history, preserving the Persian language after the Arab conquest.",
+  "k": "Epic persistence: some works take a lifetime."
+ },
+ {
+  "i": 103,
+  "n": "Omar Khayyam",
+  "g": "Persian (Iran)",
+  "life": "A mathematician and astronomer who reformed the calendar. His quatrains (rubaiyat) became world-famous through Edward FitzGerald's 1859 English version.",
+  "k": "Brevity and doubt can be profound."
+ },
+ {
+  "i": 104,
+  "n": "Rumi",
+  "g": "Persian",
+  "life": "Born in Balkh (in present-day Afghanistan), he fled the Mongols with his family and became a scholar in Konya (Turkey). Meeting the wandering dervish Shams of Tabriz in 1244 turned him into a mystic poet. His followers founded the Mevlevi (whirling dervish) order.",
+  "k": "Teach through stories within stories; love as the subject of everything."
+ },
+ {
+  "i": 105,
+  "n": "Saadi Shirazi",
+  "g": "Persian (Iran)",
+  "life": "He travelled for decades across the Islamic world before returning to Shiraz. His lines on humanity ('Bani Adam', all humans are members of one body) are often quoted, including in connection with the United Nations.",
+  "k": "Travel and experience make wisdom literature."
+ },
+ {
+  "i": 106,
+  "n": "Hafez",
+  "g": "Persian (Iran)",
+  "life": "A poet of Shiraz who reportedly knew the Quran by heart (hafez means memoriser). His Divan is kept in many Iranian homes and opened at random for fal (divination).",
+  "k": "Layered meaning lets every reader find themselves."
+ },
+ {
+  "i": 107,
+  "n": "Sadegh Hedayat",
+  "g": "Persian (Iran)",
+  "life": "Studied in Europe, translated Kafka, and wrote The Blind Owl (1937), a dark surrealist landmark of modern Persian fiction. He died in Paris.",
+  "k": "Dream logic can open new paths for a literature."
+ },
+ {
+  "i": 108,
+  "n": "Forough Farrokhzad",
+  "g": "Persian (Iran)",
+  "life": "Married at 16, she later divorced and wrote frank poetry of female experience. She made the acclaimed documentary The House Is Black (1962) about a leper colony and died in a car crash at 32.",
+  "k": "Poetry and documentary share an honest gaze."
+ },
+ {
+  "i": 109,
+  "n": "Asghar Farhadi",
+  "g": "Persian (Iran)",
+  "life": "He began writing radio dramas and TV series, then wrote and directed moral-dilemma dramas. A Separation (2011) and The Salesman (2016) each won the Oscar for Best Foreign Language Film.",
+  "k": "Domestic situations with no clear villain create gripping drama."
+ },
+ {
+  "i": 110,
+  "n": "Kahlil Gibran",
+  "g": "Arabic/English (Lebanon)",
+  "life": "Emigrated from Lebanon to Boston as a child, he became a painter and poet. The Prophet (1923) has sold millions of copies and has never been out of print.",
+  "k": "Short prose-poems on life's big questions reach every generation."
+ },
+ {
+  "i": 111,
+  "n": "Taha Hussein",
+  "g": "Arabic (Egypt)",
+  "life": "Blind from early childhood, he studied at al-Azhar and the Sorbonne, became Egypt's Minister of Education and championed free schooling. He was called the 'Dean of Arabic Literature'.",
+  "k": "Disability is no barrier; memoir can educate a nation."
+ },
+ {
+  "i": 112,
+  "n": "Naguib Mahfouz",
+  "g": "Arabic (Egypt)",
+  "life": "A civil servant for most of his life, he wrote Cairo street life into epic novels and in 1988 became the first Arab writer to win the Nobel. In 1994 an extremist stabbed him in the neck; he survived but struggled to write by hand afterwards.",
+  "k": "One city's alleys can hold an entire civilisation."
+ },
+ {
+  "i": 113,
+  "n": "Tawfiq al-Hakim",
+  "g": "Arabic (Egypt)",
+  "life": "A pioneer of modern Arabic drama, he studied law in Paris and spent his nights in its theatres. He wrote plays drawing on myth and the absurd.",
+  "k": "Bring world theatre techniques home to your own language."
+ },
+ {
+  "i": 114,
+  "n": "Mahmoud Darwish",
+  "g": "Arabic (Palestine)",
+  "life": "His village was destroyed in 1948. He was repeatedly arrested, lived in exile in Beirut, Paris and elsewhere, and became the national poet of Palestine.",
+  "k": "Personal loss and collective history can merge in one voice."
+ },
+ {
+  "i": 115,
+  "n": "Nizar Qabbani",
+  "g": "Arabic (Syria)",
+  "life": "A Syrian diplomat whose love poems made him a pop-culture poet; many were set to music by great Arab singers. His sister's tragic death shaped his poetry of women's freedom.",
+  "k": "Write in the language people speak and sing."
+ },
+ {
+  "i": 116,
+  "n": "Murasaki Shikibu",
+  "g": "Japanese",
+  "life": "A lady-in-waiting at the Heian court who wrote The Tale of Genji, about 54 chapters on love, politics and impermanence, often called the world's first novel. Even her real name is unknown; 'Murasaki' comes from a character.",
+  "k": "Psychological detail and impermanence (mono no aware)."
+ },
+ {
+  "i": 117,
+  "n": "Matsuo Bashō",
+  "g": "Japanese",
+  "life": "A samurai's son who became a poet, he lived in a small hut named for a banana plant (bashō) and walked thousands of kilometres. His travel diary mixes prose and haiku.",
+  "k": "Observe one moment completely."
+ },
+ {
+  "i": 118,
+  "n": "Natsume Sōseki",
+  "g": "Japanese",
+  "life": "He studied in London on a government scholarship and was miserable there, then left a university post to write novels full-time for a newspaper. His portrait appeared on the 1,000-yen note.",
+  "k": "Humour and loneliness can coexist; an animal narrator can satirise society."
+ },
+ {
+  "i": 119,
+  "n": "Ryūnosuke Akutagawa",
+  "g": "Japanese",
+  "life": "A master of the short story who reworked old tales. His 'In a Grove' (with 'Rashōmon') became Kurosawa's film Rashomon. He took his own life at 35, and Japan's top literary prize is named after him.",
+  "k": "Multiple contradictory testimonies make an unforgettable structure."
+ },
+ {
+  "i": 120,
+  "n": "Yasunari Kawabata",
+  "g": "Japanese",
+  "life": "Orphaned young, he wrote spare, lyrical novels of beauty and loss and in 1968 became the first Japanese writer to win the Nobel. He also wrote ultra-short 'palm-of-the-hand' stories.",
+  "k": "White space and suggestion are part of the writing."
+ },
+ {
+  "i": 121,
+  "n": "Yukio Mishima",
+  "g": "Japanese",
+  "life": "A prolific novelist, playwright, actor and bodybuilder, he was nominated for the Nobel. In 1970 he staged a failed coup at a military headquarters and died by ritual suicide.",
+  "k": "Beauty, obsession and death as recurring themes; a total commitment to style."
+ },
+ {
+  "i": 122,
+  "n": "Osamu Tezuka",
+  "g": "Japanese",
+  "life": "Trained as a medical doctor, he became the 'god of manga' and created Astro Boy, Kimba and Black Jack. He brought cinematic techniques to comics and helped found TV anime.",
+  "k": "Visual storytelling is literature too; be prolific."
+ },
+ {
+  "i": 123,
+  "n": "Haruki Murakami",
+  "g": "Japanese",
+  "life": "He ran the jazz bar Peter Cat in Tokyo and decided to write a novel while watching a baseball game in 1978. He is a marathon runner who writes early every morning, and has translated American fiction into Japanese.",
+  "k": "Routine and endurance are the writer's training."
+ },
+ {
+  "i": 124,
+  "n": "Yun Dong-ju",
+  "g": "Korean",
+  "life": "A poet who wrote in Korean during Japanese colonial rule, when the language was suppressed. Arrested while studying in Japan, he died in Fukuoka prison at 27. His collection was published after his death and he is now beloved in Korea.",
+  "k": "Writing in your mother tongue can be an act of resistance."
+ },
+ {
+  "i": 125,
+  "n": "Han Kang",
+  "g": "Korean",
+  "life": "The daughter of novelist Han Seung-won, she grew up partly in Gwangju, the site of the 1980 massacre she later wrote about. The Vegetarian (trans. Deborah Smith) won the International Booker in 2016, and in 2024 she became the first Korean and first Asian woman to win the Nobel Prize in Literature.",
+  "k": "Write trauma with poetic restraint."
+ },
+ {
+  "i": 126,
+  "n": "Shin Kyung-sook",
+  "g": "Korean",
+  "life": "She left her rural village to work in a factory in Seoul while attending night school. Please Look After Mom, about a family searching for their lost mother, became a global bestseller.",
+  "k": "Guilt and family love are universal currency."
+ },
+ {
+  "i": 127,
+  "n": "Bong Joon-ho",
+  "g": "Korean",
+  "life": "A sociology graduate who made short films before features. Parasite (2019, co-written with Han Jin-won) won the Palme d'Or and four Oscars including Best Original Screenplay, the first non-English-language film to win Best Picture.",
+  "k": "Genre entertainment can carry sharp class commentary."
+ },
+ {
+  "i": 128,
+  "n": "Hwang Dong-hyuk",
+  "g": "Korean",
+  "life": "He wrote Squid Game around 2008–09 while struggling financially; studios rejected it for a decade until Netflix produced it in 2021. It became Netflix's most-watched series and won him an Emmy for directing.",
+  "k": "A great idea's time may come later; keep it alive."
+ },
+ {
+  "i": 129,
+  "n": "Cao Xueqin",
+  "g": "Chinese",
+  "life": "Born into a powerful family that lost its fortune when he was a boy, he wrote Dream of the Red Chamber in poverty. It drew on his memories of lost wealth and remained unfinished at his death.",
+  "k": "Write the world you lost."
+ },
+ {
+  "i": 130,
+  "n": "Lu Xun",
+  "g": "Chinese",
+  "life": "He went to Japan to study medicine. After seeing a lantern slide of Chinese onlookers watching an execution with indifference, he decided to heal minds through literature instead. 'A Madman's Diary' (1918) launched modern vernacular Chinese fiction.",
+  "k": "Write to wake people up."
+ },
+ {
+  "i": 131,
+  "n": "Eileen Chang (Zhang Ailing)",
+  "g": "Chinese",
+  "life": "A literary star in wartime Shanghai, she later moved to the US and lived reclusively in Los Angeles. Ang Lee filmed her story Lust, Caution (2007).",
+  "k": "Romance stories can expose war, money and power."
+ },
+ {
+  "i": 132,
+  "n": "Mo Yan",
+  "g": "Chinese",
+  "life": "A farm boy who joined the army and wrote under a pen name meaning 'don't speak'. His Red Sorghum became Zhang Yimou's film, and he won the Nobel in 2012.",
+  "k": "Rural folklore plus hallucinatory realism makes a unique voice."
+ },
+ {
+  "i": 133,
+  "n": "Yu Hua",
+  "g": "Chinese",
+  "life": "He worked as a dentist for five years, then became a writer. To Live, about a family surviving decades of upheaval, was filmed by Zhang Yimou.",
+  "k": "Endurance through history is a powerful emotional engine."
+ },
+ {
+  "i": 134,
+  "n": "Liu Cixin",
+  "g": "Chinese",
+  "life": "A computer engineer at a power plant who wrote science fiction in his spare time. The Three-Body Problem (trans. Ken Liu) won the Hugo Award in 2015, the first Asian winner for Best Novel, and became series on Tencent and Netflix.",
+  "k": "Your technical day job can fuel big ideas."
+ },
+ {
+  "i": 135,
+  "n": "Sunthorn Phu",
+  "g": "Thai",
+  "life": "A royal court poet whose fortunes rose and fell with kings. He was jailed, became a monk and travelled. His epic Phra Aphai Mani is a Thai classic, and UNESCO honoured him on his 200th birth anniversary in 1986.",
+  "k": "Fantasy epics and travel poems can define a nation's imagination."
+ },
+ {
+  "i": 136,
+  "n": "Kukrit Pramoj",
+  "g": "Thai",
+  "life": "A royal-descended journalist, novelist and politician who served as Prime Minister of Thailand (1975–76). He also acted alongside Marlon Brando in The Ugly American (1963). Four Reigns follows a woman's life across four kings.",
+  "k": "One woman's life can mirror a nation's history."
+ },
+ {
+  "i": 137,
+  "n": "Chart Korbjitti",
+  "g": "Thai",
+  "life": "Twice winner of the S.E.A. Write Award, he writes about rural Thais crushed by social judgment. He also ran a small publishing house.",
+  "k": "Gossip and judgment by a community can be a villain."
+ },
+ {
+  "i": 138,
+  "n": "Usman Awang",
+  "g": "Malay (Malaysia)",
+  "life": "A former policeman and journalist who became one of Malaysia's most loved poets, writing on humanity and social justice. He was named National Laureate (Sasterawan Negara) in 1983.",
+  "k": "Poetry of common humanity bridges ethnic divides."
+ },
+ {
+  "i": 139,
+  "n": "A. Samad Said",
+  "g": "Malay (Malaysia)",
+  "life": "He grew up in Singapore during the Japanese occupation, became a journalist and wrote Salina, about the poor after the war. He was named National Laureate (Sasterawan Negara) in the mid-1980s and later became a public activist.",
+  "k": "Post-war poverty stories capture a society's soul."
+ },
+ {
+  "i": 140,
+  "n": "P. Ramlee",
+  "g": "Malay (Malaysia)",
+  "life": "An actor, director, singer, composer and screenwriter, the icon of the golden age of Malay cinema in Singapore. He made comedies and dramas still watched today.",
+  "k": "A complete entertainer can write, compose and direct."
+ },
+ {
+  "i": 141,
+  "n": "Pramoedya Ananta Toer",
+  "g": "Indonesian",
+  "life": "Jailed by the Dutch, then by Suharto's regime. On the prison island of Buru (1969–79), denied paper at first, he told the stories of his Buru Quartet orally to fellow prisoners before he could write them down.",
+  "k": "Stories can be composed and kept alive by voice alone."
+ },
+ {
+  "i": 142,
+  "n": "Homer",
+  "g": "Greek",
+  "life": "Tradition pictures a blind bard. Scholars debate whether 'Homer' was one poet or a tradition. The epics were composed orally before being written down.",
+  "k": "Repetition, epithets and episodes: the original serial storytelling."
+ },
+ {
+  "i": 143,
+  "n": "Nikos Kazantzakis",
+  "g": "Greek",
+  "life": "A Cretan philosopher-traveller who wrote Zorba the Greek and The Last Temptation of Christ. His tombstone reads 'I hope for nothing. I fear nothing. I am free.'",
+  "k": "Larger-than-life characters embody philosophies."
+ },
+ {
+  "i": 144,
+  "n": "Orhan Pamuk",
+  "g": "Turkish",
+  "life": "He studied architecture and painting, then turned to writing novels of Istanbul between East and West. He faced charges for remarks on history and won the Nobel in 2006. He also founded the Museum of Innocence.",
+  "k": "A city's melancholy (hüzün) can be a theme."
+ },
+ {
+  "i": 145,
+  "n": "Milan Kundera",
+  "g": "Czech/French",
+  "life": "Expelled from the Communist Party, his books were banned after 1968. He emigrated to France in 1975 and later wrote in French.",
+  "k": "Novels can be essays and stories at once."
+ },
+ {
+  "i": 146,
+  "n": "Wole Soyinka",
+  "g": "English (Nigeria)",
+  "life": "A playwright imprisoned for 22 months during the Nigerian Civil War, much of it in solitary confinement. In 1986 he became the first African to win the Nobel Prize in Literature.",
+  "k": "Mix Yoruba myth with modern theatre."
+ },
+ {
+  "i": 147,
+  "n": "Ngũgĩ wa Thiong'o",
+  "g": "Gikuyu/English (Kenya)",
+  "life": "After his community theatre angered the government he was jailed without trial (1977–78), and he wrote the novel Devil on the Cross on prison toilet paper. He then abandoned English for Gikuyu to 'decolonise the mind'.",
+  "k": "Choosing your language is a political and creative decision."
+ },
+ {
+  "i": 148,
+  "n": "Laxmi Prasad Devkota",
+  "g": "Nepali",
+  "life": "Called Mahakavi (great poet), he wrote Muna Madan, a long ballad about a migrant who leaves his wife to earn in Lhasa, in folk jhyaure rhythm. It is one of Nepal's best-selling books.",
+  "k": "Folk meter makes poetry belong to everyone."
+ },
+ {
+  "i": 149,
+  "n": "Martin Wickramasinghe",
+  "g": "Sinhala (Sri Lanka)",
+  "life": "Largely self-educated, a journalist and editor, he wrote Gamperaliya, a novel of village change that Lester James Peries filmed in 1963–64.",
+  "k": "Social change seen through one family."
+ },
+ {
+  "i": 150,
+  "n": "Humayun Ahmed",
+  "g": "Bengali (Bangladesh)",
+  "life": "A chemistry professor who became Bangladesh's best-selling novelist. He also wrote TV dramas such as Kothao Keu Nei and directed films. His father was killed in the 1971 war.",
+  "k": "Recurring characters build lifelong readers."
+ },
+ {
+  "i": 151,
+  "n": "Bapsi Sidhwa",
+  "g": "English (Pakistan)",
+  "life": "A Parsi writer from Lahore who survived childhood polio. Ice Candy Man (Cracking India), about Partition seen by a Parsi girl, was filmed by Deepa Mehta as Earth (1998).",
+  "k": "An outsider's view of a conflict is powerful."
+ },
+ {
+  "i": 152,
+  "n": "Charles Bukowski",
+  "g": "English (USA)",
+  "life": "Born in Andernach, Germany, and raised in Los Angeles by a violent father, Bukowski drifted through cheap rooms, bars and dead-end jobs, and spent more than a decade as a US Postal Service clerk. He wrote poems at night and published in small magazines. In 1969 his publisher John Martin of Black Sparrow Press offered him $100 a month for life to quit the post office and write. He did, and wrote his first novel, 'Post Office' (1971), in a few weeks. He published thousands of poems, became a cult figure in the US and Europe, and championed the forgotten novelist John Fante.",
+  "k": "Write plainly about the life you actually live: work, failure, money, loneliness. Plain words and short lines can carry raw feeling; but notice how much he wrote, every night, for decades."
+ },
+ {
+  "i": 153,
+  "n": "John Fante",
+  "g": "English (USA)",
+  "life": "The son of an Italian immigrant bricklayer in Colorado, Fante moved to Los Angeles to become a writer and wrote 'Ask the Dust' (1939), about the broke, proud young writer Arturo Bandini. It sold poorly and he worked for decades as a Hollywood screenwriter. Bukowski, who called Fante his god, persuaded Black Sparrow Press to reissue his novels in 1980. By then diabetes had left Fante blind; he dictated his last novel, 'Dreams from Bunker Hill' (1982), to his wife Joyce.",
+  "k": "Write with heat about longing and failure. Books can be rediscovered decades later: do the work, and let it outlive the market."
+ },
+ {
+  "i": 154,
+  "n": "Jack Kerouac",
+  "g": "English (USA)",
+  "life": "Born to French-Canadian parents in Lowell, Massachusetts, Kerouac went to Columbia on a football scholarship, dropped out, and fell in with Allen Ginsberg and William S. Burroughs: the core of the Beat Generation. In April 1951 he typed a draft of 'On the Road' in about three weeks on a long taped-together scroll, a method he called spontaneous prose. Publishers rejected it for six years and it went through heavy revision before it appeared in 1957 and made him famous.",
+  "k": "Momentum matters: draft fast to catch the energy. But the famous 'spontaneous' book was revised for years before publication."
+ },
+ {
+  "i": 155,
+  "n": "Allen Ginsberg",
+  "g": "English (USA)",
+  "life": "Born in New Jersey to a poet father and a mother with severe mental illness, Ginsberg read 'Howl' aloud at the Six Gallery in San Francisco in 1955. Lawrence Ferlinghetti's City Lights published it in 1956; customs and police seized copies, and in 1957 a judge ruled the poem was not obscene, a landmark for free expression. In 1962–63 he travelled through India, wrote 'Indian Journals', and met the Bengali Hungry Generation poets in Calcutta.",
+  "k": "Write in long, breath-length lines and read your work aloud in public. Poetry can be performance, testimony and protest at once."
+ },
+ {
+  "i": 156,
+  "n": "William S. Burroughs",
+  "g": "English (USA)",
+  "life": "A Harvard graduate from a wealthy St. Louis family, Burroughs lived as an addict in New York, Mexico and Tangier. 'Naked Lunch' (Paris, 1959) was assembled from fragments with help from Kerouac and Ginsberg and faced an obscenity trial in Boston. With the painter Brion Gysin he developed the cut-up technique: cutting texts apart and rearranging them to find new meanings.",
+  "k": "Use constraints and experiments (like cut-ups) to break your habits and surprise yourself."
+ },
+ {
+  "i": 157,
+  "n": "Lawrence Ferlinghetti",
+  "g": "English (USA)",
+  "life": "A Navy veteran with a doctorate from the Sorbonne, Ferlinghetti co-founded City Lights bookstore in San Francisco in 1953 and its publishing house, which printed 'Howl'. He was arrested for selling it and won the obscenity case. His own collection 'A Coney Island of the Mind' (1958) became one of the best-selling American poetry books.",
+  "k": "Writers can build the platforms (presses, bookshops, readings) that give others a voice."
+ },
+ {
+  "i": 158,
+  "n": "Raymond Carver",
+  "g": "English (USA)",
+  "life": "The son of a sawmill worker in Oregon, Carver married at 19, had two children by 20, and wrote between jobs as a janitor, delivery man and textbook editor, which is why he wrote short stories: they could be finished in the time he had. Alcoholism nearly destroyed him; he stopped drinking in 1977. His editor Gordon Lish cut some stories heavily, creating the famous minimalist style; 'Cathedral' (1983) showed a warmer, fuller voice.",
+  "k": "Small lives deserve big attention. Cut until every sentence works, and let what is left unsaid carry the weight."
+ },
+ {
+  "i": 159,
+  "n": "Hunter S. Thompson",
+  "g": "English (USA)",
+  "life": "From Louisville, Kentucky, Thompson rode with the Hells Angels for a year to write 'Hell's Angels' (1966). His 1970 article 'The Kentucky Derby Is Decadent and Depraved' was called 'gonzo' journalism: the reporter becomes a wild, first-person character in the story. 'Fear and Loathing in Las Vegas' (1971) mixed reporting with fiction.",
+  "k": "A strong first-person voice can make reporting electric, but be honest with readers about where fact ends and invention begins."
+ },
+ {
+  "i": 160,
+  "n": "Sylvia Plath",
+  "g": "English (USA)",
+  "life": "A brilliant student from Boston, Plath went to Smith College and to Cambridge on a Fulbright, married the poet Ted Hughes, and attended Robert Lowell's poetry class in Boston alongside Anne Sexton. She published her novel 'The Bell Jar' in 1963 under a pen name and died that year at 30. 'Ariel' (1965) made her one of the most important confessional poets, and her 'Collected Poems' won the Pulitzer Prize in 1982, the first given posthumously for poetry.",
+  "k": "Private experience can become powerful art when it is shaped by strict control of sound, image and form."
+ },
+ {
+  "i": 161,
+  "n": "Anne Sexton",
+  "g": "English (USA)",
+  "life": "A suburban housewife in Massachusetts, Sexton began writing poetry in her late twenties after her therapist suggested it. She studied in workshops with Robert Lowell, alongside Plath, and won the Pulitzer Prize in 1967 for 'Live or Die'.",
+  "k": "It is never too late to start, and workshops with serious peers can speed your growth."
+ },
+ {
+  "i": 162,
+  "n": "J. D. Salinger",
+  "g": "English (USA)",
+  "life": "A New Yorker who landed on Utah Beach on D-Day and carried chapters of his novel through the war, Salinger published 'The Catcher in the Rye' in 1951. Its teenage narrator Holden Caulfield made it one of the most read novels of the century. Salinger then withdrew to rural New Hampshire and published nothing after 1965.",
+  "k": "A distinctive first-person voice (slang, contradictions, private jokes) can carry an entire novel."
+ },
+ {
+  "i": 163,
+  "n": "Kurt Vonnegut",
+  "g": "English (USA)",
+  "life": "As an American prisoner of war in Dresden in 1945, Vonnegut survived the firebombing in an underground meat locker of a slaughterhouse. He worked in public relations at General Electric while selling stories to magazines. It took him over twenty years to write about Dresden: 'Slaughterhouse-Five' (1969) mixed war, science fiction and dark comedy.",
+  "k": "Humour can carry horror. Use plain sentences, and give readers as much information as possible as soon as possible."
+ },
+ {
+  "i": 164,
+  "n": "James Baldwin",
+  "g": "English (USA)",
+  "life": "Raised in Harlem, Baldwin was a teenage preacher before turning to writing. In 1948 he moved to Paris to escape American racism and wrote 'Go Tell It on the Mountain' (1953). His essays in 'Notes of a Native Son' and 'The Fire Next Time' (1963) made him one of the great moral voices of the civil-rights era.",
+  "k": "The essay can be personal and political at once. Write with clarity and moral courage."
+ },
+ {
+  "i": 165,
+  "n": "John Steinbeck",
+  "g": "English (USA)",
+  "life": "From Salinas, California, Steinbeck worked as a farm labourer and visited migrant workers' camps during the Depression to research 'The Grapes of Wrath' (1939), which won the Pulitzer Prize and caused a national debate. He won the Nobel Prize in 1962.",
+  "k": "Go and live among the people you write about. Research becomes empathy on the page."
+ },
+ {
+  "i": 166,
+  "n": "William Faulkner",
+  "g": "English (USA)",
+  "life": "Faulkner set most of his work in an invented Mississippi county, Yoknapatawpha. He said he wrote 'As I Lay Dying' (1930) in about six weeks while working night shifts at a power plant. He also worked as a Hollywood screenwriter and won the Nobel Prize in 1949.",
+  "k": "Invent a world you can return to. Try telling one story through many narrators."
+ },
+ {
+  "i": 167,
+  "n": "Truman Capote",
+  "g": "English (USA)",
+  "life": "Born in New Orleans, Capote was a literary star by his twenties. After reading about a family murdered in Kansas in 1959, he spent six years on the case, with his friend Harper Lee helping in the early research, and wrote 'In Cold Blood' (1966), a 'nonfiction novel'.",
+  "k": "Fiction techniques can make true stories gripping, but accuracy must come first."
+ },
+ {
+  "i": 168,
+  "n": "Joan Didion",
+  "g": "English (USA)",
+  "life": "From Sacramento, Didion won a Vogue essay contest and worked at the magazine in New York. Her essays in 'Slouching Towards Bethlehem' (1968) and 'The White Album' defined the cool, precise personal essay. She co-wrote screenplays with her husband John Gregory Dunne, and 'The Year of Magical Thinking' (2005), about his death, won the National Book Award.",
+  "k": "In 'Why I Write' she said she writes entirely to find out what she is thinking. Use writing as a way of thinking, not only of reporting thoughts."
+ },
+ {
+  "i": 169,
+  "n": "Ray Bradbury",
+  "g": "English (USA)",
+  "life": "Too poor for college, Bradbury educated himself in public libraries. He wrote the first version of 'Fahrenheit 451' on a coin-operated rented typewriter in the basement of UCLA's library, paying ten cents per half hour. For years he wrote a short story every week.",
+  "k": "Write a lot: a short story a week for a year makes it very hard to write 52 bad ones."
+ },
+ {
+  "i": 170,
+  "n": "Flannery O'Connor",
+  "g": "English (USA)",
+  "life": "From Georgia, O'Connor studied at the Iowa Writers' Workshop. Diagnosed with lupus at 25, she lived on her mother's farm raising peacocks and wrote darkly comic Southern Gothic stories about violence and grace. Her essays on craft are collected in 'Mystery and Manners'.",
+  "k": "Shock can reveal character. Her craft essays are among the best on writing fiction."
+ },
+ {
+  "i": 171,
+  "n": "Harper Lee",
+  "g": "English (USA)",
+  "life": "An airline reservations clerk in New York, Lee received an unusual Christmas gift in 1956: friends gave her a year's wages so she could write full time. The result, 'To Kill a Mockingbird' (1960), won the Pulitzer Prize and has sold tens of millions of copies.",
+  "k": "Time is the writer's raw material. Fellowships, patrons and savings that buy time can change everything."
+ },
+ {
+  "i": 172,
+  "n": "Tom Wolfe",
+  "g": "English (USA)",
+  "life": "A journalist with a doctorate from Yale, Wolfe led the 'New Journalism' of the 1960s: true stories told with scenes, dialogue, point of view and status details. 'The Right Stuff' (1979) chronicled the first American astronauts; 'The Bonfire of the Vanities' (1987) was his first novel.",
+  "k": "Report deeply enough and you can write true stories with all the tools of the novel."
+ },
+ {
+  "i": 173,
+  "n": "Gwendolyn Brooks",
+  "g": "English (USA)",
+  "life": "Raised in Chicago's South Side, Brooks published her first poem at 13. In 1950 she became the first Black writer to win the Pulitzer Prize, for 'Annie Allen'. Her poem 'We Real Cool' is one of the most taught poems in English.",
+  "k": "Write your own street. Rhythm and compression can make a few lines unforgettable."
+ },
+ {
+  "i": 174,
+  "n": "Henry Miller",
+  "g": "English (USA)",
+  "life": "A New Yorker who went to Paris in 1930, aged 38, with almost no money, Miller wrote 'Tropic of Cancer' (1934), an autobiographical novel so frank it was banned in the US until the 1960s. He was a major influence on the Beats and on Bukowski.",
+  "k": "Autobiographical fiction can be fearless; write as if no one is watching, then decide what to publish."
+ },
+ {
+  "i": 175,
+  "n": "F. Scott Fitzgerald",
+  "g": "English (USA)",
+  "life": "Fitzgerald became famous at 23 with 'This Side of Paradise' and named the 'Jazz Age'. 'The Great Gatsby' (1925) sold poorly in his lifetime; he wrote magazine stories and Hollywood scripts to pay debts and died believing himself a failure. Gatsby is now one of the most read American novels.",
+  "k": "Lyrical precision in every sentence, and a narrator (Nick) slightly outside the story, can make a short novel feel vast."
+ },
+ {
+  "i": 176,
+  "n": "Mark Twain",
+  "g": "English (USA)",
+  "life": "Samuel Clemens was a printer, a Mississippi riverboat pilot and a frontier journalist before becoming 'Mark Twain'. 'Adventures of Huckleberry Finn' (1884), told in a boy's vernacular voice, changed American prose. He also toured the world, including India in 1896.",
+  "k": "Write in the real voice of ordinary speech; humour and satire can carry serious criticism."
+ },
+ {
+  "i": 177,
+  "n": "Edgar Allan Poe",
+  "g": "English (USA)",
+  "life": "Orphaned young and always poor, Poe lived as a magazine editor and critic. He shaped the modern short story, invented the detective story with 'The Murders in the Rue Morgue' (1841), and in 'The Philosophy of Composition' argued that every element should serve a single effect.",
+  "k": "Decide the single effect you want and make every word serve it."
+ },
+ {
+  "i": 178,
+  "n": "Walt Whitman",
+  "g": "English (USA)",
+  "life": "A printer, teacher, journalist and Civil War hospital volunteer, Whitman self-published 'Leaves of Grass' in 1855 and kept expanding it all his life. Its long free-verse lines broke with rhyme and meter and influenced Ginsberg and much modern poetry.",
+  "k": "Free verse still needs rhythm: Whitman uses repetition, lists and breath."
+ },
+ {
+  "i": 179,
+  "n": "Emily Dickinson",
+  "g": "English (USA)",
+  "life": "Dickinson lived most of her life in her family home in Amherst, Massachusetts, and published only a handful of poems in her lifetime. After her death her sister found nearly 1,800 poems, with dashes, slant rhymes and startling images.",
+  "k": "Small forms can hold huge ideas. Compression and surprise matter more than length."
+ },
+ {
+  "i": 180,
+  "n": "Robert Frost",
+  "g": "English (USA)",
+  "life": "Frost failed as a farmer in New Hampshire and found his first success in England, publishing 'A Boy's Will' (1913) there. He went on to win four Pulitzer Prizes, writing in the rhythms of plain New England speech.",
+  "k": "Use traditional meter with natural, spoken sentences; simple surfaces can hide deep ambiguity."
+ },
+ {
+  "i": 181,
+  "n": "T. S. Eliot",
+  "g": "English (UK/USA)",
+  "life": "Born in St. Louis, Eliot moved to England, worked as a bank clerk at Lloyds and as an editor at Faber and Faber. 'The Waste Land' (1922), edited heavily by Ezra Pound, changed modern poetry. He won the Nobel Prize in 1948; his light verse became the musical 'Cats'.",
+  "k": "Collage voices, quotations and images; and accept a good editor's cuts."
+ },
+ {
+  "i": 182,
+  "n": "Jean-Paul Sartre",
+  "g": "French",
+  "life": "A philosopher, novelist and playwright, Sartre made existentialism a popular movement with the novel 'Nausea' (1938) and the play 'No Exit' (1944). He declined the Nobel Prize in 1964.",
+  "k": "Ideas can drive drama when characters are trapped and forced to choose."
+ },
+ {
+  "i": 183,
+  "n": "Malay Roy Choudhury",
+  "g": "Bengali",
+  "life": "A founder of the Hungry Generation (Hungryalist) movement in Bengal in 1961, Roy Choudhury wrote angry, experimental poetry against literary and social conventions. His poem 'Prachanda Boidyutik Chhutar' (Stark Electric Jesus) led to an obscenity case in 1964; he was convicted by a lower court and acquitted on appeal. Allen Ginsberg knew the Hungryalists during his time in India.",
+  "k": "Movements are made by writers who publish together, take risks and defend their work."
+ },
+ {
+  "i": 184,
+  "n": "Rajkamal Chaudhary",
+  "g": "Hindi",
+  "life": "Writing in Hindi and Maithili, Chaudhary was the rebel of 1960s Hindi literature, writing about sexuality, cities and alienation in a way that shocked readers. His poetry book 'Mukti Prasang' and novel 'Machhli Mari Hui' are counted among the boldest works of the time. He died at 37.",
+  "k": "Write about what your society refuses to discuss, with craft rather than shock alone."
+ },
+ {
+  "i": 185,
+  "n": "Gajanan Madhav Muktibodh",
+  "g": "Hindi",
+  "life": "A schoolteacher and journalist who lived in poverty in Madhya Pradesh, Muktibodh wrote long, dreamlike poems about the conscience of the middle class. His first collection, 'Chand ka Munh Tedha Hai', appeared only in 1964, the year he died, as he lay dying or just after his death. The long poem 'Andhere Mein' is a landmark of modern Hindi poetry.",
+  "k": "Long poems can hold a whole inner world; recognition may come late, so keep writing honestly."
+ },
+ {
+  "i": 186,
+  "n": "Dhoomil",
+  "g": "Hindi",
+  "life": "Sudama Pandey 'Dhoomil' worked as an electrical instructor in Varanasi and wrote sharp, angry political poems in plain speech. His collection 'Sansad se Sadak Tak' (1972) became a voice of disillusionment after independence. He received the Sahitya Akademi Award posthumously.",
+  "k": "Political poetry hits hardest in plain words and concrete images."
+ },
+ {
+  "i": 187,
+  "n": "Dushyant Kumar",
+  "g": "Hindi",
+  "life": "Based in Bhopal, Dushyant Kumar brought the ghazal into modern Hindi with 'Saaye Mein Dhoop' (1975), turning a love form into a voice of political protest. Lines like 'Ho gayi hai peer parvat si' are still quoted at rallies and in films.",
+  "k": "Old forms can carry new anger: change the subject, keep the music."
+ },
+ {
+  "i": 188,
+  "n": "Raghuvir Sahay",
+  "g": "Hindi",
+  "life": "A journalist and editor of the magazine 'Dinman', Sahay wrote spare, ironic poems about ordinary people and power. 'Log Bhool Gaye Hain' won the Sahitya Akademi Award.",
+  "k": "Journalism and poetry can feed each other: observe exactly, then compress."
+ },
+ {
+  "i": 189,
+  "n": "Kamleshwar",
+  "g": "Hindi",
+  "life": "A leader of the Nayi Kahani (New Story) movement with Mohan Rakesh and Rajendra Yadav, Kamleshwar edited the magazine 'Sarika', worked in Doordarshan and wrote for films; the film 'Aandhi' was based on his work. His novel 'Kitne Pakistan' won the Sahitya Akademi Award.",
+  "k": "Editors, screenwriters and fiction writers can be the same person; each skill strengthens the others."
+ },
+ {
+  "i": 190,
+  "n": "Namdeo Dhasal",
+  "g": "Marathi",
+  "life": "Raised in Mumbai's Kamathipura, Dhasal co-founded the Dalit Panthers in 1972. His first collection 'Golpitha' (1972) exploded Marathi poetry with the language and lives of the city's margins.",
+  "k": "Bring the language of your street into literature; it can change what literature is."
+ },
+ {
+  "i": 191,
+  "n": "Arun Kolatkar",
+  "g": "Marathi/English",
+  "life": "A graphic designer in Mumbai advertising, Kolatkar wrote in both Marathi and English. 'Jejuri' (1976), a sequence of poems about a visit to a temple town, won the Commonwealth Poetry Prize.",
+  "k": "Look at familiar places with a stranger's eye; a day trip can become a classic."
+ },
+ {
+  "i": 192,
+  "n": "Nissim Ezekiel",
+  "g": "Indian English",
+  "life": "A Mumbai teacher and editor, Ezekiel helped found modern Indian poetry in English. Poems like 'Night of the Scorpion' and his gently comic 'Very Indian Poems in Indian English' are widely taught; 'Latter-Day Psalms' won the Sahitya Akademi Award.",
+  "k": "Indian English is a language with its own music; use it with affection and precision."
+ },
+ {
+  "i": 193,
+  "n": "Gopaldas Neeraj",
+  "g": "Hindi",
+  "life": "Born near Etawah and long based in Aligarh, Neeraj was the star of the Hindi kavi sammelan stage and then one of Hindi cinema's finest lyricists: 'Kaarvaan guzar gaya' (Nai Umar Ki Nai Fasal), 'Likhe jo khat tujhe' (Kanyadaan), 'Phoolon ke rang se' and 'Shokhiyon mein ghola jaaye' (Prem Pujari), 'Ae bhai zara dekh ke chalo' (Mera Naam Joker). He received the Padma Shri and the Padma Bhushan. His poem 'Kuchh sapnon ke mar jaane se jeevan nahin mara karta hai' is still read to people facing failure.",
+  "k": "Write for the ear: a geet must sound right when spoken aloud on a stage. Simple words, deep feeling, a refrain the crowd can hold."
+ },
+ {
+  "i": 194,
+  "n": "Kunwar Narain",
+  "g": "Hindi",
+  "life": "A Lucknow poet of the 'Teesra Saptak' generation (1959), Kunwar Narain wrote calm, thoughtful poems that bring myth and history into the present. 'Atmajayee' (1965) retells the Nachiketa story from the Katha Upanishad as a modern search for meaning; 'Koi Doosra Nahin' won the Sahitya Akademi Award, and he received the Jnanpith Award. He also wrote short stories and film and art criticism.",
+  "k": "Retell an old story to ask a new question. Quiet, exact language can carry big ideas."
+ },
+ {
+  "i": 195,
+  "n": "Rahat Indori",
+  "g": "Urdu/Hindi",
+  "life": "From Indore, Rahat Indori taught Urdu literature and became one of the best-loved voices of the mushaira, known for bold, rhythmic couplets delivered with a performer's timing. He also wrote film songs, such as 'M Bole To' (Munna Bhai M.B.B.S.) and 'Chori chori jab nazrein mili' (Kareeb). His lines on courage and self-respect are quoted across India.",
+  "k": "A sher lives in performance: build to the last word, use pauses, and let the audience finish the thought."
+ },
+ {
+  "i": 196,
+  "n": "Munawwar Rana",
+  "g": "Urdu/Hindi",
+  "life": "Born in Raebareli and later based in Kolkata and Lucknow, Munawwar Rana turned the ghazal — once a form for lovers — towards the mother, family and the pain of migration. His long poem 'Muhajirnama' speaks for people who left home at Partition. 'Shahdaba' won the Sahitya Akademi Award in 2014. His simple Hindustani made Urdu poetry feel close to Hindi readers.",
+  "k": "Take a form and give it a new subject. Write about the people you actually love, in the words you actually speak."
+ }
+]

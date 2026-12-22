@@ -1,0 +1,12 @@
+const APP=process.env.APP_DIR||require("path").resolve(__dirname,"../../../../kathakaar")+"/"; const SHOTS=process.env.SHOTS||require("os").tmpdir()+"/kqd-shots/"; require("fs").mkdirSync(SHOTS,{recursive:true});
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];
+const ctx=await b.newContext();const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>sessionStorage.setItem('kq.intro','1'));
+await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(2500);
+const sw=ctx.serviceWorkers()[0]||await ctx.waitForEvent('serviceworker');
+console.log('sw quotes',await sw.evaluate(()=>self.KK&&self.KK.inspire.length), 'cache', await sw.evaluate(async()=>(await caches.keys()).join(',')));
+const q=await ctx.newPage();q.on('pageerror',e=>errs.push('offline:'+e.message));
+await q.addInitScript(()=>{sessionStorage.setItem('kq.intro','1');localStorage.setItem('kathakaar.v1',JSON.stringify({welcomed:true,lang:'hi'}))});
+await q.goto('file://'+APP+'KagazQalamDawaat-offline.html#/compass');await q.waitForTimeout(800);
+console.log('offline compass', (await q.textContent('#view h1')), '| sparks', !!(await q.evaluate(()=>window.KK.inspire.length)));
+console.log('ERRORS',JSON.stringify(errs));await b.close();})();

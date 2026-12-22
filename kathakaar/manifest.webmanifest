@@ -1,0 +1,30 @@
+{
+  "name": "Kagaz Qalam Dawaat — Self-Paced Writers' School",
+  "short_name": "Qalam Dawaat",
+  "description": "Learn story, screenplay, TV, documentary, short film and stand-up writing — Indian & global, offline.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1430",
+  "theme_color": "#0B1430",
+  "icons": [
+    {
+      "src": "img/kqd-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/kqd-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/kqd-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./index.html"
+}
