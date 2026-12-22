@@ -92,7 +92,7 @@ World, `docs/top100/*.json` → `build_top100.py` → `data-top100.js`; `v:"src"
 `toolkit` in data3.js), talks/podcasts, badges, backup import/export + backup nudge, feedback page (`#/feedback`,
 WhatsApp/email/copy; set `KK.feedbackTo` / `KK.feedbackForm` for a recipient), Grammar check in the Writing Desk
 (`data-grammar.js`: origins, hiErrors, enErrors — precision over coverage, test for false alarms), sound & vibration
-(WebAudio, no files; `FX()` settings in Settings; `sfx("tap"|"page"|"xp"|"level"|"ok"|"no"|"intro")`), page-turn
+(effects are WebAudio synth retuned to the theme key, D mixolydian; `FX()` = music/sound/haptic/vol; `sfx("tap"|"page"|"xp"|"level"|"ok"|"no"|"intro")`), page-turn
 leaf (`pageTurn()`), first-load splash in index.html (theme + language painted before load).
 Hindi content fields: research pages via `KK.resHi` (`build_research_hi.py` from `docs/hi-research/`), new writers carry
 `nh/gh/lifeHi/kHi`; module examples may carry a Hindi source `x[4]`, step examples a Hindi title `stepEx[3]`;
@@ -124,6 +124,15 @@ Screenshots go to `$SHOTS` (default `<tmp>/kqd-shots/`). Look at them before rep
 Live: **https://kagaz-qalam-dawaat.netlify.app** (renamed from kathakaar-writers-school, same site id). The old address
 is a separate redirect site built from `kathakaar-redirect/` (301 to the new name, plus a `sw.js` that clears old
 installed copies and moves open windows). Installed home-screen apps from the old address must be re-added.
+
+## Musical identity
+The owner's signature tune (made with Suno; source upload not in the repo) is cut into `kathakaar/audio/`, all about -18 LUFS:
+`kqd-opening.mp3` (first 6.2 s: full opening on a first visit and once a week), `kqd-mark.mp3` (2.35 s sound logo from the
+0.84 s hit: every other session), `kqd-levelup.mp3` (second rise), `kqd-close.mp3` (ending: Compass result, track finished),
+`kqd-theme.mp3` (full 16.8 s, "Play our theme" in Settings and the logo story). The opening's cues live in `CUTS` in app.js
+and follow the music's `currentTime` (`introClock`), with a timer fallback when sound is off or autoplay is blocked
+("♪ Tap for sound" hint). Offline file embeds opening, mark and level-up only. Rights, sonic-branding research and
+next ideas: `docs/musical-identity.md` (check the Suno plan the song was made on before any commercial use).
 
 ## Reviews and plans
 `docs/qa/ux-audit-3.md` (latest UX audit), `docs/phase2-readiness.md` (human-trial verdict),

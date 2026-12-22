@@ -359,7 +359,8 @@ AFTER.track = r => {
     const i=+b.dataset.done; S.done[id]=S.done[id]||[];
     if (!S.done[id].includes(i)) { S.done[id].push(i); addXP(20, "Lesson complete");
       if (T[id].mods) { const lv=T[id].mods[i].lv, [a,b]=lvDone(id,lv); if (a===b) setTimeout(()=>addXP(60, `${lvName(lv)} ${HI?"स्तर पूरा":"level complete"}! 🎉`), 700); }
-      if (S.done[id].length===T[id].lessons.length) setTimeout(()=>addXP(100, `${T[id].name} ${HI?"ट्रैक पूरा! 🎉":"track complete! 🎉"}`), 1400); }
+      if (S.done[id].length===T[id].lessons.length) { setTimeout(()=>addXP(100, `${T[id].name} ${HI?"ट्रैक पूरा! 🎉":"track complete! 🎉"}`), 1400);
+        setTimeout(()=>{ if (!$("#intro").classList.contains("on")) chime("close"); }, 2400); } }
     const d=b.closest("details"); d.classList.add("done"); d.querySelector(".num").textContent="✓"; b.textContent=HI?"पूरा ✓":"Completed ✓"; b.classList.remove("pri");
     refreshTrackHead(id);
   });
@@ -750,11 +751,12 @@ VIEWS.me = () => {
     <label>${HI?"लेखन-ख़ानों का फ़ॉन्ट (अभ्यास, बीट बोर्ड, स्प्रिंट)":"Font for writing boxes (exercises, Beat Board, sprints)"}</label><select id="mwrap">${fontOptions(S.font.wrap||"lora")}</select>
     <p class="tiny muted" style="margin:6px 0 0">${HI?"लेखन मेज़ में हर मोड (कहानी, पटकथा, स्टैंड-अप) का अपना फ़ॉन्ट, आकार और पंक्ति-अंतर चुनें। सभी फ़ॉन्ट मुफ़्त (SIL OFL) और ऑफ़लाइन हैं।":"In the Writing Desk, each mode (prose, screenplay, stand-up) has its own font, size and line spacing. All fonts are free (SIL OFL) and work offline."}</p>
     <h3 style="margin-top:14px">${Lh("Sound & vibration","आवाज़ और कंपन")}</h3>
-    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxs" ${FX().sound?"checked":""}> ${Lh("Soft sounds (logo opening, taps, XP, level-up)","हल्की आवाज़ें (लोगो खुलना, टैप, XP, नया लेवल)")}</label>
+    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxm" ${FX().music?"checked":""}> ${Lh("Opening music (our theme plays as the logo opens)","ओपनिंग संगीत (लोगो खुलते समय हमारी धुन)")}</label>
+    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxs" ${FX().sound?"checked":""}> ${Lh("Sound effects (taps, page turns, XP, level-up)","साउंड इफ़ेक्ट (टैप, पन्ना पलटना, XP, नया लेवल)")}</label>
     <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="fxh" ${FX().haptic?"checked":""}> ${Lh("Vibration on taps (Android phones)","टैप पर कंपन (Android फ़ोन)")}</label>
-    <label>${Lh("Volume","आवाज़ का स्तर")}</label><input type="range" id="fxv" min="0.1" max="1" step="0.1" value="${FX().vol}" style="width:100%;accent-color:var(--gold)">
-    <button class="btn sm" id="fxt" type="button">🔔 ${Lh("Try it","सुनकर देखें")}</button>
-    <p class="tiny muted" style="margin:6px 0 0">${Lh("iPhones don't allow websites to vibrate. Sounds play only after your first tap — browsers block sound before that.","iPhone पर वेबसाइटें कंपन नहीं कर सकतीं। आवाज़ आपके पहले टैप के बाद ही चलती है — ब्राउज़र उससे पहले आवाज़ रोकते हैं।")}</p>
+    <label for="fxv">${Lh("Volume (music and sound effects)","आवाज़ का स्तर (संगीत और इफ़ेक्ट)")}</label><input type="range" id="fxv" min="0.1" max="1" step="0.1" value="${FX().vol}" style="width:100%;accent-color:var(--gold)">
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" id="fxt" type="button">🔔 ${Lh("Try the sounds","इफ़ेक्ट सुनकर देखें")}</button>${themeBtn()}</div>
+    <p class="tiny muted" style="margin:6px 0 0">${Lh("Every sound is tuned to our theme, in the same key. iPhones don't allow websites to vibrate, and on an iPhone the music follows the phone's own volume buttons and silent switch. Music plays only after your first tap: browsers block sound before that.","हर आवाज़ हमारी धुन के ही सुर में है। iPhone पर वेबसाइटें कंपन नहीं कर सकतीं, और वहाँ संगीत फ़ोन के अपने वॉल्यूम बटन और साइलेंट स्विच से चलता है। संगीत आपके पहले टैप के बाद ही बजता है: ब्राउज़र उससे पहले आवाज़ रोकते हैं।")}</p>
     <h3 style="margin-top:14px">Backup (offline-safe)</h3><p class="small muted">Progress lives in this browser. Download a backup file to move to another device.</p>
     <div class="row"><button class="btn sm" id="mexp">⬇️ Export backup</button><label class="btn sm" style="margin:0;color:var(--ink)">⬆️ Import backup<input type="file" id="mimp" accept=".json" hidden></label><button class="btn sm" id="mreset">Reset all</button></div>
    </div>
@@ -771,11 +773,12 @@ VIEWS.me = () => {
 };
 AFTER.me = () => {
   $("#mname").oninput = e => { S.name=e.target.value; save(); }; notifWire();
+  $("#fxm").onchange = e => { FX().music = e.target.checked; save(); if (!FX().music) stopClip("open", 300), stopClip("mark", 300); };
   $("#fxs").onchange = e => { FX().sound = e.target.checked; save(); if (FX().sound) sfx("ok"); };
   $("#fxh").onchange = e => { FX().haptic = e.target.checked; save(); buzz(20); };
-  $("#fxv").oninput = e => { FX().vol = +e.target.value; save(); };
+  $("#fxv").oninput = e => { FX().vol = +e.target.value; save(); Object.keys(AUD).forEach(k => { if (!AUD[k].paused) try { AUD[k].volume = mVol(k); } catch(x){} }); };
   $("#fxv").onchange = () => sfx("xp");
-  $("#fxt").onclick = () => { sfx("intro"); setTimeout(()=>buzz([20,60,20]), 300); };
+  $("#fxt").onclick = () => { if (!FX().sound) return toast(Lh("Sound effects are off.","साउंड इफ़ेक्ट बंद हैं।")); ["tap","ok","xp"].forEach((k,i) => setTimeout(() => sfx(k), i*BEAT*1000)); }; /* on the theme's beat */
   const mc = $("#mcmp"); if (mc && S.compass) mc.onclick = e => { e.preventDefault(); CP = {i:0, a:{why:S.compass.why.slice(), what:S.compass.what.slice(), stage:S.compass.stage, time:S.compass.time, lang:S.compass.lang}}; location.hash = "#/compass"; };
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme=b.dataset.th; save(); go(); });
   $$("[data-mark]").forEach(b => b.onclick = () => { S.mark=b.dataset.mark; save(); const bi=$(".brand .kq-icon"); if (bi) bi.outerHTML = KK.iconOf(S.mark); go(); });
@@ -941,7 +944,9 @@ function brandStory(){
   return `<div class="card story-card" style="margin-top:16px"><div class="row" style="align-items:flex-start;gap:16px;flex-wrap:nowrap">
    <img class="kq-full" src="img/logo-full.jpg" alt="Kagaz Qalam Dawaat logo"><div><h3 style="margin-top:0">${HI?"हमारे नाम और लोगो की कहानी":"The story of our name & logo"}</h3>${intro}</div></div>
    <div class="grid" style="margin-top:12px;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${C.map(c=>`<div class="card" style="margin:0"><div class="row" style="gap:8px;align-items:center"><span style="font-size:1.6rem">${c[0]}</span><div><b>${c[1]}</b> <span class="tiny muted">· ${c[2]}</span></div></div><p class="small" style="margin:8px 0 6px">${c[3]}</p><p class="tiny muted" style="margin:0">✨ ${c[4]}</p></div>`).join("")}</div>
-   ${outro}</div>`;
+   ${outro}
+   <p>${HI?`<b>हमारी धुन।</b> इस ऐप की अपनी एक धुन है। लोगो खुलते समय उसके पहले सुर बजते हैं: धीमी शुरुआत कोरा पन्ना है, पहला बड़ा सुर वह पल है जब तस्वीर किताब से उठती है, और दूसरी उठान हमारा नाम लेकर आती है। हर टैप, हर सितारा और हर नया लेवल इसी सुर (D) में बजता है, ताकि पूरा ऐप एक ही कहानी जैसा सुनाई दे।`
+     :`<b>Our sound.</b> The app has its own tune. Its first notes play as the logo opens: the quiet start is the blank page, the first big note is the moment the picture rises out of the book, and the second rise carries our name. Every tap, star and new level is tuned to the same key (D), so the whole app sounds like one story.`}</p>${themeBtn()}</div>`;
 }
 const LOGO = KK.iconOf(S.mark || "a");
 
@@ -1094,10 +1099,13 @@ AFTER.talks = () => {
 };
 
 /* ---------------- living logo: the story opens with every action ---------------- */
-/* ---- Sound & touch feedback (soft, made in the browser, no audio files; both can be switched off in Settings) ---- */
+/* ---- Sound & touch feedback: soft effects made in the browser (tuned to the theme's key, D mixolydian) + the signature tune (audio/*.mp3).
+   Opening music, sound effects and vibration each have their own switch in Settings. ---- */
 const FX = () => { /* fills gaps too: old saved state or a backup may have no fx, or only part of it */
   const f = (S.fx && typeof S.fx === "object") ? S.fx : (S.fx = {});
-  if (typeof f.sound !== "boolean") f.sound = true; if (typeof f.haptic !== "boolean") f.haptic = true; if (!(f.vol > 0 && f.vol <= 1)) f.vol = 0.5; return f; };
+  if (typeof f.sound !== "boolean") f.sound = true; if (typeof f.haptic !== "boolean") f.haptic = true; if (!(f.vol > 0 && f.vol <= 1)) f.vol = 0.5;
+  if (typeof f.music !== "boolean") f.music = f.sound; /* the old "soft sounds" switch also covered the logo opening: someone who turned it off keeps a silent opening */
+  return f; };
 FX();
 let AC = null;
 function ac(){ if (!FX().sound) return null; try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch(e){ return null; } return AC; }
@@ -1115,15 +1123,58 @@ function flip(t0, dur, g){ const c = ac(); if (!c || c.state !== "running") retu
   f.type = "bandpass"; f.Q.value = 0.9; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(4200, t + dur*0.55); f.frequency.exponentialRampToValueAtTime(1500, t + dur);
   v.gain.value = (g||0.07) * FX().vol; src.connect(f).connect(v).connect(c.destination); src.start(t); }
 function buzz(p){ if (FX().haptic && navigator.vibrate) try { navigator.vibrate(p); } catch(e){} }
+/* warm, soft note: a sine with a faint octave above (like a small bell heard through paper) */
+function note(f, t0, dur, g, f2){ tone(f, t0, dur, "sine", g, f2); tone(f*2, t0, dur*0.6, "sine", (g||0.05)*0.18, f2 && f2*2); }
+/* notes of the theme's key, D mixolydian (D E F# G A B C) */
+const NT = {A3:220, C4:261.63, D4:293.66, E4:329.63, Fs4:369.99, G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.26, Fs5:739.99, G5:783.99, A5:880, C6:1046.5, D6:1174.66, E6:1318.51};
+const BEAT = 0.349; /* the theme's pulse, ~172 BPM */
 const SFX = {
-  tap:   () => { tone(1320, 0, 0.09, "sine", 0.05, 760); buzz(8); },                       /* a nib touching ink: tiny "plip" */
+  tap:   () => { note(NT.A5, 0, 0.11, 0.035, NT.D5); buzz(8); },                              /* a nib touching ink: a soft A falling to D */
   page:  () => { flip(0, 0.32, 0.07); rustle(0.30, 0.08, 0.035); buzz(6); },                /* a page turning: swish, then the leaf settles */
-  xp:    () => { tone(988, 0, 0.16, "triangle", 0.07); tone(1480, 0.09, 0.26, "sine", 0.06); buzz([10,40,14]); },  /* Sitara twinkles */
-  intro: () => { rustle(0, 0.45, 0.06); [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f, 0.5+i*0.16, 1.4, "sine", 0.05)); }, /* the book opens, a soft chime rises */
-  level: () => { [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f, i*0.11, 0.9, "triangle", 0.06)); buzz([20,60,20,60,40]); },
-  ok:    () => { tone(784, 0, 0.12, "sine", 0.06); tone(1175, 0.08, 0.2, "sine", 0.06); buzz(12); },
-  no:    () => { tone(330, 0, 0.18, "sine", 0.06, 262); buzz([30,50,30]); }
+  xp:    () => { note(NT.A5, 0, 0.18, 0.05); note(NT.D6, BEAT/2.5, 0.34, 0.045); buzz([10,40,14]); },  /* Sitara twinkles: A rising to high D */
+  intro: () => { rustle(0, 0.45, 0.06); [NT.D4,NT.A4,NT.D5,NT.E5].forEach((f,i)=>note(f, 0.5+i*BEAT/2, 1.4, 0.045)); }, /* the book opens: D–A–D–E, like the theme's ending */
+  level: () => { [NT.D5,NT.Fs5,NT.A5,NT.C6,NT.D6].forEach((f,i)=>note(f, i*BEAT/3, 0.9, 0.05)); buzz([20,60,20,60,40]); },
+  ok:    () => { [NT.D5,NT.Fs5,NT.A5].forEach((f,i)=>note(f, i*0.06, 0.16+i*0.06, 0.045)); buzz(12); },  /* D–F#–A, a small yes */
+  no:    () => { note(NT.C5, 0, 0.16, 0.045); note(NT.A4, 0.11, 0.3, 0.04); buzz([30,50,30]); }       /* C falling to A: gentle, not a buzzer */
 };
+/* ---- the signature tune. Files load only when they are needed; the single offline file carries the opening, sound logo and level-up only. ---- */
+const KQ_AUD = {open:"audio/kqd-opening.mp3", mark:"audio/kqd-mark.mp3", level:"audio/kqd-levelup.mp3", close:"audio/kqd-close.mp3", theme:"audio/kqd-theme.mp3"};
+const AUD_GAIN = {mark:0.8}; /* the sound logo is mastered ~2 dB louder than the rest */
+const SINGLE_FILE = KQ_AUD.open.startsWith("data:"); /* build_offline.py turned the paths into data: URIs */
+const AUD = {};
+const mVol = k => Math.min(1, FX().vol * 1.2 * (AUD_GAIN[k] || 1));
+function clip(k){ if (SINGLE_FILE && !KQ_AUD[k].startsWith("data:")) return null;
+  let a = AUD[k]; if (a) return a;
+  try { a = AUD[k] = new Audio(); a.preload = "auto"; a.dataset.clip = k; } catch(e) { return null; }
+  const src = KQ_AUD[k];
+  /* the openings are held in memory as a blob, so "tap for sound" can start the tune mid-way on any server (even one without byte ranges) */
+  a._ready = ((k === "open" || k === "mark") && /^https?:$/.test(location.protocol) && window.fetch && window.URL && URL.createObjectURL)
+    ? fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { a.src = URL.createObjectURL(b); }, () => { a.src = src; })
+    : Promise.resolve(a.src = src);
+  return a; }
+function fadeAudio(a, ms){ if (!a) return; clearInterval(a._f); if (a.paused) return; const v0 = a.volume, t0 = performance.now();
+  a._f = setInterval(() => { const k = Math.min(1, (performance.now()-t0)/ms); try { a.volume = Math.max(0, v0*(1-k)); } catch(e){}
+    if (k >= 1) { clearInterval(a._f); a.pause(); } }, 30); }
+/* resolves with the element once it really plays; rejects (err.name "NotAllowedError" = the browser wants a tap first).
+   play() is called in the same tick when the file is ready, so a tap still counts as the user's permission (Safari). */
+function playClip(k, at){ const a = clip(k); if (!a || document.hidden) return Promise.reject(new Error("off"));
+  const go = () => { if (document.hidden) throw new Error("off");
+    if (k !== "theme") stopClip("theme", 300);
+    clearInterval(a._f); try { a.volume = mVol(k); } catch(e){}
+    if (at != null) { try { a.currentTime = at; } catch(e){} if (a.readyState < 1) a.addEventListener("loadedmetadata", () => { if (Math.abs(a.currentTime - at) > 0.05) try { a.currentTime = at; } catch(e){} }, {once:true}); }
+    const pr = a.play(); return (pr && pr.then) ? pr.then(() => a) : a; };
+  return a.getAttribute("src") ? (async () => go())() : a._ready.then(go); }
+function stopClip(k, ms){ const a = AUD[k]; if (a && !a.paused) { if (ms) fadeAudio(a, ms); else a.pause(); } }
+function chime(k){ if (FX().sound) playClip(k, 0).catch(() => {}); }
+const themeLbl = () => (AUD.theme && !AUD.theme.paused) ? "■ " + Lh("Stop our theme","हमारी धुन रोकें") : "♪ " + Lh("Play our theme","हमारी धुन सुनें");
+const themeBtn = () => SINGLE_FILE ? "" : `<button class="btn sm" type="button" data-kqtheme aria-pressed="${!!(AUD.theme && !AUD.theme.paused)}">${themeLbl()}</button>`;
+function themeSync(){ $$("[data-kqtheme]").forEach(b => { b.textContent = themeLbl(); b.setAttribute("aria-pressed", !!(AUD.theme && !AUD.theme.paused)); }); }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-kqtheme]"); if (!b) return; e.preventDefault();
+  if (AUD.theme && !AUD.theme.paused) { stopClip("theme", 300); setTimeout(themeSync, 340); return; }
+  playClip("theme", 0).then(a => { a.onended = a.onpause = themeSync; themeSync(); }, () => {}); });
+let introStop = null;
+document.addEventListener("visibilitychange", () => { if (!document.hidden) return; /* never play music in a hidden tab */
+  if (introStop) introStop(); Object.keys(AUD).forEach(k => stopClip(k)); themeSync(); });
 /* a page of the book turning: a paper leaf lifts from the right edge and swings over the spine (left) */
 function pageTurn(v){
   if (REDUCED) return;
@@ -1156,27 +1207,72 @@ const OPENINGS = [
 ];
 const tod = () => { const h = new Date().getHours(); return h>=5&&h<8 ? "tod-dawn" : h>=8&&h<17 ? "tod-day" : h>=17&&h<19 ? "tod-dusk" : "tod-night"; };
 function emblemNow(cls){ return KK.emblem({stars: Math.min(KK.emblemStars, 2 + (S.streak.count||0)), cls}); }
+/* The opening is cued by the signature tune. Cue times are seconds of music:
+   kqd-opening.mp3 (first ever opening, and once a week): soft onset 0.19, the big hit 0.84, accent 1.28, quiet beats, second rise 3.97–4.8, accent 5.71, fade to 6.2.
+   kqd-mark.mp3 (the 2.35 s sound logo for other sessions): hit 0.14, accent 0.58, fade 1.5–2.3. kqd-levelup.mp3: the theme's second rise (onsets 0.02, 0.38, 0.72, 1.1).
+   While the music plays, the clock IS the music's currentTime, so a slow phone never drifts; with sound off or blocked the same cues run on a timer. */
+const CUTS = {
+  full:  {clip:"open",  book:0.19, arrive:0.84, nib:1.28, star0:1.63, starEnd:3.8,  name:3.97, sub:4.46, typeEnd:5.2,  close:5.71},
+  short: {clip:"mark",  book:0,    arrive:0.14, nib:0.58, star0:0.76, starEnd:1.3,  name:0.93, sub:1.27, typeEnd:1.85, close:2.25},
+  level: {clip:"level", book:0,    arrive:0.02, nib:0.38, star0:0.72, starEnd:1.8,  name:0.72, sub:1.1,  typeEnd:1.9,  close:3.4}
+};
+function introClock(){ let mode = "timer", base = 0, bw = performance.now(), a = null, last = -1, lw = 0;
+  const c = { now(){ const w = performance.now();
+      if (mode === "audio") { const t = a.currentTime;
+        if (t !== last) { last = t; lw = w; } if (!a.paused && !a.ended && w - lw < 700) return t;
+        mode = "timer"; base = t; bw = w; } /* the music stalled or stopped: carry on with timers */
+      return base + (w - bw)/1000; },
+    follow(el){ const t = c.now(); a = el; if (t - a.currentTime > 0.25) try { a.currentTime = t; } catch(e){} mode = "audio"; last = -1; lw = performance.now(); } };
+  return c; }
 function showIntro(opt){
   opt = opt || {};
-  if (REDUCED && !opt.force) return;
-  const el = $("#intro");
+  const cut = opt.levelUp ? CUTS.level : (opt.cut || CUTS.full);
+  const musicOn = (opt.levelUp ? FX().sound : FX().music) && !document.hidden;
+  if (REDUCED && !opt.force) { if (musicOn) playClip(cut.clip, 0).catch(() => {}); return; } /* no animation; the tune may still play */
+  const el = $("#intro"), tok = el._tok = {};
   const once = opt.line || (HI ? "किसी ज़माने में…" : "Once upon a time…");
-  el.innerHTML = `<div class="box">${emblemNow("play")}<div class="kq-name">Kagaz Qalam Dawaat</div>
+  el.innerHTML = `<div class="box">${emblemNow("intro")}<div class="kq-name">Kagaz Qalam Dawaat</div>
     <div class="kq-sub">${HI?"काग़ज़ · क़लम · दवात":"WRITING TECHNIQUES PLATFORM"}</div>
-    ${opt.levelUp?`<div class="lvl-up">${esc(opt.levelUp)}</div>`:""}<div class="kq-once"></div></div><div class="kq-skip">${HI?"छोड़ने के लिए टैप करें":"tap to skip"}</div>`;
-  el.classList.remove("out"); el.classList.add("on", "wait");
-  const o = $(".kq-once", el); let i = 0, typer;
-  const close = () => { clearTimeout(typer); clearTimeout(el._t); clearTimeout(el._c); clearTimeout(el._w); el.classList.add("out"); setTimeout(()=>el.classList.remove("on","out","wait"), 600); el.onclick = null; document.removeEventListener("keydown", close); };
-  el.onclick = close; document.addEventListener("keydown", close, {once:true});
+    ${opt.levelUp?`<div class="lvl-up">${esc(opt.levelUp)}</div>`:""}<div class="kq-once"></div></div><button type="button" class="kq-snd" hidden>♪ ${HI?"आवाज़ के लिए टैप करें":"Tap for sound"}</button><div class="kq-skip">${HI?"छोड़ने के लिए टैप करें":"tap to skip"}</div>`;
+  $(".kq-emblem", el).insertAdjacentHTML("beforeend", '<i class="kq-ink"></i>');
+  el.className = "on wait";
+  const a = musicOn ? clip(cut.clip) : null; /* made now, so the file loads while the picture decodes */
+  const o = $(".kq-once", el), hint = $(".kq-snd", el), stars = $$(".kq-sp", el), half = BEAT/2;
+  const step = Math.min(2*BEAT, Math.max(1, Math.round((cut.starEnd - cut.star0)/Math.max(1, stars.length-1)/half))*half);
+  const cues = [[cut.book,"p-book"],[cut.arrive,"p-arrive"],[cut.nib,"p-nib"],[cut.name,"p-name"],[cut.sub,"p-sub"]].map(([t,c]) => [t, () => el.classList.add(c)]);
+  stars.forEach((s, i) => cues.push([cut.star0 + i*step, () => s.classList.add("on")]));
+  cues.push([cut.close, () => close(false)]); cues.sort((x, y) => x[0] - y[0]);
+  const per = Math.min(0.045, (cut.typeEnd - cut.sub)/Math.max(1, once.length));
+  let clk = null, raf = 0, done = false, started = false, playing = false;
+  const close = skipped => { if (done) return; done = true; introStop = null; cancelAnimationFrame(raf); clearTimeout(el._w); clearTimeout(el._cap);
+    if (a && playing) { if (skipped) fadeAudio(a, 300); } else if (a) a.pause(); /* a natural end: the tune fades out by itself as the app appears */
+    el.dataset.ended = clk ? clk.now().toFixed(2) : "0";
+    el.classList.add("out"); el.onclick = null; document.removeEventListener("keydown", onKey);
+    setTimeout(() => { if (el._tok !== tok) return; el.className = ""; el.innerHTML = ""; const f = afterIntro; afterIntro = null; if (f) f(); }, 500); };
+  const onKey = () => close(true);
+  el.onclick = () => close(true); document.addEventListener("keydown", onKey, {once:true}); introStop = () => close(true);
+  const tick = () => { if (done) return; const t = clk.now();
+    while (cues.length && cues[0][0] <= t) { cues.shift()[1](); if (done) return; }
+    if (t >= cut.sub) { const k = Math.min(once.length, Math.floor((t - cut.sub)/per) + 1); if (o.textContent.length !== k) o.textContent = once.slice(0, k); }
+    raf = requestAnimationFrame(tick); };
+  const music = at => playClip(cut.clip, at).then(x => { if (done) { x.pause(); return; } playing = true; hint.hidden = true; if (!clk) clk = introClock(); clk.follow(x); run(); });
+  /* the story starts on the music's first frame (or at once when there is no music, or after 0.6 s if the file is slow to arrive) */
+  const run = () => { if (ticking || done) return; ticking = true; el.classList.remove("wait"); clk = clk || introClock();
+    el._cap = setTimeout(() => close(false), (cut.close + 3)*1000); tick(); }; /* safety net if frames stop */
+  let ticking = false;
   /* hold the story until the picture has arrived, so the rise is never played on an empty frame (slow first visits) */
-  let started = false;
-  const start = () => { if (started || !el.classList.contains("on")) return; started = true; el.classList.remove("wait"); sfx(opt.levelUp ? "level" : "intro");
-    typer = setTimeout(function step(){ if (i <= once.length) { o.textContent = once.slice(0, i++); el._t = setTimeout(step, 45); } }, 1900);
-    el._c = setTimeout(close, opt.levelUp ? 4200 : 3600); };
+  const start = () => { if (started || done || el._tok !== tok) return; started = true;
+    if (!a) return run();
+    setTimeout(run, 600);
+    music(0).catch(err => { if (done) return; run();
+      if (err && err.name === "NotAllowedError") { /* the browser wants a tap before any sound: offer it, never wait for it */
+        hint.hidden = false; hint.onclick = e => { e.stopPropagation(); hint.hidden = true; ac(); music(clk.now()).catch(() => {}); }; }
+      else if (opt.levelUp) sfx("level"); }); };
   const img = $(".kq-emblem img", el);
   if (img && !img.complete && img.decode) img.decode().then(start, start); else start();
   el._w = setTimeout(start, 2500);
 }
+let afterIntro = null;
 let lastPt = null, lastDrop = 0, lastScroll = 0;
 function inkDrop(x, y){
   if (REDUCED) return;
@@ -1608,7 +1704,7 @@ AFTER.compass = () => {
   $("#cnext").onclick = () => { if (CP.i < CQ.q.length-1) { CP.i++; go(); return; }
     const first = !S.compass; const old = S.compass;
     S.compass = compassResult(CP.a); if (old && old.line) S.compass.line = old.line; CP = null; save();
-    if (first) addXP(30, "Writer Compass done"); go(); };
+    if (first) addXP(30, "Writer Compass done"); go(); setTimeout(() => chime("close"), first ? 700 : 0); };
 };
 function compassCard(){
   const c = S.compass, ty = CQ.types[c.type], mx = c.mix && CQ.types[c.mix];
@@ -1762,7 +1858,11 @@ AFTER.top100 = () => {
 $("#brandIcon").outerHTML = KK.iconOf(S.mark || "a");
 go(); saathiInit(); translate(document.body);
 let introShown = false;
-try { if (!sessionStorage.getItem("kq.intro")) { sessionStorage.setItem("kq.intro","1"); introShown = !REDUCED; showIntro(); } } catch(e) {}
+/* the full opening (6 s, with the whole first phrase of the theme) on a first visit and once a week; other sessions get the 2.3 s sound logo */
+try { if (!sessionStorage.getItem("kq.intro")) { sessionStorage.setItem("kq.intro","1"); introShown = !REDUCED;
+  const full = !(Date.now() - (+localStorage.getItem("kq.fullOpen") || 0) < 7*864e5);
+  if (full && !REDUCED) localStorage.setItem("kq.fullOpen", String(Date.now()));
+  showIntro({cut: full ? CUTS.full : CUTS.short}); } } catch(e) {}
 /* first visit: choose language and name */
 function welcome(){
   const hiGuess = /^hi\b/i.test(navigator.language||"") || HI;
@@ -1782,7 +1882,7 @@ function welcome(){
     $("#wplan").onclick = () => done("#/compass"); $("#wgo").onclick = () => done(""); };
   wire();
 }
-if (FRESH && !S.welcomed) setTimeout(welcome, introShown ? 3900 : 300);
+if (FRESH && !S.welcomed) { if (introShown && $("#intro").classList.contains("on")) afterIntro = welcome; else setTimeout(welcome, 300); }
 $("#skip").onclick = e => { e.preventDefault(); const v=$("#view"); v.focus(); v.scrollIntoView(); };
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   const firstInstall = !navigator.serviceWorker.controller;

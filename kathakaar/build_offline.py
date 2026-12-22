@@ -10,5 +10,8 @@ import base64
 for name, mime in (("img/logo-emblem.jpg","image/jpeg"),("img/logo-full.jpg","image/jpeg"),("img/icon-192.jpg","image/jpeg"),("img/icon-64.png","image/png"),("img/icon-192.png","image/png"),("img/kqd-mark-a.png","image/png"),("img/kqd-mark-b.png","image/png"),("img/kqd-mark-c.png","image/png"),("img/kqd-fav-64.png","image/png")):
     uri = f"data:{mime};base64," + base64.b64encode((d / name).read_bytes()).decode()
     html = html.replace(name, uri)
+# the signature tune: opening, sound logo and level-up are small enough to carry inside the file; the full theme and the closing chime stay online-only (app.js hides them here)
+for name in ("audio/kqd-opening.mp3", "audio/kqd-mark.mp3", "audio/kqd-levelup.mp3"):
+    html = html.replace(f'"{name}"', '"data:audio/mpeg;base64,' + base64.b64encode((d / name).read_bytes()).decode() + '"')
 (d / "KagazQalamDawaat-offline.html").write_text(html)
 print("wrote KagazQalamDawaat-offline.html", len(html) // 1024, "KB")
