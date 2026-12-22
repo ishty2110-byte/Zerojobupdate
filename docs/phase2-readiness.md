@@ -1,6 +1,6 @@
 # Phase 2 readiness: human testing and trial (22 Dec 2026, re-scored in the evening)
 
-App: Kagaz Qalam Dawaat, https://kathakaar-writers-school.netlify.app. This is a read-only review. Method and full tester checklist stay in `docs/human-trial-plan.md` (referenced, not repeated). Updates to that plan are in section 4. Evidence for the re-score: `docs/qa/ux-audit-3.md` (3 personas, desktop + iPhone 13 + 360 px Android, English + Hindi).
+App: Kagaz Qalam Dawaat, https://kagaz-qalam-dawaat.netlify.app. This is a read-only review. Method and full tester checklist stay in `docs/human-trial-plan.md` (referenced, not repeated). Updates to that plan are in section 4. Evidence for the re-score: `docs/qa/ux-audit-3.md` (3 personas, desktop + iPhone 13 + 360 px Android, English + Hindi).
 
 ## 0. Re-score (evening, 22 Dec)
 

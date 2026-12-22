@@ -5,7 +5,7 @@
 An offline, interactive app for learning professional writing. It covers story and fiction, film screenplays, TV and web series, documentary, short film, stand-up comedy and Indian story craft, with Indian and global examples throughout.
 
 ## Use it
-- **Live:** https://kathakaar-writers-school.netlify.app (installable; works offline after the first visit)
+- **Live:** https://kagaz-qalam-dawaat.netlify.app (installable; works offline after the first visit)
 - **No internet, no install:** open `KagazQalamDawaat-offline.html` in any browser. It's a single file you can share on WhatsApp, email or USB.
 - **Installable app (PWA):** host this folder on Netlify, GitHub Pages or Cloudflare Pages. Then use "Install app" or "Add to Home screen". After the first visit it works offline.
 

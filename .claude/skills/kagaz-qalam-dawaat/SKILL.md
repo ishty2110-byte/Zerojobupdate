@@ -1,6 +1,6 @@
 ---
 name: kagaz-qalam-dawaat
-description: Build, extend, fact-check, test and deploy Kagaz Qalam Dawaat (काग़ज़ क़लम दवात), the user's offline, bilingual (English/Hindi) self-paced writing-school web app in kathakaar/, live at kathakaar-writers-school.netlify.app. Use for anything about this app — new tracks or modules, lessons, writers, quotes, Writer Compass, Qalam Saathi, logo and animation, Hindi translation, QA, fixes, redeploying — even if the user calls it "the writing app", "Kathakaar", "Kagaz Kalam Dawat" or "our app".
+description: Build, extend, fact-check, test and deploy Kagaz Qalam Dawaat (काग़ज़ क़लम दवात), the user's offline, bilingual (English/Hindi) self-paced writing-school web app in kathakaar/, live at kagaz-qalam-dawaat.netlify.app (the old kathakaar-writers-school address forwards there). Use for anything about this app — new tracks or modules, lessons, writers, quotes, Writer Compass, Qalam Saathi, logo and animation, Hindi translation, QA, fixes, redeploying — even if the user calls it "the writing app", "Kathakaar", "Kagaz Kalam Dawat" or "our app".
 ---
 
 # Kagaz Qalam Dawaat: the writing-school app
@@ -11,7 +11,7 @@ Indian and global, commercial and art, Beginner → Advanced → Professional. E
 Works fully offline; progress lives in the browser.
 
 - **Code:** `kathakaar/` (folder name kept from the first name, Kathakaar). Branch: `claude/practical-bell-q630nz`.
-- **Live:** https://kathakaar-writers-school.netlify.app — Netlify site id `8614deda-d692-41f5-bb5b-28e5a471f013`.
+- **Live:** https://kagaz-qalam-dawaat.netlify.app — Netlify site id `8614deda-d692-41f5-bb5b-28e5a471f013`. Old address kathakaar-writers-school.netlify.app is a separate redirect site (id `9dd2272b-57af-4daf-a978-75f77163c6da`, files in `kathakaar-redirect/`).
 - **Offline single file:** `kathakaar/KagazQalamDawaat-offline.html` (built, ~2.5 MB; old `Kathakaar-offline.html` redirects to it).
 - **Docs:** `docs/` (Writer Compass design, human-trial plan, top-100 plan, QA reports and fix log),
   `kathakaar/factcheck/*.md` (one file per track/page: every checked claim and its source).

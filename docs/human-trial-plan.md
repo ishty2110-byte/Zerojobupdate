@@ -1,7 +1,7 @@
 # Kagaz Qalam Dawaat — Human Trial & Testing Plan
 
 A practical checklist for testing the app with real people before a wider launch.
-Live app: https://kathakaar-writers-school.netlify.app
+Live app: https://kagaz-qalam-dawaat.netlify.app
 
 ---
 
