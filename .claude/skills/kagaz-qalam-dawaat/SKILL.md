@@ -111,6 +111,7 @@ Serve: `cd kathakaar && python3 -m http.server 8765 &` then, from `.claude/skill
 - `node animation.js`: opening, stars per streak, ink drop, XP spark, scroll, level-up, reduced motion
 - `node serviceworker.js`: SW cache + quotes in the worker + offline file
 - `node sfx.js`: tap notes and page-turn phrases from the sprite
+- `node phone.js`: phone fixes (quiz shuffle, Saathi hidden under pop-ups, badge corner kept clear, pinned top bar, Back closes pop-ups, next-module card, toasts, tap targets, 320 px, landscape, Hindi opening, keyboard, .ics folding, Hindi search variants) on emulated phones
 - `node live.js`: checks the live site after a deploy
 Screenshots go to `$SHOTS` (default `<tmp>/kqd-shots/`). Look at them before reporting.
 
@@ -142,6 +143,12 @@ embeds opening, mark, level-up and the sprite. Tests: `animation.js`, `sfx.js`.
 A writing-ambience loop for the Writing Desk was tried and NOT approved (commit 7c89c22, reverted): don't bring it back unless asked.
 Colours: `--gold` is a gradient (backgrounds only); for borders, text, sliders and checkboxes use `--accent`.
 Rights and sonic-branding notes: `docs/musical-identity.md` (check the Suno plan each song was made on before commercial use).
+
+## Phone rules (from the live phone test, Dec 2026)
+Netlify injects a "Powered by Netlify" badge (iframe `#nl-badge-frame`, ~201x64, bottom-right, free plan): never hide it;
+keep our own buttons, toasts and "tap to skip" out of that corner. Quiz options are shuffled per question at render time
+(same order in English and Hindi); content keeps the original order. Tap targets >= 40 px on phones. Summary of the test:
+`docs/qa/phone-live-summary.md`.
 
 ## Reviews and plans
 `docs/qa/ux-audit-3.md` (latest UX audit), `docs/phase2-readiness.md` (human-trial verdict),

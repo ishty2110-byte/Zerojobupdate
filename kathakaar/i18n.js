@@ -95,7 +95,7 @@ KK.uiPat = [
  [/^(\d+) words$/, "$1 शब्द"],
  [/^Namaste, writer/, "नमस्ते, लेखक"],
  [/^Namaste, /, "नमस्ते, "],
- [/^Take the (.+) quiz$/, "$1 क्विज़ दें"],
+ [/^Take the (.+) quiz( →)?$/, "$1 क्विज़ दें$2"],
  [/^Continue: /, "जारी रखें: "],
  [/^Week (\d+)/, "हफ़्ता $1"],
  [/^Meet all (\d+) writers →$/, "सभी $1 लेखकों से मिलें →"],
@@ -142,3 +142,148 @@ KK.quotesHi = {
 "Cinema is a matter of what's in the frame and what's out.":"सिनेमा इस बात का खेल है कि फ़्रेम के अंदर क्या है और बाहर क्या।",
 "The scariest moment is always just before you start.":"सबसे डरावना पल हमेशा शुरू करने से ठीक पहले का होता है।"
 };
+
+/* added after the phone test (Dec 2026): planner, weekly, desk, home, works, library, sparks credits, reference labels, Top 100 dates */
+Object.assign(KK.ui, {
+"Update my plan (+50 XP)":"मेरी योजना अपडेट करें (+50 XP)","Update my plan":"मेरी योजना अपडेट करें","Create my plan":"मेरी योजना बनाएँ",
+"Continue:":"जारी रखें:","Read:":"पढ़ें:","Watch:":"देखें:","Watch":"देखें","Binge":"सीरीज़ देखें","Listen":"सुनें",
+"Works of the week":"इस हफ़्ते की रचनाएँ",
+"Once upon a time…":"किसी ज़माने में…","New prompt":"नया संकेत",
+"a timid bank clerk":"एक डरपोक बैंक क्लर्क","win a dance competition":"डांस प्रतियोगिता जीतना","her conservative family is the judge":"उसका पुराने ख़यालों वाला परिवार ही जज है","she'll be married off in a month":"एक महीने में उसकी शादी कर दी जाएगी",
+/* Daily Sparks: titles of Indian works, in Devanagari */
+"Doha":"दोहा","Sher":"शेर","Proverb":"कहावत","Koshish karne walon ki haar nahin hoti":"कोशिश करने वालों की हार नहीं होती","Vardaan maangoonga nahin":"वरदान माँगूँगा नहीं",
+"Rashmirathi":"रश्मिरथी","Saaye Mein Dhoop (1975)":"साये में धूप (1975)","Kuchh sapnon ke mar jaane se":"कुछ सपनों के मर जाने से",
+"Duniya ko bada rakhne ki koshish (the poem's idea, in our words)":"दुनिया को बड़ा रखने की कोशिश (कविता का भाव, हमारे शब्दों में)","Bol":"बोल","Bal-e-Jibril":"बाल-ए-जिब्रील",
+"Jo beet gayi":"जो बीत गई","Anand":"आनंद","Om Shanti Om":"ओम शांति ओम","Ekla Chalo Re (1905)":"एकला चलो रे (1905)","Tirukkural, couplet 616":"तिरुक्कुरल, दोहा (कुरल) 616",
+"Masnavi, opening lines":"मसनवी, शुरुआती पंक्तियाँ","My Old Home (1921)":"मेरा पुराना घर (1921)","Campos de Castilla (1912)":"कास्तीया के मैदान (Campos de Castilla, 1912)","On This Earth":"इस धरती पर","Letter to Oskar Pollak (1904)":"ऑस्कर पोलाक को पत्र (1904)","Letters to a Young Poet (letter of 1903)":"एक युवा कवि को पत्र (1903 का पत्र)",
+/* Library: one-line descriptions */
+"The screenwriter's bible on structure, scene and character.":"ढाँचे, सीन और किरदार पर पटकथा लेखकों की 'बाइबल'।",
+"The 15-beat sheet and genre categories.":"15 बीट वाली शीट और जॉनर के प्रकार।",
+"The classic three-act paradigm.":"तीन अंकों वाला क्लासिक ढाँचा।",
+"22 building blocks; moral argument and character web.":"कहानी की 22 ईंटें; नैतिक बहस और किरदारों का जाल।",
+"The Hero's Journey for writers.":"लेखकों के लिए 'हीरो की यात्रा'।",
+"Why stories work — by a BBC drama veteran.":"कहानियाँ असर क्यों करती हैं — BBC ड्रामा के अनुभवी लेखक की नज़र से।",
+"Frank Daniel's eight-sequence method with film analyses.":"फ़्रैंक डेनियल की आठ सीक्वेंस वाली विधि, फ़िल्मों के विश्लेषण के साथ।",
+"'Nobody knows anything' — the business, told brilliantly.":"'किसी को कुछ नहीं पता' — फ़िल्म कारोबार की कहानी, बहुत बढ़िया ढंग से।",
+"How to make readers feel on every page.":"हर पन्ने पर पाठक को कुछ महसूस कैसे कराएँ।",
+"Memoir + toolbox; the most readable craft book.":"संस्मरण + औज़ारों का डिब्बा; लेखन-शिल्प की सबसे पठनीय किताब।",
+"Short assignments, shitty first drafts, writer's life.":"छोटे-छोटे अभ्यास, कच्चे पहले ड्राफ़्ट और लेखक की ज़िंदगी।",
+"Exercises on sentence, voice and POV.":"वाक्य, आवाज़ और दृष्टिकोण (POV) पर अभ्यास।",
+"Engines, rooms, pilots, bibles.":"सीरीज़ का इंजन, राइटर्स रूम, पायलट और बाइबल।",
+"Spec scripts and sitcom craft.":"स्पेक स्क्रिप्ट और सिटकॉम का शिल्प।",
+"The standard documentary textbook.":"डॉक्यूमेंट्री की मानक पाठ्यपुस्तक।",
+"The six modes of documentary.":"डॉक्यूमेंट्री के छह तरीक़े।",
+"Structure, treatments and proposals.":"ढाँचा, ट्रीटमेंट और प्रस्ताव।",
+"From script to festival.":"स्क्रिप्ट से फ़ेस्टिवल तक।",
+"Attitude + premise method; build your act.":"नज़रिया + प्रिमाइस वाली विधि; अपना एक्ट बनाइए।",
+"The joke-structure method (assumptions & reinterpretation).":"जोक की बनावट की विधि (धारणा और नया अर्थ)।",
+"Joke formulas, sitcom and humour writing.":"जोक के फ़ॉर्मूले, सिटकॉम और हास्य लेखन।",
+"Why comedic characters are funny.":"मज़ेदार किरदार मज़ेदार क्यों होते हैं।",
+"A comic's life — persistence over talent.":"एक कॉमेडियन की ज़िंदगी — हुनर से ज़्यादा लगन।",
+"Ray's essays on Indian & world cinema.":"भारतीय और विश्व सिनेमा पर सत्यजित राय के निबंध।",
+"Conversations on Hindi film writing and songs.":"हिंदी फ़िल्म लेखन और गीतों पर बातचीत।",
+"How India's most famous script came together.":"भारत की सबसे मशहूर स्क्रिप्ट कैसे बनी।",
+"The making of Lagaan, from script to Oscar nomination.":"लगान का बनना, स्क्रिप्ट से ऑस्कर नामांकन तक।",
+"Published Hindi film screenplay — study a hit page by page.":"छपी हुई हिंदी फ़िल्म पटकथा — एक हिट फ़िल्म को पन्ना-दर-पन्ना पढ़िए।",
+"The origin of story theory. Public domain.":"कहानी के सिद्धांत की शुरुआत। सार्वजनिक (कॉपीराइट-मुक्त)।",
+"Frame-tale masterclass. Public domain.":"कथा के भीतर कथा की मास्टरक्लास। सार्वजनिक (कॉपीराइट-मुक्त)।",
+"Rasa theory at the source. On Internet Archive.":"रस-सिद्धांत, मूल स्रोत से। इंटरनेट आर्काइव पर।",
+"Classic Indian stories — many older translations are public domain.":"क्लासिक भारतीय कहानियाँ — कई पुराने अनुवाद कॉपीराइट-मुक्त हैं।",
+"Hundreds of produced TV, film & radio scripts + guides + open calls.":"बनी हुई सैकड़ों टीवी, फ़िल्म और रेडियो स्क्रिप्ट + गाइड + खुले आमंत्रण।",
+"Clean PDFs of film & TV scripts.":"फ़िल्म और टीवी स्क्रिप्ट की साफ़ PDF।",
+"Internet Movie Script Database.":"इंटरनेट मूवी स्क्रिप्ट डेटाबेस।",
+"Scripts plus short-script community.":"स्क्रिप्ट और लघु-स्क्रिप्ट लेखकों का समुदाय।",
+"Daily free screenwriting lessons and script analyses.":"रोज़ मुफ़्त पटकथा पाठ और स्क्रिप्ट विश्लेषण।",
+"Craft & business of screenwriting, weekly.":"पटकथा लेखन का शिल्प और कारोबार, हर हफ़्ते।",
+"Articles, podcasts and guides for indie filmmakers.":"स्वतंत्र फ़िल्मकारों के लिए लेख, पॉडकास्ट और गाइड।",
+"Clear video essays on screenwriting and directing.":"पटकथा और निर्देशन पर साफ़-सुथरे वीडियो निबंध।",
+"Deep script analyses of famous films.":"मशहूर फ़िल्मों की स्क्रिप्ट का गहरा विश्लेषण।",
+"Legendary video essays on film language.":"फ़िल्म की भाषा पर मशहूर वीडियो निबंध।",
+"A full university creative-writing course, free on YouTube.":"यूनिवर्सिटी का पूरा रचनात्मक लेखन कोर्स, YouTube पर मुफ़्त।",
+"A short, funny lecture on story shapes.":"कहानी के आकारों पर एक छोटा, मज़ेदार व्याख्यान।",
+"Thousands of interviews with working writers.":"काम कर रहे लेखकों के हज़ारों इंटरव्यू।",
+"Top screenwriters on their process.":"बड़े पटकथा लेखक अपने काम करने के तरीक़े पर।",
+"Indian writers, directors and actors on craft.":"भारतीय लेखक, निर्देशक और अभिनेता शिल्प पर बात करते हुए।",
+"Script registration, Minimum Basic Contract, events.":"स्क्रिप्ट पंजीकरण, न्यूनतम बुनियादी अनुबंध (MBC), आयोजन।",
+"Free university courses; certificate exam optional.":"मुफ़्त यूनिवर्सिटी कोर्स; प्रमाणपत्र परीक्षा आपकी मर्ज़ी।",
+"Free syllabi, readings and assignments.":"मुफ़्त पाठ्यक्रम, पढ़ने की सामग्री और अभ्यास।",
+"Index of free online courses, e-books and films.":"मुफ़्त ऑनलाइन कोर्स, ई-बुक और फ़िल्मों की सूची।",
+"Audit many courses free; certificates are paid.":"कई कोर्स मुफ़्त में देख सकते हैं; प्रमाणपत्र के पैसे लगते हैं।",
+"Affordable short courses incl. screenwriting, across Indian cities & online.":"किफ़ायती छोटे कोर्स, पटकथा लेखन समेत, भारत के कई शहरों में और ऑनलाइन।",
+"Celebrity-led video classes.":"मशहूर हस्तियों की वीडियो क्लास।",
+"The best curated short films online.":"ऑनलाइन सबसे अच्छी चुनी हुई लघु फ़िल्में।",
+"Award-winning shorts, free.":"पुरस्कार जीतने वाली लघु फ़िल्में, मुफ़्त।",
+"Popular Indian short films (Ahalya, Chutney, more).":"लोकप्रिय भारतीय लघु फ़िल्में (अहल्या, चटनी और भी)।",
+"Micro-fiction and short films; great for brevity.":"सूक्ष्म-कथाएँ और लघु फ़िल्में; कम शब्दों में कहना सीखने के लिए बढ़िया।",
+"Hundreds of Indian independent documentaries.":"सैकड़ों भारतीय स्वतंत्र डॉक्यूमेंट्री।",
+"Decades of Indian documentaries and newsreels.":"दशकों की भारतीय डॉक्यूमेंट्री और न्यूज़रील।",
+"Full-length documentaries to study structure.":"ढाँचा समझने के लिए पूरी लंबाई की डॉक्यूमेंट्री।",
+"Impact field guide, safety & ethics resources.":"असर (इम्पैक्ट) की फ़ील्ड गाइड, सुरक्षा और नैतिकता के संसाधन।",
+"Submit to thousands of festivals and contests.":"हज़ारों फ़ेस्टिवल और प्रतियोगिताओं में भेजिए।",
+"Free clips from major comedy specials.":"बड़े कॉमेडी स्पेशल की मुफ़्त क्लिप।",
+"Watch full sets; transcribe to study structure.":"पूरे सेट देखिए; बनावट समझने के लिए उन्हें लिख डालिए।",
+"In-depth craft talks with comics.":"कॉमेडियनों के साथ शिल्प पर गहरी बातचीत।",
+"Write screenplays in any text editor.":"किसी भी टेक्स्ट एडिटर में पटकथा लिखिए।",
+"Publish serial fiction in 12+ Indian languages.":"12+ भारतीय भाषाओं में धारावाहिक कथा छापिए।",
+/* Top 100: language list */
+"Bengali (also English)":"बांग्ला (अंग्रेज़ी में भी)","Gujarati (also English)":"गुजराती (अंग्रेज़ी में भी)","Kannada (also English)":"कन्नड़ (अंग्रेज़ी में भी)",
+"Malayalam (also English)":"मलयालम (अंग्रेज़ी में भी)","Punjabi (also Hindi)":"पंजाबी (हिंदी में भी)","Urdu (also Hindi)":"उर्दू (हिंदी में भी)","Urdu (also Punjabi)":"उर्दू (पंजाबी में भी)",
+"Hindi-Urdu (Hindustani)":"हिंदी-उर्दू (हिंदुस्तानी)","Hindi (Sadhukkadi":"हिंदी (सधुक्कड़ी","Maithili (also Sanskrit":"मैथिली (संस्कृत में भी","English (Ao Naga heritage)":"अंग्रेज़ी (आओ नगा विरासत)"
+});
+/* names in Daily Sparks credits ("— Kabir, Doha"): used only by the "Name," pattern below */
+KK.uiNames = {
+"Kabir":"कबीर","Sohanlal Dwivedi":"सोहनलाल द्विवेदी","Shivmangal Singh 'Suman'":"शिवमंगल सिंह 'सुमन'","Ramdhari Singh 'Dinkar'":"रामधारी सिंह 'दिनकर'",
+"Dushyant Kumar":"दुष्यंत कुमार","Gopaldas Neeraj":"गोपालदास 'नीरज'","Rahat Indori":"राहत इंदौरी","Munawwar Rana":"मुनव्वर राना","Kunwar Narain":"कुँवर नारायण",
+"Majrooh Sultanpuri":"मजरूह सुल्तानपुरी","Faiz Ahmad Faiz":"फ़ैज़ अहमद फ़ैज़","Allama Iqbal":"अल्लामा इक़बाल","Harivansh Rai Bachchan":"हरिवंश राय बच्चन",
+"Gulzar (dialogue), Anand (1971)":"गुलज़ार (संवाद), आनंद (1971)","Om Shanti Om (2007)":"ओम शांति ओम (2007)","Rabindranath Tagore":"रवींद्रनाथ टैगोर",
+"Thiruvalluvar":"तिरुवल्लुवर","Rumi":"रूमी","Lu Xun":"लू शुन","Japanese proverb":"जापानी कहावत","Antonio Machado":"अंतोनियो माचादो","Mahmoud Darwish":"महमूद दरवेश",
+"Franz Kafka":"फ़्रांज़ काफ़्का","Rainer Maria Rilke":"राइनर मारिया रिल्के","Toni Morrison":"टोनी मॉरिसन","Octavia E. Butler":"ऑक्टेविया ई. बटलर","Samuel Beckett":"सैमुअल बेकेट",
+"African proverb, quoted by Chinua Achebe":"अफ़्रीकी कहावत, चिनुआ अचेबे के शब्दों में","Jack London":"जैक लंदन","Louis L'Amour":"लुई लामूर","Maya Angelou":"माया एंजेलो","Stephen King":"स्टीफ़न किंग",
+"Alfred Hitchcock":"अल्फ़्रेड हिचकॉक","Steve Martin":"स्टीव मार्टिन","Isabel Allende":"इसाबेल अयेंदे","Robert McKee":"रॉबर्ट मैकी","Martin Scorsese":"मार्टिन स्कॉर्सेसी"
+};
+/* reference labels ("Story Craft (free, Hindi) ↗"): the words in brackets */
+KK.refHi = {"in this app":"इसी ऐप में","this app":"यह ऐप","overview":"परिचय","free":"मुफ़्त","search":"खोज","official":"आधिकारिक","watch":"देखें","availability varies":"उपलब्धता बदलती रहती है",
+"screenplay mode":"पटकथा मोड","prose mode":"गद्य मोड","hindi":"हिन्दी","english":"अंग्रेज़ी","urdu":"उर्दू","listen":"सुनें","read":"पढ़ें","newsletters":"न्यूज़लेटर","app listing":"ऐप का पेज","official pdf":"आधिकारिक PDF",
+"free resources":"मुफ़्त संसाधन","indian fact-checker":"भारतीय फ़ैक्ट-चेकर","book":"किताब","search for legal streaming":"क़ानूनी स्ट्रीमिंग खोजें","clips":"क्लिप","english/urdu":"अंग्रेज़ी/उर्दू",
+"read online":"ऑनलाइन पढ़ें","free translations":"मुफ़्त अनुवाद","guide":"गाइड","indian-language stories platform":"भारतीय भाषाओं की कहानियों का मंच","membership fee":"सदस्यता शुल्क",
+"search free copies":"मुफ़्त प्रतियाँ खोजें","free articles":"मुफ़्त लेख","read & listen":"पढ़ें और सुनें","free in many countries":"कई देशों में मुफ़्त","free web app":"मुफ़्त वेब ऐप",
+"online workshop":"ऑनलाइन वर्कशॉप","serial fiction":"धारावाहिक कथा","many indian languages":"कई भारतीय भाषाएँ","publishing in india":"भारत में प्रकाशन","tv":"टीवी","radio":"रेडियो","film":"फ़िल्म",
+"recordings and text":"रिकॉर्डिंग और पाठ","check each sound's licence":"हर आवाज़ का लाइसेंस जाँचें","official page":"आधिकारिक पेज","original radio series":"मूल रेडियो सीरीज़","info":"जानकारी",
+"history and cast":"इतिहास और कलाकार","series and characters":"सीरीज़ और किरदार","overview and history":"परिचय और इतिहास","listen free":"मुफ़्त सुनें","narrative audio documentary":"कथात्मक ऑडियो डॉक्यूमेंट्री",
+"history and production":"इतिहास और निर्माण","india":"भारत","trope encyclopedia":"ट्रोप का विश्वकोश","free screenplays":"मुफ़्त पटकथाएँ","interview book":"इंटरव्यू की किताब","study the film":"फ़िल्म का अध्ययन कीजिए",
+"includes series documents":"सीरीज़ के दस्तावेज़ भी","tv scripts":"टीवी स्क्रिप्ट","free talks":"मुफ़्त व्याख्यान","read real pilots":"असली पायलट पढ़ें","free archival material":"मुफ़्त पुरानी सामग्री",
+"public collections":"सार्वजनिक संग्रह","free hindi literature":"मुफ़्त हिन्दी साहित्य","free essays":"मुफ़्त निबंध","famous letters":"मशहूर पत्र","narrative journalism craft":"कथात्मक पत्रकारिता का शिल्प",
+"world literature in translation":"अनुवाद में विश्व साहित्य","market database":"बाज़ार डेटाबेस","magazine":"पत्रिका","creative writing award":"रचनात्मक लेखन पुरस्कार","writer platform":"लेखकों का मंच",
+"free hindi/urdu poetry":"मुफ़्त हिन्दी/उर्दू कविता","meter":"छंद","hindi poetry archive":"हिन्दी कविता संग्रह","hindi literary magazine":"हिन्दी साहित्यिक पत्रिका","marketing":"मार्केटिंग",
+"indian advertising news":"भारतीय विज्ञापन समाचार","case entry":"केस का ब्योरा","award archive":"पुरस्कार संग्रह","settings":"सेटिंग्स","free mobile editors":"मुफ़्त मोबाइल एडिटर","free music":"मुफ़्त संगीत",
+"plain english":"सरल अंग्रेज़ी","free carousel templates":"मुफ़्त कैरूसेल टेम्पलेट","start a free newsletter":"मुफ़्त न्यूज़लेटर शुरू करें","example":"उदाहरण","paid":"सशुल्क","meme history database":"मीम इतिहास डेटाबेस",
+"memoir ghostwriting":"संस्मरण की घोस्ट-राइटिंग","advertising standards":"विज्ञापन मानक","government of india":"भारत सरकार","your stats":"आपके आँकड़े","next module":"अगला मॉड्यूल","festivals and labs":"फ़ेस्टिवल और लैब",
+"youtube clips":"YouTube क्लिप","true stories":"सच्ची कहानियाँ","writer profile":"लेखक परिचय","urdu poetry":"उर्दू शायरी","co-production market":"सह-निर्माण बाज़ार","life stories":"जीवन-कथाएँ",
+"check availability":"उपलब्धता देखें","grammar sections":"व्याकरण वाले हिस्से","the classic hindi grammar":"हिंदी का क्लासिक व्याकरण","summary":"सारांश","abstract":"सार","illustrated guide":"चित्रों वाली गाइड",
+"hindi text":"हिन्दी पाठ","urdu vocabulary and poetry":"उर्दू शब्द और शायरी","revision and submission":"संशोधन और भेजना","documentary":"डॉक्यूमेंट्री","documentary series":"डॉक्यूमेंट्री सीरीज़","podcast":"पॉडकास्ट",
+"lyricists are members too":"गीतकार भी सदस्य हैं","free templates for text cards":"टेक्स्ट कार्ड के मुफ़्त टेम्पलेट","screenplay mode for a/v notes":"A/V नोट्स के लिए पटकथा मोड","rhythm":"लय","rhyme":"तुक","voice":"आवाज़"};
+/* Top 100 work dates: "(c. 400 BCE–400 CE)" → "(लगभग 400 ई.पू.–400 ई.)" */
+KK.yearHi = s => { const ord = {1:"पहली",2:"दूसरी",3:"तीसरी",4:"चौथी",5:"पाँचवीं",6:"छठी"};
+  const r = s.replace(/\bc\.\s*/g,"लगभग ").replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/g,(m,n)=>ord[n]||n+"वीं").replace(/\s*centur(?:y|ies)\b/g," सदी")
+   .replace(/\b(\d{3,4})s–(\d{3,4})s\b/g,"$1–$2 के दशक").replace(/\b(\d{3,4})s\b/g,"$1 का दशक").replace(/\bBCE\b/g,"ई.पू.").replace(/\bCE\b/g,"ई.")
+   .replace(/\bprinted\b/g,"छपी").replace(/\bwritten\b/g,"लेखन").replace(/\bEnglish selection\b/g,"अंग्रेज़ी चयन");
+  return /[A-Za-z]/.test(r) ? s : r; };
+KK.refTr = s => { let r = s.replace(/\(([^()]*)\)/g, (m, inner) => "(" + inner.split(/(,\s*|;\s*)/).map(p => KK.refHi[p.toLowerCase().trim()] || p).join("") + ")");
+  r = r.replace(/ — search$/, " — खोज"); const nm = r.match(/^(.+?)(\s+\(.*)$/); if (nm && KK.ui[nm[1]] != null) r = KK.ui[nm[1]] + nm[2]; return r; };
+/* Top 100 language chips ("#9 · Hindi and Urdu") */
+KK.langHi = {"Hindi":"हिंदी","Urdu":"उर्दू","Persian":"फ़ारसी","Punjabi":"पंजाबी","Rajasthani":"राजस्थानी","Braj":"ब्रज","Hindavi":"हिंदवी","Malayalam":"मलयालम","English":"अंग्रेज़ी",
+ "Maithili":"मैथिली","Sanskrit":"संस्कृत","Avahatta":"अवहट्ट","Assamese":"असमिया","Brajavali":"ब्रजबुलि","Sadhukkadi":"सधुक्कड़ी","old Hindi":"पुरानी हिंदी","Hindustani":"हिंदुस्तानी","Hindi-Urdu":"हिंदी-उर्दू",
+ "Bengali":"बांग्ला","Gujarati":"गुजराती","Kannada":"कन्नड़","Tamil":"तमिल","Telugu":"तेलुगु","Marathi":"मराठी","Odia":"ओड़िया","Kashmiri":"कश्मीरी","Sindhi":"सिंधी","Konkani":"कोंकणी","Awadhi":"अवधी","Arabic":"अरबी"};
+KK.langTr = s => { let r = s.replace(/\(also ([^()]+)\)/g, (m,x) => "(" + x + " में भी)").replace(/ and /g, " और ");
+  Object.keys(KK.langHi).sort((a,b)=>b.length-a.length).forEach(k => { r = r.split(k).join(KK.langHi[k]); });
+  return /[A-Za-z]/.test(r) ? s : r; };
+KK.rasaHi = {Shringara:"शृंगार",Hasya:"हास्य",Karuna:"करुण",Raudra:"रौद्र",Veera:"वीर",Bhayanaka:"भयानक",Bibhatsa:"वीभत्स",Adbhuta:"अद्भुत",Shanta:"शांत"};
+KK.uiPat.push(
+ [/^(\d+) words · ~(\d+) page\(s\) ≈ (\d+) min screen time$/, "$1 शब्द · ~$2 पेज ≈ $3 मिनट स्क्रीन पर"],
+ [/^(\d+) words · ~([\d.]+) min on stage$/, "$1 शब्द · ~$2 मिनट मंच पर"],
+ [/^(Shringara|Hasya|Karuna|Raudra|Veera|Bhayanaka|Bibhatsa|Adbhuta|Shanta) \+ (Shringara|Hasya|Karuna|Raudra|Veera|Bhayanaka|Bibhatsa|Adbhuta|Shanta)$/, (m,a,b)=>KK.rasaHi[a]+" + "+KK.rasaHi[b]],
+ [/^\(([^()]*\d[^()]*(?:\([^()]*\))?)\)(,?)$/, (m,y,c)=>{ const r = KK.yearHi(y); return r===y ? m : "("+r+")"+c; }],
+ [/^(.*\([^()]*\).*?)(\s*[↗→])$/, (m,a,arr)=>KK.refTr(a)+arr],
+ [/^(\d+) · (.+)$/, (m,n,l)=>{ const r = KK.langTr(l); return r===l ? m : n+" · "+r; }],
+ [/^(.+?),$/, (m,a)=>KK.uiNames[a]!=null ? KK.uiNames[a]+"," : m]
+);

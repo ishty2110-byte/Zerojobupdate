@@ -28,7 +28,7 @@ try{var _s=JSON.parse(localStorage.getItem("kathakaar.v1")||"{}");document.docum
   --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;min-height:100%} /* min-height, not height: a body fixed to one screen let the sticky top bar scroll away on long pages */
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -87,7 +87,7 @@ main{overflow-x:clip;min-width:0;padding:28px clamp(16px,4vw,48px) 80px;max-widt
 .bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#d94f70);border-radius:99px;transition:width .4s}
 .stat{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1}
-input[type=text],input[type=date],input[type=number],input[type=search],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+input[type=text],input[type=date],input[type=number],input[type=search],input:not([type]),select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 textarea{min-height:120px;resize:vertical;line-height:1.55}
 label{font-size:.82rem;font-weight:600;color:var(--muted);display:block;margin:10px 0 4px}
 .section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 12px}
@@ -179,7 +179,7 @@ table{border-collapse:collapse;width:100%} td,th{padding:8px;border-bottom:1px s
   .desk{grid-template-columns:1fr}
 }
 @media (max-width:400px){ .topbar{gap:6px;padding:8px 10px} .topbar b{font-size:.95rem;letter-spacing:-.01em} .topbar #topXp{font-size:.72rem} .topbar .langsw button{min-width:32px;padding:4px 7px} }
-@media (min-width:701px){ #view{padding-bottom:96px} } /* room for the Qalam Saathi button */
+main#view{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))} /* room for the Qalam Saathi button and the host's badge in the bottom-right corner, so neither covers the last button or line */
 @media (max-width:700px){ .btn.sm{min-height:40px;padding:8px 12px} .langsw button{min-height:36px;min-width:40px} #qsX{min-width:44px;min-height:44px} .mck input,.card input[type=checkbox],label input[type=checkbox]{accent-color:var(--accent);width:22px;height:22px} .mck label{min-height:40px;display:flex;gap:8px;align-items:center} #menuBtn{min-width:44px;min-height:44px} }
 @media (max-width:560px){ .g2,.g3{grid-template-columns:1fr} .g4{grid-template-columns:repeat(2,minmax(0,1fr))} main{padding:18px 14px 80px} .hero{padding:22px} }
 /* ---------- Kagaz Qalam Dawaat: gold & night skin ---------- */
@@ -248,15 +248,18 @@ table{border-collapse:collapse;width:100%} td,th{padding:8px;border-bottom:1px s
 /* ---------- intro: the story opens ---------- */
 #intro{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#0D1427;color:#F4E6C3;text-align:center;cursor:pointer}
 #intro.on{display:grid}
-#intro .box{width:min(560px,88vw)}
+#intro .box{width:min(560px,88vw,calc((100vh - 175px) * 1.36))} /* short screens (phones held sideways): the picture shrinks so the name and the first line still fit */
+@supports (height:100svh){#intro .box{width:min(560px,88vw,calc((100svh - 175px) * 1.36))}}
 #intro .kq-emblem{background:#0D1427}
 #intro .kq-emblem{-webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 50%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 62% 64% at 50% 50%,#000 80%,transparent 100%)}
 #intro .kq-shine{clip-path:ellipse(40% 49% at 50% 50%)}
 #intro.wait .kq-emblem img{opacity:0}
 #intro .kq-name{font-family:var(--serif);font-size:clamp(1.9rem,6vw,2.8rem);font-weight:700;margin:6px 0 0;color:transparent;background:linear-gradient(180deg,#FFF3C4,#D4AF37 70%,#B8912F);-webkit-background-clip:text;background-clip:text;animation:kqFade .8s ease 1.5s both}
 #intro .kq-sub{letter-spacing:.32em;font-size:.72rem;color:#D4AF37;margin-top:6px;animation:kqFade .8s ease 1.8s both}
+#intro .kq-sub[lang="hi"]{letter-spacing:.08em;font-size:.9rem}
 #intro .kq-once{font-family:var(--serif);font-style:italic;font-size:1.15rem;margin-top:14px;min-height:1.6em;color:#F4E6C3}
-#intro .kq-skip{position:absolute;bottom:18px;right:20px;font-size:.75rem;color:#A9B2C8}
+#intro .kq-skip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:20px;font-size:.75rem;color:#A9B2C8} /* bottom-left: the host's badge sits in the bottom-right corner */
+#intro .kq-snd:not([hidden]) ~ .kq-skip{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 #intro.out{animation:kqOut var(--out,.5s) ease forwards}
 /* the opening is cued by the signature tune (app.js showIntro adds p-book → p-arrive → p-nib → p-name → p-sub; on each beat a star lights and the lit ones twinkle; .fl = a soft gold flash on the strongest notes) */
 #intro .kq-emblem.intro{transform:scale(1);transition:transform 5s linear}
@@ -283,7 +286,7 @@ table{border-collapse:collapse;width:100%} td,th{padding:8px;border-bottom:1px s
 #intro .kq-name,#intro .kq-sub,#intro .lvl-up{opacity:0;animation:none}
 #intro.p-name .kq-name{animation:kqFade .6s ease both}
 #intro.p-sub .kq-sub,#intro.p-sub .lvl-up{animation:kqFade .6s ease both}
-#intro .kq-snd{position:absolute;bottom:12px;left:14px;font:inherit;font-size:.78rem;color:#F4E6C3;background:rgba(13,20,39,.6);border:1px solid rgba(212,175,55,.55);border-radius:99px;padding:6px 12px;cursor:pointer;animation:kqFade .4s ease both}
+#intro .kq-snd{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:14px;min-height:44px;font:inherit;font-size:.78rem;color:#F4E6C3;background:rgba(13,20,39,.6);border:1px solid rgba(212,175,55,.55);border-radius:99px;padding:6px 12px;cursor:pointer;animation:kqFade .4s ease both}
 #intro .kq-snd[hidden]{display:none}
 @keyframes kqOut{to{opacity:0;transform:scale(1.04)}}
 @keyframes kqFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -333,7 +336,7 @@ main.turn{animation:kqTurn .62s cubic-bezier(.3,.6,.2,1)}
 @media print{
   @page{size:A4 landscape;margin:10mm}
   body{background:#fff;color:#111}
-  .app,.topbar,.modal,.toast,.kq-scroll,#intro,.kq-drop,.kq-spark,#nl-badge-frame{display:none!important}
+  .app,.topbar,.modal,.toast,.kq-scroll,#intro,.kq-drop,.kq-spark,.kq-ripple,#nl-badge-frame{display:none!important}
   html,[data-theme="dark"] body,body{background:#fff!important;color:#111!important}
   :root,[data-theme="dark"]{--bg:#fff;--bg2:#fff;--card:#fff;--ink:#111;--muted:#555;--line:#ccc}
   #print,#print *{color:#111}
@@ -461,6 +464,45 @@ h1 .kq-ico{width:.9em;height:.9em;vertical-align:-.1em;margin-right:.08em}
 .thead .big .kq-ico{width:62px;height:62px;color:#F6DC8C;filter:drop-shadow(0 0 10px rgba(246,220,140,.35))}
 .thead h1,.thead>p,.thead>.small{position:relative;max-width:calc(100% - 140px)}
 @media (max-width:700px){.thead .big{top:14px;right:14px;transform:none;width:58px;height:58px}.thead .big .kq-ico{width:32px;height:32px}.thead h1,.thead>p,.thead>.small{max-width:calc(100% - 66px)}}
+/* ---------- phones: floating things never cover buttons (phone test, Dec 2026) ---------- */
+/* Qalam Saathi steps aside while a pop-up, the welcome box, the opening or the menu is open */
+#modal.on ~ #qsBtn,#intro.on ~ #qsBtn,body.side-open #qsBtn,#modal.on ~ #qsPanel,#intro.on ~ #qsPanel{display:none!important}
+/* pop-ups end above the bottom-right badge zone (64 px) and scroll inside when tall */
+.modal{padding:16px 16px calc(80px + env(safe-area-inset-bottom,0px))}
+.modal .card{max-height:min(88vh,100%)}
+@media (max-height:500px){.modal{padding:8px 12px calc(72px + env(safe-area-inset-bottom,0px))}}
+/* toasts: a readable box that wraps, above the Saathi button and the badge */
+.toast{width:max-content;max-width:min(520px,calc(100vw - 32px));border-radius:14px;text-align:center;line-height:1.4;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@media (max-width:700px){.toast{bottom:calc(128px + env(safe-area-inset-bottom,0px));padding:10px 16px;font-size:.92rem}.kq-scroll{bottom:calc(128px + env(safe-area-inset-bottom,0px))}}
+/* the menu drawer: the last items stay above the badge */
+@media (max-width:960px){.side{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+/* tap targets: at least 40 px tall on phones (the look stays compact) */
+@media (max-width:700px){
+ .btn{min-height:40px} .tabs button{min-height:42px} .langsw button{min-height:40px;min-width:40px}
+ label.chip{min-height:40px;display:inline-flex;align-items:center;gap:6px}
+ label:has(> input[type=checkbox]):not(.chip){min-height:40px;display:flex;align-items:center;gap:8px}
+ input[type=checkbox]{width:22px;height:22px;flex:none}
+ input[type=range]{min-height:40px}
+ .qschips button{min-height:40px;padding:6px 12px} .qsgo a,.qsgo button{min-height:40px;display:inline-flex;align-items:center}
+ select,.cmp-if select,.fontbar select{min-height:40px}
+ a.tap{display:inline-flex;align-items:center;min-height:40px}
+}
+/* the top bar fits a 320 px phone: the name may take two short lines, the XP count stacks */
+@media (max-width:400px){
+ .topbar b{white-space:normal;overflow:hidden;text-overflow:clip;line-height:1.05;font-size:1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .topbar #topXp{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;font-size:.7rem} .topbar #topXp .sep{display:none}
+}
+/* the opening on a short screen (phone held sideways): a smaller name so picture, name and first line all fit */
+@media (max-height:500px){#intro .kq-name{font-size:clamp(1.4rem,7vh,2.2rem);margin-top:2px}#intro .kq-sub{margin-top:2px}#intro .kq-once{margin-top:4px;font-size:1rem}}
+/* pop-ups on a phone held sideways: full height, kept left of the bottom-right badge; the welcome box puts words left and choices right */
+@media (max-height:500px) and (min-width:640px){
+ .modal{padding:8px 213px 8px 12px} .modal .card{max-height:100%;padding:14px 16px}
+ #wbox{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;align-items:start}#wbox h2{font-size:1.2rem;margin-bottom:4px}#wbox .wl p{margin:0;font-size:.82rem;line-height:1.45}#wbox label{margin-top:4px!important}#wbox .wr .row{margin-top:8px!important}
+ #modalBody > .row:last-child{margin-top:6px!important}
+}
+/* Qalam Saathi with the keyboard open (app.js fits the panel to the visible area): the chat gets the room */
+#qsPanel.kb .qschips{display:none}
+@media (max-width:700px) and (max-height:520px){#qsPanel{bottom:8px;top:8px;height:auto}}
 </style>
 </head>
 <body>
@@ -1086,6 +1128,192 @@ KK.works = [
  {n:"Kantara (2022)",k:"Watch",t:"indian",r:"india"},{n:"Super Deluxe (2019)",k:"Watch",t:"indian",r:"india"},
  {n:"A Dastangoi performance (YouTube)",k:"Listen",t:"indian",r:"india"},{n:"Teejan Bai — Pandavani (YouTube)",k:"Listen",t:"indian",r:"india"}
 ];
+
+/* More works for every track, so a long plan rarely repeats a work (plan engine: worksFor() in app.js picks by track t, alternating India and global).
+   k = Read / Watch / Binge / Listen. Taken from the module examples and well-known, easy-to-find works. */
+KK.works.push(
+ {n:"Usne Kaha Tha — Chandradhar Sharma Guleri",k:"Read",t:"story",r:"india"},
+ {n:"Parinde — Nirmal Verma",k:"Read",t:"story",r:"india"},
+ {n:"Idgah — Premchand",k:"Read",t:"story",r:"india"},
+ {n:"The Gift of the Magi — O. Henry",k:"Read",t:"story",r:"global"},
+ {n:"The Necklace — Guy de Maupassant",k:"Read",t:"story",r:"global"},
+ {n:"The Overcoat — Nikolai Gogol",k:"Read",t:"story",r:"global"},
+ {n:"The Lottery — Shirley Jackson",k:"Read",t:"story",r:"global"},
+ {n:"Gunahon Ka Devta — Dharamvir Bharati",k:"Read",t:"novel",r:"india"},
+ {n:"Raag Darbari — Shrilal Shukla",k:"Read",t:"novel",r:"india"},
+ {n:"Maila Anchal — Phanishwar Nath Renu",k:"Read",t:"novel",r:"india"},
+ {n:"Aapka Bunty — Mannu Bhandari",k:"Read",t:"novel",r:"india"},
+ {n:"Tomb of Sand (Ret Samadhi) — Geetanjali Shree",k:"Read",t:"novel",r:"india"},
+ {n:"Devdas — Sarat Chandra Chattopadhyay",k:"Read",t:"novel",r:"india"},
+ {n:"A Suitable Boy — Vikram Seth",k:"Read",t:"novel",r:"india"},
+ {n:"The White Tiger — Aravind Adiga",k:"Read",t:"novel",r:"india"},
+ {n:"Pride and Prejudice — Jane Austen",k:"Read",t:"novel",r:"global"},
+ {n:"War and Peace — Leo Tolstoy",k:"Read",t:"novel",r:"global"},
+ {n:"Things Fall Apart — Chinua Achebe",k:"Read",t:"novel",r:"global"},
+ {n:"Beloved — Toni Morrison",k:"Read",t:"novel",r:"global"},
+ {n:"The Remains of the Day — Kazuo Ishiguro",k:"Read",t:"novel",r:"global"},
+ {n:"Jane Eyre — Charlotte Brontë",k:"Read",t:"novel",r:"global"},
+ {n:"Frankenstein — Mary Shelley",k:"Read",t:"novel",r:"global"},
+ {n:"The Kite Runner — Khaled Hosseini",k:"Read",t:"novel",r:"global"},
+ {n:"Smriti ki Rekhayen — Mahadevi Varma",k:"Read",t:"creative",r:"india"},
+ {n:"Wings of Fire — A. P. J. Abdul Kalam",k:"Read",t:"creative",r:"india"},
+ {n:"Letters from a Father to His Daughter — Jawaharlal Nehru",k:"Read",t:"creative",r:"india"},
+ {n:"Viklang Shraddha ka Daur — Harishankar Parsai",k:"Read",t:"creative",r:"india"},
+ {n:"Kaghazi Hai Pairahan — Ismat Chughtai",k:"Read",t:"creative",r:"india"},
+ {n:"Kya Bhooloon Kya Yaad Karoon — Harivansh Rai Bachchan",k:"Read",t:"creative",r:"india"},
+ {n:"Rain in the Mountains — Ruskin Bond",k:"Read",t:"creative",r:"india"},
+ {n:"Mohan Rakesh ki Diary — Mohan Rakesh",k:"Read",t:"creative",r:"india"},
+ {n:"The Diary of a Young Girl — Anne Frank",k:"Read",t:"creative",r:"global"},
+ {n:"Letters to a Young Poet — Rainer Maria Rilke",k:"Read",t:"creative",r:"global"},
+ {n:"Bird by Bird — Anne Lamott",k:"Read",t:"creative",r:"global"},
+ {n:"Slouching Towards Bethlehem — Joan Didion",k:"Read",t:"creative",r:"global"},
+ {n:"A Room of One's Own — Virginia Woolf",k:"Read",t:"creative",r:"global"},
+ {n:"Shooting an Elephant and Other Essays — George Orwell",k:"Read",t:"creative",r:"global"},
+ {n:"Writing Down the Bones — Natalie Goldberg",k:"Read",t:"creative",r:"global"},
+ {n:"Me Talk Pretty One Day — David Sedaris",k:"Read",t:"creative",r:"global"},
+ {n:"Madhushala — Harivansh Rai Bachchan",k:"Read",t:"poetry",r:"india"},
+ {n:"Rashmirathi — Ramdhari Singh 'Dinkar'",k:"Read",t:"poetry",r:"india"},
+ {n:"Diwan-e-Ghalib — Mirza Ghalib",k:"Read",t:"poetry",r:"india"},
+ {n:"Kabir's dohe",k:"Read",t:"poetry",r:"india"},
+ {n:"Gitanjali — Rabindranath Tagore",k:"Read",t:"poetry",r:"india"},
+ {n:"Saaye Mein Dhoop — Dushyant Kumar",k:"Read",t:"poetry",r:"india"},
+ {n:"Yama — Mahadevi Varma",k:"Read",t:"poetry",r:"india"},
+ {n:"Raat Pashmine Ki — Gulzar",k:"Read",t:"poetry",r:"india"},
+ {n:"Akaal Mein Saras — Kedarnath Singh",k:"Read",t:"poetry",r:"india"},
+ {n:"Leaves of Grass — Walt Whitman",k:"Read",t:"poetry",r:"global"},
+ {n:"Twenty Love Poems and a Song of Despair — Pablo Neruda",k:"Read",t:"poetry",r:"global"},
+ {n:"The Prophet — Kahlil Gibran",k:"Read",t:"poetry",r:"global"},
+ {n:"Shakespeare's Sonnets",k:"Read",t:"poetry",r:"global"},
+ {n:"Selected Poems — Emily Dickinson",k:"Read",t:"poetry",r:"global"},
+ {n:"The Masnavi — Rumi",k:"Read",t:"poetry",r:"global"},
+ {n:"View with a Grain of Sand — Wisława Szymborska",k:"Read",t:"poetry",r:"global"},
+ {n:"The Essential Haiku (Bashō, Buson, Issa) — ed. Robert Hass",k:"Read",t:"poetry",r:"global"},
+ {n:"Hawa Mahal — Vividh Bharati (All India Radio)",k:"Listen",t:"radio",r:"india"},
+ {n:"Sunday Suspense — Radio Mirchi, Kolkata",k:"Listen",t:"radio",r:"india"},
+ {n:"Yaadon Ka Idiot Box — Neelesh Misra",k:"Listen",t:"radio",r:"india"},
+ {n:"Binaca Geetmala — Ameen Sayani",k:"Listen",t:"radio",r:"india"},
+ {n:"Tinka Tinka Sukh — All India Radio",k:"Listen",t:"radio",r:"india"},
+ {n:"Kahaani Express — Neelesh Misra",k:"Listen",t:"radio",r:"india"},
+ {n:"Mirchi Murga — RJ Naved",k:"Listen",t:"radio",r:"india"},
+ {n:"The War of the Worlds — Orson Welles (1938)",k:"Listen",t:"radio",r:"global"},
+ {n:"Under Milk Wood — Dylan Thomas (1954)",k:"Listen",t:"radio",r:"global"},
+ {n:"The Hitchhiker's Guide to the Galaxy (BBC radio, 1978)",k:"Listen",t:"radio",r:"global"},
+ {n:"The Archers — BBC Radio 4",k:"Listen",t:"radio",r:"global"},
+ {n:"Serial — Sarah Koenig (2014)",k:"Listen",t:"radio",r:"global"},
+ {n:"Welcome to Night Vale (2012– )",k:"Listen",t:"radio",r:"global"},
+ {n:"This American Life",k:"Listen",t:"radio",r:"global"},
+ {n:"Sorry, Wrong Number — Lucille Fletcher (1943)",k:"Listen",t:"radio",r:"global"},
+ {n:"Kyunki Saas Bhi Kabhi Bahu Thi (2000–2008)",k:"Binge",t:"micro",r:"india"},
+ {n:"Hum Log (1984–85)",k:"Binge",t:"micro",r:"india"},
+ {n:"Anupamaa (2020– )",k:"Binge",t:"micro",r:"india"},
+ {n:"TVF Pitchers (2015)",k:"Binge",t:"micro",r:"india"},
+ {n:"Baazigar (1993)",k:"Watch",t:"micro",r:"india"},
+ {n:"Crash Landing on You (2019–20)",k:"Binge",t:"micro",r:"global"},
+ {n:"Money Heist (La Casa de Papel)",k:"Binge",t:"micro",r:"global"},
+ {n:"Sherlock (BBC, 2010–17)",k:"Binge",t:"micro",r:"global"},
+ {n:"Columbo (1968–2003)",k:"Binge",t:"micro",r:"global"},
+ {n:"True Beauty (webtoon and K-drama)",k:"Binge",t:"micro",r:"global"},
+ {n:"Dallas — 'Who shot J.R.?' (1980)",k:"Binge",t:"micro",r:"global"},
+ {n:"The Count of Monte Cristo — Alexandre Dumas",k:"Read",t:"micro",r:"global"},
+ {n:"One Thousand and One Nights",k:"Read",t:"micro",r:"global"},
+ {n:"Fevicol 'Bus' ad (Ogilvy India)",k:"Watch",t:"copy",r:"india"},
+ {n:"'Thanda Matlab Coca-Cola' ads (2003)",k:"Watch",t:"copy",r:"india"},
+ {n:"Cadbury 'Kuch Meetha Ho Jaaye' ads (Ogilvy)",k:"Watch",t:"copy",r:"india"},
+ {n:"Google Search 'Reunion' (2013, Ogilvy India)",k:"Watch",t:"copy",r:"india"},
+ {n:"Pepsi 'Yeh Dil Maange More' (1998)",k:"Watch",t:"copy",r:"india"},
+ {n:"Amul topical ads (since 1966)",k:"Read",t:"copy",r:"india"},
+ {n:"Pandeymonium — Piyush Pandey",k:"Read",t:"copy",r:"india"},
+ {n:"David Ogilvy — Rolls-Royce ad (1958)",k:"Read",t:"copy",r:"global"},
+ {n:"Ogilvy on Advertising — David Ogilvy",k:"Read",t:"copy",r:"global"},
+ {n:"John Caples — 'They Laughed When I Sat Down at the Piano'",k:"Read",t:"copy",r:"global"},
+ {n:"Hey Whipple, Squeeze This — Luke Sullivan",k:"Read",t:"copy",r:"global"},
+ {n:"Apple '1984' ad (Chiat/Day)",k:"Watch",t:"copy",r:"global"},
+ {n:"Apple iPod '1,000 songs in your pocket' (2001)",k:"Watch",t:"copy",r:"global"},
+ {n:"GEICO 'Unskippable' (2015)",k:"Watch",t:"copy",r:"global"},
+ {n:"'Got Milk?' campaign",k:"Watch",t:"copy",r:"global"},
+ {n:"Ashish Chanchlani Vines (shorts)",k:"Watch",t:"reels",r:"india"},
+ {n:"Prajakta Koli — MostlySane (sketches)",k:"Watch",t:"reels",r:"india"},
+ {n:"Kusha Kapila's character sketches",k:"Watch",t:"reels",r:"india"},
+ {n:"Dolly Singh — 'Raju ki Mummy' sketches",k:"Watch",t:"reels",r:"india"},
+ {n:"FilterCopy sketches (Dice Media)",k:"Watch",t:"reels",r:"india"},
+ {n:"Zach King's magic shorts",k:"Watch",t:"reels",r:"global"},
+ {n:"Daniel LaBelle's comedy sketches",k:"Watch",t:"reels",r:"global"},
+ {n:"Nick DiGiovanni's cooking shorts",k:"Watch",t:"reels",r:"global"},
+ {n:"Hank Green's science shorts",k:"Watch",t:"reels",r:"global"},
+ {n:"Lilly Singh's early sketches",k:"Watch",t:"reels",r:"global"},
+ {n:"'Why This Kolaveri Di' (2011)",k:"Watch",t:"viral",r:"india"},
+ {n:"'Jaago Grahak Jaago' campaign",k:"Watch",t:"viral",r:"india"},
+ {n:"Finshots (newsletter)",k:"Read",t:"viral",r:"india"},
+ {n:"Mumbai Police on social media",k:"Read",t:"viral",r:"india"},
+ {n:"The Ken (newsletter)",k:"Read",t:"viral",r:"india"},
+ {n:"Humans of Bombay",k:"Read",t:"viral",r:"india"},
+ {n:"Contagious — Jonah Berger",k:"Read",t:"viral",r:"global"},
+ {n:"Made to Stick — Chip and Dan Heath",k:"Read",t:"viral",r:"global"},
+ {n:"Humans of New York — Brandon Stanton",k:"Read",t:"viral",r:"global"},
+ {n:"Morning Brew (newsletter)",k:"Read",t:"viral",r:"global"},
+ {n:"1,000 True Fans — Kevin Kelly (2008)",k:"Read",t:"viral",r:"global"},
+ {n:"Wendy's on Twitter",k:"Read",t:"viral",r:"global"},
+ {n:"The ALS Ice Bucket Challenge (2014)",k:"Watch",t:"viral",r:"global"},
+ {n:"Dhruv Rathee's explainers",k:"Watch",t:"content",r:"india"},
+ {n:"Think School case studies",k:"Watch",t:"content",r:"india"},
+ {n:"BB Ki Vines — Bhuvan Bam",k:"Watch",t:"content",r:"india"},
+ {n:"Physics Wallah — Alakh Pandey",k:"Watch",t:"content",r:"india"},
+ {n:"Technical Guruji",k:"Watch",t:"content",r:"india"},
+ {n:"Zomato's push notifications",k:"Read",t:"content",r:"india"},
+ {n:"Kurzgesagt explainers",k:"Watch",t:"content",r:"global"},
+ {n:"Mark Rober's videos",k:"Watch",t:"content",r:"global"},
+ {n:"Veritasium",k:"Watch",t:"content",r:"global"},
+ {n:"Casey Neistat's vlogs",k:"Watch",t:"content",r:"global"},
+ {n:"Johnny Harris",k:"Watch",t:"content",r:"global"},
+ {n:"Nas Daily",k:"Watch",t:"content",r:"global"},
+ {n:"MrBeast's videos",k:"Watch",t:"content",r:"global"},
+ {n:"Ali Abdaal",k:"Watch",t:"content",r:"global"},
+ {n:"Planet Earth II (2016)",k:"Watch",t:"content",r:"global"},
+ {n:"Kanthapura — Raja Rao (1938)",k:"Read",t:"lang",r:"india"},
+ {n:"English, August — Upamanyu Chatterjee",k:"Read",t:"lang",r:"india"},
+ {n:"The Lunchbox (2013)",k:"Watch",t:"lang",r:"india"},
+ {n:"Mahabharat (1988), dialogues by Rahi Masoom Raza",k:"Binge",t:"lang",r:"india"},
+ {n:"Style: Lessons in Clarity and Grace — Joseph M. Williams",k:"Read",t:"lang",r:"global"},
+ {n:"Metaphors We Live By — George Lakoff and Mark Johnson",k:"Read",t:"lang",r:"global"},
+ {n:"The Curious Incident of the Dog in the Night-Time — Mark Haddon",k:"Read",t:"lang",r:"global"},
+ {n:"Emma — Jane Austen",k:"Read",t:"lang",r:"global"},
+ {n:"The Inheritors — William Golding",k:"Read",t:"lang",r:"global"},
+ {n:"Hills Like White Elephants — Ernest Hemingway",k:"Read",t:"lang",r:"global"},
+ {n:"The Sense of Style — Steven Pinker",k:"Read",t:"lang",r:"global"},
+ {n:"Hindi Vyakaran — Kamta Prasad Guru",k:"Read",t:"grammar",r:"india"},
+ {n:"Achchhi Hindi — Ramchandra Varma",k:"Read",t:"grammar",r:"india"},
+ {n:"Hindi Shabdanushasan — Kishoridas Vajpeyi",k:"Read",t:"grammar",r:"india"},
+ {n:"The Elements of Style — Strunk and White",k:"Read",t:"grammar",r:"global"},
+ {n:"Eats, Shoots & Leaves — Lynne Truss",k:"Read",t:"grammar",r:"global"},
+ {n:"Dreyer's English — Benjamin Dreyer",k:"Read",t:"grammar",r:"global"},
+ {n:"Woe Is I — Patricia T. O'Conner",k:"Read",t:"grammar",r:"global"},
+ {n:"Politics and the English Language — George Orwell (1946)",k:"Read",t:"grammar",r:"global"},
+ {n:"Between You & Me — Mary Norris",k:"Read",t:"grammar",r:"global"},
+ {n:"Joothan — Omprakash Valmiki",k:"Read",t:"society",r:"india"},
+ {n:"Karukku — Bama",k:"Read",t:"society",r:"india"},
+ {n:"The Outcaste (Akkarmashi) — Sharankumar Limbale",k:"Read",t:"society",r:"india"},
+ {n:"Article 15 (2019)",k:"Watch",t:"society",r:"india"},
+ {n:"Uncle Tom's Cabin — Harriet Beecher Stowe",k:"Read",t:"society",r:"global"},
+ {n:"Silent Spring — Rachel Carson",k:"Read",t:"society",r:"global"},
+ {n:"The Jungle — Upton Sinclair",k:"Read",t:"society",r:"global"},
+ {n:"I Know Why the Caged Bird Sings — Maya Angelou",k:"Read",t:"society",r:"global"},
+ {n:"Animal Farm — George Orwell",k:"Read",t:"society",r:"global"},
+ {n:"The Danger of a Single Story — Chimamanda Ngozi Adichie (TED, 2009)",k:"Watch",t:"society",r:"global"},
+ {n:"Kriti — Shirish Kunder (2016)",k:"Watch",t:"short",r:"india"},
+ {n:"Natkhat — Shaan Vyas (2020)",k:"Watch",t:"short",r:"india"},
+ {n:"Devi — Priyanka Banerjee (2020)",k:"Watch",t:"short",r:"india"},
+ {n:"The Present — Jacob Frey (2014)",k:"Watch",t:"short",r:"global"},
+ {n:"Bao — Domee Shi (Pixar, 2018)",k:"Watch",t:"short",r:"global"},
+ {n:"Biswa Kalyan Rath — Biswa Mast Aadmi",k:"Watch",t:"standup",r:"india"},
+ {n:"Aditi Mittal — Things They Wouldn't Let Me Say",k:"Watch",t:"standup",r:"india"},
+ {n:"Trevor Noah — Son of Patricia",k:"Watch",t:"standup",r:"global"},
+ {n:"Hasan Minhaj — Homecoming King",k:"Watch",t:"standup",r:"global"},
+ {n:"Ladies First (2017)",k:"Watch",t:"doc",r:"india"},
+ {n:"Gulabi Gang (2012)",k:"Watch",t:"doc",r:"india"},
+ {n:"Blackfish (2013)",k:"Watch",t:"doc",r:"global"},
+ {n:"My Octopus Teacher (2020)",k:"Watch",t:"doc",r:"global"},
+ {n:"Won't You Be My Neighbor? (2018)",k:"Watch",t:"doc",r:"global"}
+);
 
 KK.quizzes = {
  story:[
@@ -9190,10 +9418,42 @@ intents:[
   en:"Tests & Sprints has a quiz for each track and timed creative sprints (5–25 minutes). After a sprint you score yourself on a 5-point rubric, and it's saved to your portfolio.",
   hi:"'टेस्ट और स्प्रिंट' में हर ट्रैक का क्विज़ और समयबद्ध रचनात्मक स्प्रिंट (5–25 मिनट) हैं। स्प्रिंट के बाद आप 5 बिंदुओं के मानदंड पर ख़ुद को अंक देते हैं, और वह पोर्टफ़ोलियो में सेव होता है।",
   go:[["tests","Tests & Sprints","टेस्ट और स्प्रिंट"]]},
- {k:"desk write editor screenplay format fountain logline rasa लिखना मेज़ पटकथा फ़ॉर्मेट लॉगलाइन रस",
+ {k:"desk writing-desk editor typing format formatting fountain logline idea spark मेज़ डेस्क एडिटर फ़ॉर्मेट लॉगलाइन",
   en:"The Writing Desk has prose, screenplay (with a formatted preview) and stand-up modes, plus a logline builder, idea spark and the Rasa wheel. It saves as you type and downloads your file.",
   hi:"लेखन मेज़ में गद्य, पटकथा (फ़ॉर्मेट किए पूर्वावलोकन के साथ) और स्टैंड-अप मोड हैं, साथ में लॉगलाइन बिल्डर, विचार चिंगारी और रस चक्र। टाइप करते ही सेव होता है और फ़ाइल डाउनलोड होती है।",
   go:[["desk","Writing Desk","लेखन मेज़"]]},
+ {k:"film films movie movies cinema screenplay screenplays screenwriting screenwriter script scripts scriptwriting dialogue dialogues scene scenes bollywood feature interval पटकथा स्क्रिप्ट स्क्रीनप्ले स्क्रीनराइटिंग फ़िल्म फिल्म सिनेमा संवाद डायलॉग दृश्य सीन बॉलीवुड पटकथाकार",
+  en:"The Screenplay — Film track takes you from thinking in pictures to a sellable script in 15 modules: screenplay format, logline, characters, scenes, three acts and the Indian interval, beat sheet and treatment, dialogue for Indian screens, rewriting, pitching, registering your script with SWA, contracts and a screenwriting career. When you are ready to type, the Writing Desk has a screenplay mode with a formatted preview.",
+  hi:"पटकथा — फ़िल्म ट्रैक 15 मॉड्यूल में आपको तस्वीरों में सोचने से बिकने लायक़ स्क्रिप्ट तक ले जाता है: पटकथा का फ़ॉर्मेट, लॉगलाइन, किरदार, सीन, तीन अंक और भारतीय इंटरवल, बीट शीट और ट्रीटमेंट, भारतीय पर्दे के संवाद, दोबारा लिखना, पिच करना, SWA में स्क्रिप्ट रजिस्टर कराना, कॉन्ट्रैक्ट और पटकथा-लेखन का करियर। लिखने बैठें तो लेखन मेज़ में पटकथा मोड है, जो फ़ॉर्मेट किया हुआ रूप भी दिखाता है।",
+  go:[["track/film","Screenplay — Film track","पटकथा — फ़िल्म ट्रैक"],["desk","Writing Desk: screenplay mode","लेखन मेज़: पटकथा मोड"],["beats","Beat Board","बीट बोर्ड"]]},
+ {k:"short film फ़िल्म laghu लघु phone shoot festival festivals twist shortfilm लघु-फ़िल्म शॉर्ट",
+  en:"The Short Film track teaches you to write what you can shoot: ideas from limits, writing pictures instead of speeches, starting late and ending early, twist and emotional shorts, writing to a budget, the phone shoot, festivals and online release, and moving from shorts to features and series.",
+  hi:"लघु फ़िल्म ट्रैक सिखाता है कि वही लिखें जो आप शूट कर सकें: सीमाओं से विचार, भाषण की जगह तस्वीरें लिखना, देर से शुरू करके जल्दी ख़त्म करना, ट्विस्ट और भावुक लघु फ़िल्में, बजट के हिसाब से लिखना, फ़ोन से शूट, फ़ेस्टिवल और ऑनलाइन रिलीज़, और लघु फ़िल्म से फ़ीचर और सीरीज़ तक का सफ़र।",
+  go:[["track/short","Short Film track","लघु फ़िल्म ट्रैक"],["track/film","Screenplay — Film track","पटकथा — फ़िल्म ट्रैक"]]},
+ {k:"tv television web series serial serials ott season seasons pilot sitcom soap soaps showrunner writers room bible टीवी वेब सीरीज़ सीरियल धारावाहिक ओटीटी सीज़न पायलट सिटकॉम",
+  en:"The TV & Web Series track covers the series engine, the show in one line, writing the pilot, acts and episode endings, TV script format, A, B and C stories, sitcoms, Indian daily soaps, the series bible, writers' rooms, pitching to OTT platforms and channels, and contracts and credit.",
+  hi:"टीवी और वेब सीरीज़ ट्रैक में सीरीज़ का इंजन, एक पंक्ति में शो, पायलट लिखना, अंक और एपिसोड के अंत, टीवी स्क्रिप्ट फ़ॉर्मेट, A, B और C कहानियाँ, सिटकॉम, भारतीय डेली सोप, सीरीज़ बाइबल, राइटर्स रूम, OTT और चैनलों को पिच और कॉन्ट्रैक्ट व क्रेडिट शामिल हैं।",
+  go:[["track/tv","TV & Web Series track","टीवी और वेब सीरीज़ ट्रैक"],["track/micro","Microdrama & Vertical Series","माइक्रोड्रामा और वर्टिकल सीरीज़"]]},
+ {k:"documentary documentaries docu doc docuseries non-fiction nonfiction interview interviews treatment narration voice-over archive डॉक्यूमेंट्री वृत्तचित्र इंटरव्यू साक्षात्कार नैरेशन",
+  en:"The Documentary track covers the modes of documentary, finding the story and getting access, research and fact-checking, interviews, narration and voice-over, treatments and proposals, the paper edit, archive footage, ethics and consent, pitching and funding, festivals and a documentary career.",
+  hi:"डॉक्यूमेंट्री ट्रैक में डॉक्यूमेंट्री के तरीक़े, कहानी ढूँढना और पहुँच बनाना, रिसर्च और तथ्य-जाँच, इंटरव्यू, नैरेशन और वॉइस-ओवर, ट्रीटमेंट और प्रस्ताव, पेपर एडिट, पुरानी फ़ुटेज, नैतिकता और सहमति, पिच और फ़ंडिंग, फ़ेस्टिवल और डॉक्यूमेंट्री का करियर शामिल हैं।",
+  go:[["track/doc","Documentary track","डॉक्यूमेंट्री ट्रैक"],["talks","Talks and festivals","व्याख्यान और महोत्सव"]]},
+ {k:"standup stand-up stand comedy comedian comic joke jokes punchline punch open mic set roast funny humour humor हास्य कॉमेडी स्टैंड-अप स्टैंडअप कॉमेडियन जोक चुटकुला चुटकुले पंचलाइन",
+  en:"The Stand-up Comedy track starts with the anatomy of a joke and finding your premise and attitude, then your first five minutes at an open mic, act-outs, tags and callbacks, story bits, Hinglish rhythm, crowd work, building an hour, writing for others, comedy online and the business of shows. The Writing Desk has a stand-up mode with a joke template.",
+  hi:"स्टैंड-अप कॉमेडी ट्रैक जोक की बनावट और अपना प्रिमाइस व नज़रिया ढूँढने से शुरू होता है, फिर ओपन माइक पर पहले पाँच मिनट, एक्ट-आउट, टैग और कॉलबैक, कहानी वाले बिट, हिंग्लिश की लय, क्राउड वर्क, एक घंटे का शो बनाना, दूसरों के लिए लिखना, ऑनलाइन कॉमेडी और शो का कारोबार। लेखन मेज़ में जोक टेम्पलेट वाला स्टैंड-अप मोड भी है।",
+  go:[["track/standup","Stand-up Comedy track","स्टैंड-अप कॉमेडी ट्रैक"],["desk","Writing Desk: stand-up mode","लेखन मेज़: स्टैंड-अप मोड"]]},
+ {k:"story stories short-story fiction kahani kahaniyan laghukatha flash character characters plot twist कहानी कहानियाँ कथा लघुकथा किरदार पात्र कथानक",
+  en:"The Story & Fiction track covers what a story really is, characters who live, show and tell, beginnings and endings, flash fiction and laghukatha, point of view, conflict, description, short-story forms, voice and Hinglish, editing, sending to magazines and contests, and turning stories into films, series and audio.",
+  hi:"कहानी और कथा-साहित्य ट्रैक में कहानी असल में क्या है, जीते-जागते किरदार, दिखाना और बताना, शुरुआत और अंत, फ़्लैश फ़िक्शन और लघुकथा, दृष्टिकोण, संघर्ष, वर्णन, कहानी के रूप, आवाज़ और हिंग्लिश, संपादन, पत्रिकाओं और प्रतियोगिताओं में भेजना, और कहानियों से फ़िल्म, सीरीज़ और ऑडियो बनाना शामिल है।",
+  go:[["track/story","Story & Fiction track","कहानी और कथा-साहित्य ट्रैक"],["desk","Writing Desk","लेखन मेज़"],["readroom","Read & Watch Room","पढ़ें और देखें"]]},
+ {k:"indian india storytelling rasa rasas navarasa natyashastra epic epics mahabharata ramayana panchatantra jataka betaal dastangoi pandavani katha folk masala parallel भारतीय रस नवरस नाट्यशास्त्र महाभारत रामायण पंचतंत्र जातक बेताल दास्तानगोई पंडवानी लोककथा मसाला",
+  en:"The Indian Story Craft track covers the Natyashastra and rasa, frame tales like the Panchatantra and Betaal Pachisi, the epics as story banks, Dastangoi, Pandavani and katha, songs as storytelling, the masala structure, parallel cinema, regional cinema, Hindustani dialogue and taking Indian stories to the world. The Writing Desk also has a Rasa wheel.",
+  hi:"भारतीय कथा-शिल्प ट्रैक में नाट्यशास्त्र और रस, पंचतंत्र और बेताल पचीसी जैसी कथा के भीतर कथा, कहानियों के भंडार के रूप में महाकाव्य, दास्तानगोई, पंडवानी और कथा, गीतों से कहानी, मसाला ढाँचा, समानांतर सिनेमा, क्षेत्रीय सिनेमा, हिंदुस्तानी संवाद और भारतीय कहानियों को दुनिया तक ले जाना शामिल है। लेखन मेज़ में रस चक्र भी है।",
+  go:[["track/indian","Indian Story Craft track","भारतीय कथा-शिल्प ट्रैक"],["guides?toolkit","Rasa, chhand and alankar toolkit","रस, छंद और अलंकार टूलकिट"],["desk","Writing Desk: Rasa wheel","लेखन मेज़: रस चक्र"]]},
+ {k:"premchand प्रेमचंद प्रेमचन्द munshi मुंशी dhanpat धनपत godaan गोदान idgah ईदगाह kafan कफ़न कफन nirmala निर्मला gaban ग़बन गबन shatranj शतरंज",
+  en:"Premchand (Dhanpat Rai Srivastava, 1880–1936) wrote in Hindi and Urdu: around 300 short stories and more than a dozen novels about village life, poverty, caste and ordinary people, such as Godaan, Nirmala and Gaban, and stories like Idgah, Kafan and Shatranj ke Khiladi. Writers still learn from his plain language and his small, telling details, like the tongs Hamid buys in Idgah.",
+  hi:"प्रेमचंद (धनपत राय श्रीवास्तव, 1880–1936) ने हिंदी और उर्दू में लिखा: लगभग 300 कहानियाँ और एक दर्जन से ज़्यादा उपन्यास, जिनमें गाँव की ज़िंदगी, ग़रीबी, जाति और आम लोग हैं, जैसे गोदान, निर्मला और ग़बन, और ईदगाह, कफ़न और शतरंज के खिलाड़ी जैसी कहानियाँ। लेखक आज भी उनकी सीधी भाषा और छोटे पर गहरे ब्योरों से सीखते हैं, जैसे ईदगाह में हामिद का ख़रीदा चिमटा।",
+  go:[["writers?q=premchand","Premchand: life story","प्रेमचंद: जीवन-कथा"],["track/indian","Indian Story Craft track","भारतीय कथा-शिल्प ट्रैक"],["track/story","Story & Fiction track","कहानी और कथा-साहित्य ट्रैक"],["readroom","Read & Watch: Godaan, Nirmala and stories","पढ़ें और देखें: गोदान, निर्मला और कहानियाँ"],["top100","Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक"]]},
  {k:"xp level streak badge points star game स्तर लगातार बैज अंक तारा",
   en:"You earn XP for lessons, exercises, quizzes, sprints and reading. XP raises your level from Shishya to Maha-Kathakaar. Writing on consecutive days builds your streak, and each streak day adds a star to the logo's sky on Home.",
   hi:"पाठ, अभ्यास, क्विज़, स्प्रिंट और पढ़ने पर XP मिलते हैं। XP से आपका स्तर शिष्य से महा-कथाकार तक बढ़ता है। लगातार दिनों तक लिखने से 'लगातार दिन' बढ़ते हैं, और हर दिन होम पर लोगो के आसमान में एक तारा जोड़ता है।",
@@ -9303,6 +9563,23 @@ paths:[
  {id:"poetry2",en:"Poetry, ghazal & lyrics",hi:"कविता, ग़ज़ल और गीत",steps:[["forms","Poetry and lyric-writing modules","कविता और गीत-लेखन मॉड्यूल"],["methods","Ghazal and other forms in the Methods Atlas","विधियों के एटलस में ग़ज़ल और अन्य रूप"],["arabic","Arabic roots of the qasida and ghazal","क़सीदा और ग़ज़ल की अरबी जड़ें"],["writers","Poets in Writers of the World","दुनिया के लेखकों में कवि"]]}
 ]
 };
+/* Extra Hindi spellings of writers' names → the English name the data carries. For search and Qalam Saathi;
+   app.js can merge them with Object.assign(QS_ALIAS, KK.saathi.alias). Nukta, chandrabindu and half letters are already folded by fold() in app.js. */
+KK.saathi.alias = {
+"प्रेमचन्द":"premchand","प्रेमचंद":"premchand",
+"टॉल्स्टॉय":"tolstoy","टॉलस्टॉय":"tolstoy","टॉल्सटॉय":"tolstoy","टाल्सटाय":"tolstoy","टालस्टाय":"tolstoy","तोलस्तोय":"tolstoy","तोल्सतोय":"tolstoy","तॉल्सतॉय":"tolstoy",
+"दोस्तोयेव्स्की":"dostoevsky","दोस्तोएव्स्की":"dostoevsky","दोस्तोयव्स्की":"dostoevsky","दस्तयेव्स्की":"dostoevsky",
+"चेख़व":"chekhov","चेखव":"chekhov","चेख़ोव":"chekhov","चेखोव":"chekhov","चेखॉव":"chekhov",
+"काफ़्का":"kafka","काफ्का":"kafka","काफका":"kafka","मार्केज़":"marquez","मार्केज":"marquez","मार्केस":"marquez","मार्खेस":"marquez",
+"बोर्हेस":"borges","बोर्खेस":"borges","बोर्जेस":"borges","नेरूदा":"neruda","नेरुदा":"neruda","कामू":"camus","काम्यू":"camus","ह्यूगो":"hugo",
+"गेटे":"goethe","गोएथे":"goethe","गेटें":"goethe","हेस":"hesse","हेस्से":"hesse","मुराकामी":"murakami","जिब्रान":"gibran","जिबरान":"gibran",
+"रवींद्रनाथ":"tagore","रवीन्द्रनाथ":"tagore","रबींद्रनाथ":"tagore","टैगोर":"tagore","शेक्सपियर":"shakespeare","शेक्सपीयर":"shakespeare","शेक्सपिअर":"shakespeare",
+"ग़ालिब":"ghalib","गालिब":"ghalib","फ़ैज़":"faiz","फैज़":"faiz","फैज":"faiz","मंटो":"manto","मण्टो":"manto","चुग़ताई":"chughtai","चुगताई":"chughtai",
+"महादेवी":"mahadevi","निराला":"nirala","दिनकर":"dinkar","बच्चन":"bachchan","परसाई":"parsai","रेणु":"renu","गुलज़ार":"gulzar","गुलजार":"gulzar",
+"कबीर":"kabir","तुलसीदास":"tulsidas","मीराबाई":"mirabai","अमृता":"amrita","रूमी":"rumi","हाफ़िज़":"hafez","हाफिज":"hafez","महफ़ूज़":"mahfouz","महफूज":"mahfouz",
+"गोर्की":"gorky","पुश्किन":"pushkin","गोगोल":"gogol","ऑरवेल":"orwell","ओरवेल":"orwell","डिकेंस":"dickens","डिकन्स":"dickens","ऑस्टेन":"austen","ऑस्टिन":"austen",
+"हेमिंग्वे":"hemingway","पामुक":"pamuk"
+};
 
 </script>
 <script>
@@ -9403,7 +9680,7 @@ KK.uiPat = [
  [/^(\d+) words$/, "$1 शब्द"],
  [/^Namaste, writer/, "नमस्ते, लेखक"],
  [/^Namaste, /, "नमस्ते, "],
- [/^Take the (.+) quiz$/, "$1 क्विज़ दें"],
+ [/^Take the (.+) quiz( →)?$/, "$1 क्विज़ दें$2"],
  [/^Continue: /, "जारी रखें: "],
  [/^Week (\d+)/, "हफ़्ता $1"],
  [/^Meet all (\d+) writers →$/, "सभी $1 लेखकों से मिलें →"],
@@ -9450,6 +9727,151 @@ KK.quotesHi = {
 "Cinema is a matter of what's in the frame and what's out.":"सिनेमा इस बात का खेल है कि फ़्रेम के अंदर क्या है और बाहर क्या।",
 "The scariest moment is always just before you start.":"सबसे डरावना पल हमेशा शुरू करने से ठीक पहले का होता है।"
 };
+
+/* added after the phone test (Dec 2026): planner, weekly, desk, home, works, library, sparks credits, reference labels, Top 100 dates */
+Object.assign(KK.ui, {
+"Update my plan (+50 XP)":"मेरी योजना अपडेट करें (+50 XP)","Update my plan":"मेरी योजना अपडेट करें","Create my plan":"मेरी योजना बनाएँ",
+"Continue:":"जारी रखें:","Read:":"पढ़ें:","Watch:":"देखें:","Watch":"देखें","Binge":"सीरीज़ देखें","Listen":"सुनें",
+"Works of the week":"इस हफ़्ते की रचनाएँ",
+"Once upon a time…":"किसी ज़माने में…","New prompt":"नया संकेत",
+"a timid bank clerk":"एक डरपोक बैंक क्लर्क","win a dance competition":"डांस प्रतियोगिता जीतना","her conservative family is the judge":"उसका पुराने ख़यालों वाला परिवार ही जज है","she'll be married off in a month":"एक महीने में उसकी शादी कर दी जाएगी",
+/* Daily Sparks: titles of Indian works, in Devanagari */
+"Doha":"दोहा","Sher":"शेर","Proverb":"कहावत","Koshish karne walon ki haar nahin hoti":"कोशिश करने वालों की हार नहीं होती","Vardaan maangoonga nahin":"वरदान माँगूँगा नहीं",
+"Rashmirathi":"रश्मिरथी","Saaye Mein Dhoop (1975)":"साये में धूप (1975)","Kuchh sapnon ke mar jaane se":"कुछ सपनों के मर जाने से",
+"Duniya ko bada rakhne ki koshish (the poem's idea, in our words)":"दुनिया को बड़ा रखने की कोशिश (कविता का भाव, हमारे शब्दों में)","Bol":"बोल","Bal-e-Jibril":"बाल-ए-जिब्रील",
+"Jo beet gayi":"जो बीत गई","Anand":"आनंद","Om Shanti Om":"ओम शांति ओम","Ekla Chalo Re (1905)":"एकला चलो रे (1905)","Tirukkural, couplet 616":"तिरुक्कुरल, दोहा (कुरल) 616",
+"Masnavi, opening lines":"मसनवी, शुरुआती पंक्तियाँ","My Old Home (1921)":"मेरा पुराना घर (1921)","Campos de Castilla (1912)":"कास्तीया के मैदान (Campos de Castilla, 1912)","On This Earth":"इस धरती पर","Letter to Oskar Pollak (1904)":"ऑस्कर पोलाक को पत्र (1904)","Letters to a Young Poet (letter of 1903)":"एक युवा कवि को पत्र (1903 का पत्र)",
+/* Library: one-line descriptions */
+"The screenwriter's bible on structure, scene and character.":"ढाँचे, सीन और किरदार पर पटकथा लेखकों की 'बाइबल'।",
+"The 15-beat sheet and genre categories.":"15 बीट वाली शीट और जॉनर के प्रकार।",
+"The classic three-act paradigm.":"तीन अंकों वाला क्लासिक ढाँचा।",
+"22 building blocks; moral argument and character web.":"कहानी की 22 ईंटें; नैतिक बहस और किरदारों का जाल।",
+"The Hero's Journey for writers.":"लेखकों के लिए 'हीरो की यात्रा'।",
+"Why stories work — by a BBC drama veteran.":"कहानियाँ असर क्यों करती हैं — BBC ड्रामा के अनुभवी लेखक की नज़र से।",
+"Frank Daniel's eight-sequence method with film analyses.":"फ़्रैंक डेनियल की आठ सीक्वेंस वाली विधि, फ़िल्मों के विश्लेषण के साथ।",
+"'Nobody knows anything' — the business, told brilliantly.":"'किसी को कुछ नहीं पता' — फ़िल्म कारोबार की कहानी, बहुत बढ़िया ढंग से।",
+"How to make readers feel on every page.":"हर पन्ने पर पाठक को कुछ महसूस कैसे कराएँ।",
+"Memoir + toolbox; the most readable craft book.":"संस्मरण + औज़ारों का डिब्बा; लेखन-शिल्प की सबसे पठनीय किताब।",
+"Short assignments, shitty first drafts, writer's life.":"छोटे-छोटे अभ्यास, कच्चे पहले ड्राफ़्ट और लेखक की ज़िंदगी।",
+"Exercises on sentence, voice and POV.":"वाक्य, आवाज़ और दृष्टिकोण (POV) पर अभ्यास।",
+"Engines, rooms, pilots, bibles.":"सीरीज़ का इंजन, राइटर्स रूम, पायलट और बाइबल।",
+"Spec scripts and sitcom craft.":"स्पेक स्क्रिप्ट और सिटकॉम का शिल्प।",
+"The standard documentary textbook.":"डॉक्यूमेंट्री की मानक पाठ्यपुस्तक।",
+"The six modes of documentary.":"डॉक्यूमेंट्री के छह तरीक़े।",
+"Structure, treatments and proposals.":"ढाँचा, ट्रीटमेंट और प्रस्ताव।",
+"From script to festival.":"स्क्रिप्ट से फ़ेस्टिवल तक।",
+"Attitude + premise method; build your act.":"नज़रिया + प्रिमाइस वाली विधि; अपना एक्ट बनाइए।",
+"The joke-structure method (assumptions & reinterpretation).":"जोक की बनावट की विधि (धारणा और नया अर्थ)।",
+"Joke formulas, sitcom and humour writing.":"जोक के फ़ॉर्मूले, सिटकॉम और हास्य लेखन।",
+"Why comedic characters are funny.":"मज़ेदार किरदार मज़ेदार क्यों होते हैं।",
+"A comic's life — persistence over talent.":"एक कॉमेडियन की ज़िंदगी — हुनर से ज़्यादा लगन।",
+"Ray's essays on Indian & world cinema.":"भारतीय और विश्व सिनेमा पर सत्यजित राय के निबंध।",
+"Conversations on Hindi film writing and songs.":"हिंदी फ़िल्म लेखन और गीतों पर बातचीत।",
+"How India's most famous script came together.":"भारत की सबसे मशहूर स्क्रिप्ट कैसे बनी।",
+"The making of Lagaan, from script to Oscar nomination.":"लगान का बनना, स्क्रिप्ट से ऑस्कर नामांकन तक।",
+"Published Hindi film screenplay — study a hit page by page.":"छपी हुई हिंदी फ़िल्म पटकथा — एक हिट फ़िल्म को पन्ना-दर-पन्ना पढ़िए।",
+"The origin of story theory. Public domain.":"कहानी के सिद्धांत की शुरुआत। सार्वजनिक (कॉपीराइट-मुक्त)।",
+"Frame-tale masterclass. Public domain.":"कथा के भीतर कथा की मास्टरक्लास। सार्वजनिक (कॉपीराइट-मुक्त)।",
+"Rasa theory at the source. On Internet Archive.":"रस-सिद्धांत, मूल स्रोत से। इंटरनेट आर्काइव पर।",
+"Classic Indian stories — many older translations are public domain.":"क्लासिक भारतीय कहानियाँ — कई पुराने अनुवाद कॉपीराइट-मुक्त हैं।",
+"Hundreds of produced TV, film & radio scripts + guides + open calls.":"बनी हुई सैकड़ों टीवी, फ़िल्म और रेडियो स्क्रिप्ट + गाइड + खुले आमंत्रण।",
+"Clean PDFs of film & TV scripts.":"फ़िल्म और टीवी स्क्रिप्ट की साफ़ PDF।",
+"Internet Movie Script Database.":"इंटरनेट मूवी स्क्रिप्ट डेटाबेस।",
+"Scripts plus short-script community.":"स्क्रिप्ट और लघु-स्क्रिप्ट लेखकों का समुदाय।",
+"Daily free screenwriting lessons and script analyses.":"रोज़ मुफ़्त पटकथा पाठ और स्क्रिप्ट विश्लेषण।",
+"Craft & business of screenwriting, weekly.":"पटकथा लेखन का शिल्प और कारोबार, हर हफ़्ते।",
+"Articles, podcasts and guides for indie filmmakers.":"स्वतंत्र फ़िल्मकारों के लिए लेख, पॉडकास्ट और गाइड।",
+"Clear video essays on screenwriting and directing.":"पटकथा और निर्देशन पर साफ़-सुथरे वीडियो निबंध।",
+"Deep script analyses of famous films.":"मशहूर फ़िल्मों की स्क्रिप्ट का गहरा विश्लेषण।",
+"Legendary video essays on film language.":"फ़िल्म की भाषा पर मशहूर वीडियो निबंध।",
+"A full university creative-writing course, free on YouTube.":"यूनिवर्सिटी का पूरा रचनात्मक लेखन कोर्स, YouTube पर मुफ़्त।",
+"A short, funny lecture on story shapes.":"कहानी के आकारों पर एक छोटा, मज़ेदार व्याख्यान।",
+"Thousands of interviews with working writers.":"काम कर रहे लेखकों के हज़ारों इंटरव्यू।",
+"Top screenwriters on their process.":"बड़े पटकथा लेखक अपने काम करने के तरीक़े पर।",
+"Indian writers, directors and actors on craft.":"भारतीय लेखक, निर्देशक और अभिनेता शिल्प पर बात करते हुए।",
+"Script registration, Minimum Basic Contract, events.":"स्क्रिप्ट पंजीकरण, न्यूनतम बुनियादी अनुबंध (MBC), आयोजन।",
+"Free university courses; certificate exam optional.":"मुफ़्त यूनिवर्सिटी कोर्स; प्रमाणपत्र परीक्षा आपकी मर्ज़ी।",
+"Free syllabi, readings and assignments.":"मुफ़्त पाठ्यक्रम, पढ़ने की सामग्री और अभ्यास।",
+"Index of free online courses, e-books and films.":"मुफ़्त ऑनलाइन कोर्स, ई-बुक और फ़िल्मों की सूची।",
+"Audit many courses free; certificates are paid.":"कई कोर्स मुफ़्त में देख सकते हैं; प्रमाणपत्र के पैसे लगते हैं।",
+"Affordable short courses incl. screenwriting, across Indian cities & online.":"किफ़ायती छोटे कोर्स, पटकथा लेखन समेत, भारत के कई शहरों में और ऑनलाइन।",
+"Celebrity-led video classes.":"मशहूर हस्तियों की वीडियो क्लास।",
+"The best curated short films online.":"ऑनलाइन सबसे अच्छी चुनी हुई लघु फ़िल्में।",
+"Award-winning shorts, free.":"पुरस्कार जीतने वाली लघु फ़िल्में, मुफ़्त।",
+"Popular Indian short films (Ahalya, Chutney, more).":"लोकप्रिय भारतीय लघु फ़िल्में (अहल्या, चटनी और भी)।",
+"Micro-fiction and short films; great for brevity.":"सूक्ष्म-कथाएँ और लघु फ़िल्में; कम शब्दों में कहना सीखने के लिए बढ़िया।",
+"Hundreds of Indian independent documentaries.":"सैकड़ों भारतीय स्वतंत्र डॉक्यूमेंट्री।",
+"Decades of Indian documentaries and newsreels.":"दशकों की भारतीय डॉक्यूमेंट्री और न्यूज़रील।",
+"Full-length documentaries to study structure.":"ढाँचा समझने के लिए पूरी लंबाई की डॉक्यूमेंट्री।",
+"Impact field guide, safety & ethics resources.":"असर (इम्पैक्ट) की फ़ील्ड गाइड, सुरक्षा और नैतिकता के संसाधन।",
+"Submit to thousands of festivals and contests.":"हज़ारों फ़ेस्टिवल और प्रतियोगिताओं में भेजिए।",
+"Free clips from major comedy specials.":"बड़े कॉमेडी स्पेशल की मुफ़्त क्लिप।",
+"Watch full sets; transcribe to study structure.":"पूरे सेट देखिए; बनावट समझने के लिए उन्हें लिख डालिए।",
+"In-depth craft talks with comics.":"कॉमेडियनों के साथ शिल्प पर गहरी बातचीत।",
+"Write screenplays in any text editor.":"किसी भी टेक्स्ट एडिटर में पटकथा लिखिए।",
+"Publish serial fiction in 12+ Indian languages.":"12+ भारतीय भाषाओं में धारावाहिक कथा छापिए।",
+/* Top 100: language list */
+"Bengali (also English)":"बांग्ला (अंग्रेज़ी में भी)","Gujarati (also English)":"गुजराती (अंग्रेज़ी में भी)","Kannada (also English)":"कन्नड़ (अंग्रेज़ी में भी)",
+"Malayalam (also English)":"मलयालम (अंग्रेज़ी में भी)","Punjabi (also Hindi)":"पंजाबी (हिंदी में भी)","Urdu (also Hindi)":"उर्दू (हिंदी में भी)","Urdu (also Punjabi)":"उर्दू (पंजाबी में भी)",
+"Hindi-Urdu (Hindustani)":"हिंदी-उर्दू (हिंदुस्तानी)","Hindi (Sadhukkadi":"हिंदी (सधुक्कड़ी","Maithili (also Sanskrit":"मैथिली (संस्कृत में भी","English (Ao Naga heritage)":"अंग्रेज़ी (आओ नगा विरासत)"
+});
+/* names in Daily Sparks credits ("— Kabir, Doha"): used only by the "Name," pattern below */
+KK.uiNames = {
+"Kabir":"कबीर","Sohanlal Dwivedi":"सोहनलाल द्विवेदी","Shivmangal Singh 'Suman'":"शिवमंगल सिंह 'सुमन'","Ramdhari Singh 'Dinkar'":"रामधारी सिंह 'दिनकर'",
+"Dushyant Kumar":"दुष्यंत कुमार","Gopaldas Neeraj":"गोपालदास 'नीरज'","Rahat Indori":"राहत इंदौरी","Munawwar Rana":"मुनव्वर राना","Kunwar Narain":"कुँवर नारायण",
+"Majrooh Sultanpuri":"मजरूह सुल्तानपुरी","Faiz Ahmad Faiz":"फ़ैज़ अहमद फ़ैज़","Allama Iqbal":"अल्लामा इक़बाल","Harivansh Rai Bachchan":"हरिवंश राय बच्चन",
+"Gulzar (dialogue), Anand (1971)":"गुलज़ार (संवाद), आनंद (1971)","Om Shanti Om (2007)":"ओम शांति ओम (2007)","Rabindranath Tagore":"रवींद्रनाथ टैगोर",
+"Thiruvalluvar":"तिरुवल्लुवर","Rumi":"रूमी","Lu Xun":"लू शुन","Japanese proverb":"जापानी कहावत","Antonio Machado":"अंतोनियो माचादो","Mahmoud Darwish":"महमूद दरवेश",
+"Franz Kafka":"फ़्रांज़ काफ़्का","Rainer Maria Rilke":"राइनर मारिया रिल्के","Toni Morrison":"टोनी मॉरिसन","Octavia E. Butler":"ऑक्टेविया ई. बटलर","Samuel Beckett":"सैमुअल बेकेट",
+"African proverb, quoted by Chinua Achebe":"अफ़्रीकी कहावत, चिनुआ अचेबे के शब्दों में","Jack London":"जैक लंदन","Louis L'Amour":"लुई लामूर","Maya Angelou":"माया एंजेलो","Stephen King":"स्टीफ़न किंग",
+"Alfred Hitchcock":"अल्फ़्रेड हिचकॉक","Steve Martin":"स्टीव मार्टिन","Isabel Allende":"इसाबेल अयेंदे","Robert McKee":"रॉबर्ट मैकी","Martin Scorsese":"मार्टिन स्कॉर्सेसी"
+};
+/* reference labels ("Story Craft (free, Hindi) ↗"): the words in brackets */
+KK.refHi = {"in this app":"इसी ऐप में","this app":"यह ऐप","overview":"परिचय","free":"मुफ़्त","search":"खोज","official":"आधिकारिक","watch":"देखें","availability varies":"उपलब्धता बदलती रहती है",
+"screenplay mode":"पटकथा मोड","prose mode":"गद्य मोड","hindi":"हिन्दी","english":"अंग्रेज़ी","urdu":"उर्दू","listen":"सुनें","read":"पढ़ें","newsletters":"न्यूज़लेटर","app listing":"ऐप का पेज","official pdf":"आधिकारिक PDF",
+"free resources":"मुफ़्त संसाधन","indian fact-checker":"भारतीय फ़ैक्ट-चेकर","book":"किताब","search for legal streaming":"क़ानूनी स्ट्रीमिंग खोजें","clips":"क्लिप","english/urdu":"अंग्रेज़ी/उर्दू",
+"read online":"ऑनलाइन पढ़ें","free translations":"मुफ़्त अनुवाद","guide":"गाइड","indian-language stories platform":"भारतीय भाषाओं की कहानियों का मंच","membership fee":"सदस्यता शुल्क",
+"search free copies":"मुफ़्त प्रतियाँ खोजें","free articles":"मुफ़्त लेख","read & listen":"पढ़ें और सुनें","free in many countries":"कई देशों में मुफ़्त","free web app":"मुफ़्त वेब ऐप",
+"online workshop":"ऑनलाइन वर्कशॉप","serial fiction":"धारावाहिक कथा","many indian languages":"कई भारतीय भाषाएँ","publishing in india":"भारत में प्रकाशन","tv":"टीवी","radio":"रेडियो","film":"फ़िल्म",
+"recordings and text":"रिकॉर्डिंग और पाठ","check each sound's licence":"हर आवाज़ का लाइसेंस जाँचें","official page":"आधिकारिक पेज","original radio series":"मूल रेडियो सीरीज़","info":"जानकारी",
+"history and cast":"इतिहास और कलाकार","series and characters":"सीरीज़ और किरदार","overview and history":"परिचय और इतिहास","listen free":"मुफ़्त सुनें","narrative audio documentary":"कथात्मक ऑडियो डॉक्यूमेंट्री",
+"history and production":"इतिहास और निर्माण","india":"भारत","trope encyclopedia":"ट्रोप का विश्वकोश","free screenplays":"मुफ़्त पटकथाएँ","interview book":"इंटरव्यू की किताब","study the film":"फ़िल्म का अध्ययन कीजिए",
+"includes series documents":"सीरीज़ के दस्तावेज़ भी","tv scripts":"टीवी स्क्रिप्ट","free talks":"मुफ़्त व्याख्यान","read real pilots":"असली पायलट पढ़ें","free archival material":"मुफ़्त पुरानी सामग्री",
+"public collections":"सार्वजनिक संग्रह","free hindi literature":"मुफ़्त हिन्दी साहित्य","free essays":"मुफ़्त निबंध","famous letters":"मशहूर पत्र","narrative journalism craft":"कथात्मक पत्रकारिता का शिल्प",
+"world literature in translation":"अनुवाद में विश्व साहित्य","market database":"बाज़ार डेटाबेस","magazine":"पत्रिका","creative writing award":"रचनात्मक लेखन पुरस्कार","writer platform":"लेखकों का मंच",
+"free hindi/urdu poetry":"मुफ़्त हिन्दी/उर्दू कविता","meter":"छंद","hindi poetry archive":"हिन्दी कविता संग्रह","hindi literary magazine":"हिन्दी साहित्यिक पत्रिका","marketing":"मार्केटिंग",
+"indian advertising news":"भारतीय विज्ञापन समाचार","case entry":"केस का ब्योरा","award archive":"पुरस्कार संग्रह","settings":"सेटिंग्स","free mobile editors":"मुफ़्त मोबाइल एडिटर","free music":"मुफ़्त संगीत",
+"plain english":"सरल अंग्रेज़ी","free carousel templates":"मुफ़्त कैरूसेल टेम्पलेट","start a free newsletter":"मुफ़्त न्यूज़लेटर शुरू करें","example":"उदाहरण","paid":"सशुल्क","meme history database":"मीम इतिहास डेटाबेस",
+"memoir ghostwriting":"संस्मरण की घोस्ट-राइटिंग","advertising standards":"विज्ञापन मानक","government of india":"भारत सरकार","your stats":"आपके आँकड़े","next module":"अगला मॉड्यूल","festivals and labs":"फ़ेस्टिवल और लैब",
+"youtube clips":"YouTube क्लिप","true stories":"सच्ची कहानियाँ","writer profile":"लेखक परिचय","urdu poetry":"उर्दू शायरी","co-production market":"सह-निर्माण बाज़ार","life stories":"जीवन-कथाएँ",
+"check availability":"उपलब्धता देखें","grammar sections":"व्याकरण वाले हिस्से","the classic hindi grammar":"हिंदी का क्लासिक व्याकरण","summary":"सारांश","abstract":"सार","illustrated guide":"चित्रों वाली गाइड",
+"hindi text":"हिन्दी पाठ","urdu vocabulary and poetry":"उर्दू शब्द और शायरी","revision and submission":"संशोधन और भेजना","documentary":"डॉक्यूमेंट्री","documentary series":"डॉक्यूमेंट्री सीरीज़","podcast":"पॉडकास्ट",
+"lyricists are members too":"गीतकार भी सदस्य हैं","free templates for text cards":"टेक्स्ट कार्ड के मुफ़्त टेम्पलेट","screenplay mode for a/v notes":"A/V नोट्स के लिए पटकथा मोड","rhythm":"लय","rhyme":"तुक","voice":"आवाज़"};
+/* Top 100 work dates: "(c. 400 BCE–400 CE)" → "(लगभग 400 ई.पू.–400 ई.)" */
+KK.yearHi = s => { const ord = {1:"पहली",2:"दूसरी",3:"तीसरी",4:"चौथी",5:"पाँचवीं",6:"छठी"};
+  const r = s.replace(/\bc\.\s*/g,"लगभग ").replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/g,(m,n)=>ord[n]||n+"वीं").replace(/\s*centur(?:y|ies)\b/g," सदी")
+   .replace(/\b(\d{3,4})s–(\d{3,4})s\b/g,"$1–$2 के दशक").replace(/\b(\d{3,4})s\b/g,"$1 का दशक").replace(/\bBCE\b/g,"ई.पू.").replace(/\bCE\b/g,"ई.")
+   .replace(/\bprinted\b/g,"छपी").replace(/\bwritten\b/g,"लेखन").replace(/\bEnglish selection\b/g,"अंग्रेज़ी चयन");
+  return /[A-Za-z]/.test(r) ? s : r; };
+KK.refTr = s => { let r = s.replace(/\(([^()]*)\)/g, (m, inner) => "(" + inner.split(/(,\s*|;\s*)/).map(p => KK.refHi[p.toLowerCase().trim()] || p).join("") + ")");
+  r = r.replace(/ — search$/, " — खोज"); const nm = r.match(/^(.+?)(\s+\(.*)$/); if (nm && KK.ui[nm[1]] != null) r = KK.ui[nm[1]] + nm[2]; return r; };
+/* Top 100 language chips ("#9 · Hindi and Urdu") */
+KK.langHi = {"Hindi":"हिंदी","Urdu":"उर्दू","Persian":"फ़ारसी","Punjabi":"पंजाबी","Rajasthani":"राजस्थानी","Braj":"ब्रज","Hindavi":"हिंदवी","Malayalam":"मलयालम","English":"अंग्रेज़ी",
+ "Maithili":"मैथिली","Sanskrit":"संस्कृत","Avahatta":"अवहट्ट","Assamese":"असमिया","Brajavali":"ब्रजबुलि","Sadhukkadi":"सधुक्कड़ी","old Hindi":"पुरानी हिंदी","Hindustani":"हिंदुस्तानी","Hindi-Urdu":"हिंदी-उर्दू",
+ "Bengali":"बांग्ला","Gujarati":"गुजराती","Kannada":"कन्नड़","Tamil":"तमिल","Telugu":"तेलुगु","Marathi":"मराठी","Odia":"ओड़िया","Kashmiri":"कश्मीरी","Sindhi":"सिंधी","Konkani":"कोंकणी","Awadhi":"अवधी","Arabic":"अरबी"};
+KK.langTr = s => { let r = s.replace(/\(also ([^()]+)\)/g, (m,x) => "(" + x + " में भी)").replace(/ and /g, " और ");
+  Object.keys(KK.langHi).sort((a,b)=>b.length-a.length).forEach(k => { r = r.split(k).join(KK.langHi[k]); });
+  return /[A-Za-z]/.test(r) ? s : r; };
+KK.rasaHi = {Shringara:"शृंगार",Hasya:"हास्य",Karuna:"करुण",Raudra:"रौद्र",Veera:"वीर",Bhayanaka:"भयानक",Bibhatsa:"वीभत्स",Adbhuta:"अद्भुत",Shanta:"शांत"};
+KK.uiPat.push(
+ [/^(\d+) words · ~(\d+) page\(s\) ≈ (\d+) min screen time$/, "$1 शब्द · ~$2 पेज ≈ $3 मिनट स्क्रीन पर"],
+ [/^(\d+) words · ~([\d.]+) min on stage$/, "$1 शब्द · ~$2 मिनट मंच पर"],
+ [/^(Shringara|Hasya|Karuna|Raudra|Veera|Bhayanaka|Bibhatsa|Adbhuta|Shanta) \+ (Shringara|Hasya|Karuna|Raudra|Veera|Bhayanaka|Bibhatsa|Adbhuta|Shanta)$/, (m,a,b)=>KK.rasaHi[a]+" + "+KK.rasaHi[b]],
+ [/^\(([^()]*\d[^()]*(?:\([^()]*\))?)\)(,?)$/, (m,y,c)=>{ const r = KK.yearHi(y); return r===y ? m : "("+r+")"+c; }],
+ [/^(.*\([^()]*\).*?)(\s*[↗→])$/, (m,a,arr)=>KK.refTr(a)+arr],
+ [/^(\d+) · (.+)$/, (m,n,l)=>{ const r = KK.langTr(l); return r===l ? m : n+" · "+r; }],
+ [/^(.+?),$/, (m,a)=>KK.uiNames[a]!=null ? KK.uiNames[a]+"," : m]
+);
 
 </script>
 <script>
@@ -9523,9 +9945,9 @@ G.KK.inspire = [
   why:["There's no perfect plan to wait for. The writing makes the path.","किसी परफ़ेक्ट योजना का इंतज़ार मत कीजिए। लिखना ही रास्ता बनाता है।"], v:"known"},
  {t:"على هذه الأرض ما يستحق الحياة", o:"ar", en:"On this earth there is what makes life worth living.", hi:"इस धरती पर वह सब है जो जीवन को जीने लायक़ बनाता है।", by:"Mahmoud Darwish", w:"On This Earth", k:"poem",
   why:["Notice small things worth living for, and put one in today's page.","जीने लायक़ छोटी चीज़ों पर ध्यान दीजिए, और आज के पन्ने में एक रखिए।"], v:"known"},
- {t:"A book must be the axe for the frozen sea within us.", o:"en", hi:"किताब को हमारे भीतर जमे समुद्र के लिए कुल्हाड़ी होना चाहिए।", by:"Franz Kafka", w:"Letter to Oskar Pollak (1904; translated from German)", k:"letter",
+ {t:"Ein Buch muß die Axt sein für das gefrorene Meer in uns.", o:"de", en:"A book must be the axe for the frozen sea within us.", hi:"किताब को हमारे भीतर जमे समुद्र के लिए कुल्हाड़ी होना चाहिए।", by:"Franz Kafka", w:"Letter to Oskar Pollak (1904)", k:"letter",
   why:["Write the thing that cracks something open — in you first.","वह लिखिए जो कुछ तोड़कर खोल दे, पहले आपके भीतर।"], v:"known"},
- {t:"Go into yourself… ask yourself in the most silent hour of your night: must I write?", o:"en", hi:"अपने भीतर जाइए… रात के सबसे शांत पहर में ख़ुद से पूछिए: क्या मुझे लिखना ही है?", by:"Rainer Maria Rilke", w:"Letters to a Young Poet (1903; our translation)", k:"letter",
+ {t:"Gehen Sie in sich. … fragen Sie sich in der stillsten Stunde Ihrer Nacht: muß ich schreiben?", o:"de", en:"Go into yourself… ask yourself in the most silent hour of your night: must I write?", hi:"अपने भीतर जाइए… रात के सबसे शांत पहर में ख़ुद से पूछिए: क्या मुझे लिखना ही है?", by:"Rainer Maria Rilke", w:"Letters to a Young Poet (letter of 1903)", k:"letter",
   why:["If the answer is yes, you don't need permission. You need a routine.","अगर जवाब हाँ है, तो इजाज़त नहीं, बस एक दिनचर्या चाहिए।"], v:"known"},
  {t:"If there's a book that you want to read, but it hasn't been written yet, then you must write it.", o:"en", hi:"अगर कोई किताब आप पढ़ना चाहते हैं पर वह अभी लिखी नहीं गई, तो उसे आपको ही लिखना होगा।", by:"Toni Morrison", w:"Speech (1981)", k:"speech",
   why:["The story only you can tell is the one the world is missing.","जो कहानी सिर्फ़ आप कह सकते हैं, वही दुनिया में कम है।"], v:"known"},
@@ -9642,6 +10064,16 @@ if (S.lang !== "hi") S.lang = "en";
 const HI = S.lang === "hi" && !!KK.hi;
 if (HI) document.documentElement.lang = "hi";
 const Lh = (en, hi) => HI ? hi : en;
+/* before a language is chosen, a Hindi phone gets the opening's words in Hindi too (the splash and the welcome box guess the same way) */
+let LANG0 = ""; try { LANG0 = (JSON.parse(localStorage.getItem(KEY) || "{}") || {}).lang || ""; } catch(e) {}
+const IH = HI || (!LANG0 && /^hi\b/i.test(navigator.language || ""));
+/* answer order: each question gets its own fixed shuffle (seeded by track, module and the English question), the same in English and Hindi and after a reload */
+const hash32 = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+function perm(seed, n){ let a = hash32(seed) || 1;
+  const rnd = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const p = Array.from({length:n}, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; }
+const qPerm = (id, i, m) => perm(`q:${id}:${i}:${m.q[0]}`, m.q[2].length);
+const fixSwap = (id, i, m) => hash32(`fix:${id}:${i}:${m.f[0]}`) % 2 === 1; /* which side the stronger version of "Fix it" sits on */
 if (HI) { DAYS = ["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"]; MONTHS = ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"]; }
 const QT = q => (HI && KK.quotesHi && KK.quotesHi[q[0]]) || q[0];
 const UIT = m => (HI && KK.ui && KK.ui[m]) || m;
@@ -9652,11 +10084,13 @@ Object.entries(KK.voicesIdx||{}).forEach(([v, ids]) => ids.forEach(i => { const 
 if (HI) KK.writers.forEach(w => { if (w.lifeHi && !w.lifeEn) { w.lifeEn = w.life; w.life = w.lifeHi; w.kEn = w.k; w.k = w.kHi || w.k; } });
 if (HI && KK.resHi) { const R = KK.resHi;
   (R.writers||[]).forEach(h => { const w = KK.writers[h.i]; if (w && h.life) { w.nh = h.n; w.gh = h.g; w.lifeEn = w.life; w.life = h.life; w.kEn = w.k; w.k = h.k; } });
-  (R.methods||[]).forEach(h => { const m = KK.methods[h.i]; if (m && h.how) { m.nh = h.n; m.kh = h.k; m.en = {o:m.o, how:m.how, use:m.use}; Object.assign(m, {o:h.o, how:h.how, use:h.use, ex:h.ex, eg:h.eg||m.eg, pit:h.pit||m.pit}); } });
+  (R.methods||[]).forEach(h => { const m = KK.methods[h.i]; if (m && h.how) { m.nh = h.n; m.kh = h.k; m.en = {o:m.o, how:m.how, use:m.use, eg:m.eg, pit:m.pit}; Object.assign(m, {o:h.o, how:h.how, use:h.use, ex:h.ex, eg:h.eg||m.eg, pit:h.pit||m.pit}); } });
   (R.history||[]).forEach(h => { const x = KK.history[h.i]; if (x && h.x) Object.assign(x, {e:h.e, d:h.d, t:h.t, x:h.x}); });
   (R.read||[]).forEach(h => { const r = KK.read[h.i]; if (r && h.w) { r.nh = h.n; r.fh = h.f; r.lh = h.l; r.wEn = r.w; r.w = h.w; } });
   (R.freeLibs||[]).forEach(h => { const l = KK.freeLibs[h.i]; if (l && h.d) { l.nh = h.n; l[1] = h.d; } });
 }
+/* English mode: Hindi names stay searchable (a Hindi query still finds टॉल्स्टॉय), they are not shown */
+if (!HI && KK.resHi) (KK.resHi.writers||[]).forEach(h => { const w = KK.writers[h.i]; if (w && h.n && !w.nh) w.nh = h.n; });
 const NM = o => HI && o.nh ? `${esc(o.nh)}<span class="tiny muted" style="display:block;font-weight:400">${esc(o.n)}</span>` : esc(o.n);
 if (HI) {
   const H = KK.hi;
@@ -9673,7 +10107,9 @@ KK.tracks.forEach(t => { const M = (KK.mods||{})[t.id]; if (!M) return;
   if (HI && t.hiName) { t.name = t.hiName; t.tag = t.hiTag; }
   t.mods = M;
   t.lessons = M.map(m => ({t: m.t[HI?1:0], core: m.w[HI?1:0], in:"", gl:"", ex: m.y[HI?1:0]}));
-  KK.quizzes[t.id] = M.map(m => [HI?m.q[1]:m.q[0], HI?m.q[3]:m.q[2], m.q[4]]); });
+  KK.quizzes[t.id] = M.map((m,i) => { const P = qPerm(t.id, i, m), o = HI?m.q[3]:m.q[2]; return [HI?m.q[1]:m.q[0], P.map(j=>o[j]), P.indexOf(m.q[4])]; }); });
+/* the older short quizzes (tracks without modules) get the same fixed shuffle */
+Object.keys(KK.quizzes).forEach(k => { if ((KK.mods||{})[k]) return; KK.quizzes[k] = KK.quizzes[k].map((q,i) => { const P = perm(`oq:${k}:${i}`, q[1].length); return [q[0], P.map(j=>q[1][j]), P.indexOf(q[2])]; }); });
 if (S.modV !== 1) { ["story","film"].forEach(k => { delete S.done[k];
   Object.keys(S.ex).forEach(x => { if (x.startsWith(k+":")) { S.ex["old-"+x] = S.ex[x]; delete S.ex[x]; } }); }); S.modV = 1; }
 document.documentElement.lang = HI ? "hi" : "en";
@@ -9733,21 +10169,27 @@ function renderSide(){
   $("#sideLvl").innerHTML = `<div class="row between"><b>${esc(cur[1])}</b><span>${ICO("flame","🔥")} ${S.streak.count||0}</span></div>
    <div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div>
    <div class="tiny muted">${S.xp} XP${next?` · ${next[0]-S.xp} to ${esc(next[1].split(" ")[0])}`:" · max level!"}</div>`;
-  $("#topXp").textContent = `${S.xp} XP · 🔥${S.streak.count||0}`;
+  $("#topXp").innerHTML = `<span>${S.xp} XP</span><span class="sep"> · </span><span>🔥${S.streak.count||0}</span>`;
   renderNav();
 }
 /* search: case/diacritic-insensitive, understands Hindi names via the Saathi alias list */
-const fold = t => (t||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+/* Hindi spellings vary (प्रेमचन्द/प्रेमचंद, टॉल्स्टॉय/टॉलस्टॉय, हँसी/हंसी, क़/क): fold them all to one form before comparing.
+   nukta and zero-width joiners go; chandrabindu → anusvara; a half nasal (ङ् ञ् ण् न् म्) before a consonant → anusvara; the halant goes; ॉ → ा, ॅ → े */
+const foldHi = t => t.replace(/[\u093C\u200C\u200D]/g,"").replace(/\u0901/g,"\u0902").replace(/[\u0919\u091E\u0923\u0928\u092E]\u094D(?=[\u0915-\u0939])/g,"\u0902")
+  .replace(/\u094D/g,"").replace(/\u0949/g,"\u093E").replace(/\u0911/g,"\u0906").replace(/\u0945/g,"\u0947").replace(/\u090D/g,"\u090F");
+const fold = t => foldHi((t||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
+let FALIAS = null; /* the Saathi alias list (Hindi name → English), with folded keys */
 function srch(hay, q){ q=(q||"").trim(); if (!q) return true; const h=fold(hay);
   if (h.includes(fold(q))) return true;
+  if (!FALIAS && typeof QS_ALIAS!=="undefined") { FALIAS = {}; Object.entries(QS_ALIAS).forEach(([k,v]) => { FALIAS[fold(k)] = fold(v); }); }
   const ws = fold(q).split(/[\s,]+/).filter(Boolean);
-  return ws.every(w => h.includes(w) || (typeof QS_ALIAS!=="undefined" && QS_ALIAS[w] && h.includes(QS_ALIAS[w])) || (typeof QS_ALIAS!=="undefined" && QS_ALIAS[w.normalize("NFC")] && h.includes(QS_ALIAS[w.normalize("NFC")]))); }
+  return ws.every(w => h.includes(w) || (FALIAS && FALIAS[w] && h.includes(FALIAS[w]))); }
 const route = () => (location.hash.replace(/^#\/?/,"").split("?")[0] || "home");
 go._n = 0;
 function go(){
   document.documentElement.dataset.theme = S.theme;
   const r = route(); const v = $("#view");
-  $("#side").classList.remove("open");
+  sideOpen(false); modalHide();
   stopSprint();
   const mq = (location.hash.match(/[?&]m=(\d+)/)||[])[1];
   if (r.startsWith("track/") && mq!=null && T[r.slice(6)] && T[r.slice(6)].mods && T[r.slice(6)].mods[+mq]) sessionStorage.setItem("kq.lv."+r.slice(6), T[r.slice(6)].mods[+mq].lv);
@@ -9776,7 +10218,7 @@ function translate(root){
   if (!HI || !KK.ui || !root) return;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) { const p = n.parentNode && n.parentNode.nodeName; if (p==="SCRIPT"||p==="STYLE"||p==="TEXTAREA") continue;
-    const v = n.nodeValue; if (!/[A-Za-z]/.test(v)) continue; const r = trStr(v); if (r != null && r !== v) n.nodeValue = r; }
+    const v = n.nodeValue; if (!/[A-Za-z]/.test(v)) continue; if (n.parentNode.closest && n.parentNode.closest("[data-notr]")) continue; const r = trStr(v); if (r != null && r !== v) n.nodeValue = r; }
   if (root.querySelectorAll) root.querySelectorAll("[placeholder],[title]").forEach(el => {
     ["placeholder","title"].forEach(a => { const v = el.getAttribute(a); if (v) { const r = trStr(v); if (r != null) el.setAttribute(a, r); } }); });
 }
@@ -9785,16 +10227,36 @@ if (HI) new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(nd
 function setLang(l){ S.lang = l; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} location.reload(); }
 $$("[data-lang]").forEach(b => { b.classList.toggle("on", b.dataset.lang===S.lang); b.onclick = () => { if (b.dataset.lang!==S.lang) setLang(b.dataset.lang); }; });
 window.addEventListener("hashchange", go);
-$("#menuBtn").onclick = () => $("#side").classList.toggle("open");
-$("#scrim").onclick = () => $("#side").classList.remove("open");
-document.addEventListener("keydown", e => { if (e.key==="Escape") { $("#side").classList.remove("open"); const qp=$("#qsPanel"); if (qp && qp.classList.contains("on")) { qp.classList.remove("on"); const qb=$("#qsBtn"); if (qb) qb.focus(); } } });
-function modal(html){ $("#modalBody").innerHTML = html + `<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Close</button></div>`;
-  if (!$("#modal").classList.contains("on")) modal.ret = document.activeElement; $("#modal").classList.add("on");
+/* the menu drawer: body.side-open hides the Qalam Saathi button while it is open (CSS) */
+function sideOpen(on){ $("#side").classList.toggle("open", on); document.body.classList.toggle("side-open", $("#side").classList.contains("open")); }
+$("#menuBtn").onclick = () => sideOpen(!$("#side").classList.contains("open"));
+$("#scrim").onclick = () => sideOpen(false);
+document.addEventListener("keydown", e => { if (e.key==="Escape") { sideOpen(false); const qp=$("#qsPanel"); if (qp && qp.classList.contains("on")) { qp.classList.remove("on"); const qb=$("#qsBtn"); if (qb) qb.focus(); } } });
+/* pop-ups: opening one adds a history step (same address), so the phone's Back button closes the pop-up first instead of leaving the page */
+function modal(html, closeLabel){ $("#modalBody").innerHTML = html + `<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close${closeLabel?" data-notr":""}>${closeLabel||"Close"}</button></div>`;
+  if (!$("#modal").classList.contains("on")) { modal.ret = document.activeElement; if (!(history.state && history.state.kqModal)) try { history.pushState({kqModal:1}, ""); } catch(e) {} }
+  $("#modal").classList.add("on");
   const mb = $("#modalBody"); mb.tabIndex = -1; mb.focus({preventScroll:true}); } /* keyboard and screen-reader users land inside the dialog */
-function modalClose(){ if (!$("#modal").classList.contains("on")) return; $("#modal").classList.remove("on"); if (modal.ret && modal.ret.isConnected && modal.ret.focus) modal.ret.focus({preventScroll:true}); modal.ret = null; }
-$("#modal").addEventListener("click", e => { if (e.target.id==="modal" || e.target.hasAttribute("data-close")) modalClose(); });
+function modalHide(){ if (!$("#modal").classList.contains("on")) return false; $("#modal").classList.remove("on"); if (modal.ret && modal.ret.isConnected && modal.ret.focus) modal.ret.focus({preventScroll:true}); modal.ret = null; return true; }
+/* close it and take back its history step; `then` runs once the step is gone (e.g. go to another page) */
+function modalClose(then){ modalHide();
+  if (history.state && history.state.kqModal) { modal.pop = then || true; clearTimeout(modal.popT); modal.popT = setTimeout(() => { const f = modal.pop; modal.pop = null; if (typeof f === "function") f(); }, 600); history.back(); }
+  else if (typeof then === "function") then(); }
+addEventListener("popstate", () => { if (modal.pop) { const f = modal.pop; modal.pop = null; clearTimeout(modal.popT); if (typeof f === "function") f(); return; } modalHide(); });
+const goHash = h => { if (location.hash === h || (h === "" && !location.hash)) go(); else location.hash = h; };
+$("#modal").addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href^='#']");
+  if (a && !a.target) { e.preventDefault(); const h = a.getAttribute("href"); modalClose(() => goHash(h)); return; } /* a link inside the pop-up: leave the pop-up's history step first, then go */
+  if (e.target.id==="modal" || (e.target.closest && e.target.closest("[data-close]"))) modalClose(); });
 document.addEventListener("keydown", e => { if (e.key==="Escape") modalClose();
   if ((e.key==="Enter"||e.key===" ") && e.target.getAttribute && e.target.getAttribute("role")==="button" && e.target.tagName!=="BUTTON") { e.preventDefault(); e.target.click(); } });
+/* iCalendar (.ics): CRLF line ends; text escaped; every line folded at 75 octets of UTF-8 (never inside a character), each continuation starting with a space (RFC 5545, 3.1) */
+const cutC = (s, n) => Array.from(String(s)).slice(0, n).join(""); /* cut by characters, never inside an emoji */
+const escI = s => String(s).replace(/([,;\\])/g,"\\$1").replace(/\r?\n/g,"\\n");
+function icsFold(line){ const enc = new TextEncoder(); let out = "", n = 0;
+  for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 75) { out += "\r\n "; n = 1; } out += ch; n += b; }
+  return out; }
+const icsDoc = (prodid, events, extra=[]) => ["BEGIN:VCALENDAR","VERSION:2.0",`PRODID:-//Kagaz Qalam Dawaat//${prodid}//EN`,"CALSCALE:GREGORIAN","METHOD:PUBLISH",...extra,...events.flat(),"END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
 function download(name, text, type="text/plain"){
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type})); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
@@ -9803,6 +10265,7 @@ const pick = a => a[Math.floor(Math.random()*a.length)];
 const dayIndex = () => Math.floor((new Date(today()) - new Date("2024-01-01"))/864e5);
 
 /* ---------------- plan engine ---------------- */
+const WK = k => HI ? ({Read:"पढ़ें",Watch:"देखें",Binge:"सीरीज़ देखें",Listen:"सुनें"}[k]||k) : k;
 function lessonSeq(tracks){
   const seq=[]; const max=Math.max(...tracks.map(t=>T[t].lessons.length));
   for(let i=0;i<max;i++) for(const t of tracks) if(T[t].lessons[i]) seq.push([t,i]);
@@ -9817,14 +10280,18 @@ function worksFor(track){
 function buildPlan(p){
   const seq = lessonSeq(p.tracks), start = parse(p.start), w0 = start;
   const words = Math.max(150, Math.round(p.minutes*12/50)*50);
-  const weeks=[], days=[], used={};
+  const weeks=[], days=[], used={}, seen=new Set();
+  /* a work is used once per plan: the track's own list first, then the other tracks in the plan, then the Read & Watch Room; only a very long plan cycles again */
+  const extra = p.tracks.flatMap(worksFor).concat((KK.read||[]).map(r => ({n:`${r.n} — ${r.by}`, k:/^(TV|OTT|Film)$/.test(r.f)?"Watch":"Read", r:"global"})));
+  const pickW = tid => { const pool = worksFor(tid); used[tid]=used[tid]||0;
+    for (let k=0; k<pool.length; k++) { const w = pool[(used[tid]+k) % pool.length]; if (!seen.has(w.n)) { used[tid] += k+1; seen.add(w.n); return w; } }
+    const w = extra.find(x => !seen.has(x.n)); if (w) { seen.add(w.n); return w; }
+    return pool[used[tid]++ % pool.length]; };
   for(let i=0;i<p.weeks;i++){
     const [tid,li] = seq[i % seq.length]; const L = T[tid].lessons[li];
-    const pool = worksFor(tid); used[tid]=used[tid]||0;
-    const w1 = pool[used[tid]++ % pool.length], w2 = pool[used[tid]++ % pool.length];
+    const w1 = pickW(tid), w2 = pickW(tid);
     const ch = KK.challenges[i % KK.challenges.length];
     weeks.push({i, start:ymd(addDays(w0,i*7)), tid, li, title:L.t, w1, w2, ch});
-    const WK = k => HI ? ({Read:"पढ़ें",Watch:"देखें",Binge:"सीरीज़ देखें",Listen:"सुनें"}[k]||k) : k;
     const tasks = [
       ["📖",Lh("Learn","सीखें"),`${T[tid].icon} ${L.t}`],
       ["🔍",Lh("Study","अध्ययन"),`${WK(w1.k)}: ${w1.n}`],
@@ -9908,9 +10375,9 @@ VIEWS.home = () => {
     <div class="card wk">
       <div class="muted small">TODAY</div>
       ${td ? `<h3>${td.ic} ${esc(td.lab)}</h3><p>${esc(td.txt)}</p><a class="btn sm" href="#/weekly">Go to weekly tasks →</a>`
-           : `<h3>Continue: ${ICO(next[0].id, next[0].icon)} ${esc(next[0].lessons[Math.max(0,next[1])].t)}</h3><p class="muted small">${esc(next[0].name)}</p><a class="btn sm pri" href="#/track/${next[0].id}">Open lesson →</a>`}
+           : `<h3>${Lh("Continue","जारी रखें")}: ${ICO(next[0].id, next[0].icon)} ${esc(next[0].lessons[Math.max(0,next[1])].t)}</h3><p class="muted small">${esc(next[0].name)}</p><a class="btn sm pri" href="#/track/${next[0].id}">Open lesson →</a>`}
     </div>
-    <div class="card"><div class="row between"><div class="muted small">${ICO("sparks","✨")} ${Lh("TODAY'S SPARK","आज की चिंगारी")}</div><a class="tiny" href="#/sparks">${Lh("All sparks →","सभी चिंगारियाँ →")}</a></div>${sparkHTML(sp, true)}</div>
+    <div class="card"><div class="row between"><div class="muted small">${ICO("sparks","✨")} ${Lh("TODAY'S SPARK","आज की चिंगारी")}</div><a class="tiny tap" href="#/sparks">${Lh("All sparks →","सभी चिंगारियाँ →")}</a></div>${sparkHTML(sp, true)}</div>
   </div>
   ${compassHome()}
   <div class="section-title"><h2>Learning tracks</h2><span class="muted small">Pick any. Mix freely.</span></div>
@@ -9983,17 +10450,39 @@ AFTER.track = r => {
       if (S.done[id].length===T[id].lessons.length) { setTimeout(()=>addXP(100, `${T[id].name} ${HI?"ट्रैक पूरा! 🎉":"track complete! 🎉"}`), 1400);
         setTimeout(()=>{ if (!$("#intro").classList.contains("on")) chime("close"); }, 2400); } }
     const d=b.closest("details"); d.classList.add("done"); d.querySelector(".num").textContent="✓"; b.textContent=HI?"पूरा ✓":"Completed ✓"; b.classList.remove("pri");
-    refreshTrackHead(id);
+    refreshTrackHead(id, T[id].mods ? T[id].mods[i].lv : null);
+    if (T[id].mods) nextStep(id, i, b);
   });
 };
-function refreshTrackHead(id){
+/* after "Mark complete": where to go next, right where the learner is reading */
+function nextMod(id, i){ const M=T[id].mods, done=S.done[id]||[];
+  const order = LVK.flatMap(k => M.map((m,j)=>[m,j]).filter(([m])=>m.lv===k).map(([,j])=>j)), at = order.indexOf(i);
+  return order.slice(at+1).find(j=>!done.includes(j)) ?? order.find(j=>!done.includes(j)) ?? null; }
+function nextStep(id, i, b){
+  const M=T[id].mods, lv=M[i].lv, [a,n]=lvDone(id,lv), nx=nextMod(id,i), nlv=LVK[LVK.indexOf(lv)+1];
+  const old=$("#modnext"); if (old) old.remove();
+  const c=document.createElement("div"); c.className="card wk"; c.id="modnext"; c.style.marginTop="12px";
+  const open = j => { sessionStorage.setItem("kq.lv."+id, M[j].lv); goHash(`#/track/${id}?m=${j}`); };
+  if (a===n && nlv) { /* a level is finished: a clear way up, even when the next module left is somewhere else */
+    const j = M.map((m,k)=>k).find(k=>M[k].lv===nlv && !(S.done[id]||[]).includes(k)) ?? M.findIndex(m=>m.lv===nlv);
+    c.innerHTML = `<b>🎉 ${lvNameI(lv)} ${Lh("complete!","पूरा!")}</b><p class="small" style="margin:4px 0 10px">${Lh(`All ${n} ${KK.levelsMeta[lv].en} modules done. The next level goes deeper.`,`${KK.levelsMeta[lv].hi} स्तर के सभी ${n} मॉड्यूल पूरे। अगला स्तर और गहराई में ले जाता है।`)}</p>
+      <button class="btn pri" data-nx="${j}">${Lh(`Go to ${KK.levelsMeta[nlv].en}`,`${KK.levelsMeta[nlv].hi} स्तर पर चलें`)} →</button>${nx!=null&&M[nx].lv!==nlv?` <button class="btn" data-nx="${nx}">${Lh("Next module","अगला मॉड्यूल")}: ${esc(L2(M[nx].t))} →</button>`:""}`;
+  } else if (nx!=null) {
+    c.innerHTML = `<div class="tiny muted">${Lh("Up next","अब आगे")} · ${lvNameI(M[nx].lv)} · ${Lh("Module","मॉड्यूल")} ${t_modPos(id,nx)}</div><b style="display:block;margin:2px 0 10px">${esc(L2(M[nx].t))}</b><button class="btn pri" data-nx="${nx}">${Lh("Next module","अगला मॉड्यूल")} →</button>`;
+  } else {
+    c.innerHTML = `<b>🏆 ${Lh("Track complete!","ट्रैक पूरा!")}</b><p class="small" style="margin:4px 0 10px">${Lh("Every module is done. Test yourself, then try another track.","सारे मॉड्यूल पूरे। अब अपनी जाँच करें, फिर कोई दूसरा ट्रैक आज़माएँ।")}</p><a class="btn pri" href="#/tests?${id}">${Lh("Take the track quiz","ट्रैक क्विज़ दें")} →</a> <a class="btn" href="#/">${Lh("All tracks","सारे ट्रैक")} →</a>`;
+  }
+  $$("[data-nx]", c).forEach(x => x.onclick = () => open(+x.dataset.nx));
+  b.closest(".row").after(c);
+}
+function refreshTrackHead(id, justLv){
   const t=T[id], n=(S.done[id]||[]).length, tot=t.mods?t.mods.length:t.lessons.length;
   const bar=$(".thead .bar i"); if (bar) bar.style.width=trackPct(id)+"%";
   const sp=$(".thead .bar + .small"); if (sp) sp.textContent = `${n}/${tot} ${t.mods?(HI?"मॉड्यूल":"modules"):"lessons"}`;
   if (t.mods) $$(".lvtabs [data-lv]").forEach(btn=>{ const [a,b2]=lvDone(id,btn.dataset.lv); btn.querySelector(".tiny").textContent=`${a}/${b2} ${HI?"पूरे":"done"}`; btn.querySelector("i").style.width=(b2?Math.round(a/b2*100):0)+"%";
-    if (btn.dataset.lv===curLevel(id) && a===b2) { const nx=LVK[LVK.indexOf(btn.dataset.lv)+1]; if (nx && !$("#lvnext")) { const c=document.createElement("div"); c.className="card"; c.id="lvnext"; c.style.marginTop="12px";
+    if (btn.dataset.lv===(justLv||curLevel(id)) && a===b2) { const nx=LVK[LVK.indexOf(btn.dataset.lv)+1]; if (nx && !$("#lvnext")) { const c=document.createElement("div"); c.className="card"; c.id="lvnext"; c.style.marginTop="12px";
       c.innerHTML=`🎉 <b>${lvNameI(btn.dataset.lv)} ${HI?"पूरा!":"complete!"}</b> <button class="btn sm pri" style="margin-left:8px">${HI?"अगला स्तर":"Go to"} ${lvNameI(nx)} →</button>`;
-      c.querySelector("button").onclick=()=>{ sessionStorage.setItem("kq.lv."+id, nx); go(); }; $(".lvtabs").after(c); } } });
+      c.querySelector("button").onclick=()=>{ sessionStorage.setItem("kq.lv."+id, nx); if (/[?&]m=/.test(location.hash)) history.replaceState(null, "", "#/track/"+id); go(); }; $(".lvtabs").after(c); } } });
 }
 function cardRes(b){
   return `<div class="card"><div><span class="chip ${b.c}">${b.c==="free"?"Free":"Paid"}</span><span class="chip ${b.r}">${b.r==="india"?"India":"Global"}</span><span class="chip">${esc(b.ty)}</span></div>
@@ -10068,7 +10557,7 @@ VIEWS.planner = () => {
      <div><label>Days per week</label><select id="pdays">${[3,4,5,6,7].map(d=>`<option ${p.days==d?"selected":""}>${d}</option>`).join("")}</select></div>
      <div><label>Minutes per day</label><select id="pmin">${[20,30,45,60,90,120].map(m=>`<option ${p.minutes==m?"selected":""}>${m}</option>`).join("")}</select></div>
     </div>
-    <div class="row" style="margin-top:16px"><button class="btn pri" id="pmake">${S.plan?"Update my plan":"Create my plan"} (+50 XP)</button>${S.plan?`<button class="btn ghost" id="pdel">Delete plan</button>`:""}</div>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="pmake">${S.plan?Lh("Update my plan","मेरी योजना अपडेट करें"):Lh("Create my plan","मेरी योजना बनाएँ")} (+50 XP)</button>${S.plan?`<button class="btn ghost" id="pdel">Delete plan</button>`:""}</div>
    </div>
    <div class="card">
     <h3>4 · Export</h3>
@@ -10078,7 +10567,7 @@ VIEWS.planner = () => {
      <button class="btn" id="pics">📅 Add to phone/Google calendar (.ics)</button>
      <button class="btn" id="ptxt">📄 Download plan as text</button>
     </div>
-    <p class="tiny muted" style="margin-top:10px">PDF: in the print window choose <b>"Save as PDF"</b>, A4 or A3, <b>Landscape</b>, and turn on "Background graphics". Page 1 is a poster of your whole plan; then one calendar page per month.</p>`
+    <p class="tiny muted" style="margin-top:10px">${Lh(`PDF: in the print window choose <b>"Save as PDF"</b>, A4 or A3, <b>Landscape</b>, and turn on "Background graphics". Page 1 is a poster of your whole plan; then one calendar page per month.`,`PDF: प्रिंट वाली खिड़की में <b>"Save as PDF"</b> (PDF के रूप में सेव करें) चुनें, काग़ज़ A4 या A3, <b>Landscape</b> (आड़ा), और "Background graphics" चालू करें। पहले पेज पर पूरी योजना का पोस्टर है; फिर हर महीने का एक कैलेंडर पेज।`)}</p>`
     :`<div class="empty">Create your plan to unlock the wall calendar export.</div>`}
    </div>
   </div>
@@ -10102,10 +10591,10 @@ AFTER.planner = () => {
   pr.onclick = printCalendar;
   $("#pics").onclick = () => {
     const pd = buildPlan(S.plan); const st = new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
-    const escI = s => s.replace(/([,;\\])/g,"\\$1");
     const ev = pd.days.filter(d=>!d.rest).map((d,i)=>{ const n=ymd(addDays(parse(d.date),1)).replace(/-/g,"");
-      return `BEGIN:VEVENT\r\nUID:kqd-${d.date}-${i}\r\nDTSTAMP:${st}\r\nDTSTART;VALUE=DATE:${d.date.replace(/-/g,"")}\r\nDTEND;VALUE=DATE:${n}\r\nSUMMARY:${escI(`✍️ ${d.lab}: ${d.txt}`).slice(0,240)}\r\nDESCRIPTION:${escI((s=>`“${s.main}” — ${s.by}`)(dayLine(i)))}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${escI(`✍️ ${d.lab}`)}\r\nTRIGGER:PT${(S.notif&&S.notif.hour)||8}H\r\nEND:VALARM\r\nEND:VEVENT`; }).join("\r\n");
-    download("kagaz-qalam-dawaat-plan.ics", `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kagaz Qalam Dawaat//Plan//EN\r\n${ev}\r\nEND:VCALENDAR\r\n`, "text/calendar");
+      return ["BEGIN:VEVENT",`UID:kqd-${d.date}-${i}`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${d.date.replace(/-/g,"")}`,`DTEND;VALUE=DATE:${n}`,`SUMMARY:${escI(cutC(`✍️ ${d.lab}: ${d.txt}`,240))}`,`DESCRIPTION:${escI((s=>`“${s.main}” — ${s.by}`)(dayLine(i)))}`,
+        "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${escI(`✍️ ${d.lab}`)}`,`TRIGGER:PT${(S.notif&&S.notif.hour)||8}H`,"END:VALARM","END:VEVENT"]; });
+    download("kagaz-qalam-dawaat-plan.ics", icsDoc("Plan", ev), "text/calendar");
   };
   $("#ptxt").onclick = () => {
     const pd = buildPlan(S.plan);
@@ -10158,9 +10647,9 @@ VIEWS.weekly = () => {
    <div>
     <div class="card"><h3>This week's lesson</h3><p class="small">${esc(T[w.tid].lessons[w.li].core)}</p><a class="btn sm pri" href="#/track/${w.tid}?m=${w.li}">Open lesson →</a></div>
     <div class="card" style="margin-top:12px"><h3>🏆 Weekly creative challenge</h3><p>${esc(w.ch)}</p><button class="btn sm" id="wsprint">Do it as a timed sprint</button></div>
-    <div class="card" style="margin-top:12px"><h3>⭐ Works of the week</h3><p>${esc(w.w1.k)}: <b>${esc(w.w1.n)}</b><br>${esc(w.w2.k)}: <b>${esc(w.w2.n)}</b></p>
-    <p class="tiny muted">Study tip: watch/read once for pleasure, then a second time with a notebook — mark the inciting incident, midpoint, climax and your favourite line.</p></div>
-    <div class="card" style="margin-top:12px"><h3>Quiz</h3><a class="btn sm" href="#/tests?${w.tid}">Take the ${esc(T[w.tid].name)} quiz →</a></div>
+    <div class="card" style="margin-top:12px"><h3>⭐ Works of the week</h3><p>${esc(WK(w.w1.k))}: <b>${esc(w.w1.n)}</b><br>${esc(WK(w.w2.k))}: <b>${esc(w.w2.n)}</b></p>
+    <p class="tiny muted">${Lh("Study tip: watch/read once for pleasure, then a second time with a notebook — mark the inciting incident, midpoint, climax and your favourite line.","पढ़ने/देखने का तरीक़ा: पहली बार मज़े के लिए, दूसरी बार कॉपी लेकर — शुरुआती मोड़, बीच का मोड़, चरम और अपनी पसंदीदा पंक्ति लिख लें।")}</p></div>
+    <div class="card" style="margin-top:12px"><h3>Quiz</h3><a class="btn sm" href="#/tests?${w.tid}">${Lh(`Take the ${esc(T[w.tid].name)} quiz →`,`${esc(T[w.tid].name)} की क्विज़ दें →`)}</a></div>
    </div></div>`;
 };
 AFTER.weekly = () => {
@@ -10242,7 +10731,7 @@ VIEWS.desk = () => {
     <div class="fontbar"><label class="tiny" for="dfont">${HI?"फ़ॉन्ट":"Font"}</label><select id="dfont">${fontOptions(S.font.desk[m])}</select>
      <button class="btn sm" id="dfsDn" aria-label="Smaller text">A−</button><span class="tiny" id="dfsv">${S.font.size}px</span><button class="btn sm" id="dfsUp" aria-label="Bigger text">A+</button>
      <select id="dlh" aria-label="Line spacing">${[[1.4,HI?"घनी पंक्तियाँ":"Tight lines"],[1.7,HI?"सामान्य":"Normal lines"],[2,HI?"खुली पंक्तियाँ":"Airy lines"]].map(([v,l])=>`<option value="${v}" ${+S.font.lh===v?"selected":""}>${l}</option>`).join("")}</select></div>
-    <div class="paper ${m==="screen"?"screen":""}"><textarea id="dtext" dir="auto" style="font-family:${FONT(S.font.desk[m])[2]}" spellcheck="true" placeholder="${m==="screen"?"INT. CHAI STALL - NIGHT\n\nRain hammers the tin roof. RAJU (60s) wipes the same glass for the tenth time.\n\nRAJU\n(without looking up)\nWe're closed.\n\nTip: start scene headings with INT. or EXT.; write CHARACTER names in caps on their own line.":m==="standup"?"PREMISE: My mom treats WhatsApp forwards like the Supreme Court.\nSETUP:\nPUNCH:\nTAG:\nACT-OUT:\n\nTip: one bit per block. Funniest word last.":"Once upon a time…"}">${esc(S.desk.docs[m]||"")}</textarea></div>
+    <div class="paper ${m==="screen"?"screen":""}"><textarea id="dtext" dir="auto" style="font-family:${FONT(S.font.desk[m])[2]}" spellcheck="true" placeholder="${m==="screen"?Lh("INT. CHAI STALL - NIGHT\n\nRain hammers the tin roof. RAJU (60s) wipes the same glass for the tenth time.\n\nRAJU\n(without looking up)\nWe're closed.\n\nTip: start scene headings with INT. or EXT.; write CHARACTER names in caps on their own line.","INT. चाय की टपरी - रात\n\nटीन की छत पर बारिश बरस रही है। राजू (60 के ऊपर) दसवीं बार वही गिलास पोंछ रहा है।\n\nराजू\n(बिना ऊपर देखे)\nदुकान बंद है।\n\nटिप: सीन का शीर्षक INT. (अंदर) या EXT. (बाहर) से शुरू करें; किरदार का नाम अपनी अलग लाइन पर लिखें।"):m==="standup"?Lh("PREMISE: My mom treats WhatsApp forwards like the Supreme Court.\nSETUP:\nPUNCH:\nTAG:\nACT-OUT:\n\nTip: one bit per block. Funniest word last.","प्रीमाइस (मूल बात): मेरी मम्मी WhatsApp फ़ॉरवर्ड को सुप्रीम कोर्ट का फ़ैसला मानती हैं।\nसेटअप:\nपंच:\nटैग:\nएक्ट-आउट:\n\nटिप: हर बिट अलग ब्लॉक में। सबसे मज़ेदार शब्द सबसे आख़िर में।"):Lh("Once upon a time…","किसी ज़माने में…")}">${esc(S.desk.docs[m]||"")}</textarea></div>
     <div class="row between" style="margin-top:10px"><span class="small muted" id="dstat"></span>
      <div class="row">${m==="screen"?`<button class="btn sm" id="dprev">👁️ Formatted preview</button>`:""}${m==="standup"?`<button class="btn sm" id="dbit">+ Joke template</button>`:""}
      <button class="btn sm" id="ddl">⬇️ Download</button><button class="btn sm" id="dclear">Clear</button></div></div>
@@ -10286,8 +10775,9 @@ AFTER.desk = () => {
   const gg = $("#gramGo"); if (gg) gg.onclick = () => { $("#gramOut").innerHTML = grammarCheck(ta.value); };
   const stat = () => { const w=(ta.value.match(/\S+/g)||[]).length, lines=ta.value.split("\n").length;
     if (!w) { $("#dstat").textContent = Lh("0 words","0 शब्द"); return; }
-    $("#dstat").textContent = m==="screen" ? `${w} words · ~${Math.max(1,Math.round(lines/55))} page(s) ≈ ${Math.max(1,Math.round(lines/55))} min screen time`
-      : m==="standup" ? `${w} words · ~${(w/150).toFixed(1)} min on stage` : `${w} words · ~${Math.max(1,Math.ceil(w/250))} page(s) · ${Math.ceil(w/200)} min read`; };
+    const sp = Math.max(1,Math.round(lines/55)), pp = Math.max(1,Math.ceil(w/250)), rd = Math.ceil(w/200), st = (w/150).toFixed(1);
+    $("#dstat").textContent = m==="screen" ? Lh(`${w} words · ~${sp} page(s) ≈ ${sp} min screen time`,`${w} शब्द · ~${sp} पेज ≈ ${sp} मिनट स्क्रीन पर`)
+      : m==="standup" ? Lh(`${w} words · ~${st} min on stage`,`${w} शब्द · मंच पर ~${st} मिनट`) : Lh(`${w} words · ~${pp} page(s) · ${rd} min read`,`${w} शब्द · ~${pp} पेज · पढ़ने में ${rd} मिनट`); };
   let xpGiven = false;
   ta.addEventListener("input", () => { S.desk.docs[m]=ta.value; save(); stat();
     if (!xpGiven && (ta.value.match(/\S+/g)||[]).length >= 300 && S.ticks["desk300:"+today()]!==true) { xpGiven=true; S.ticks["desk300:"+today()]=true; addXP(25,"300 words today"); } });
@@ -10366,7 +10856,8 @@ VIEWS.me = () => {
   <div class="grid g2" style="margin-top:12px">
    <div class="card"><h3>Profile</h3><label>Your name</label><input type="text" id="mname" value="${esc(S.name)}">
     <label>Theme</label><div class="tabs"><button data-th="light" class="${S.theme==="light"?"on":""}">📜 Kagaz (paper)</button><button data-th="dark" class="${S.theme==="dark"?"on":""}">🌙 Raat (night)</button></div>
-    <label>${Lh("App icon","ऐप का निशान")}</label><div class="tabs">${Object.entries(KK.marks).map(([k,v])=>`<button data-mark="${k}" class="${(S.mark||"a")===k?"on":""}" aria-label="${Lh(v[0],v[1])}"><img src="${KK.markSrc[k]}" alt="" style="width:22px;height:22px;vertical-align:middle;margin-right:6px">${Lh(v[0],v[1])}</button>`).join("")}</div>
+    <label>${Lh("App logo (inside the app)","ऐप के अंदर का निशान (लोगो)")}</label><div class="tabs">${Object.entries(KK.marks).map(([k,v])=>`<button data-mark="${k}" class="${(S.mark||"a")===k?"on":""}" aria-label="${Lh(v[0],v[1])}"><img src="${KK.markSrc[k]}" alt="" style="width:22px;height:22px;vertical-align:middle;margin-right:6px">${Lh(v[0],v[1])}</button>`).join("")}</div>
+    <p class="tiny muted" style="margin:-4px 0 0">${Lh("This changes the logo inside the app only. The icon on your phone's home screen stays the same: phones don't let a web app change it.","इससे सिर्फ़ ऐप के अंदर का निशान बदलता है। फ़ोन की होम स्क्रीन पर ऐप का आइकन वही रहता है: फ़ोन किसी वेब ऐप को उसे बदलने नहीं देते।")}</p>
     <label>Language</label><div class="tabs"><button data-lang2="en" class="${S.lang==="en"?"on":""}">English</button><button data-lang2="hi" class="${S.lang==="hi"?"on":""}">हिन्दी</button></div>
     <label>${HI?"ऐप पढ़ने का फ़ॉन्ट":"App reading font"}</label><select id="mread"><option value="default" ${S.font.read==="default"?"selected":""}>${HI?"डिफ़ॉल्ट (ऐप का अपना)":"Default (app style)"}</option>${FONTS.filter(f=>!RTL_FONTS.includes(f[0])&&f[0]!=="kalam"&&f[0]!=="courier").map(f=>`<option value="${f[0]}" ${S.font.read===f[0]?"selected":""}>${esc(f[1])} — ${esc(fnote(f))}</option>`).join("")}</select>
     <label>${HI?"लेखन-ख़ानों का फ़ॉन्ट (अभ्यास, बीट बोर्ड, स्प्रिंट)":"Font for writing boxes (exercises, Beat Board, sprints)"}</label><select id="mwrap">${fontOptions(S.font.wrap||"lora")}</select>
@@ -10427,7 +10918,7 @@ let MF = {k:"", q:"", l:""};
 const LVM = () => KK.levelsMeta;
 VIEWS.methods = () => {
   const L = LVM(), cnt = l => KK.methods.filter(m=>!l||m.lv===l).length, done = l => KK.methods.filter(m=>(!l||m.lv===l)&&S.ticks["m:"+m.n]).length;
-  return `<h1>${ICO("methods","🧭")} ${HI?"विधि एटलस":"Methods Atlas"}</h1><p class="muted">${HI?`दुनिया भर में पेशेवर और कलात्मक रूप से इस्तेमाल होने वाली ${KK.methods.length} कथा-विधियाँ, नाट्यशास्त्र और अरस्तू से लेकर K-ड्रामा, कॉपीराइटिंग फ़ॉर्मूले, वायरल लेखन और बीट पीढ़ी तक। हर विधि का स्तर, भारतीय और विश्व उदाहरण, आम ग़लती और अभ्यास है। (विधियों का विवरण अभी अंग्रेज़ी में है।)`:`${KK.methods.length} storytelling methods used professionally and artistically around the world, from the Natyashastra and Aristotle to K-drama, copywriting formulas, viral writing and the Beats. Each has a level, Indian and global examples, a common pitfall and a practice exercise.`}</p>
+  return `<h1>${ICO("methods","🧭")} ${HI?"विधि एटलस":"Methods Atlas"}</h1><p class="muted">${HI?`दुनिया भर में पेशेवर और कलात्मक रूप से इस्तेमाल होने वाली ${KK.methods.length} कथा-विधियाँ, नाट्यशास्त्र और अरस्तू से लेकर K-ड्रामा, कॉपीराइटिंग फ़ॉर्मूले, वायरल लेखन और बीट पीढ़ी तक। हर विधि का स्तर, भारतीय और विश्व उदाहरण, आम ग़लती और अभ्यास है।`:`${KK.methods.length} storytelling methods used professionally and artistically around the world, from the Natyashastra and Aristotle to K-drama, copywriting formulas, viral writing and the Beats. Each has a level, Indian and global examples, a common pitfall and a practice exercise.`}</p>
   <div class="grid g3" style="margin:14px 0" id="ml">${["b","a","p"].map(l=>`<button class="card click lvpick ${MF.l===l?"on":""}" data-l="${l}" style="text-align:left;font:inherit;color:inherit"><b>${lvI(l)} ${L[l][S.lang]||L[l].en}</b> <span class="tiny muted">${cnt(l)} ${HI?"विधियाँ":"methods"}</span>
     <div class="tiny muted" style="margin:4px 0 6px">${esc(L[l].sub[S.lang]||L[l].sub.en)}</div><div class="bar"><i style="width:${Math.round(done(l)/cnt(l)*100)}%"></i></div><div class="tiny">${done(l)}/${cnt(l)} ${HI?"अभ्यास किए":"practised"}</div></button>`).join("")}</div>
   <div class="card row" style="margin:0 0 14px"><input type="search" id="mq" placeholder="${HI?"खोजें: जापान, कॉमेडी, विज्ञापन, बीट…":"Search: Japan, comedy, ads, Beat, structure…"}" value="${esc(MF.q)}" style="flex:2;min-width:200px">
@@ -10439,7 +10930,7 @@ AFTER.methods = () => {
   const L = LVM();
   const run = () => { MF.q=$("#mq").value.toLowerCase();
     const ord={b:0,a:1,p:2};
-    const res = KK.methods.filter(m => (!MF.k||m.k===MF.k) && (!MF.l||m.lv===MF.l) && srch(m.n+" "+(m.nh||"")+" "+m.o+" "+m.k+" "+m.how+" "+m.use+" "+(m.eg||[]).join(" ")+" "+JSON.stringify(m.hi||""), MF.q)).sort((a,b)=>(ord[a.lv]||0)-(ord[b.lv]||0));
+    const res = KK.methods.filter(m => (!MF.k||m.k===MF.k) && (!MF.l||m.lv===MF.l) && srch(m.n+" "+(m.nh||"")+" "+(m.kh||"")+" "+m.o+" "+m.k+" "+m.how+" "+m.use+" "+(m.eg||[]).join(" ")+" "+(m.pit||"")+" "+JSON.stringify(m.hi||"")+" "+JSON.stringify(m.en||""), MF.q)).sort((a,b)=>(ord[a.lv]||0)-(ord[b.lv]||0));
     $("#mcount").textContent = `${res.length} ${HI?"विधियाँ":"methods"}`;
     $("#mres").innerHTML = res.map(m=>`<div class="card"><div><span class="chip">${L[m.lv]?L[m.lv].i+" "+(L[m.lv][S.lang]||L[m.lv].en):""}</span><span class="chip">${esc(m.kh||m.k)}</span>${S.ticks["m:"+m.n]?`<span class="chip free">${HI?"अभ्यास किया":"Practised"} ✓</span>`:""}</div>
       <h3 style="margin:8px 0 2px">${NM(m)}</h3><div class="tiny muted">${esc(m.o)}</div><p class="small">${esc(m.how)}</p>
@@ -10453,7 +10944,7 @@ AFTER.methods = () => {
       <div class="row" style="margin-top:10px"><button class="btn pri" id="msave">${HI?"पोर्टफ़ोलियो में सेव करें (+10 XP)":"Save to portfolio (+10 XP)"}</button>${m.go?`<a class="btn" href="#/${esc(m.go[0])}" data-close>${HI?"ऐप में गहराई से सीखें":"Learn it in depth"}: ${esc(m.go[1])} →</a>`:""}</div>`);
       $("#msave").onclick = () => { const v=$("#mtext").value; if(!v.trim()) return toast(HI?"पहले कुछ लिखें":"Write something first");
         S.ex["m:"+m.n]=v; if(!S.ticks["m:"+m.n]){ S.ticks["m:"+m.n]=true; addXP(10, HI?"विधि का अभ्यास":"Method practised"); } else save();
-        $("#modal").classList.remove("on"); go(); }; }); };
+        modalClose(go); }; }); };
   $("#mq").addEventListener("input", run);
   $$("#mk button").forEach(b => b.onclick = () => { MF.k=b.dataset.k; $$("#mk button").forEach(x=>x.classList.toggle("on",x===b)); run(); });
   $$("#ml [data-l]").forEach(b => b.onclick = () => { MF.l = MF.l===b.dataset.l ? "" : b.dataset.l; go(); });
@@ -10595,7 +11086,7 @@ AFTER.forms = () => {
       <div class="row" style="margin-top:10px"><button class="btn pri" id="fsave">${HI?"पोर्टफ़ोलियो में सेव करें (+10 XP)":"Save to portfolio (+10 XP)"}</button></div>`);
       $("#fsave").onclick = () => { const v=$("#ftext").value; if(!v.trim()) return toast(HI?"पहले कुछ लिखें":"Write something first");
         S.ex["f:"+i]=v; if(!S.ticks["f:"+i]){ S.ticks["f:"+i]=true; addXP(10, HI?"लेखन-रूप अभ्यास":"Form practised"); } else save();
-        $("#modal").classList.remove("on"); run(); }; }); };
+        modalClose(run); }; }); };
   $("#fq").addEventListener("input", run);
   $$("#fc button").forEach(b => b.onclick = () => { FF.c=b.dataset.c; $$("#fc button").forEach(x=>x.classList.toggle("on",x===b)); run(); });
   run();
@@ -10892,10 +11383,10 @@ function showIntro(opt){
   const musicOn = (opt.levelUp ? FX().sound : FX().music) && !document.hidden;
   if (REDUCED && !opt.force) { if (musicOn) playClip(cut.clip, 0).catch(() => {}); return; } /* no animation; the tune may still play */
   const el = $("#intro"), tok = el._tok = {};
-  const once = opt.line || (HI ? "किसी ज़माने में…" : "Once upon a time…");
+  const once = opt.line || (IH ? "किसी ज़माने में…" : "Once upon a time…");
   el.innerHTML = `<div class="box">${emblemNow("intro")}<div class="kq-name">Kagaz Qalam Dawaat</div>
-    <div class="kq-sub">${HI?"काग़ज़ · क़लम · दवात":"WRITING TECHNIQUES PLATFORM"}</div>
-    ${opt.levelUp?`<div class="lvl-up">${esc(opt.levelUp)}</div>`:""}<div class="kq-once"></div></div><button type="button" class="kq-snd" hidden>♪ ${HI?"आवाज़ के लिए टैप करें":"Tap for sound"}</button><div class="kq-skip">${HI?"छोड़ने के लिए टैप करें":"tap to skip"}</div>`;
+    <div class="kq-sub"${IH?' lang="hi"':""}>${IH?"काग़ज़ · क़लम · दवात":"WRITING TECHNIQUES PLATFORM"}</div>
+    ${opt.levelUp?`<div class="lvl-up">${esc(opt.levelUp)}</div>`:""}<div class="kq-once"></div></div><button type="button" class="kq-snd" hidden>♪ ${IH?"आवाज़ के लिए टैप करें":"Tap for sound"}</button><div class="kq-skip">${IH?"छोड़ने के लिए टैप करें":"tap to skip"}</div>`;
   $(".kq-emblem", el).insertAdjacentHTML("beforeend", '<i class="kq-ink"></i><i class="kq-flash"></i>');
   el.className = "on wait";
   const a = musicOn ? clip(cut.clip) : null; /* made now, so the file loads while the picture decodes */
@@ -11112,12 +11603,27 @@ function vModTrack(id){
   ${lensCard(id)}
   ${M.map((m,i)=>m.lv!==lv?"":modCard(id,m,i,done.includes(i))).join("")}`;
 }
+/* "Go deeper" labels in Hindi: in-app links take the Hindi name of the page they open; outside links keep the work's title and get Hindi notes */
+const REF_TAGS = {"in this app":"इसी ऐप में","this app":"इसी ऐप में","free":"मुफ़्त","free, Hindi":"मुफ़्त, हिंदी","Hindi, free":"हिंदी, मुफ़्त","Hindi":"हिंदी","search":"खोज","overview":"परिचय","overview, search":"परिचय, खोज",
+ "watch, availability varies":"देखें, उपलब्धता बदलती रहती है","search free copies":"मुफ़्त प्रतियाँ खोजें","free web app":"मुफ़्त वेब ऐप","read online":"ऑनलाइन पढ़ें","listen":"सुनें","read & listen":"पढ़ें और सुनें","official":"आधिकारिक","official page":"आधिकारिक पेज",
+ "book":"किताब","guide":"गाइड","clips":"क्लिप","search for legal streaming":"क़ानूनी स्ट्रीमिंग खोजें","free resources":"मुफ़्त सामग्री","free articles":"मुफ़्त लेख","free translations":"मुफ़्त अनुवाद","free in many countries":"कई देशों में मुफ़्त",
+ "read, English/Urdu":"पढ़ें, अंग्रेज़ी/उर्दू","recordings and text":"रिकॉर्डिंग और पाठ","membership fee":"सदस्यता शुल्क","online workshop":"ऑनलाइन वर्कशॉप","newsletters":"न्यूज़लेटर","publishing in India":"भारत में प्रकाशन","app listing":"ऐप का पेज","official PDF, 2025":"आधिकारिक PDF, 2025","PDF":"PDF","YouTube":"YouTube"};
+function refLabel(r){
+  const L = r[0]; if (!HI) return L;
+  if (r[2].startsWith("#")) {
+    const [rt, q] = r[2].replace(/^#\/?/,"").split("?"), tr = rt.startsWith("track/") && T[rt.slice(6)];
+    const nav = NAV.flatMap(g => g[1]).find(x => x[0] === rt), gd = rt === "guides" && q && (KK.guides||[]).find(g => g.id === q);
+    const name = tr ? tr.name : gd ? tx(gd).t : nav ? UIT(nav[2]) : null;
+    if (name && /[\u0900-\u097F]/.test(name)) { const det = (L.split(/:\s*/)[1]||"").replace(/\s*\((in )?this app\)\s*$/,""), dh = det && UIT(det); return name + (dh && dh !== det ? ": " + dh : ""); }
+  }
+  return L.replace(/\s*\(([^()]*)\)\s*$/, (m, t) => REF_TAGS[t] ? ` (${REF_TAGS[t]})` : m).replace(/ — check availability$/, " — उपलब्धता देखें");
+}
 function t_modPos(id,i){ const M=T[id].mods, lv=M[i].lv, same=M.map((m,j)=>[m,j]).filter(([m])=>m.lv===lv); return (same.findIndex(([,j])=>j===i)+1)+"/"+same.length; }
 function modCard(id,m,i,isDone){
-  const H=HI, k=id+":"+i, swap=i%2===1;
+  const H=HI, k=id+":"+i, swap=fixSwap(id,i,m), qp=qPerm(id,i,m), qo=H?m.q[3]:m.q[2];
   const opts = swap ? [[m.f[2],m.f[3],1],[m.f[0],m.f[1],0]] : [[m.f[0],m.f[1],0],[m.f[2],m.f[3],1]];
   const ck = (L2([m.c[0],m.c[1]])||[]);
-  const ref = r => { const int=r[2].startsWith("#"); return `<li><span class="chip ${r[1]}">${r[1]==="free"?(H?"मुफ़्त":"Free"):(H?"सशुल्क":"Paid")}</span> <a href="${esc(r[2])}" ${int?"":'target="_blank" rel="noopener"'}>${esc(r[0])}${int?" →":" ↗"}</a></li>`; };
+  const ref = r => { const int=r[2].startsWith("#"); return `<li><span class="chip ${r[1]}">${r[1]==="free"?(H?"मुफ़्त":"Free"):(H?"सशुल्क":"Paid")}</span> <a href="${esc(r[2])}" ${int?"":'target="_blank" rel="noopener"'}>${esc(refLabel(r))}${int?"&nbsp;→":"&nbsp;↗"}</a></li>`; };
   return `<details class="lesson mod ${isDone?"done":""}" data-i="${i}">
    <summary><span class="num">${isDone?"✓":t_modPos(id,i).split("/")[0]}</span><div><span class="lvbadge lv-${m.lv}">${lvI(m.lv)} ${KK.levelsMeta[m.lv][H?"hi":"en"]} · ${H?"मॉड्यूल":"Module"} ${t_modPos(id,i)}</span><b>${esc(L2(m.t))}</b><div class="tiny muted">⏱ ${m.m} ${H?"मिनट":"min"} · ${esc(L2(m.w).slice(0,96))}…</div></div></summary>
    <div class="body">
@@ -11133,7 +11639,7 @@ function modCard(id,m,i,isDone){
     <h4 class="mh">✅ ${H?"ख़ुद जाँचें":"Self-check"}</h4>
     <div class="mck">${ck.map((c,j)=>`<label><input type="checkbox" data-ck="ck:${k}:${j}" ${S.ticks["ck:"+k+":"+j]?"checked":""}> ${esc(c)}</label>`).join("")}</div>
     <h4 class="mh">🧠 ${H?"झटपट जाँच":"Quick check"}</h4>
-    <div class="mq" data-mq="${k}"><p class="small"><b>${esc(H?m.q[1]:m.q[0])}</b></p>${(H?m.q[3]:m.q[2]).map((o,j)=>`<button class="opt" data-qa="${j===m.q[4]?1:0}">${esc(o)}</button>`).join("")}</div>
+    <div class="mq" data-mq="${k}"><p class="small"><b>${esc(H?m.q[1]:m.q[0])}</b></p>${qp.map(j=>`<button class="opt" data-qa="${j===m.q[4]?1:0}" data-oi="${j}">${esc(qo[j])}</button>`).join("")}</div>
     <h4 class="mh">📚 ${H?"और गहराई में":"Go deeper"}</h4><ul class="mref">${m.r.map(ref).join("")}</ul>
     <div class="row between" style="margin-top:12px"><span class="tiny muted">${H?"पूरा करने पर +20 XP":"+20 XP when complete"}</span>
      <button class="btn ${isDone?"":"pri"}" data-done="${i}">${isDone?(H?"पूरा ✓":"Completed ✓"):(H?"पूरा करें (+20 XP)":"Mark complete (+20 XP)")}</button></div>
@@ -11151,7 +11657,7 @@ function modAfter(id){
   $$(".mq").forEach(box => $$(".opt", box).forEach(b => b.onclick = () => {
     if (box.classList.contains("answered")) return; box.classList.add("answered");
     $$(".opt", box).forEach(x => { if (x.dataset.qa==="1") x.classList.add("right"); });
-    S.ticks["mqa:"+box.dataset.mq]=$$(".opt", box).indexOf(b); save();
+    S.ticks["mqa:"+box.dataset.mq]=+b.dataset.oi; save(); /* the option's own index (older saves stored the same, from the unshuffled order) */
     sfx(b.dataset.qa==="1" ? "ok" : "no");
     if (b.dataset.qa==="1") { const k="mq:"+box.dataset.mq; if (!S.ticks[k]) { S.ticks[k]=true; addXP(5, HI?"सही जवाब":"Correct answer"); } }
     else { b.classList.add("wrong"); toast(HI?"ठीक है — सही जवाब हरे रंग में है":"Not quite — the right answer is in green"); } }));
@@ -11160,7 +11666,7 @@ function modAfter(id){
   $$(".mfix").forEach(box => { const a=S.ticks["fixa:"+box.dataset.fix]; if (a==null) return; box.classList.add("answered");
     $$(".mfo", box).forEach(x => x.classList.add(x.dataset.good==="1"?"good":"weak")); $(".mfwhy", box).hidden=false; });
   $$(".mq").forEach(box => { const a=S.ticks["mqa:"+box.dataset.mq]; if (a==null) return; box.classList.add("answered");
-    $$(".opt", box).forEach((x,j) => { if (x.dataset.qa==="1") x.classList.add("right"); else if (j===a) x.classList.add("wrong"); }); });
+    $$(".opt", box).forEach(x => { if (x.dataset.qa==="1") x.classList.add("right"); else if (+x.dataset.oi===+a) x.classList.add("wrong"); }); });
 }
 const PLQ = [
  ["I have finished at least one complete piece in this form (a story, script or episode).","मैंने इस विधा में कम-से-कम एक रचना पूरी की है (कहानी, पटकथा या एपिसोड)।"],
@@ -11177,7 +11683,7 @@ function placement(id){
     S.lvPick = S.lvPick||{}; S.lvPick[id]=k; save(); sessionStorage.setItem("kq.lv."+id, k);
     $("#plout").innerHTML = `${HI?"सुझाया स्तर":"Suggested level"}: <b>${lvNameI(k)}</b>. ${k==="b"?(HI?"बुनियाद पक्की करें — फिर आगे बढ़ना आसान होगा।":"Build strong basics first — everything after gets easier."):k==="a"?(HI?"आप बुनियाद जानते हैं; अब पूरा ड्राफ़्ट और गहरा शिल्प।":"You know the basics; now go deeper and finish a full draft."):(HI?"अब संशोधन, सुरक्षा, पिच और कमाई पर ध्यान दें।":"Focus on revision, protection, pitching and earning.")}${v[4]&&k==="b"?(HI?" कमाई के लिए 'प्रोफ़ेशनल' स्तर भी देखें।":" Since you want to earn, also skim the Professional level."):""}`;
     $("#plout").insertAdjacentHTML("beforeend", `<br><button class="btn pri sm" id="plok" style="margin-top:10px">${HI?"इस स्तर पर जाएँ":"Go to this level"} →</button>`);
-    $("#plok").onclick = () => { $("#modal").classList.remove("on"); go(); }; };
+    $("#plok").onclick = () => modalClose(go); };
 }
 
 /* ---------------- fonts: writing & reading ---------------- */
@@ -11236,6 +11742,7 @@ AFTER.arabic = () => $$("[data-jump]").forEach(b => b.onclick = () => { const t=
 const QS = KK.saathi;
 const QS_STOP = ["who","which","where","when","why","should","much","many","would","could","want","need","tell","please","you","your","कौन","कब","क्यों","कहाँ","the","and","how","what","is","are","a","an","to","in","of","for","me","my","do","does","i","can","it","this","about","kya","hai","kaise","है","का","की","के","में","कैसे","क्या","करें","करूँ","करूं","मैं","मुझे","मेरा","मेरी","को","से","और","यह","हैं"];
 const QS_ALIAS = {"प्रेमचंद":"premchand","ग़ालिब":"ghalib","गालिब":"ghalib","मंटो":"manto","टैगोर":"tagore","गुलज़ार":"gulzar","गुलजार":"gulzar","शेक्सपियर":"shakespeare","इस्मत":"ismat","फ़ैज़":"faiz","फैज":"faiz","कबीर":"kabir","निराला":"nirala","रेणु":"renu","महफ़ूज़":"mahfouz","नजीब":"naguib","रूमी":"rumi","हाफ़िज़":"hafez","तोल्स्तोय":"tolstoy","चेख़व":"chekhov","चेखव":"chekhov","सत्यजीत":"satyajit","पटकथा":"screenplay","स्क्रिप्ट":"script","फ़िल्म":"film","फिल्म":"film","कहानी":"story","उपन्यास":"novel","कविता":"poetry","ग़ज़ल":"ghazal","गजल":"ghazal","गीत":"lyrics","कॉमेडी":"comedy","डॉक्यूमेंट्री":"documentary","वृत्तचित्र":"documentary","अरबी":"arabic","नाटक":"play","रंगमंच":"theatre","शोध":"research","पत्रकारिता":"journalism","कॉपीराइट":"copyright","कमाई":"earn","विज्ञापन":"copywriting","ब्लॉग":"blog","मसाला":"masala","शोले":"sholay","लगान":"lagaan","kahani":"story","kahaani":"story","kavita":"poetry","kavitayen":"poetry","shayari":"poetry","शायरी":"poetry","gazal":"ghazal","upanyas":"novel","upanyaas":"novel","likhu":"write","likhna":"write","likhun":"write","लिखूँ":"write","लिखूं":"write","लिखना":"write","paisa":"money","paise":"money","kamai":"earn","kamana":"earn","पैसे":"money","फ़ीस":"fee","फीस":"fee","रेट":"rate","कितना":"rate","kitna":"rate","natak":"play","geet":"lyrics","patkatha":"screenplay","reel":"reels","रील":"reels","रील्स":"reels","radio":"radio","रेडियो":"radio","podcast":"podcast","पॉडकास्ट":"podcast","कॉपीराइटिंग":"copywriting","भाषाविज्ञान":"linguistics","बच्चन":"bachchan","अज्ञेय":"agyeya","दिनकर":"dinkar","महादेवी":"mahadevi","अमृता":"amrita","प्रीतम":"pritam","भीष्म":"bhisham","साहनी":"sahni","कमलेश्वर":"kamleshwar","मोहन":"mohan","राकेश":"rakesh","निर्मल":"nirmal","सोबती":"sobti","साहिर":"sahir","जावेद":"javed","सलीम":"salim","मुक्तिबोध":"muktibodh","धूमिल":"dhoomil","दुष्यंत":"dushyant","परसाई":"parsai","शरद":"sharad","बुकोव्स्की":"bukowski","काफ़्का":"kafka","काफ्का":"kafka","मार्केज़":"marquez","मुराकामी":"murakami","ओरहान":"orhan","इक़बाल":"iqbal","इकबाल":"iqbal","मीर":"mir","बंकिम":"bankim","शरतचंद्र":"sarat","रस्किन":"ruskin","नारायण":"narayan","अरुंधति":"arundhati","विक्रम":"vikram","सेठ":"seth","रश्दी":"rushdie","चेतन":"chetan","अमीश":"amish","देवकी":"devaki","बालमणि":"balamani","सुब्रमण्य":"subramania","भारती":"bharati","महाश्वेता":"mahasweta","इस्मत":"ismat","कृष्ण":"krishan","चंदर":"chander","अमृतलाल":"amritlal","नागर":"nagar","यशपाल":"yashpal","उपेंद्रनाथ":"upendranath","अश्क":"ashk","फणीश्वरनाथ":"phanishwar","हरिशंकर":"harishankar"};
+if (QS && QS.alias) Object.assign(QS_ALIAS, QS.alias); /* 86 spelling variants from data-saathi.js; search folds nukta, chandrabindu and half letters itself */
 function qsNorm(s){ return (s||"").toLowerCase().replace(/[?!.,'"()।:;]/g," ").split(/\s+/).filter(w=>w.length>1 && !QS_STOP.includes(w)).flatMap(w=>QS_ALIAS[w]?[w,QS_ALIAS[w]]:[w]); }
 function qsSearch(q){
   const ws = qsNorm(q); if (!ws.length) return [];
@@ -11245,7 +11752,7 @@ function qsSearch(q){
   KK.forms.forEach(f => C.push([hit(f.en.n+" "+(f.hi&&f.hi.n||"")+" "+f.en.what)*1.2, "forms", `🖋️ ${tx(f).n}`]));
   KK.guides.forEach(g => C.push([hit(g.en.t+" "+(g.hi&&g.hi.t||"")+" "+g.en.d)*1.3, "guides?"+g.id, `${g.i} ${tx(g).t}`]));
   KK.methods.forEach(m => C.push([hit(m.n+" "+m.o+" "+m.k), "methods", `🧭 ${m.n}`]));
-  KK.writers.forEach(w => C.push([hit(w.n+" "+w.g)*1.5, "writers", `🌏 ${w.n} (${w.g})`]));
+  KK.writers.forEach(w => C.push([hit(w.n+" "+w.g+" "+(w.nh||""))*1.5, "writers?q="+encodeURIComponent(w.n), `🌏 ${HI?(w.nh||w.n):w.n} (${HI?(w.gh||w.g):w.g})`]));
   KK.read.forEach(r => C.push([hit(r.n+" "+r.by+" "+r.f), "readroom", `📖 ${r.n} — ${r.by}`]));
   KK.genres.forEach(g => C.push([hit(g.n+" "+g.in+" "+g.gl), "genres", `🎭 ${g.n}`]));
   KK.talks.forEach(t => C.push([hit(t.n+" "+t.en), "talks", `🎙️ ${t.n}`]));
@@ -11298,8 +11805,17 @@ function saathiInit(){
   const P=$("#qsPanel"), B=$("#qsBtn");
   const open = () => { P.classList.add("on"); B.classList.remove("pulse"); if (!S.qsSeen) { S.qsSeen=true; save(); }
     if (!$("#qsLog").children.length) { qsMsg("bot", esc(AT(QS.hello))); if (S.compass) { const c=S.compass, ty=CQ.types[c.type]; qsMsg("bot", Lh(`${S.name?esc(S.name)+", y":"Y"}our Writer Compass says you're <b>${esc(ty[1])}</b> ${ty[0]}. A good next step: <a href="#/track/${c.tracks[0]}">${esc(T[c.tracks[0]].name)}</a>.`,`${S.name?esc(S.name)+", आ":"आ"}पका क़लम-कम्पास कहता है कि आप <b>${esc(ty[2])}</b> ${ty[0]} हैं। अगला अच्छा क़दम: <a href="#/track/${c.tracks[0]}">${esc(T[c.tracks[0]].name)}</a>।`)); } } setTimeout(()=>$("#qsIn").focus({preventScroll:true}), 50); };
-  B.onclick = () => P.classList.contains("on") ? P.classList.remove("on") : open();
-  $("#qsX").onclick = () => P.classList.remove("on");
+  /* phone keyboard open: fit the panel to the part of the screen above it (visualViewport), and give the chat the chips' room */
+  const vv = window.visualViewport;
+  const fit = () => { if (!vv) return; const kb = P.classList.contains("on") && innerWidth <= 700 && vv.height < innerHeight - 100;
+    P.classList.toggle("kb", kb);
+    if (kb) { P.style.top = Math.round(vv.offsetTop + 8) + "px"; P.style.bottom = "auto"; P.style.height = Math.max(180, Math.round(vv.height - 16)) + "px"; }
+    else { P.style.top = P.style.bottom = P.style.height = ""; } };
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  $("#qsIn").addEventListener("focus", () => setTimeout(fit, 300)); $("#qsIn").addEventListener("blur", () => setTimeout(fit, 300));
+  window.qsFit = fit;
+  B.onclick = () => P.classList.contains("on") ? (P.classList.remove("on"), fit()) : open();
+  $("#qsX").onclick = () => { P.classList.remove("on"); fit(); };
   $("#qsForm").onsubmit = e => { e.preventDefault(); const v=$("#qsIn").value.trim(); if (!v) return; $("#qsIn").value=""; qsReply(v); };
   P.addEventListener("click", e => {
     const c = e.target.closest("[data-qschip]"); if (c) return qsReply(c.textContent);
@@ -11315,11 +11831,12 @@ function dayLine(i){
   if (!SP.length) { const q = KK.quotes[((i%KK.quotes.length)+KK.quotes.length)%KK.quotes.length]; return {main:QT(q), sub:"", by:q[1], w:"", why:"", u:"", idea:false, o:"en"}; }
   const q = SP[((i % SP.length) + SP.length) % SP.length];
   const own = HI ? (q.o==="hi" || q.o==="ur") : q.o==="en";
-  const main = (HI && q.o==="en") ? (q.hi || q.t) : q.t;
-  const sub = own ? "" : (HI ? (q.o==="en" ? q.t : q.hi) : q.en) || "";
+  const latin = /^(en|de|es|fr|it|pt)$/.test(q.o); /* Hindi readers get the Hindi translation as the main line, the original below it */
+  const main = (HI && latin) ? (q.hi || q.t) : q.t;
+  const sub = own ? "" : (HI ? (latin ? q.t : q.hi) : q.en) || "";
   return {main, sub, by:q.by, w:q.w||"", why:(q.why||[])[HI?1:0]||"", u:q.u||"", idea:q.v==="idea", o:q.o, rtl:/^(ur|ar|fa)$/.test(q.o) && main===q.t};
 }
-const LANGN = {hi:["Hindi","हिन्दी"],ur:["Urdu","उर्दू"],en:["English","अंग्रेज़ी"],bn:["Bengali","बांग्ला"],ta:["Tamil","तमिल"],fa:["Persian","फ़ारसी"],zh:["Chinese","चीनी"],ja:["Japanese","जापानी"],es:["Spanish","स्पेनिश"],ar:["Arabic","अरबी"],de:["German","जर्मन"]};
+const LANGN = {hi:["Hindi","हिन्दी"],ur:["Urdu","उर्दू"],en:["English","अंग्रेज़ी"],bn:["Bengali","बांग्ला"],ta:["Tamil","तमिल"],fa:["Persian","फ़ारसी"],zh:["Chinese","चीनी"],ja:["Japanese","जापानी"],es:["Spanish","स्पेनिश"],fr:["French","फ़्रेंच"],it:["Italian","इतालवी"],pt:["Portuguese","पुर्तगाली"],ar:["Arabic","अरबी"],de:["German","जर्मन"]};
 function sparkHTML(s, full){
   const ln = LANGN[s.o] ? LANGN[s.o][HI?1:0] : "";
   return `<p class="quote"${s.rtl?' dir="rtl" style="text-align:right"':""}>“${esc(s.main)}”</p>
@@ -11462,11 +11979,11 @@ function notifOff(){ S.notif = Object.assign(S.notif||{}, {on:false}); save(); p
 function sparkICS(){
   const n = S.notif || {}, h = String(n.hour||8).padStart(2,"0");
   const st = new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
-  const escI = s => String(s).replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
   const ev = Array.from({length:60}, (_,k) => { const d = addDays(new Date(), k+1), ds = ymd(d).replace(/-/g,""), s = dayLine(dayIndex()+k+1);
     const body = `“${s.main}” — ${s.by}${s.sub?`\n(${s.sub})`:""}${s.why?`\n\n${s.why}`:""}\n\n${Lh("Open Kagaz Qalam Dawaat and write for 10 minutes.","काग़ज़ क़लम दवात खोलिए और 10 मिनट लिखिए।")}`;
-    return `BEGIN:VEVENT\r\nUID:kqd-spark-${ds}\r\nDTSTAMP:${st}\r\nDTSTART:${ds}T${h}0000\r\nDURATION:PT15M\r\nSUMMARY:${escI(Lh("✍️ 10 minutes of writing","✍️ 10 मिनट लेखन"))}\r\nDESCRIPTION:${escI(body)}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${escI(`✍️ “${s.main}” — ${s.by}`).slice(0,200)}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT`; }).join("\r\n");
-  download("kagaz-qalam-dawaat-daily-spark.ics", `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kagaz Qalam Dawaat//Daily spark//EN\r\nX-WR-CALNAME:Kagaz Qalam Dawaat\r\n${ev}\r\nEND:VCALENDAR\r\n`, "text/calendar");
+    return ["BEGIN:VEVENT",`UID:kqd-spark-${ds}`,`DTSTAMP:${st}`,`DTSTART:${ds}T${h}0000`,"DURATION:PT15M",`SUMMARY:${escI(Lh("✍️ 10 minutes of writing","✍️ 10 मिनट लेखन"))}`,`DESCRIPTION:${escI(body)}`,
+      "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${escI(cutC(`✍️ “${s.main}” — ${s.by}`,200))}`,"TRIGGER:PT0M","END:VALARM","END:VEVENT"]; });
+  download("kagaz-qalam-dawaat-daily-spark.ics", icsDoc("Daily spark", ev, ["X-WR-CALNAME:Kagaz Qalam Dawaat"]), "text/calendar");
 }
 function notifCard(){
   const n = S.notif || {}, perm = NOTIF_OK ? Notification.permission : "na";
@@ -11493,10 +12010,12 @@ function notifWire(){
 
 /* ---------------- Top 100 most-translated writers (data-top100.js) ---------------- */
 let TP = {l:"india", q:"", g:"", free:false};
+/* "Hindi (Sadhukkadi / old Hindi)" → Hindi; "Hindi-Urdu (Hindustani), Punjabi" → Hindi-Urdu, Punjabi; "Arabic / English" → Arabic, English */
+const langParts = w => (w.lang||"").replace(/\s*\([^)]*\)/g, "").split(/\s*(?:[\/,;]| and )\s*/).map(x => x.trim()).filter(Boolean);
 const TOPL = () => (KK.top100 && KK.top100[TP.l]) || [];
 VIEWS.top100 = () => {
   const pq = new URLSearchParams(location.hash.split("?")[1]||""); if (pq.get("l")) TP.l = pq.get("l")==="world" ? "world" : "india";
-  const langs = [...new Set(TOPL().map(w => (w.lang||"").split(/[\/,;]| and /)[0].trim()).filter(Boolean))].sort();
+  const langs = [...new Set(TOPL().flatMap(langParts))].sort();
   const n = l => ((KK.top100||{})[l]||[]).length;
   return `<h1>${ICO("top100","🌐")} ${Lh("Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक")}</h1>
   <p class="muted">${Lh("Writers whose work has travelled into the most languages — 100 from India's many languages and 100 from the rest of the world. Each one comes with their key works, why they matter to you as a writer, and where to read them, free and legal links first.","वे लेखक जिनकी रचनाएँ सबसे ज़्यादा भाषाओं में पहुँचीं — भारत की अनेक भाषाओं से 100 और बाक़ी दुनिया से 100। हर लेखक के साथ उनकी ख़ास रचनाएँ, लेखक के तौर पर आपके लिए उनकी सीख, और उन्हें कहाँ पढ़ें — पहले मुफ़्त और क़ानूनी लिंक।")}</p>
@@ -11511,7 +12030,7 @@ VIEWS.top100 = () => {
 };
 AFTER.top100 = () => {
   const run = () => { TP.q = $("#tpq").value; TP.g = $("#tpg").value; TP.free = $("#tpf").checked;
-    const res = TOPL().filter(w => (!TP.g || (w.lang||"").includes(TP.g)) && (!TP.free || (w.read||[]).some(r=>r[2]==="free"))
+    const res = TOPL().filter(w => (!TP.g || langParts(w).includes(TP.g)) && (!TP.free || (w.read||[]).some(r=>r[2]==="free"))
       && srch([w.n,w.nh,w.lang,w.region,(w.f||[]).join(" "),(w.w||[]).map(x=>x[0]).join(" "),w.hon].join(" "), TP.q));
     $("#tpc").textContent = Lh(`${res.length} writers`, `${res.length} लेखक`);
     $("#tpr").innerHTML = res.map(w => {
@@ -11533,6 +12052,7 @@ AFTER.top100 = () => {
 };
 
 /* ---------------- boot ---------------- */
+if (history.state && history.state.kqModal) try { history.replaceState(null, ""); } catch(e) {} /* a reload while a pop-up was open: no pop-up now, so no step to take back */
 $("#brandIcon").outerHTML = KK.iconOf(S.mark || "a");
 go(); saathiInit(); translate(document.body);
 let introShown = false;
@@ -11548,27 +12068,34 @@ function welcome(){
   const W = l => l === "hi" ? {h:"🪶 स्वागत है", p:"काग़ज़ क़लम दवात में आपका स्वागत है। हर लेखक की शुरुआत एक कोरे काग़ज़ और एक वजह से होती है — हमें ख़ुशी है कि आप यहाँ हैं। अपनी रफ़्तार से सीखिए, अपनी भाषा में लिखिए।", lang:"भाषा", name:"आपका नाम (वैकल्पिक)", ph:"जैसे सीमा", plan:"मेरी लेखन-राह खोजें →", go:"बस घूमकर देखूँ"}
                            : {h:"🪶 Welcome", p:"Welcome to Kagaz Qalam Dawaat. Every writer begins with a blank page and a reason — we're glad you're here. Learn at your own pace, write in your own language.", lang:"Language", name:"Your name (optional)", ph:"e.g. Seema", plan:"Find my writing path →", go:"Just explore"};
   const draw = () => { const t = W(lang), nm = $("#wname") ? $("#wname").value : S.name;
-    return `<div id="wbox" lang="${lang}" data-notr><h2 style="margin-top:0">${t.h}</h2><p class="small">${t.p}</p>
-     <label>${t.lang} · ${lang==="hi"?"Language":"भाषा"}</label><div class="row"><button class="btn ${lang==="en"?"pri":""}" data-wl="en">English</button><button class="btn ${lang==="hi"?"pri":""}" data-wl="hi">हिन्दी</button></div>
+    return `<div id="wbox" lang="${lang}" data-notr><div class="wl"><h2 style="margin-top:0">${t.h}</h2><p class="small">${t.p}</p></div>
+     <div class="wr"><label>${t.lang} · ${lang==="hi"?"Language":"भाषा"}</label><div class="row"><button class="btn ${lang==="en"?"pri":""}" data-wl="en">English</button><button class="btn ${lang==="hi"?"pri":""}" data-wl="hi">हिन्दी</button></div>
      <label for="wname" style="margin-top:12px">${t.name}</label><input type="text" id="wname" value="${esc(nm)}" placeholder="${t.ph}">
-     <div class="row" style="margin-top:14px"><button class="btn pri" id="wplan">${t.plan}</button><button class="btn" id="wgo">${t.go}</button></div></div>`; };
-  modal(draw());
+     <div class="row" style="margin-top:14px"><button class="btn pri" id="wplan">${t.plan}</button><button class="btn" id="wgo">${t.go}</button></div></div></div>`; };
+  const closeL = () => lang === "hi" ? "बंद करें" : "Close";
+  modal(draw(), closeL());
   const wire = () => {
-    $$("[data-wl]").forEach(b => b.onclick = () => { lang = b.dataset.wl; $("#wbox").outerHTML = draw(); wire(); });
-    const done = dest => { S.name = $("#wname").value.trim() || S.name; S.welcomed = true; $("#modal").classList.toggle("on", false);
-      if (dest) location.hash = dest; if (lang !== S.lang) setLang(lang); else { saveNow(); go(); } };
+    $$("[data-wl]").forEach(b => b.onclick = () => { lang = b.dataset.wl; $("#wbox").outerHTML = draw(); const c = $("#modalBody [data-close]"); if (c) c.textContent = closeL(); wire(); });
+    const done = dest => { S.name = $("#wname").value.trim() || S.name; S.welcomed = true;
+      modalClose(() => { if (dest) location.hash = dest; if (lang !== S.lang) { if (swFirst) try { sessionStorage.setItem("kq.offNote", "1"); } catch(e) {} setLang(lang); } else { saveNow(); go(); } }); };
     $("#wplan").onclick = () => done("#/compass"); $("#wgo").onclick = () => done(""); };
   wire();
 }
 if (FRESH && !S.welcomed) { if (introShown && $("#intro").classList.contains("on")) afterIntro = welcome; else setTimeout(welcome, 300); }
 $("#skip").onclick = e => { e.preventDefault(); const v=$("#view"); v.focus(); v.scrollIntoView(); };
+let swFirst = false, offShown = false;
+const offReady = () => { if (offShown) return; offShown = true; toast(Lh("✓ Ready offline — the app now works without internet.","✓ ऑफ़लाइन तैयार — अब ऐप बिना इंटरनेट के चलेगा।")); };
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-  const firstInstall = !navigator.serviceWorker.controller;
+  const firstInstall = swFirst = !navigator.serviceWorker.controller;
+  /* the welcome box reloads the page when the language changes: say "ready offline" again, now in the chosen language */
+  let pend = false; try { pend = sessionStorage.getItem("kq.offNote") === "1"; sessionStorage.removeItem("kq.offNote"); } catch(e) {}
+  if (pend) navigator.serviceWorker.ready.then(reg => { const w = reg.active, show = () => setTimeout(offReady, 1500);
+    if (!w || w.state === "activated") show(); else w.addEventListener("statechange", () => { if (w.state === "activated") show(); }); }).catch(()=>{});
   navigator.serviceWorker.register("sw.js").then(reg => {
     const w = reg.installing; if (!w || !firstInstall) return;
     /* first visit: the whole app (~3 MB) is being saved for offline use — say so, then confirm */
     setTimeout(() => { if (w.state !== "activated") toast(Lh("Saving the app for offline use… keep this page open for a moment (Wi-Fi is best).","ऐप ऑफ़लाइन इस्तेमाल के लिए सेव हो रहा है… पेज थोड़ी देर खुला रखें (Wi-Fi सबसे अच्छा)।")); }, 2500);
-    w.addEventListener("statechange", () => { if (w.state === "activated") toast(Lh("✓ Ready offline — the app now works without internet.","✓ ऑफ़लाइन तैयार — अब ऐप बिना इंटरनेट के चलेगा।")); });
+    w.addEventListener("statechange", () => { if (w.state === "activated") offReady(); });
   }).catch(()=>{});
 }
 })();
