@@ -43,7 +43,9 @@ Works fully offline; progress lives in the browser.
 ## Architecture
 
 Vanilla JS, no dependencies, no network needed.
-- `index.html`: all CSS (night theme "Raat" default, paper theme "Kagaz"), shell, `<script>` list in load order.
+- `index.html`: all CSS (night theme "Raat" default, paper theme "Kagaz"), shell, and only the **first-screen** `<script>`s (between
+  `<!-- scripts:` and `<!-- /scripts -->`): logo, icons, data, data-modules, data-index, data-quotes, data-compass, app (+ data-hi and i18n
+  for Hindi users, written in by a tiny inline script).
 - `app.js`: one IIFE. Hash routes: `VIEWS[route]()` returns HTML, `AFTER[route]()` wires events, `go()` renders.
   Tracks use `#/track/<id>` (`vTrack`), deep link `?m=N` opens module N.
   State `S` in localStorage key `kathakaar.v1` (kept for old users). `save()` debounced, `saveNow()`.
@@ -61,13 +63,26 @@ Vanilla JS, no dependencies, no network needed.
     `data-quotes.js` (`KK.inspire`, Daily Sparks, also loaded by the service worker), `data-compass.js` (Writer Compass)
   - `data-hi.js` + `i18n.js`: Hindi. `KK.ui` maps English UI strings → Hindi (applied by `translate()` after each render), `KK.uiPat` regex patterns.
 - `logo.js`: `KK.emblem({stars, cls})` (logo picture + glow at nib 50%/28% + shine + up to 12 twinkle stars), `KK.icon`.
-- `sw.js`: offline cache (name `kqd-vNN`), `FILES` list, periodic-sync "Daily spark" notification.
+- **Lazy loading (Dec 2026, first visit on slow 4G 8.4 s → 1.8 s):** every other file loads when a page needs it. In app.js: `need([files])`
+  (adds script tags once, in order, resolves when run), `NEEDS`/`needsFor(route)` (what each page needs: `RES` research files, `FORMS`
+  data3+money+psych, `TRK(id)` a track's data-mod + ex files, `PLANF` for plan pages), `afterLoad(files, fn)` hooks that prepare data once it
+  arrives (Hindi swaps for writers/methods/history/read, dos/donts, `fillTrack`), `go()` shows the page title + a gold "Opening this page…"
+  (`.kq-loading`, `.kq-loadfail` + Try again) and re-renders with `go(true)` (keeps pop-ups and the welcome box). Until its file loads a
+  track's `t.mods` are stubs `{lv,m,t,stub}` from `data-index.js` (made by `build_index.js`: module titles, Home counts, guide cards; use
+  `CNT(k)` / `GUIDES()` on Home, never `KK.methods.length` etc.). Saathi's data loads just after the first page; its search loads everything.
+  The single offline file sets `KK.inline` (all files inside it): `need()` does nothing there. `window.KQ` exposes the loader for tests.
+- `sw.js`: offline cache (name `kqd-vNN`). `SHELL` (first-screen files) is cached on install; `REST` (everything else: data, fonts, images,
+  audio) is cached in the background ("warm-up", 3 at a time, low priority) when the page asks after its first screen is up, reusing unchanged
+  files from the old cache via ETag/304; old caches are deleted only after the warm-up, and the fetch handler falls back to them offline.
+  The worker posts `warm-done`, which shows "Ready offline". Also the periodic-sync "Daily spark" notification.
 - `manifest.webmanifest`: PWA, icons `img/kqd-*.png` (versioned names so installed phones pick up new icons).
 - `fonts/`: self-hosted OFL fonts (Devanagari, Nastaliq, Arabic, screenplay Courier Prime…).
 
-### Adding a new data file (all four, every time)
-1. `<script src>` in `index.html` before `app.js` · 2. `FILES` in `sw.js` and **bump the cache name** ·
-3. the list in `build_offline.py` · 4. `python3 build_offline.py`.
+### Adding a new data file (every time)
+1. Tell app.js which pages need it (`NEEDS` / `RES` / `FORMS` / `TRK`, and `ALLDATA` if search should cover it); only if the first screen
+   needs it, a `<script src>` in `index.html` before `app.js` (and in `SHELL`) · 2. `REST` (or `SHELL`) in `sw.js` and **bump the cache name** ·
+3. `ORDER` in `build_offline.py` (it stops with an error if a .js file is missing there) · 4. `python3 build_offline.py` (it also runs
+   `node build_index.js`; run that yourself after editing modules, `check.js` fails while the index is stale).
 
 ### Adding / rebuilding a track
 Write `data-mod-<id>.js` (15 modules, en+hi, three examples per module: India / global / local), `ex-<id>.js`
@@ -112,6 +127,10 @@ Serve: `cd kathakaar && python3 -m http.server 8765 &` then, from `.claude/skill
 - `node serviceworker.js`: SW cache + quotes in the worker + offline file
 - `node sfx.js`: tap notes and page-turn phrases from the sprite
 - `node phone.js`: phone fixes (quiz shuffle, Saathi hidden under pop-ups, badge corner kept clear, pinned top bar, Back closes pop-ups, next-module card, toasts, tap targets, 320 px, landscape, Hindi opening, keyboard, .ics folding, Hindi search variants) on emulated phones
+- `node feedback.js`: the feedback page (63+ checks)
+- `node perf.js`: first-visit timings on slow 4G (via `perfserve.py`: one shared 1.6 Mbps pipe, 150 ms, plain and gzip) + cold-cache deep link,
+  search, every route en/hi, background warm-up then every route offline, single file from file://. `OLD_DIR=<old kathakaar> node perf.js`
+  adds before/after timings and the upgrade test (`git archive <commit> kathakaar | tar -x -C /tmp/old`); `PERF_ONLY=1` / `CHECKS_ONLY=1`.
 - `node live.js`: checks the live site after a deploy
 Screenshots go to `$SHOTS` (default `<tmp>/kqd-shots/`). Look at them before reporting.
 
@@ -157,6 +176,6 @@ keep our own buttons, toasts and "tap to skip" out of that corner. Quiz options 
 ## Open items (as of Dec 2026)
 - Feedback recipient (WhatsApp number / email / Google Form) from the user, then human trial (8–15 people, 2 weeks).
 - Top-100 work titles and Arabic work titles in Hindi; some Rekhta `?lang=hi` links not individually opened.
-- Slow first load on 4G (~2.5 MB): load track files on demand.
+- First visit on slow 4G: done (lazy loading). The welcome box still waits for the 6.4 s opening unless the user taps (≈8.8 s vs 2.5 s).
 - Exact-time push notifications need a server (Netlify scheduled functions + web-push); suggested WhatsApp Channel.
 - Custom domain; Play Store via PWABuilder; monetisation plan in `kathakaar/LAUNCH_AND_EARN.md`.

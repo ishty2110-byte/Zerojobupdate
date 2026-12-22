@@ -20,5 +20,8 @@ try{ req("data.js"); req("data-modules.js");
   if(!(m.r&&m.r.length>=2&&m.r.every(r=>r.length===3&&s(r[0])&&["free","paid"].includes(r[1])&&/^(https?:\/\/|#)/.test(r[2]))))bad.push(i+" r");
   if(E&&E[i]){ if(E[i].length!==5)bad.push(i+" stepEx count "+E[i].length); E[i].forEach((x,j)=>{if(!((x.length===3||x.length===4)&&x.every(s)))bad.push(`${i}.${j} stepEx`)});}});
  if(lv.b!==5||lv.a!==5||lv.p!==5)bad.push("levels "+JSON.stringify(lv));
+ /* data-index.js (what Home and the menu use before a track's file loads) must match the modules: run `node build_index.js` after editing */
+ req("data-index.js"); const ix=(KK.idx.mods||{})[t];
+ if(!ix)bad.push("data-index.js has no entry: run node build_index.js"); else if(JSON.stringify(ix)!==JSON.stringify(M.map(m=>[m.lv,m.m,m.t[0],m.t[1]])))bad.push("data-index.js is out of date: run node build_index.js");
  console.log(bad.length?"FAIL\n"+bad.join("\n"):"OK "+t); process.exit(bad.length?1:0);
 }catch(e){console.log("FAIL (syntax/load): "+e.message);process.exit(1)}

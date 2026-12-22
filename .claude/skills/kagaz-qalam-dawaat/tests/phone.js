@@ -55,7 +55,7 @@ const T0 = Date.now();
  for (const lang of ["en","hi"]) {
   const [c, p] = await ctx(b, "pixel7", lang); await p.goto(U + "#/home"); await p.waitForTimeout(500);
   const data = await p.evaluate(async () => { const out = {quiz:{}, fix:{}};
-   for (const t of KK.tracks) { if (!t.mods) continue; for (const lv of ["b","a","p"]) { sessionStorage.setItem("kq.lv."+t.id, lv); location.hash = "#/track/"+t.id+"?lv="+lv; await new Promise(r => setTimeout(r, 40));
+   for (const t of KK.tracks) { if (!t.mods) continue; for (const lv of ["b","a","p"]) { sessionStorage.setItem("kq.lv."+t.id, lv); location.hash = "#/track/"+t.id+"?lv="+lv; await new Promise(r => setTimeout(r, 40)); while (document.querySelector("#view .kq-loading")) await new Promise(r => setTimeout(r, 30)); /* the track's file loads on demand */
      document.querySelectorAll(".mq").forEach(box => { out.quiz[box.dataset.mq] = [...box.querySelectorAll(".opt")].map(o => +o.dataset.oi + (o.dataset.qa==="1"?"*":"")).join(","); });
      document.querySelectorAll(".mfix").forEach(box => { out.fix[box.dataset.fix] = [...box.querySelectorAll(".mfo")].findIndex(o => o.dataset.good==="1"); }); } }
    out.tq = Object.fromEntries(Object.entries(KK.quizzes).map(([k,qs]) => [k, qs.map(q => q[2])])); return out; });
@@ -136,7 +136,7 @@ const T0 = Date.now();
   await nav(p, "weekly", 400);
   /* 7. long toast: wraps in a readable box, clear of Saathi, badge and edges */
   await nav(p, "home", 400);
-  await p.evaluate(l => { const t = document.getElementById("toast"); t.textContent = l==="hi" ? "ऐप ऑफ़लाइन इस्तेमाल के लिए सेव हो रहा है… पेज थोड़ी देर खुला रखें (Wi-Fi सबसे अच्छा)।" : "Saving the app for offline use… keep this page open for a moment (Wi-Fi is best)."; t.classList.add("on"); clearTimeout(t._h); }, lang);
+  await p.evaluate(l => { const t = document.getElementById("toast"); clearTimeout(t._h); /* an app toast (e.g. "saving for offline") must not hide ours mid-check */ t.textContent = l==="hi" ? "ऐप ऑफ़लाइन इस्तेमाल के लिए सेव हो रहा है… पेज थोड़ी देर खुला रखें (Wi-Fi सबसे अच्छा)।" : "Saving the app for offline use… keep this page open for a moment (Wi-Fi is best)."; t.classList.add("on"); clearTimeout(t._h); }, lang);
   await p.waitForTimeout(450); await geo(p);
   const ts = await p.evaluate(() => { const t = document.getElementById("toast"), r = __r(t); return {r, vw:innerWidth, lines:Math.round(t.clientHeight / parseFloat(getComputedStyle(t).lineHeight)), badge:__hit(r, __badge()), saathi:__hit(r, __saathi())}; });
   ok(`7 ${tag} long toast wide and readable`, ts.r.w >= Math.min(300, ts.vw - 48) && ts.r.x >= 8 && ts.r.r <= ts.vw - 8 && ts.lines <= 4, ts);

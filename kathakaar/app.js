@@ -35,8 +35,37 @@ if (HI) { DAYS = ["सोम","मंगल","बुध","गुरु","शु�
 const QT = q => (HI && KK.quotesHi && KK.quotesHi[q[0]]) || q[0];
 const UIT = m => (HI && KK.ui && KK.ui[m]) || m;
 const tx = o => (o && (o[S.lang] || o.en)) || {};
+/* ---------------- content on demand ----------------
+   The first screen needs only logo.js, icons.js, data.js, data-modules.js, data-index.js (module titles + counts, made by build_index.js),
+   data-quotes.js and data-compass.js (+ data-hi.js and i18n.js for Hindi users, see index.html). Every other file loads when a page needs it:
+   need([files]) adds each script once, in order, and resolves when they have run; afterLoad() hooks then prepare the new data (Hindi swaps,
+   module lessons…). After the first visit the service worker caches every file in the background, so later visits and offline use stay instant.
+   The single offline file sets KK.inline (every file is already inside it): need() does nothing there. */
+const IDX = KK.idx || null, INLINE = !!KK.inline;
+const LOADED = new Set(), PENDING = {}, HOOKS = [];
+const fileOf = s => String(s||"").split(/[?#]/)[0].split("/").pop();
+document.querySelectorAll("script[src]").forEach(s => LOADED.add(fileOf(s.getAttribute("src"))));
+const isLoaded = f => INLINE || LOADED.has(f);
+function afterLoad(files, fn){ HOOKS.push({files, fn, done:false}); }
+function runHooks(){ HOOKS.forEach(h => { if (!h.done && h.files.every(isLoaded)) { h.done = true; try { h.fn(); } catch(e) { console.error(e); } } }); }
+function need(files){
+  const miss = [...new Set(files)].filter(f => !isLoaded(f)); if (!miss.length) return Promise.resolve();
+  return Promise.all(miss.map(f => PENDING[f] || (PENDING[f] = new Promise((ok, no) => {
+    const s = document.createElement("script"); s.src = f; s.async = false; /* async=false: files run in the order they were asked for */
+    s.onload = () => { LOADED.add(f); delete PENDING[f]; ok(); };
+    s.onerror = () => { delete PENDING[f]; s.remove(); no(new Error("could not load " + f)); };
+    document.body.appendChild(s); })))).then(runHooks, e => { runHooks(); throw e; });
+}
+const RES = ["data2.js","data-methods2.js","data-writers2.js","data-writers3.js","data-research-hi.js"]; /* methods, read room, history, writers (+ their Hindi) */
+const FORMS = ["data3.js","data-money.js","data-psych.js"]; /* forms, guides, talks, Money Desk, reader psychology (this order: money resets guideField, psych adds to it) */
+const MODT = IDX ? Object.keys(IDX.mods) : Object.keys(KK.mods||{});
+const TRK = id => MODT.includes(id) ? [`data-mod-${id}.js`, `ex-${id}.js`] : [];
+const ALLDATA = () => [...RES, ...FORMS, "data-arabic.js", ...MODT.flatMap(TRK)];
+const CNT = k => IDX ? IDX.n[k] : (KK[k]||[]).length; /* Home counts without loading the pages */
+const GUIDES = () => (KK.guides && isLoaded("data-psych.js")) ? KK.guides : (IDX ? IDX.guides : (KK.guides||[]));
 /* Hindi for the research pages (data-research-hi.js): swap display text, keep English names as keys */
 /* voices: tags for the writers filter (women, Dalit & Adivasi, LGBTQ+, in translation) */
+afterLoad(RES, () => {
 Object.entries(KK.voicesIdx||{}).forEach(([v, ids]) => ids.forEach(i => { const w = KK.writers[i]; if (w) { w.vo = w.vo || []; if (!w.vo.includes(v)) w.vo.push(v); } }));
 if (HI) KK.writers.forEach(w => { if (w.lifeHi && !w.lifeEn) { w.lifeEn = w.life; w.life = w.lifeHi; w.kEn = w.k; w.k = w.kHi || w.k; } });
 if (HI && KK.resHi) { const R = KK.resHi;
@@ -48,6 +77,8 @@ if (HI && KK.resHi) { const R = KK.resHi;
 }
 /* English mode: Hindi names stay searchable (a Hindi query still finds टॉल्स्टॉय), they are not shown */
 if (!HI && KK.resHi) (KK.resHi.writers||[]).forEach(h => { const w = KK.writers[h.i]; if (w && h.n && !w.nh) w.nh = h.n; });
+});
+afterLoad(["data2.js"], () => { if (HI && KK.hi) ["dos","donts"].forEach(k => { if (KK.hi[k]) KK[k] = KK.hi[k]; }); }); /* Hindi do's & don'ts replace the English ones from data2.js */
 const NM = o => HI && o.nh ? `${esc(o.nh)}<span class="tiny muted" style="display:block;font-weight:400">${esc(o.n)}</span>` : esc(o.n);
 if (HI) {
   const H = KK.hi;
@@ -55,18 +86,22 @@ if (HI) {
     t.lessons.forEach((L,i) => { const x = h.lessons[i]; if (x) [L.t, L.core, L.in, L.gl, L.ex] = x; }); });
   KK.genres.forEach((g,i) => { const x = H.genres[i]; if (x) [g.n, g.c] = x; });
   Object.keys(H.quizzes).forEach(k => { if (KK.quizzes[k]) KK.quizzes[k] = H.quizzes[k]; });
-  ["challenges","prompts","dos","donts"].forEach(k => { if (H[k]) KK[k] = H[k]; });
+  ["challenges","prompts"].forEach(k => { if (H[k]) KK[k] = H[k]; }); /* dos/donts: when data2.js arrives (afterLoad above) */
   const LV = {"Shishya (Student)":"शिष्य","Lekhak (Writer)":"लेखक","Kathakaar (Storyteller)":"कथाकार","Patkatha Lekhak (Screenwriter)":"पटकथा लेखक","Ustad (Master)":"उस्ताद","Maha-Kathakaar (Legend)":"महा-कथाकार"};
   KK.levels = KK.levels.map(([x,n]) => [x, LV[n] || n]);
 }
-/* in-depth modules: tracks with KK.mods get their lessons and quiz from the modules */
-KK.tracks.forEach(t => { const M = (KK.mods||{})[t.id]; if (!M) return;
+/* in-depth modules: tracks with KK.mods get their lessons and quiz from the modules.
+   Until a track's file has loaded, its modules are stubs from data-index.js ({lv, m, t, stub}): enough for progress, titles and levels. */
+function fillTrack(t){ const full = (KK.mods||{})[t.id], ix = IDX && IDX.mods[t.id];
+  const M = full || (ix && ix.map(([lv, m, te, th]) => ({lv, m, t:[te, th], stub:true}))); if (!M) return;
   if (HI && t.hiName) { t.name = t.hiName; t.tag = t.hiTag; }
   t.mods = M;
-  t.lessons = M.map(m => ({t: m.t[HI?1:0], core: m.w[HI?1:0], in:"", gl:"", ex: m.y[HI?1:0]}));
-  KK.quizzes[t.id] = M.map((m,i) => { const P = qPerm(t.id, i, m), o = HI?m.q[3]:m.q[2]; return [HI?m.q[1]:m.q[0], P.map(j=>o[j]), P.indexOf(m.q[4])]; }); });
+  t.lessons = M.map(m => ({t: m.t[HI?1:0], core: m.w ? m.w[HI?1:0] : "", in:"", gl:"", ex: m.y ? m.y[HI?1:0] : ""}));
+  if (full) KK.quizzes[t.id] = M.map((m,i) => { const P = qPerm(t.id, i, m), o = HI?m.q[3]:m.q[2]; return [HI?m.q[1]:m.q[0], P.map(j=>o[j]), P.indexOf(m.q[4])]; }); }
+KK.tracks.forEach(t => { fillTrack(t); if (MODT.includes(t.id)) afterLoad([`data-mod-${t.id}.js`], () => fillTrack(t)); });
+const qLen = k => (T[k] && T[k].mods) ? T[k].mods.length : (KK.quizzes[k]||[]).length;
 /* the older short quizzes (tracks without modules) get the same fixed shuffle */
-Object.keys(KK.quizzes).forEach(k => { if ((KK.mods||{})[k]) return; KK.quizzes[k] = KK.quizzes[k].map((q,i) => { const P = perm(`oq:${k}:${i}`, q[1].length); return [q[0], P.map(j=>q[1][j]), P.indexOf(q[2])]; }); });
+Object.keys(KK.quizzes).forEach(k => { if ((KK.mods||{})[k] || MODT.includes(k)) return; KK.quizzes[k] = KK.quizzes[k].map((q,i) => { const P = perm(`oq:${k}:${i}`, q[1].length); return [q[0], P.map(j=>q[1][j]), P.indexOf(q[2])]; }); });
 if (S.modV !== 1) { ["story","film"].forEach(k => { delete S.done[k];
   Object.keys(S.ex).forEach(x => { if (x.startsWith(k+":")) { S.ex["old-"+x] = S.ex[x]; delete S.ex[x]; } }); }); S.modV = 1; }
 document.documentElement.lang = HI ? "hi" : "en";
@@ -143,22 +178,42 @@ function srch(hay, q){ q=(q||"").trim(); if (!q) return true; const h=fold(hay);
   return ws.every(w => h.includes(w) || (FALIAS && FALIAS[w] && h.includes(FALIAS[w]))); }
 const route = () => (location.hash.replace(/^#\/?/,"").split("?")[0] || "home");
 go._n = 0;
-function go(){
+/* what each page needs beyond the first-screen files (see need() above) */
+const PLANF = () => S.plan ? ["data2.js", ...S.plan.tracks.flatMap(TRK)] : []; /* buildPlan: lesson texts + works from the Read & Watch Room */
+const quizSel = () => (location.hash.split("?")[1]) || sessionStorage.getItem("kk.qt") || "story";
+const NEEDS = {home:PLANF, planner:PLANF, weekly:PLANF, tests:() => TRK(quizSel()), desk:["data-grammar.js"], beats:["data-beats.js"],
+  methods:RES, readroom:RES, history:RES, advice:RES, writers:RES, top100:[...RES, "data-top100.js"], arabic:["data-arabic.js"],
+  money:FORMS, forms:FORMS, guides:FORMS, talks:FORMS, me:() => Object.keys(S.ex).some(k => /^f:/.test(k)) ? FORMS : []};
+function needsFor(r){ if (r.startsWith("track/")) return T[r.slice(6)] ? [...TRK(r.slice(6)), ...FORMS, "data-lang-lens.js"] : [];
+  const n = NEEDS[VIEWS[r] ? r : "home"]; return (typeof n === "function" ? n() : n) || []; }
+/* a page whose files are still on their way: its title and a small gold line, then the page itself (go(true)) */
+function pageTitle(r){ const tr = r.startsWith("track/") && T[r.slice(6)], nav = !tr && NAV.flatMap(g => g[1]).find(x => x[0] === r);
+  return tr ? `${ICO(tr.id, tr.icon)} ${esc(tr.name)}` : nav ? `${ICO(nav[0], nav[1])} ${esc(UIT(nav[2]))}` : ""; }
+const loadingHTML = r => `<div class="kq-loading" role="status" aria-live="polite"><h1>${pageTitle(r)}</h1><p class="kq-ld"><i></i>${Lh("Opening this page…","यह पेज खुल रहा है…")}</p></div>`;
+const failHTML = r => `<div class="kq-loadfail" role="alert"><h1>${pageTitle(r)}</h1><p>${Lh("This page could not be opened. Please check your internet connection and try again. (After one full visit online, every page works offline.)","यह पेज नहीं खुल सका। इंटरनेट देखकर फिर से कोशिश करें। (एक बार ऑनलाइन पूरा खुलने के बाद हर पेज बिना इंटरनेट के चलता है।)")}</p><button class="btn pri" type="button" id="kqRetry">${Lh("Try again","फिर कोशिश करें")}</button></div>`;
+function go(late){
+  late = late === true; /* late: the page's files just arrived; keep the welcome box, menu and pop-ups as they are */
   document.documentElement.dataset.theme = S.theme;
   const r = route(); const v = $("#view");
-  sideOpen(false); modalHide();
-  stopSprint();
+  if (!late) { sideOpen(false); modalHide(); stopSprint(); }
   const mq = (location.hash.match(/[?&]m=(\d+)/)||[])[1];
   if (r.startsWith("track/") && mq!=null && T[r.slice(6)] && T[r.slice(6)].mods && T[r.slice(6)].mods[+mq]) sessionStorage.setItem("kq.lv."+r.slice(6), T[r.slice(6)].mods[+mq].lv);
-  const base = r.split("?")[0], turned = go._n++ && base !== go._last; go._last = base;
+  const base = r.split("?")[0], turned = !late && go._n++ && base !== go._last; go._last = base;
   if (turned) { lastTurn = Date.now(); clearTimeout(tapWait); sfx("page"); pagePhrase(); } /* start the page sound (and a soft phrase of the tune) before a heavy page renders, so the tap never feels ignored */
+  const deps = needsFor(r).filter(f => !isLoaded(f)), tok = go._tok = {};
+  if (deps.length) { /* first visit: this page's content is still on its way */
+    v.innerHTML = loadingHTML(r); if (turned) pageTurn(v); renderSide(); if (!late) window.scrollTo(0,0);
+    const h = location.hash;
+    need(deps).then(() => { if (go._tok === tok && location.hash === h) go(true); },
+      () => { if (go._tok !== tok) return; v.innerHTML = failHTML(r); const b = $("#kqRetry"); if (b) b.onclick = () => go(true); });
+    return; }
   if (r.startsWith("track/") && T[r.slice(6)]) v.innerHTML = vTrack(r.slice(6));
   else v.innerHTML = (VIEWS[r] || VIEWS.home)();
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
   if (turned) pageTurn(v);
   $$(".card.click,[data-jump]", v).forEach(c => { if (!c.hasAttribute("tabindex") && c.tagName!=="BUTTON" && c.tagName!=="A") { c.tabIndex=0; c.setAttribute("role","button"); } });
   $$("label:not([for])", v).forEach(l => { const n = l.nextElementSibling; if (n && n.id && /^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName) && !l.querySelector("input,select,textarea")) l.htmlFor = n.id; }); /* screen readers: name each field by the label above it */
-  renderSide(); window.scrollTo(0,0);
+  renderSide(); if (!late || !v.contains(document.activeElement)) window.scrollTo(0,0);
   if (r.startsWith("track/") && mq!=null) { const d=$(`details.lesson[data-i="${mq}"]`); if (d) { d.open=true; setTimeout(()=>d.scrollIntoView({block:"start"}),60); } }
 }
 /* ---- Hindi interface: translate visible English UI strings after every render ---- */
@@ -272,29 +327,108 @@ function weekOf(pd, dateStr){ const d = pd.days.find(x=>x.date===dateStr); retur
 /* ---------------- views ---------------- */
 const VIEWS = {}, AFTER = {};
 
-/* ---- Feedback (no server: the tester sends it by WhatsApp, email or a form the owner sets in KK.feedbackForm) ---- */
-VIEWS.feedback = () => `<h1>${ICO("feedback","💬")} ${Lh("Send feedback","अपनी राय भेजें")}</h1>
-  <p class="muted">${Lh("Tell us what helped, what confused you and what broke. Nothing is sent automatically — you choose how to send it.","बताइए क्या काम आया, क्या उलझा और क्या टूटा। कुछ भी अपने-आप नहीं भेजा जाता — भेजने का तरीक़ा आप चुनते हैं।")}</p>
-  <div class="card" style="max-width:720px">
-   <label for="fbr">${Lh("How much does this app feel made for you? (1–5)","यह ऐप कितना आपके लिए बना लगता है? (1–5)")}</label>
-   <div class="tabs" id="fbr" role="radiogroup">${[1,2,3,4,5].map(n=>`<button type="button" data-fbr="${n}" role="radio" aria-checked="false">${"⭐".repeat(n)}</button>`).join("")}</div>
-   <label for="fbg">${Lh("What helped you most?","सबसे ज़्यादा क्या काम आया?")}</label><textarea id="fbg" rows="3"></textarea>
-   <label for="fbc">${Lh("What confused you or felt off?","क्या उलझाने वाला या अटपटा लगा?")}</label><textarea id="fbc" rows="3"></textarea>
-   <label for="fbb">${Lh("Did anything break? (page, button, what you did)","क्या कुछ टूटा? (पेज, बटन, आपने क्या किया)")}</label><textarea id="fbb" rows="3"></textarea>
-   <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
-    <button class="btn pri" id="fbw" type="button">🟢 ${Lh("Send on WhatsApp","WhatsApp पर भेजें")}</button>
-    <button class="btn" id="fbm" type="button">✉️ ${Lh("Send by email","ईमेल से भेजें")}</button>
-    <button class="btn ghost" id="fbcpy" type="button">📋 ${Lh("Copy text","टेक्स्ट कॉपी करें")}</button>
+/* ---- Feedback: a built-in form posted to Netlify Forms (form "feedback"; its hidden copy sits at the end of index.html so Netlify sees the fields).
+   No email or phone number lives in the app: messages arrive in the site's Netlify dashboard. Offline or failed → kept in localStorage "kq.fbq"
+   (max 20, each with an id) and sent once when the phone is online again. The offline single file (file://) can't post: it offers "Copy" instead. ---- */
+const FBQ = "kq.fbq", FBFROM = "kq.fbFrom", FBMIN = 10, FBMAX = 2000, FBFILE = location.protocol === "file:";
+const FBKIND = [["bug","🐞","Bug / something broken","गड़बड़ / कुछ काम नहीं कर रहा"],["idea","💡","Idea","सुझाव"],["lesson","📘","Lesson content","पाठ की सामग्री"],["hindi","🔤","Hindi / translation","हिंदी / अनुवाद"],["other","💬","Other","कुछ और"]];
+const FBRATE = [["😞","Not for me","मेरे काम का नहीं"],["😕","Needs work","सुधार चाहिए"],["😐","Okay","ठीक है"],["🙂","Good","अच्छा है"],["😍","Love it","बहुत पसंद है"]];
+let FBVER = FBFILE ? "offline-file" : "web";
+try { if (!FBFILE && window.caches) caches.keys().then(ks => { const v = ks.filter(k => /^kqd-v\d+$/.test(k)).sort((a,b) => +b.slice(5) - +a.slice(5))[0]; if (v) { FBVER = v; const e = $("#fbver"); if (e) e.textContent = v; } }).catch(()=>{}); } catch(e) {}
+/* device: type and size only (from the browser's user agent), never anything that identifies the person */
+function fbDevice(){ const u = navigator.userAgent;
+  const os = /iPhone|iPad|iPod/.test(u) ? "iOS" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac OS X/.test(u) ? "Mac" : /CrOS/.test(u) ? "ChromeOS" : /Linux/.test(u) ? "Linux" : "";
+  const type = /iPad|Tablet/.test(u) || (/Android/.test(u) && !/Mobile/.test(u)) ? "tablet" : /Mobi|iPhone|iPod/.test(u) ? "phone" : "computer";
+  return `${os} ${type} · ${innerWidth}×${innerHeight}`.trim(); }
+/* the page the person came from, as a readable name plus its address */
+function fbPage(h){ h = String(h||"").replace(/^#\/?/, ""); if (!h || /^feedback/.test(h)) return "";
+  const [r, q] = h.split("?"); let name = "";
+  try { if (r.startsWith("track/") && T[r.slice(6)]) { const t = T[r.slice(6)], m = (q||"").match(/(?:^|&)m=(\d+)/), md = m && t.mods && t.mods[+m[1]];
+      name = t.name + (md ? ` › ${HI?"मॉड्यूल":"Module"} ${t_modPos(r.slice(6), +m[1])}: ${L2(md.t)}` : ""); }
+    else { const n = NAV.flatMap(g => g[1]).find(x => x[0] === r); if (n) name = UIT(n[2]); } } catch(e) {}
+  return (name ? name + " · " : "") + "#/" + h; }
+/* remember where "Send feedback" was tapped (menu, module end, anywhere) before the page changes */
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#/feedback"]'); if (!a || route() === "feedback") return;
+  try { sessionStorage.setItem(FBFROM, a.dataset.fbfrom || location.hash); } catch(_) {} }, true);
+addEventListener("hashchange", e => { if (route() !== "feedback") return; const pg = $("#fbpg"); if (pg && !pg.value) pg.value = fbPage((e.oldURL.split("#")[1]) || ""); });
+const fbQ = () => { try { const q = JSON.parse(localStorage.getItem(FBQ) || "[]"); return Array.isArray(q) ? q : []; } catch(e) { return []; } };
+const fbQset = q => { try { if (q.length) localStorage.setItem(FBQ, JSON.stringify(q.slice(-20))); else localStorage.removeItem(FBQ); } catch(e) {} };
+function fbPost(fields){ const ac = window.AbortController ? new AbortController() : null, tm = ac && setTimeout(() => ac.abort(), 15000);
+  return fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(Object.assign({"form-name":"feedback", "bot-field":""}, fields)).toString(), signal:ac?ac.signal:undefined})
+    .then(r => { clearTimeout(tm); if (!r.ok) throw new Error("HTTP " + r.status); return true; }, err => { clearTimeout(tm); throw err; }); }
+function fbThanksXP(){ if (S.ticks["xp:feedback"]) return; S.ticks["xp:feedback"] = 1; addXP(10, Lh("Feedback sent — thank you!","राय भेजी — शुक्रिया!")); }
+function fbPendingNote(){ const n = fbQ().length, el = $("#fbq"); if (!el) return; el.hidden = !n;
+  el.textContent = n ? Lh(`⏳ ${n} feedback message${n>1?"s are":" is"} saved on this device and will be sent when you are online.`, `⏳ ${n} संदेश इसी डिवाइस पर रखे हैं, इंटरनेट आते ही भेज दिए जाएँगे।`) : ""; }
+/* send what is waiting, one at a time; a short lock stops two open tabs from sending the same message */
+let fbBusy = false;
+function fbFlush(){
+  if (fbBusy || FBFILE || navigator.onLine === false || !fbQ().length) return Promise.resolve(0);
+  try { const lk = +localStorage.getItem("kq.fbqLock") || 0; if (Date.now() - lk < 30000) return Promise.resolve(0); localStorage.setItem("kq.fbqLock", Date.now()); } catch(e) {}
+  fbBusy = true; let sent = 0;
+  return fbQ().reduce((p, en) => p.then(() => { if (!fbQ().some(x => x.id === en.id)) return;
+      return fbPost(en.f).then(() => { fbQset(fbQ().filter(x => x.id !== en.id)); sent++; }, () => { fbQset(fbQ().map(x => x.id === en.id ? Object.assign(x, {tries:(x.tries||0)+1}) : x)); }); }), Promise.resolve())
+    .then(() => { fbBusy = false; try { localStorage.removeItem("kq.fbqLock"); } catch(e) {}
+      if (sent) { toast(Lh("Your saved feedback has been sent. Thank you! 🙏","आपकी रखी हुई राय भेज दी गई। शुक्रिया! 🙏")); setTimeout(fbThanksXP, 2500); }
+      fbPendingNote(); return sent; }); }
+addEventListener("online", () => fbFlush());
+setTimeout(fbFlush, 3000); /* app start: try anything left from last time */
+
+VIEWS.feedback = () => { let from = ""; try { from = sessionStorage.getItem(FBFROM) || ""; sessionStorage.removeItem(FBFROM); } catch(e) {}
+  const chip = (name, val, inner, aria) => `<label class="fbc"${aria?` title="${esc(aria)}"`:""}><input type="radio" name="${name}" value="${val}"${aria?` aria-label="${esc(aria)}"`:""}>${inner}</label>`;
+  return `<h1>${ICO("feedback","💬")} ${Lh("Send feedback","अपनी राय भेजें")}</h1>
+  <p class="muted">${Lh("Tell us what helped, what confused you or what broke. Your message goes straight to the people who make this app.","बताइए क्या काम आया, क्या उलझा या क्या टूटा। आपका संदेश सीधे इस ऐप को बनाने वालों तक पहुँचता है।")}</p>
+  <form class="card fbf" id="fbf" novalidate>
+   <fieldset><legend>${Lh("What is it about?","किस बारे में है?")}</legend><div class="fbchips" role="radiogroup">${FBKIND.map(k => chip("fbkind", k[0], `<span aria-hidden="true">${k[1]}</span> ${Lh(k[2], k[3])}`)).join("")}</div></fieldset>
+   <fieldset><legend>${Lh("How do you feel about the app? (optional)","ऐप आपको कैसा लगा? (ज़रूरी नहीं)")}</legend><div class="fbchips fbrate" role="radiogroup">${FBRATE.map((r,i) => chip("fbrate", i+1, `<span aria-hidden="true">${r[0]}</span>`, `${i+1}/5 · ${Lh(r[1], r[2])}`)).join("")}</div><div class="tiny muted" id="fbratel" aria-hidden="true"></div></fieldset>
+   <label for="fbmsg">${Lh("Your message","आपका संदेश")} <span class="fbreq">*</span></label>
+   <textarea id="fbmsg" rows="5" maxlength="${FBMAX}" required aria-describedby="fbcnt fberr" placeholder="${Lh("For example: In Story Writing, Module 3, the Hindi example stops halfway.","जैसे: कहानी लेखन के मॉड्यूल 3 में हिंदी उदाहरण बीच में ही रुक जाता है।")}"></textarea>
+   <div class="row between tiny muted" style="gap:8px"><span id="fberr" class="fberr" role="alert"></span><span id="fbcnt">0 / ${FBMAX}</span></div>
+   <label for="fbpg">${Lh("Which page or lesson?","कौन-सा पेज या पाठ?")}</label>
+   <input type="text" id="fbpg" maxlength="300" value="${esc(fbPage(from))}" placeholder="${Lh("For example: Writing Desk","जैसे: लेखन डेस्क")}">
+   <div class="tiny muted">${Lh("We filled in the page you came from. Change it if needed.","जिस पेज से आप आए, वह हमने भर दिया है। चाहें तो बदल दें।")}</div>
+   <label for="fbct">${Lh("How can we reach you? (optional, only if you want a reply)","आप तक कैसे पहुँचें? (ज़रूरी नहीं, सिर्फ़ अगर आप जवाब चाहते हैं)")}</label>
+   <input type="text" id="fbct" maxlength="200" autocomplete="off" placeholder="${Lh("Email or phone, if you like","चाहें तो ईमेल या फ़ोन")}">
+   <p class="tiny fbwarn">🔒 ${Lh("Please don't share passwords, backup files or private writing here.","यहाँ पासवर्ड, बैकअप फ़ाइल या अपना निजी लेखन न डालें।")}</p>
+   <div class="fbauto"><label class="fbinc"><input type="checkbox" id="fbinc" checked> ${Lh("Also send these details (they help us fix problems):","ये जानकारी भी भेजें (इनसे गड़बड़ी ठीक करने में मदद मिलती है):")}</label>
+    <ul class="tiny" id="fbautol" data-notr><li>${Lh("Language","भाषा")}: ${HI?"हिंदी":"English"}</li><li>${Lh("Device","डिवाइस")}: ${esc(HI ? fbDevice().replace(" phone"," फ़ोन").replace(" tablet"," टैबलेट").replace(" computer"," कंप्यूटर") : fbDevice())}</li><li>${Lh("App version","ऐप वर्ज़न")}: <span id="fbver">${esc(FBVER)}</span></li></ul>
+    <div class="tiny muted">${Lh("Nothing else is sent: not your writing, your progress or your name.","इसके अलावा कुछ नहीं जाता: न आपका लेखन, न प्रगति, न नाम।")}</div></div>
+   ${FBFILE ? `<p class="fbfile small">📄 ${Lh("You are using the offline file, which cannot send messages by itself. Copy your feedback and send it to the person who shared the app with you, or open the online app: kagaz-qalam-dawaat.netlify.app","आप ऑफ़लाइन फ़ाइल चला रहे हैं, जो ख़ुद संदेश नहीं भेज सकती। अपनी राय कॉपी करके उस व्यक्ति को भेजें जिसने आपको ऐप दिया, या ऑनलाइन ऐप खोलें: kagaz-qalam-dawaat.netlify.app")}</p>` : ""}
+   <div class="row fbbtns">${FBFILE ? "" : `<button class="btn pri fbsend" id="fbsend" type="submit">📨 ${Lh("Send feedback","राय भेजें")}</button>`}
+    <button class="btn ${FBFILE?"pri":"ghost"}" id="fbcpy" type="button">📋 ${Lh("Copy my feedback","मेरी राय कॉपी करें")}</button>
     ${KK.feedbackForm?`<a class="btn ghost" href="${esc(KK.feedbackForm)}" target="_blank" rel="noopener">📝 ${Lh("Open feedback form","फ़ीडबैक फ़ॉर्म खोलें")} ↗</a>`:""}</div>
-   <p class="tiny muted" style="margin-top:10px">${Lh("The message includes your device type and the app's page count, nothing else — not your writing.","संदेश में सिर्फ़ आपके डिवाइस का प्रकार और ऐप की जानकारी होती है — आपका लेखन नहीं।")}</p></div>`;
+   <div id="fbstat" class="fbstat" role="status" aria-live="polite"></div>
+   <p class="tiny muted fbq" id="fbq" hidden></p>
+  </form>`; };
 AFTER.feedback = () => {
-  let rate = 0;
-  $$("[data-fbr]").forEach(b => b.onclick = () => { rate = +b.dataset.fbr; $$("[data-fbr]").forEach(x => { const on = +x.dataset.fbr === rate; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); }); });
-  const text = () => [`Kagaz Qalam Dawaat — feedback`, `Feels made for me: ${rate||"-"}/5`, `Helped: ${$("#fbg").value.trim()||"-"}`, `Confusing / off: ${$("#fbc").value.trim()||"-"}`, `Broke: ${$("#fbb").value.trim()||"-"}`,
-    `Language: ${S.lang} · Writer type: ${S.compass?S.compass.type:"-"} · Device: ${/iPhone|iPad/.test(navigator.userAgent)?"iPhone/iPad":/Android/.test(navigator.userAgent)?"Android":"Computer"} · ${innerWidth}px`].join("\n");
-  $("#fbw").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(text()), "_blank", "noopener");
-  $("#fbm").onclick = () => { location.href = "mailto:?subject=" + encodeURIComponent("Kagaz Qalam Dawaat feedback") + "&body=" + encodeURIComponent(text()); };
-  $("#fbcpy").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(() => toast(Lh("Copied","कॉपी हो गया")), () => toast(Lh("Select and copy the text manually","टेक्स्ट ख़ुद चुनकर कॉपी करें"))); };
+  const f = $("#fbf"), msg = $("#fbmsg"), cnt = $("#fbcnt"), err = $("#fberr"), stat = $("#fbstat"), send = $("#fbsend");
+  const pick = name => { const r = $(`input[name="${name}"]:checked`, f); return r ? r.value : ""; };
+  const mark = () => $$(".fbc", f).forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
+  $$(".fbc input", f).forEach(i => i.addEventListener("change", () => { mark(); const r = +pick("fbrate"); $("#fbratel").textContent = r ? `${r}/5 · ${Lh(FBRATE[r-1][1], FBRATE[r-1][2])}` : ""; }));
+  const count = () => { const n = msg.value.trim().length; cnt.textContent = `${n} / ${FBMAX}`; cnt.classList.toggle("fbok", n >= FBMIN); if (n >= FBMIN) { err.textContent = ""; msg.removeAttribute("aria-invalid"); } };
+  msg.addEventListener("input", count);
+  const fields = () => { const inc = $("#fbinc").checked;
+    return {kind: pick("fbkind"), rating: pick("fbrate"), message: msg.value.trim().slice(0, FBMAX), page: $("#fbpg").value.trim().slice(0, 300), contact: $("#fbct").value.trim().slice(0, 200),
+      lang: inc ? S.lang : "", device: inc ? fbDevice() : "", "app-version": inc ? FBVER : ""}; };
+  const valid = () => { if (msg.value.trim().length >= FBMIN) return true;
+    err.textContent = Lh(`Please write a little more (at least ${FBMIN} letters).`, `थोड़ा और लिखिए (कम से कम ${FBMIN} अक्षर)।`); msg.setAttribute("aria-invalid", "true"); msg.focus(); return false; };
+  const text = () => { const d = fields(), k = FBKIND.find(x => x[0] === d.kind);
+    return [`Kagaz Qalam Dawaat — feedback`, `About: ${k ? k[2] : "-"}`, `Feeling: ${d.rating || "-"}/5`, `Page: ${d.page || "-"}`, `Message: ${d.message || "-"}`, d.contact ? `Reply to: ${d.contact}` : "",
+      d.lang ? `Language: ${d.lang} · Device: ${d.device} · Version: ${d["app-version"]}` : ""].filter(Boolean).join("\n"); };
+  $("#fbcpy").onclick = () => { if (!msg.value.trim()) { valid(); return; }
+    (navigator.clipboard && window.isSecureContext !== false ? navigator.clipboard.writeText(text()) : Promise.reject()).then(() => toast(Lh("Copied","कॉपी हो गया")), () => {
+      modal(`<h3>${Lh("Copy your feedback","अपनी राय कॉपी करें")}</h3><textarea readonly rows="8" id="fbcopytxt">${esc(text())}</textarea>`); const t = $("#fbcopytxt"); if (t) { t.focus(); t.select(); } }); };
+  const reset = () => { msg.value = ""; $("#fbct").value = ""; $$(".fbc input", f).forEach(i => i.checked = false); mark(); $("#fbratel").textContent = ""; count(); };
+  f.addEventListener("submit", e => { e.preventDefault(); if (FBFILE || !send || send.disabled || !valid()) return;
+    const en = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), t: Date.now(), f: fields()}; en.f.fid = en.id;
+    send.disabled = true; send.classList.add("busy"); const lbl = send.innerHTML; send.textContent = Lh("Sending…","भेजा जा रहा है…"); stat.className = "fbstat"; stat.textContent = "";
+    const done = ok => { send.disabled = false; send.classList.remove("busy"); send.innerHTML = lbl; stat.className = "fbstat " + (ok ? "good" : "wait");
+      stat.innerHTML = ok ? `<b>${Lh("Thank you! 🙏","शुक्रिया! 🙏")}</b> ${Lh("Your feedback has reached us. Every message helps make this school better.","आपकी राय हम तक पहुँच गई। हर संदेश से यह स्कूल और बेहतर बनता है।")}`
+        : `<b>${Lh("Saved on this device.","इसी डिवाइस पर रख ली गई।")}</b> ${Lh("We couldn't send it just now (maybe there is no internet). It will be sent automatically when you are online.","अभी भेज नहीं पाए (शायद इंटरनेट नहीं है)। इंटरनेट आते ही यह अपने-आप भेज दी जाएगी।")}`;
+      reset(); fbPendingNote(); if (ok) fbThanksXP(); };
+    const queue = () => { fbQset(fbQ().filter(x => x.id !== en.id).concat(en)); done(false); };
+    if (navigator.onLine === false) { queue(); return; }
+    fbPost(en.f).then(() => { done(true); fbFlush(); }, queue); });
+  count(); fbPendingNote(); fbFlush();
 };
 function backupNow(){ S.lastBackup = today(); saveNow(); download(`kagaz-qalam-dawaat-backup-${today()}.json`, JSON.stringify(S,null,1), "application/json"); toast(Lh("Backup saved to your Downloads","बैकअप आपके डाउनलोड में सेव हो गया")); }
 if (!S.firstDay) S.firstDay = (S.log && S.log.length && S.log[S.log.length-1].d) || ((S.xp > 0 || Object.keys(S.done||{}).length) ? ymd(addDays(new Date(), -30)) : today()); /* old saves: date from history so returning users get the backup nudge */
@@ -347,11 +481,11 @@ VIEWS.home = () => {
     <a class="card click" href="#/genres" style="text-decoration:none;color:inherit"><span class="kq-cardico">${ICO("genres","🎭")}</span><h3 style="margin-top:8px">Genre Lab</h3><p class="small muted" style="margin:0">${KK.genres.length} genres with conventions, rasa, Indian & global examples and prompts.</p></a>
   </div>
   <div class="section-title"><h2>Research library</h2><span class="muted small">The world of storytelling</span></div>
-  <div class="grid auto">${[["methods","🧭","Methods Atlas",KK.methods.length+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",KK.read.length+" works + "+KK.freeLibs.length+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",KK.writers.length+" life stories, 30+ languages"],["top100","🌐",Lh("Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक"),Lh("India 100 + World 100, with where to read them free","भारत के 100 + दुनिया के 100, मुफ़्त कहाँ पढ़ें")],["arabic","🌙","Arabic Storytelling","Hakawati, 1001 Nights, maqama, Mahfouz → today"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span class="kq-cardico">${ICO(h, i)}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
+  <div class="grid auto">${[["methods","🧭","Methods Atlas",CNT("methods")+" storytelling methods from every culture"],["readroom","📖","Read & Watch Room",CNT("read")+" works + "+CNT("freeLibs")+" free libraries"],["history","⏳","History of Storytelling","Cave walls → OTT → AI"],["writers","🌏","Writers of the World",CNT("writers")+" life stories, 30+ languages"],["top100","🌐",Lh("Top 100 Translated Writers","सबसे ज़्यादा अनूदित 100 लेखक"),Lh("India 100 + World 100, with where to read them free","भारत के 100 + दुनिया के 100, मुफ़्त कहाँ पढ़ें")],["arabic","🌙","Arabic Storytelling","Hakawati, 1001 Nights, maqama, Mahfouz → today"],["advice","💡","Do's & Don'ts","Rules for beginner writers"]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span class="kq-cardico">${ICO(h, i)}</span><h3 style="margin:6px 0 2px">${t}</h3><p class="small muted" style="margin:0">${d}</p></a>`).join("")}</div>
   <div class="section-title"><h2>Grow your career</h2><span class="muted small">Skills, money, rights, courses, events</span></div>
-  <div class="grid auto">${[["forms","🖋️","Forms Academy",KK.forms.length+(HI?" लेखन-रूप: अकादमिक, पत्रकारिता, प्रोफ़ेशनल, रचनात्मक":" forms of writing: academic, journalism, professional, creative")],
-    ...KK.guides.map(g=>["guides?"+g.id,g.i,tx(g).t,tx(g).d.slice(0,90)+"…"]),
-    ["talks","🎙️","Conferences, Lectures & Podcasts",KK.talks.length+(HI?" — SWA, महोत्सव, व्याख्यान, पॉडकास्ट":" — SWA, festivals, lectures, podcasts")]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span class="kq-cardico">${ICO(h, i)}</span><h3 style="margin:6px 0 2px">${esc(t)}</h3><p class="small muted" style="margin:0">${esc(d)}</p></a>`).join("")}</div>
+  <div class="grid auto">${[["forms","🖋️","Forms Academy",CNT("forms")+(HI?" लेखन-रूप: अकादमिक, पत्रकारिता, प्रोफ़ेशनल, रचनात्मक":" forms of writing: academic, journalism, professional, creative")],
+    ...GUIDES().map(g=>["guides?"+g.id,g.i,tx(g).t,tx(g).d.slice(0,90)+"…"]),
+    ["talks","🎙️","Conferences, Lectures & Podcasts",CNT("talks")+(HI?" — SWA, महोत्सव, व्याख्यान, पॉडकास्ट":" — SWA, festivals, lectures, podcasts")]].map(([h,i,t,d])=>`<a class="card click" href="#/${h}" style="text-decoration:none;color:inherit"><span class="kq-cardico">${ICO(h, i)}</span><h3 style="margin:6px 0 2px">${esc(t)}</h3><p class="small muted" style="margin:0">${esc(d)}</p></a>`).join("")}</div>
   ${brandStory()}
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><div class="muted small">PROMPT OF THE DAY</div><p class="quote" style="font-style:normal">${esc(prompt)}</p><a class="btn sm" href="#/tests">Write it as a 10-minute sprint →</a></div>
@@ -647,6 +781,9 @@ AFTER.tests = () => {
   sessionStorage.removeItem("kk.sprint");
   const showQuiz = id => {
     sessionStorage.setItem("kk.qt", id); $$("#qtabs button").forEach(b=>b.classList.toggle("on", b.dataset.qt===id));
+    const miss = TRK(id).filter(f => !isLoaded(f));
+    if (miss.length) { $("#quiz").innerHTML = `<p class="kq-ld"><i></i>${Lh("Opening this quiz…","क्विज़ खुल रहा है…")}</p>`; /* the track's file loads first */
+      need(miss).then(() => { if ($("#quiz") && sessionStorage.getItem("kk.qt") === id) showQuiz(id); }, () => { if ($("#quiz")) $("#quiz").innerHTML = `<p class="small">${Lh("This quiz could not be opened. Please check your internet connection and try again.","यह क्विज़ नहीं खुल सका। इंटरनेट देखकर फिर से कोशिश करें।")}</p>`; }); return; }
     const qs = KK.quizzes[id]; let ans = 0, right = 0;
     $("#quiz").innerHTML = qs.map((q,i)=>`<div style="margin-top:12px"><b>${i+1}. ${esc(q[0])}</b>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join("")}</div>`).join("")
       + `<p class="small muted" id="qres">Best score: ${S.quiz[id]??"–"}/${qs.length}</p>`;
@@ -801,7 +938,7 @@ const BADGES = [
  ["⏱️","Sprinter","Finish a creative sprint", ()=>S.sprints.length>=1],
  ["🔥","On fire","7-day streak", ()=>S.streak.count>=7],
  ["🎓","Track master","Complete any full track", ()=>KK.tracks.some(t=>trackPct(t.id)===100)],
- ["🧠","Quiz whiz","Perfect score on any quiz", ()=>Object.entries(S.quiz).some(([k,v])=>v===KK.quizzes[k].length)],
+ ["🧠","Quiz whiz","Perfect score on any quiz", ()=>Object.entries(S.quiz).some(([k,v])=>v===qLen(k))],
  ["🧩","Architect","Fill every beat of a structure", ()=>Object.entries(S.beats.data).some(([k,v])=>KK.structures[k] && KK.structures[k].every((_,i)=>(v[i]||"").trim()))],
  ["⭐","Cinephile","Study 10 must-study works", ()=>Object.keys(S.ticks).filter(k=>k.startsWith("w:")&&S.ticks[k]).length>=10],
  ["🪔","Kathakaar","Reach 600 XP", ()=>S.xp>=600],
@@ -1569,7 +1706,7 @@ function refLabel(r){
   const L = r[0]; if (!HI) return L;
   if (r[2].startsWith("#")) {
     const [rt, q] = r[2].replace(/^#\/?/,"").split("?"), tr = rt.startsWith("track/") && T[rt.slice(6)];
-    const nav = NAV.flatMap(g => g[1]).find(x => x[0] === rt), gd = rt === "guides" && q && (KK.guides||[]).find(g => g.id === q);
+    const nav = NAV.flatMap(g => g[1]).find(x => x[0] === rt), gd = rt === "guides" && q && GUIDES().find(g => g.id === q);
     const name = tr ? tr.name : gd ? tx(gd).t : nav ? UIT(nav[2]) : null;
     if (name && /[\u0900-\u097F]/.test(name)) { const det = (L.split(/:\s*/)[1]||"").replace(/\s*\((in )?this app\)\s*$/,""), dh = det && UIT(det); return name + (dh && dh !== det ? ": " + dh : ""); }
   }
@@ -1600,6 +1737,7 @@ function modCard(id,m,i,isDone){
     <h4 class="mh">📚 ${H?"और गहराई में":"Go deeper"}</h4><ul class="mref">${m.r.map(ref).join("")}</ul>
     <div class="row between" style="margin-top:12px"><span class="tiny muted">${H?"पूरा करने पर +20 XP":"+20 XP when complete"}</span>
      <button class="btn ${isDone?"":"pri"}" data-done="${i}">${isDone?(H?"पूरा ✓":"Completed ✓"):(H?"पूरा करें (+20 XP)":"Mark complete (+20 XP)")}</button></div>
+    <p class="fbmod"><a class="tap" href="#/feedback" data-fbfrom="#/track/${id}?m=${i}">💬 ${H?"यहाँ कुछ ग़लत या उलझा हुआ लगा? हमें बताइए":"Something wrong or confusing here? Tell us"}</a></p>
    </div></details>`;
 }
 function modAfter(id){
@@ -1696,10 +1834,10 @@ VIEWS.arabic = () => { const A = KK.arabic;
 AFTER.arabic = () => $$("[data-jump]").forEach(b => b.onclick = () => { const t=document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({behavior:REDUCED?"auto":"smooth"}); });
 
 /* ---------------- Qalam Saathi: built-in offline guide ---------------- */
-const QS = KK.saathi;
+let QS = KK.saathi || null; /* data-saathi.js loads just after the first page (see boot) */
 const QS_STOP = ["who","which","where","when","why","should","much","many","would","could","want","need","tell","please","you","your","कौन","कब","क्यों","कहाँ","the","and","how","what","is","are","a","an","to","in","of","for","me","my","do","does","i","can","it","this","about","kya","hai","kaise","है","का","की","के","में","कैसे","क्या","करें","करूँ","करूं","मैं","मुझे","मेरा","मेरी","को","से","और","यह","हैं"];
 const QS_ALIAS = {"प्रेमचंद":"premchand","ग़ालिब":"ghalib","गालिब":"ghalib","मंटो":"manto","टैगोर":"tagore","गुलज़ार":"gulzar","गुलजार":"gulzar","शेक्सपियर":"shakespeare","इस्मत":"ismat","फ़ैज़":"faiz","फैज":"faiz","कबीर":"kabir","निराला":"nirala","रेणु":"renu","महफ़ूज़":"mahfouz","नजीब":"naguib","रूमी":"rumi","हाफ़िज़":"hafez","तोल्स्तोय":"tolstoy","चेख़व":"chekhov","चेखव":"chekhov","सत्यजीत":"satyajit","पटकथा":"screenplay","स्क्रिप्ट":"script","फ़िल्म":"film","फिल्म":"film","कहानी":"story","उपन्यास":"novel","कविता":"poetry","ग़ज़ल":"ghazal","गजल":"ghazal","गीत":"lyrics","कॉमेडी":"comedy","डॉक्यूमेंट्री":"documentary","वृत्तचित्र":"documentary","अरबी":"arabic","नाटक":"play","रंगमंच":"theatre","शोध":"research","पत्रकारिता":"journalism","कॉपीराइट":"copyright","कमाई":"earn","विज्ञापन":"copywriting","ब्लॉग":"blog","मसाला":"masala","शोले":"sholay","लगान":"lagaan","kahani":"story","kahaani":"story","kavita":"poetry","kavitayen":"poetry","shayari":"poetry","शायरी":"poetry","gazal":"ghazal","upanyas":"novel","upanyaas":"novel","likhu":"write","likhna":"write","likhun":"write","लिखूँ":"write","लिखूं":"write","लिखना":"write","paisa":"money","paise":"money","kamai":"earn","kamana":"earn","पैसे":"money","फ़ीस":"fee","फीस":"fee","रेट":"rate","कितना":"rate","kitna":"rate","natak":"play","geet":"lyrics","patkatha":"screenplay","reel":"reels","रील":"reels","रील्स":"reels","radio":"radio","रेडियो":"radio","podcast":"podcast","पॉडकास्ट":"podcast","कॉपीराइटिंग":"copywriting","भाषाविज्ञान":"linguistics","बच्चन":"bachchan","अज्ञेय":"agyeya","दिनकर":"dinkar","महादेवी":"mahadevi","अमृता":"amrita","प्रीतम":"pritam","भीष्म":"bhisham","साहनी":"sahni","कमलेश्वर":"kamleshwar","मोहन":"mohan","राकेश":"rakesh","निर्मल":"nirmal","सोबती":"sobti","साहिर":"sahir","जावेद":"javed","सलीम":"salim","मुक्तिबोध":"muktibodh","धूमिल":"dhoomil","दुष्यंत":"dushyant","परसाई":"parsai","शरद":"sharad","बुकोव्स्की":"bukowski","काफ़्का":"kafka","काफ्का":"kafka","मार्केज़":"marquez","मुराकामी":"murakami","ओरहान":"orhan","इक़बाल":"iqbal","इकबाल":"iqbal","मीर":"mir","बंकिम":"bankim","शरतचंद्र":"sarat","रस्किन":"ruskin","नारायण":"narayan","अरुंधति":"arundhati","विक्रम":"vikram","सेठ":"seth","रश्दी":"rushdie","चेतन":"chetan","अमीश":"amish","देवकी":"devaki","बालमणि":"balamani","सुब्रमण्य":"subramania","भारती":"bharati","महाश्वेता":"mahasweta","इस्मत":"ismat","कृष्ण":"krishan","चंदर":"chander","अमृतलाल":"amritlal","नागर":"nagar","यशपाल":"yashpal","उपेंद्रनाथ":"upendranath","अश्क":"ashk","फणीश्वरनाथ":"phanishwar","हरिशंकर":"harishankar"};
-if (QS && QS.alias) Object.assign(QS_ALIAS, QS.alias); /* 86 spelling variants from data-saathi.js; search folds nukta, chandrabindu and half letters itself */
+afterLoad(["data-saathi.js"], () => { QS = KK.saathi; if (QS && QS.alias) Object.assign(QS_ALIAS, QS.alias); FALIAS = null; _qsDF = null; }); /* 86 spelling variants from data-saathi.js; search folds nukta, chandrabindu and half letters itself */
 function qsNorm(s){ return (s||"").toLowerCase().replace(/[?!.,'"()।:;]/g," ").split(/\s+/).filter(w=>w.length>1 && !QS_STOP.includes(w)).flatMap(w=>QS_ALIAS[w]?[w,QS_ALIAS[w]]:[w]); }
 function qsSearch(q){
   const ws = qsNorm(q); if (!ws.length) return [];
@@ -1719,7 +1857,7 @@ function qsSearch(q){
 }
 let _qsDF=null;
 function qsDF(){ if (_qsDF) return _qsDF; _qsDF={}; QS.intents.forEach(it => new Set(it.k.toLowerCase().split(/\s+/)).forEach(k => _qsDF[k]=(_qsDF[k]||0)+1)); return _qsDF; }
-function qsAnswer(q){
+function qsAnswer(q, noSearch){
   const ws = qsNorm(q);
   if (/path|route|रास्ता|राह|रोडमैप|roadmap/i.test(q)) return {paths:true};
   if (/^\s*(hi+|hello+|hey+|hii+|namaste|namaskar|salaam|salam|good (morning|afternoon|evening)|नमस्ते|नमस्कार|हैलो|हेलो|हाय|सलाम|प्रणाम)\b[\s!.?🙏]*$/i.test(q) || /^\s*(नमस्ते|नमस्कार|हैलो|हेलो|हाय|सलाम|प्रणाम)/.test(q))
@@ -1732,6 +1870,7 @@ function qsAnswer(q){
     if (MONEYQ && (it.go||[]).some(g=>g[0]==="money")) s+=3;
     ws.forEach(w => { if (ks.includes(w)) s+= (DF[w]||0)<=2 ? 3 : 2; else if (w.length>3 && ks.some(k=>k.length>3 && (k.startsWith(w)||w.startsWith(k)))) s+=1; }); if (s>bs) { bs=s; best=it; } });
   if (best && bs>=2) return {text:AT(best), go:best.go};
+  if (noSearch) return {needSearch:true}; /* the search below covers every page: qsReply loads all content first */
   const r = qsSearch(q);
   return r.length ? {text:AT(QS.fallback), go:r.map(x=>[x[1],x[2],x[2]])} : {text:AT(QS.none)};
 }
@@ -1739,7 +1878,14 @@ function qsMsg(who, html){ const b=$("#qsLog"); b.insertAdjacentHTML("beforeend"
 const qsLinks = go => go&&go.length ? `<div class="qsgo">${go.map(g=>`<a href="#/${g[0]}" data-qsgo>${esc(HI?(g[2]||g[1]):g[1])} →</a>`).join("")}</div>` : "";
 function qsReply(q){
   qsMsg("me", esc(q));
-  const a = qsAnswer(q);
+  let a = qsAnswer(q, true);
+  if (a.needSearch) { const miss = ALLDATA().filter(f => !isLoaded(f));
+    if (miss.length) { qsMsg("bot", `<span class="kq-ld qswait"><i></i>${Lh("Looking through every page…","हर पेज में ढूँढ रहा हूँ…")}</span>`);
+      need(miss).catch(() => {}).then(() => { $$("#qsLog .qswait").forEach(x => { x.parentNode.hidden = true; x.parentNode.className = ""; }); qsShow(qsAnswer(q)); }); return; }
+    a = qsAnswer(q); }
+  qsShow(a);
+}
+function qsShow(a){
   setTimeout(() => {
     if (a.paths) qsMsg("bot", `${HI?"आप क्या लिखना चाहते हैं? एक चुनें, मैं आपको क़दम-दर-क़दम रास्ता दूँगा।":"What do you want to write? Pick one and I'll give you a step-by-step path."}<div class="qsgo">${QS.paths.map(p=>`<button data-qspath="${p.id}">${esc(AT(p))}</button>`).join("")}</div>`);
     else qsMsg("bot", esc(a.text).replace(/\n/g,"<br>") + qsLinks(a.go));
@@ -2011,7 +2157,9 @@ AFTER.top100 = () => {
 /* ---------------- boot ---------------- */
 if (history.state && history.state.kqModal) try { history.replaceState(null, ""); } catch(e) {} /* a reload while a pop-up was open: no pop-up now, so no step to take back */
 $("#brandIcon").outerHTML = KK.iconOf(S.mark || "a");
-go(); saathiInit(); translate(document.body);
+runHooks(); /* the single offline file: every file is already here, so prepare it all now */
+go(); translate(document.body);
+need(["data-saathi.js"]).then(saathiInit, () => {}); /* Qalam Saathi joins a moment after the first page */
 let introShown = false;
 /* the full opening (6 s, with the whole first phrase of the theme) on a first visit and once a week; other sessions get the 2.3 s sound logo */
 try { if (!sessionStorage.getItem("kq.intro")) { sessionStorage.setItem("kq.intro","1"); introShown = !REDUCED;
@@ -2042,17 +2190,22 @@ if (FRESH && !S.welcomed) { if (introShown && $("#intro").classList.contains("on
 $("#skip").onclick = e => { e.preventDefault(); const v=$("#view"); v.focus(); v.scrollIntoView(); };
 let swFirst = false, offShown = false;
 const offReady = () => { if (offShown) return; offShown = true; toast(Lh("✓ Ready offline — the app now works without internet.","✓ ऑफ़लाइन तैयार — अब ऐप बिना इंटरनेट के चलेगा।")); };
+/* for tests and the curious: the loader's state */
+const KQ = window.KQ = {lazy: !INLINE && !!IDX, warmed: false, need, loaded: isLoaded, search: q => need(ALLDATA()).then(() => qsSearch(q))};
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   const firstInstall = swFirst = !navigator.serviceWorker.controller;
   /* the welcome box reloads the page when the language changes: say "ready offline" again, now in the chosen language */
   let pend = false; try { pend = sessionStorage.getItem("kq.offNote") === "1"; sessionStorage.removeItem("kq.offNote"); } catch(e) {}
-  if (pend) navigator.serviceWorker.ready.then(reg => { const w = reg.active, show = () => setTimeout(offReady, 1500);
-    if (!w || w.state === "activated") show(); else w.addEventListener("statechange", () => { if (w.state === "activated") show(); }); }).catch(()=>{});
-  navigator.serviceWorker.register("sw.js").then(reg => {
-    const w = reg.installing; if (!w || !firstInstall) return;
-    /* first visit: the whole app (~3 MB) is being saved for offline use — say so, then confirm */
-    setTimeout(() => { if (w.state !== "activated") toast(Lh("Saving the app for offline use… keep this page open for a moment (Wi-Fi is best).","ऐप ऑफ़लाइन इस्तेमाल के लिए सेव हो रहा है… पेज थोड़ी देर खुला रखें (Wi-Fi सबसे अच्छा)।")); }, 2500);
-    w.addEventListener("statechange", () => { if (w.state === "activated") offReady(); });
-  }).catch(()=>{});
+  let saving = 0;
+  /* the worker says so when every file of the app is in its cache (it answers at once when that is already true) */
+  navigator.serviceWorker.addEventListener("message", e => { const d = e.data || {};
+    if (d.kqd === "warm-done") { KQ.warmed = true; clearTimeout(saving); if (firstInstall || pend) offReady(); } });
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  /* once the first page is on screen and the phone is quiet, the worker caches everything else in small low-priority batches,
+     so every page (fonts, pictures, music too) works offline later; the first visit itself only downloads what it shows */
+  const warm = () => navigator.serviceWorker.ready.then(reg => { if (reg.active) reg.active.postMessage({kqd:"warm"});
+    if (firstInstall) saving = setTimeout(() => { if (!KQ.warmed) toast(Lh("Saving the app for offline use… keep this page open for a moment (Wi-Fi is best).","ऐप ऑफ़लाइन इस्तेमाल के लिए सेव हो रहा है… पेज थोड़ी देर खुला रखें (Wi-Fi सबसे अच्छा)।")); }, 2500); }).catch(()=>{});
+  const idle = () => setTimeout(() => (window.requestIdleCallback || (f => f()))(warm, {timeout: 3000}), 1500);
+  if (document.readyState === "complete") idle(); else addEventListener("load", idle, {once: true});
 }
 })();
