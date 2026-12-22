@@ -1,9 +1,11 @@
 # TV & Web Series (rebuilt, 15 modules): claims to check (second pass)
 
+**Pass of 23 Dec 2026:** the PENDING list below was already closed in the second pass (0 still pending); no changes here. The older lesson row on writers' rooms was corrected in older-tracks.md.
+
 Carried over from the older lessons, already checked in older-tracks.md: Hum Log first soap; Panchayat/Phulera; Breaking Bad S2 teddy bear; Sacred Games writers and room roles; Family Man; Succession; Sarabhai vs Sarabhai; Flop Show 1989; Pocket FM/micro-drama facts.
 Also confirmed elsewhere: Salim–Javed credit; Copyright Amendment 2012; WGA 2023; Lunchbox lab; SWA Pitch Fest 2022.
 
-PENDING (check, then fix or remove):
+First-pass PENDING list (closed in the second pass; see below):
 1. Law & Order 1990–2010, revived 2022; Black Mirror anthology; The Wire structure
 2. Scam 1992 adapted from The Scam (Debashis Basu, Sucheta Dalal)
 3. Delhi Crime: 2012 case; International Emmy Best Drama Series 2020

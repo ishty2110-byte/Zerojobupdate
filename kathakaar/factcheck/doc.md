@@ -1,8 +1,10 @@
 # Documentary (rebuilt, 15 modules): claims to check (second pass)
 
+**Pass of 23 Dec 2026:** 1 REPLACED for the content rules. The Burari docuseries example (a case widely reported as a family's mass suicide) broke the "no suicide content" rule, so the module example and step example now use *Bad Boy Billionaires: India* (Netflix, 2020): subjects went to court before release, three episodes came out in October 2020, and the Satyam founder's episode was held back for about five years. EN+HI in data-mod-doc.js and ex-doc.js. Sources: https://en.wikipedia.org/wiki/Bad_Boy_Billionaires:_India ; https://www.aljazeera.com/economy/2020/10/5/netflix-airs-bad-boy-billionaires-india-amid-legal-battle ; https://www.moneylife.in/article/bad-boy-billionaires-netflix-releases-episode-on-satyam-scam-after-hyderabad-court-vacates-stay/79263.html . The PENDING list below was already closed in the second pass (0 still pending).
+
 Carried over from older lessons (checked in older-tracks.md): Nichols modes; Ram ke Naam 1992; Films Division 1948; Vertov; Nanook staging; Writing With Fire 2022 nomination and Khabar Lahariya; Doc Society guides; PSBT, Film Bazaar, WAVES Doc Bazaar; Bernard 5th ed.; All That Breathes; Searching for Sugar Man; Elephant Whisperers Oscar 2023; IDSFFK.
 
-PENDING (check, then fix or remove):
+First-pass PENDING list (closed in the second pass; see below):
 1. Katiyabaaz (2013, Kanpur electricity theft); Supermen of Malegaon (2008, Faiza Ahmad Khan); An Insignificant Man (2016)
 2. Jai Bhim Comrade (2011); Errol Morris Interrotron; Thin Blue Line and Randall Adams
 3. Studs Terkel Radio Archive URL; Working

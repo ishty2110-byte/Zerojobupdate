@@ -1,5 +1,7 @@
 # Microdrama & Vertical Series: claims to check (second pass)
 
+**Pass of 23 Dec 2026:** the PENDING list below was already closed in the second pass (0 still pending); no changes. Its "Confirmed (known)" rows stay CONFIRMED (common knowledge, low risk).
+
 Written from facts already confirmed in other reports where possible. Already sourced:
 - Media Partners Asia, ~US$2.7 bn microdrama revenue outside China (2025): Screen Daily (see older-tracks.md)
 - Pocket FM ₹250 crore writer fund (2024): Zee Business (see older-tracks.md)
@@ -7,7 +9,7 @@ Written from facts already confirmed in other reports where possible. Already so
 - Storyboard18 report on writers alleging exploitation; Business Standard and IndianTelevision market reports
 - Salim–Javed credit, The Lunchbox at Binger-NFDC lab, Diablo Cody blog, Copyright Amendment 2012, WGA 2023 AI terms (see film.md, copy.md)
 
-PENDING (check, then fix or remove):
+First-pass PENDING list (closed in the second pass; see below):
 1. Quibi launched April 2020, announced shutdown October 2020
 2. Kyunki Saas Bhi Kabhi Bahu Thi ran 2000–2008; known for repeated shocked-face zooms
 3. Hum Log 1984–85; Ashok Kumar epilogues; edutainment on family planning and women's status

@@ -122,7 +122,7 @@ async function fill(p, {kind="bug", rate=4, msg="The Hindi example in this modul
   const lk = p.locator('details.lesson[data-i="0"] .fbmod a'); ok("hi: module-end link in Hindi", /हमें बताइए/.test(await lk.textContent()));
   await lk.scrollIntoViewIfNeeded(); await lk.click(); await p.waitForTimeout(500);
   const txt = await p.evaluate(() => { const f = document.querySelector("#fbf"); const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT); let n, out = [];
-    while ((n = w.nextNode())) { if (n.parentNode.closest("#fbautol")) continue; const v = n.nodeValue.trim(); if (/[A-Za-z]{3,}/.test(v)) out.push(v); }
+    while ((n = w.nextNode())) { if (n.parentNode.closest("#fbautol")) continue; const v = n.nodeValue.trim(); if (/[A-Za-z]{3,}/.test(v) && !/[\u0900-\u097F]/.test(v)) out.push(v); } /* a Hindi line may name a brand (Netlify, IP) */
     [...f.querySelectorAll("[placeholder]")].forEach(e => { if (/[A-Za-z]{3,}/.test(e.placeholder)) out.push(e.placeholder); }); return out; });
   ok("hi: no English words left in the form", !txt.length, txt);
   ok("hi: heading in Hindi", /अपनी राय भेजें/.test(await p.textContent("h1")));

@@ -7,7 +7,7 @@ KK.stepEx.novel = [
  ["Five Point Someone — Chetan Bhagat","'Three friends try to beat the IIT system and nearly destroy themselves' — a pitch anyone gets in 30 seconds.","'तीन दोस्त IIT की व्यवस्था को हराना चाहते हैं और ख़ुद को लगभग बर्बाद कर लेते हैं' — 30 सेकंड में समझ आने वाली पिच।"]],
 [["Devdas — Sarat Chandra","Devdas wants Paro and to drown the pain.","देवदास पारो को और दर्द भुलाना चाहता है।"],
  ["Pride and Prejudice — Jane Austen","Elizabeth needs to see her own prejudice, which she doesn't know she has.","एलिज़ाबेथ को अपना पूर्वाग्रह देखना है, जिसका उसे पता नहीं।"],
- ["Jane Eyre — Charlotte Brontë","An unloved childhood leaves Jane believing she must earn love by never asking for anything.","बिना प्यार के बचपन से जेन मानती है कि प्यार पाने के लिए कुछ माँगना नहीं चाहिए।"],
+ ["Jane Eyre — Charlotte Brontë","An unloved childhood at Gateshead and Lowood leaves Jane hungry for love, yet she will not give up her self-respect to get it.","गेट्सहेड और लोवुड में बिना प्यार के बचपन के बाद जेन प्यार के लिए तरसती है, पर उसे पाने के लिए अपना आत्मसम्मान नहीं छोड़ती।"],
  ["Godaan — Premchand","Hori's want (a cow, respect) drives the plot; the cost to his family is the real reckoning.","होरी की इच्छा (गाय, सम्मान) कथा चलाती है; परिवार पर उसकी क़ीमत असली हिसाब है।"],
  ["Raag Darbari — Shrilal Shukla","Vaidyaji is pious, polite and utterly corrupt at once.","वैद्यजी एक साथ धार्मिक, विनम्र और पूरी तरह भ्रष्ट हैं।"]],
 [["The Catcher in the Rye — Salinger","Holden's 'I' gives us his voice and his blind spots.","होल्डन का 'मैं' हमें उसकी आवाज़ और उसकी अनदेखी दोनों देता है।"],

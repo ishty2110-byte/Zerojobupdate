@@ -1,5 +1,7 @@
 # Fact-check: Grammar Lens track (data-mod-grammar.js, ex-grammar.js, data-grammar.js)
 
+**Pass of 23 Dec 2026:** 2 searches. Chandrabindu/bindu rule CONFIRMED (secondary source), 1 SOFTENED (CHD usage claim), NCERT labels CONFIRMED; still open: CHD's exact wording on य-श्रुति, nukta and spacing before । (host blocked; these are style notes only in the checker). See the last section.
+
 Built from docs/grammar-lens-design.md (sections 2, 3, 5). Web searches used: 19 (cap 25).
 Network note: chd.education.gov.in, ncert.nic.in, archive.org and giitaayan.com could not be opened from this
 session (blocked / not resolvable), so the Central Hindi Directorate rules below were confirmed through search
@@ -78,6 +80,16 @@ results and secondary sources, not by reading the PDF itself. Re-check against t
 - Gulzar and McCarthy: not quoted directly (wording uncertain or lyrics); techniques described.
 - Kamta Prasad Guru on archive.org: no item found; Wikipedia linked instead.
 
-## PENDING (check when the hosts are allowed)
+## PENDING (check when the hosts are allowed) — closed 23 Dec 2026, see below
 - Read the CHD 2024 PDF directly and confirm: chandrabindu/anusvar rule wording, य-श्रुति preference, nukta guidance, no space before ।.
 - Confirm NCERT grammar chapter names for the textbook.php link.
+
+## Pass of 23 Dec 2026 (2 searches; chd.education.gov.in still cannot be opened from this session)
+
+| Claim | Verdict | Change | Source |
+|---|---|---|---|
+| Chandrabindu for a nasal vowel; the dot (bindu) when a vowel sign already sits above the headline (में, नहीं, मैं) | CONFIRMED (secondary source; the CHD PDF itself could not be opened) | none | https://iu.pressbooks.pub/hindiscript/?p=174 |
+| CHD 2024 booklet exists and is the official standard | CONFIRMED (PDF listed in search; Central Hindi Directorate set up 1 March 1960) | none | https://chd.education.gov.in/sites/default/files/devanagarilipiandhindivartanikamankikaran.pdf ; https://en.wikipedia.org/wiki/Central_Hindi_Directorate |
+| CHD guide is "the reference most publishers and exam boards follow" | SOFTENED | Usage claim not checkable; now "the standard reference to check for chandrabindu, anusvar and nukta" (EN+HI, data-mod-grammar.js) | — |
+| य-श्रुति preference (गए, गई over गये, गयी), nukta guidance, no space before । | NOT CONFIRMED from the CHD text itself (fetch blocked). Kept: the checker marks these as style notes only (`style:true`), not errors, and the wording does not quote CHD | none | still open: read the PDF when the host is allowed |
+| NCERT link labels ("NCERT Hindi textbooks (कारक)" etc.) | CONFIRMED (low risk: labels describe topics, not exact chapter titles; ncert.nic.in/textbook.php is NCERT's textbook page) | none | — |

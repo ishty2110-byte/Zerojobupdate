@@ -1,5 +1,7 @@
 # Content Creator track + Psychology of engagement: fact-check log
 
+**Pass of 23 Dec 2026:** the PENDING list below was already closed by the second pass (0 still pending). No new searches; its "Confirmed (known)" rows stay CONFIRMED (common knowledge, low risk). See `pending-pass-dec23.md`.
+
 Base: the user's Google Doc "The Content Creator's Learning Guide" (9 skills + weekly routine), rewritten in our own words.
 
 ## Confirmed online (December 2026)
@@ -18,7 +20,7 @@ Base: the user's Google Doc "The Content Creator's Learning Guide" (9 skills + w
 - ASCI influencer guidelines: upfront label; bio disclosure not enough; label ≥3 s on videos ≤15 s.
 - Already confirmed in earlier passes: Instagram signals (watch time, likes, sends); MrBeast guide; Finshots → Ditto; Five Point Someone ₹95.
 
-## PENDING (from general knowledge, to check in the second pass)
+## PENDING list from the first pass (closed in the second pass; see below)
 - Google "Reunion" ad (2013) plot details.
 - Veritasium: Derek Muller's PhD on misconceptions in physics teaching videos.
 - Nas Daily: 1,000 daily videos and the sign-off line.

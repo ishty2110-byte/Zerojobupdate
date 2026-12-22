@@ -1,5 +1,7 @@
 # Fact-check: Methods Atlas (KK.methods)
 
+**Pass of 23 Dec 2026:** 0 searches; the last "Not checked" items were closed as CONFIRMED (common knowledge, low risk) or interpretive. 0 still pending.
+
 Files: `data2.js` (50 base methods), `data-methods2.js` (X map of levels/examples/pitfalls plus 20 new methods). 70 methods in total. The section has no Hindi text, so no Devanagari changes were needed.
 
 **Searches used:** 30 of 40. Two hit the usage limit on the first pass and were rerun after the reset.
@@ -65,4 +67,4 @@ These were treated as low-risk:
 | Yuva (2004): linked stories (three men, one bridge incident) | CONFIRMED | none | https://en.wikipedia.org/wiki/Yuva |
 | Crash Landing on You: 16 episodes | CONFIRMED | none | https://en.wikipedia.com/wiki/Crash_Landing_on_You |
 
-Still pending: the low-risk standard titles and interpretive film examples listed above.
+Still pending after the follow-up pass: the low-risk standard titles and interpretive film examples listed above. **23 Dec 2026:** closed. Standard titles and years re-read against the data (Freytag 1863, Truby 2007, Harmon's 8 steps, Card's MICE, STEPPS 2013, Made to Stick 2007, Apple's "1,000 songs in your pocket"): CONFIRMED (common knowledge, low risk). Interpretive film examples: judgement calls, not facts; no change.

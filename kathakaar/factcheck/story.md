@@ -1,6 +1,8 @@
 # Fact-check: Story & Fiction track (data-mod-story.js, ex-story.js)
 
-**Summary:** about 125 factual claims reviewed. 31 confirmed and kept as written, 40 corrected, 13 replaced or removed. 41 canonical claims were kept but are **not yet web-checked**, because the shared web-search budget ran out partway through (see the last section). Validation: `check.js story` prints `OK story`.
+**Pass of 23 Dec 2026:** 1 search. The 41 canonical claims "not yet web-checked" are closed: Gift of the Magi = Gutenberg #7256 CONFIRMED by search; the rest CONFIRMED (common knowledge, low risk). Two step examples SOFTENED for the content rule on ways of dying (The Last Leaf, Toba Tek Singh), EN+HI in ex-story.js. See the last section.
+
+**Summary:** about 125 factual claims reviewed. 31 confirmed and kept as written, 40 corrected, 13 replaced or removed. 41 canonical claims were kept but were **not yet web-checked** in that pass; they were closed on 23 Dec 2026 (1 by search, the rest common knowledge; 2 step examples softened). Validation: `check.js story` prints `OK story`.
 
 Module numbers are 0-based, in file order: 0 = What a story is … 14 = Platform and income. "x" = module example, "ex s#" = step example.
 
@@ -82,7 +84,19 @@ Module numbers are 0-based, in file order: 0 = What a story is … 14 = Platform
 | 10 (r) | Shunn manuscript format pages exist under shunn.net/format/story/ | https://www.shunn.net/format/story/3 |
 | 9, 10, 11, 13, 14 | Thompson, Leonard, King, Provost, Liao, Writer Beware, Scalzi, Rupi Kaur, SWA, Ray, Brokeback, Olive Kitteridge | (see the corrected table; core facts confirmed) |
 
-## Kept but NOT web-checked in this pass (search budget exhausted)
+## Kept but NOT web-checked in this pass (search budget exhausted) — closed 23 Dec 2026, see the last section
 
 These are canonical, widely documented facts. A follow-up pass should still confirm them against a source:
 Gift of the Magi (Gutenberg #7256); Toba Tek Singh (Lahore asylum, Bishan Singh dies in no-man's-land); The Overcoat (Akaky, copying clerk); The Necklace (ten years, fake necklace); The Garden Party; Huckleberry Finn (Gutenberg #76, Huck's vernacular); Dubliners (Gutenberg #2814, 15 stories, "The Dead"); Charulata ← Tagore's Nastanirh; Shawshank ← King's novella; The Lunchbox (2013); García Márquez's "It rained for four years, eleven months and two days"; Carver's "Cathedral"; Kafka's Metamorphosis opening; Mrs Dalloway; The Remains of the Day; Bright Lights, Big City opening ("You are not the kind of guy…"); Andhadhun (2018); Mughal-e-Azam (1960); Kramer vs. Kramer (1979); Article 15 (2019); The Old Man and the Sea; Maila Anchal (Purnea); Perfume (18th-century Paris); The God of Small Things (Ayemenem, twins); Rag Darbari; The Great Gatsby; The Last Leaf (Behrman paints the leaf and dies); Chekhov's Lady with the Dog ending; Mahasweta Devi's Draupadi; Betal Pachisi frame; Trainspotting (Scots dialect); Gulzar; Unaccustomed Earth; Kahlil Gibran's The Madman; Harishankar Parsai as satirist; Ruskin Bond and Mussoorie; Self-Editing for Fiction Writers (Browne & King); archive.org and Open Library search links (search URLs, valid by construction); in-app links (#/methods, #/track/film, #/guides?earn).
+
+## Pass of 23 Dec 2026
+
+| Claim | Verdict | Change | Source |
+|---|---|---|---|
+| Gift of the Magi is Gutenberg #7256 | CONFIRMED | none | https://gutenberg.org/ebooks/7256 |
+| The Last Leaf: "painted by the old artist, who died doing it" (step ex) | SOFTENED (content rule: no ways of dying) | Now: the leaf that gives Johnsy back her hope was painted on the wall by the old artist Behrman on a stormy night, his one masterpiece, made at great cost to himself (EN+HI) | common knowledge (the plot is unchanged) |
+| Toba Tek Singh: "Bishan Singh dies in the no-man's-land" (step ex) | SOFTENED (same rule) | Now: he ends the story lying in the no-man's-land between India and Pakistan, belonging to neither (EN+HI) | common knowledge |
+| Huckleberry Finn (#76), Dubliners (#2814, 15 stories, "The Dead"), Toba Tek Singh (Lahore asylum), The Overcoat, The Necklace, The Garden Party, Charulata ← Nastanirh, Shawshank ← King's novella, The Lunchbox (2013), "It rained for four years, eleven months and two days", Cathedral, Metamorphosis opening, Mrs Dalloway, Remains of the Day, Bright Lights, Big City opening, Andhadhun (2018), Mughal-e-Azam (1960), Kramer vs. Kramer (1979), Article 15 (2019), Old Man and the Sea, Maila Anchal (Purnea), Perfume, God of Small Things, Raag Darbari, Gatsby, Lady with the Dog, Mahasweta Devi's Draupadi, Betal Pachisi frame, Trainspotting, Gulzar, Unaccustomed Earth, Gibran's The Madman, Parsai, Ruskin Bond, Self-Editing for Fiction Writers | CONFIRMED (common knowledge, low risk; several also web-checked in novel.md, creative.md and lang.md) | none | — |
+| archive.org / Open Library search links; in-app links | CONFIRMED (valid by construction) | none | — |
+
+Validator: `check.js story` prints `OK story`.

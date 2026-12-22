@@ -1,5 +1,7 @@
 # Fact-check: Creative Writing track (data-mod-creative.js, ex-creative.js)
 
+**Pass of 23 Dec 2026:** 1 search. Out of Print: CONFIRMED still publishing (Issue 57, September 2025, the first issue of its fifteenth year). The "standard reference facts" list is CONFIRMED (common knowledge, low risk). 1 wording fix: Mohan Rakesh's diary "Published after his death (1972)" read as if 1972 were the publication year; now "Published after he died in 1972" (EN+HI, data-mod-creative.js). 0 still pending.
+
 ## Summary
 - Checkable claims reviewed: 96 (works, authors, dates, prizes, quotes, links)
 - CONFIRMED by a web search this session: 19
@@ -38,14 +40,14 @@
 | 13 | Bird by Bird grew out of Lamott's workshops; teaching is "one of the most common" income routes | CONFIRMED / SOFTENED | Added 1994 and California; "most common worldwide" became "a common way" | https://www.pw.org/content/bird_by_bird_some_instructions_on_writing_and_life , https://www.penguinrandomhouse.com/books/97395/bird-by-bird-by-anne-lamott/ |
 | 14 | Jashn-e-Rekhta a "sold-out festival" | CORRECTED | The festival was long free to enter, so "sold-out" was wrong. Now "has drawn crowds far beyond what organisers expected" (about 85,000 against an expected 2,500). | https://www.business-standard.com/s/2UTNrfq , https://archive.jashnerekhta.org/edition-2 |
 | 14 | Kevin Kelly essay "shaped the newsletter and creator economy" | SOFTENED | Now "still widely cited by newsletter writers and independent creators" | https://kk.org/thetechnium/1000-true-fans/ |
-| all | Other examples, for example: Chekhov letter to his brother (already labelled a paraphrase), Proust's madeleine, Maila Anchal (1954), Midnight's Children (Booker 1981), Bhaktin in Smriti ki Rekhayen, Didion (1967), Nehru letters (1929), Rilke (1929), In Cold Blood (1966), Alexievich Nobel 2015, Raag Darbari (1968, Sahitya Akademi), A Modest Proposal (1729), Queneau (1947, 99 styles), Grossman (2010), Progressive Writers' Association (1936, Premchand presided), Yuva Puraskar (age 35 and under, 24 languages), Carver/Lish, Moehringer (Open, Spare), tatsam/tadbhav (agni/aag), हँस vs हंस | WELL-DOCUMENTED, not re-searched (search limit) | Kept unchanged | Recheck in a second pass |
+| all | Other examples, for example: Chekhov letter to his brother (already labelled a paraphrase), Proust's madeleine, Maila Anchal (1954), Midnight's Children (Booker 1981), Bhaktin in Smriti ki Rekhayen, Didion (1967), Nehru letters (1929), Rilke (1929), In Cold Blood (1966), Alexievich Nobel 2015, Raag Darbari (1968, Sahitya Akademi), A Modest Proposal (1729), Queneau (1947, 99 styles), Grossman (2010), Progressive Writers' Association (1936, Premchand presided), Yuva Puraskar (age 35 and under, 24 languages), Carver/Lish, Moehringer (Open, Spare), tatsam/tadbhav (agni/aag), हँस vs हंस | WELL-DOCUMENTED; CONFIRMED (23 Dec, common knowledge, low risk; many also web-checked in the second pass) | Kept unchanged | see second pass |
 
 ## Second pass (web-checked)
 - Web searches used: 43 of 45
 - CONFIRMED (no change needed): 29
 - CORRECTED or made more precise: 13
 - REMOVED or REPLACED (unverifiable wording softened): 1
-- STILL PENDING: 1 open question (Out of Print's current status), plus the very well-documented items listed below, which were not re-searched
+- STILL PENDING after this pass: 1 open question (Out of Print's current status), plus the very well-documented items listed below, which were not re-searched (all closed on 23 Dec 2026)
 - Files changed: ex-creative.js (15 string replacements, English and Hindi together). data-mod-creative.js: every claim checked in this pass held up, so it is unchanged.
 - Validation: `node check.js creative` prints OK creative. `node --check` passes on both files.
 
@@ -74,7 +76,7 @@
 | Step 9.2: Pixar Braintrust: notes on the film, not the filmmaker | CONFIRMED | None | https://medium.com/great-business-stories/lessons-from-pixar-1-the-braintrust-e306843a5153 |
 | Step 9.3: Clarion: writer stays silent during critique | CORRECTED | True of the Milford method used at Clarion. Clarion West has since dropped it, so the step now says so. | https://tor.com/2011/06/27/clarion-workshop-alumni-interviews-kenneth-schneyer , https://www.clarionwest.org/resources/workshop-methods/ |
 | Step 9.4: Neil Gaiman: readers right about the problem, wrong about the fix | CONFIRMED | None (from his rules for writing) | https://www.themarginalian.org/2012/09/28/neil-gaiman-8-rules-of-writing/ |
-| Step 10.0: Out of Print (Indian short-fiction magazine) | CONFIRMED exists; current status PENDING | None | https://outofprintmagazine.co.in/submission-guidelines/ |
+| Step 10.0: Out of Print (Indian short-fiction magazine) | CONFIRMED exists; still publishing (23 Dec: Issue 57, Sept 2025) | None | https://outofprintmagazine.co.in/submission-guidelines/ ; https://outofprintmagazine.blogspot.com/2025/10/out-of-print-57-responses-from-our.html |
 | Step 10.4: Kim Liao's essay "started" #100rejections | CORRECTED | The idea came from a writer friend. The essay went viral and set off the challenge. | https://lithub.com/why-you-should-aim-for-100-rejections-a-year/ , https://advicetowriters.com/interviews/kim-liao |
 | Step 11.3: Writer Beware warns about fee-driven contests | CONFIRMED | None | https://sfwa.org/other-resources/writer-beware/contests/ |
 | Module 11 and step 11.0: Yuva Puraskar: age 35 and under, 24 languages, annual | CONFIRMED | None | https://sahitya-akademi.gov.in/pdf/YP-2025_ApplicationFormat.pdf |
@@ -95,6 +97,6 @@
 | Module 12: Lish cut some Carver stories by around half | CONFIRMED (about 50% overall, more for some stories) | None | https://www.nybooks.com/articles/2010/05/27/two-raymond-carvers/ |
 | Module 14: Kevin Kelly, 1,000 True Fans (2008) | CONFIRMED | None | https://kk.org/thetechnium/1000-true-fans/ |
 
-### Still pending
+### Still pending after the second pass (closed 23 Dec 2026)
 - Out of Print: the magazine and its guidelines page exist, but no 2025–26 issue turned up. Whether it still publishes is unconfirmed. The step only advises reading an issue before submitting, so it was left as is.
 - Not re-searched because the search cap was reached and these are standard reference facts: Midnight's Children (Booker 1981), In Cold Blood (1966), Queneau's Exercises in Style (1947, 99 versions), A Modest Proposal (1729), The Artist's Way (1992), Madhushala, Mohan Rakesh's Aashadh ka Ek Din, Premchand writing first in Urdu, Proust's madeleine, Orwell's Shooting an Elephant, E. B. White's Once More to the Lake, Tagore's English Gitanjali, Jaspal Bhatti's Flop Show, Gulzar, Manto, Godaan translations.

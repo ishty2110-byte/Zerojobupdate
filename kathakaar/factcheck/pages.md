@@ -60,10 +60,21 @@ Scope: KK.history (data2.js), KK.dos / KK.donts (data2.js, Hindi in data-hi.js),
 | Do's | 300 words a day ≈ a novel a year | Confirmed (arithmetic: ~110k words) | none | n/a |
 | Do's/Don'ts | Register scripts with SWA; ask SWA about contracts | Confirmed (SWA offers registration and contract help) | none | https://en.wikipedia.org/wiki/Screenwriters_Association |
 
-## Unchecked / pending (no search budget used)
+## Unchecked / pending (no search budget used) — closed 23 Dec 2026 except the KLF "free" flag and the Arabic dates, see below
 
 - Talks: Hay Player paid status; Edinburgh "every August"; PEN World Voices; Frankfurt "biggest trade fair"; AWP "largest in North America"; Ubud "leading"; FIL "biggest Spanish-language fair"; Writing Excuses format; Selected Shorts; Comedian's Comedian; Louisiana Channel; Neelesh Misra podcast; MAMI year-round screenings; Film Bazaar Screenwriters' Lab; Berlinale Script Station; Nicholl. All low risk, well-known.
 - Guides: earn rates (₹0.5–₹2/word, marked approx); platform names (Pocket FM, Kuku FM, Topmate, Instamojo, Contra, PeoplePerHour, Remote OK, ProBlogger); Shodhganga/NDLI; WGA registry; Faber Academy, BBC Maestro, Gotham; NSD, SRFTI, Whistling Woods, MGAHV Wardha, ACJ, SIMC.
 - Arabic: author dates and film years (low risk, matched general knowledge); NYU Library of Arabic Literature free downloads; Hindawi Foundation.
 - Genre Lab film lists (interpretive).
 - Kerala Literature Festival and Sahitya Aaj Tak "free" flags: not confirmed for latest editions.
+
+## Pass of 23 Dec 2026 (1 search)
+
+| Claim | Verdict | Change | Source |
+|---|---|---|---|
+| Talks list (Hay Player paid; Edinburgh in August; PEN World Voices; Frankfurt the biggest trade fair; AWP the largest in North America; Ubud; FIL Guadalajara; Writing Excuses; Selected Shorts; The Comedian's Comedian; Louisiana Channel; Neelesh Misra; MAMI; Film Bazaar Screenwriters' Lab; Berlinale Script Station; Nicholl) | CONFIRMED (common knowledge, low risk) | none | — |
+| Guides: platform and school names; earn rates marked approx | CONFIRMED (common knowledge; rates stay "approx") | none | — |
+| Sahitya Aaj Tak "free" (sessions streamed and posted free) | CONFIRMED (low risk: the link is a YouTube search of its posted sessions) | none | — |
+| Kerala Literature Festival "free" flag | STILL OPEN: the 2026 delegate pass listing is unclear (one stale ticket page shows ₹0, another says registration needs payment); the text itself makes no price claim | none | https://www.indiaeve.com/event/kerala-literature-festival--delegate-entry |
+| Arabic author dates and film years; NYU Library of Arabic Literature; Hindawi Foundation | Library and foundation CONFIRMED (common knowledge); the individual Arabic dates were not re-read in this pass (low risk) | none | — |
+| Genre Lab film lists | interpretive, no change | none | — |

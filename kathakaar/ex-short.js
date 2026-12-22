@@ -3,7 +3,7 @@ KK.stepEx = KK.stepEx || {};
 KK.stepEx.short = [
 /* 1 what a short is */
 [["Signs (2008)","Its idea fits in one line: two strangers in facing offices fall in love through notes held at the window.","इसका विचार एक पंक्ति में आता है: आमने-सामने के दफ़्तरों में दो अजनबी खिड़की पर दिखाए काग़ज़ों से प्यार में पड़ते हैं।"],
- ["Curfew (2012)","By the end, a man who meant to die chooses to stay for his niece — one clear change.","अंत तक, जो आदमी जान देने वाला था वह भतीजी के लिए रुकना चुनता है — एक साफ़ बदलाव।"],
+ ["Curfew (2012)","By the end, a man cut off from everyone has reconnected with his sister and niece — one clear change.","अंत तक, सबसे कटा हुआ एक आदमी अपनी बहन और भतीजी से फिर जुड़ जाता है — एक साफ़ बदलाव।"],
  ["Ahalya (2015)","Three main actors and mostly one house carry a complete, chilling story.","तीन मुख्य कलाकार और ज़्यादातर एक घर एक पूरी, डरावनी कहानी ढोते हैं।"],
  ["Academy Awards short-film rules","The Academy defines a short as 40 minutes or less, including credits — the outer limit, not the target.","अकादमी लघु फ़िल्म को क्रेडिट समेत 40 मिनट या कम मानती है — यह ऊपरी सीमा है, लक्ष्य नहीं।"],
  ["Short of the Week","A curated, free archive that works as a library of what the form can do.","एक चुना हुआ, मुफ़्त संग्रह जो इस रूप की संभावनाओं की लाइब्रेरी की तरह काम करता है।"]],
@@ -20,7 +20,7 @@ KK.stepEx.short = [
  ["Mani Kaul and Kumar Shahani's use of sound","Indian parallel cinema often used ambient sound and silence as meaning rather than background.","भारतीय समानांतर सिनेमा अक्सर परिवेश की आवाज़ और चुप्पी को पृष्ठभूमि नहीं, अर्थ की तरह इस्तेमाल करता था।"],
  ["Two (Satyajit Ray, 1964)","Made without dialogue, it can be followed entirely through images and music — a natural mute test.","बिना संवाद के बनी, इसे पूरी तरह तस्वीरों और संगीत से समझा जा सकता है — स्वाभाविक म्यूट टेस्ट।"]],
 /* 4 structure */
-[["Curfew (2012)","Starts at the bathtub crisis, not with the backstory of how he got there.","बाथटब वाले संकट से शुरू होती है, वहाँ तक कैसे पहुँचा उसकी पृष्ठभूमि से नहीं।"],
+[["Curfew (2012)","Starts at his lowest moment, not with the backstory of how he got there.","उसके सबसे बुरे पल से शुरू होती है, वहाँ तक कैसे पहुँचा उसकी पृष्ठभूमि से नहीं।"],
  ["Ahalya (2015)","Within the first minutes the officer is inside a strange house with an odd question — a clear hook.","पहले कुछ मिनटों में अफ़सर एक अजीब घर के अंदर एक अजीब सवाल के साथ है — साफ़ हुक।"],
  ["Chutney (2016)","The conversation tightens beat by beat as the host's stories grow darker.","मेज़बान की कहानियाँ गहरी होती जाती हैं और बातचीत बीट-दर-बीट कसती जाती है।"],
  ["Lights Out (2013)","The turn: the figure is suddenly close in the light-switch rhythm, changing the scare's stakes.","मोड़: बत्ती जलाने-बुझाने की ताल में आकृति अचानक पास आ जाती है, डर के दाँव बदलते हुए।"],
@@ -38,7 +38,7 @@ KK.stepEx.short = [
  ["Lights Out (2013)","The final beat comes after the scare has been set up — the audience gets a moment to feel it.","आख़िरी बीट डर की नींव रखे जाने के बाद आती है — दर्शकों को उसे महसूस करने का एक पल मिलता है।"],
  ["Fan rewatch culture","Twist films are rewatched specifically to spot the clues — the sign of a fair twist.","ट्विस्ट वाली फ़िल्में ख़ासतौर पर सुराग़ पकड़ने के लिए दोबारा देखी जाती हैं — ईमानदार ट्विस्ट की निशानी।"]],
 /* 7 emotional */
-[["Curfew (2012)","One night of babysitting — a small situation — holds questions of life and death.","एक रात भतीजी संभालना — एक छोटी स्थिति — ज़िंदगी और मौत के सवाल ढोती है।"],
+[["Curfew (2012)","One night of babysitting — a small situation — holds big questions about loneliness and family.","एक रात भतीजी संभालना — एक छोटी स्थिति — अकेलेपन और परिवार के बड़े सवाल ढोती है।"],
  ["Two (1964)","The specific toys and instruments each boy uses reveal class without a word.","हर लड़के के ख़ास खिलौने और बाजे बिना एक शब्द के वर्ग को दिखाते हैं।"],
  ["Pather Panchali (1955)","Grief is underplayed; much of the film's feeling comes from what characters don't say.","दुख को कम करके दिखाया गया है; फ़िल्म की बहुत सी भावना उससे आती है जो किरदार नहीं कहते।"],
  ["Curfew's bowling-alley dance","A comic, joyful moment inside a dark story makes the sadness hit harder.","एक अँधेरी कहानी के भीतर मज़ेदार, ख़ुशी का पल उदासी को और गहरा कर देता है।"],

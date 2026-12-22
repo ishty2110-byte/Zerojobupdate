@@ -123,11 +123,11 @@ KK.writers.push(
   kHi:"किसी मशहूर कहानी को उस किरदार की तरफ़ से कहिए जिसे कभी बोलने नहीं दिया गया।",vo:["women"]},
 
  {n:"Volga",g:"Telugu",y:"b. 1950",
-  life:"Volga is the pen name of Popuri Lalita Kumari from Guntur, a Telugu poet, novelist and screenwriter known for her feminist writing. Her story collection Vimukta, in which Sita meets other women of the old epics (Surpanakha, Ahalya, Renuka, Urmila), won the Sahitya Akademi Award (2015) and appeared in English as The Liberation of Sita.",
+  life:"Volga is the pen name of Popuri Lalita Kumari from Guntur, a Telugu poet, novelist and short-story writer known for her feminist writing. Her story collection Vimukta, in which Sita meets other women of the old epics (Surpanakha, Ahalya, Renuka, Urmila), won the Sahitya Akademi Award (2015) and appeared in English as The Liberation of Sita.",
   w:"Vimukta (The Liberation of Sita), Swetcha",
   k:"Put two minor characters from a classic in one room and let them talk; new meaning appears.",
   nh:"वोल्गा",gh:"तेलुगु",
-  lifeHi:"वोल्गा गुंटूर की पोपुरी ललिता कुमारी का क़लमी नाम है, तेलुगु की कवयित्री, उपन्यासकार और पटकथा लेखिका, जो नारीवादी लेखन के लिए जानी जाती हैं। उनका कहानी-संग्रह 'विमुक्त', जिसमें सीता पुराने महाकाव्यों की दूसरी औरतों (शूर्पणखा, अहल्या, रेणुका, उर्मिला) से मिलती हैं, साहित्य अकादमी पुरस्कार (2015) से सम्मानित हुआ और अंग्रेज़ी में 'द लिबरेशन ऑफ़ सीता' नाम से आया।",
+  lifeHi:"वोल्गा गुंटूर की पोपुरी ललिता कुमारी का क़लमी नाम है, तेलुगु की कवयित्री, उपन्यासकार और कहानीकार, जो नारीवादी लेखन के लिए जानी जाती हैं। उनका कहानी-संग्रह 'विमुक्त', जिसमें सीता पुराने महाकाव्यों की दूसरी औरतों (शूर्पणखा, अहल्या, रेणुका, उर्मिला) से मिलती हैं, साहित्य अकादमी पुरस्कार (2015) से सम्मानित हुआ और अंग्रेज़ी में 'द लिबरेशन ऑफ़ सीता' नाम से आया।",
   kHi:"किसी पुरानी कथा के दो छोटे किरदारों को एक कमरे में बिठाकर बात करने दीजिए; नया अर्थ निकल आता है।",vo:["women"]},
 
  /* ---------- Trans voices (India) ---------- */

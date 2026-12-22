@@ -60,7 +60,7 @@ KK.stepEx.doc = [
  ["Curry & Cyanide: The Jolly Joseph Case (Netflix, 2023)","Relies on police investigators, family members and court proceedings for its account.","अपने ब्योरे के लिए पुलिस जाँचकर्ताओं, परिवार के सदस्यों और अदालती कार्यवाही पर निर्भर है।"],
  ["Indian YouTube explainers","The best ones show charts, documents and sources on screen while explaining.","सबसे अच्छे वाले समझाते हुए स्क्रीन पर चार्ट, दस्तावेज़ और स्रोत दिखाते हैं।"],
  ["The Jinx (2015)","Reporting in 2019 showed its final 'confession' lines were aired out of their original order, so even real audio can mislead when re-sequenced.","2019 की रिपोर्टों से पता चला कि इसके अंतिम 'कबूलनामे' वाले वाक्य अपने असली क्रम से हटाकर दिखाए गए थे, यानी असली ऑडियो भी क्रम बदलने पर गुमराह कर सकता है।"],
- ["House of Secrets: The Burari Deaths (2021)","Dealing with a real family's deaths required care with records, relatives and public claims.","एक असली परिवार की मौतों से जुड़े होने के कारण रिकॉर्ड, रिश्तेदारों और सार्वजनिक दावों में सावधानी ज़रूरी थी।"]],
+ ["Bad Boy Billionaires: India (2020)","Its real-life subjects went to court and one episode was held back for years: every claim about a real person needs records behind it and a legal check.","इसके असली किरदार अदालत गए और एक एपिसोड सालों रुका रहा: किसी असली व्यक्ति के बारे में हर दावे के पीछे रिकॉर्ड और क़ानूनी जाँच होनी चाहिए।"]],
 /* 11 Pitching and funding */
 [["PSBT","An Indian public-service trust that commissions documentaries through open calls.","एक भारतीय जन-सेवा ट्रस्ट जो खुली कॉल से डॉक्यूमेंट्री कमीशन करता है।"],
  ["Film Bazaar co-production market","Selected documentary projects present short pitches with sample footage.","चुने हुए डॉक्यूमेंट्री प्रोजेक्ट नमूना फ़ुटेज के साथ छोटी पिच रखते हैं।"],

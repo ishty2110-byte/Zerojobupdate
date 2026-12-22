@@ -12,7 +12,7 @@ Scope: `data2.js` KK.writers (152 entries) and `data-writers2.js` (41 additions)
 | Confirmed | 36 |
 | Corrected | 5 |
 | Removed / softened | 7 |
-| Still pending / disputed (kept as is) | 1 |
+| Still pending / disputed (kept as is) | 0 (Dushyant Kumar's 1933 confirmed 23 Dec 2026) |
 
 ## Table
 
@@ -30,7 +30,7 @@ Scope: `data2.js` KK.writers (152 entries) and `data-writers2.js` (41 additions)
 | Kamleshwar | "'Aandhi' was based on his novel" | The film came from his work; the novel 'Kali Aandhi' was written separately and differs | "the film 'Aandhi' was based on his work" | https://en.wikipedia.com/wiki/Aandhi |
 | Dushyant Kumar | "A government officer in Bhopal" | Not confirmed by search | Softened to "Based in Bhopal" | https://kaavyaalaya.org/en/p/dushyant-kumar |
 | Martin Wickramasinghe | Gamperaliya "filmed in 1963" | Sources give 1963 (production) or 1964 (release) | "filmed in 1963–64" | https://en.wikipedia.org/wiki/Gamperaliya_(film) |
-| Dushyant Kumar | Born 1933 | **Disputed**: Rekhta and Kaavyaalaya say 1933, Wikipedia says 1931 | Kept 1933 (pending) | https://www.rekhta.org/poets/dushyant-kumar/profile |
+| Dushyant Kumar | Born 1933 | CONFIRMED (23 Dec 2026): 1 September 1933, Rajpur Navada, Bijnor (Rekhta, Bharat Discovery, Aaj Tak); 1931 appears only in one Wikipedia version | Kept 1933 | https://www.rekhta.org/poets/dushyant-kumar/profile ; https://bharatdiscovery.org/india/दुष्यंत_कुमार |
 | Dushyant Kumar | Saaye Mein Dhoop 1975; "Ho gayi hai peer parvat si" quoted in films | Confirmed | none | https://www.Wikipedia.org/wiki/Dushyant_Kumar |
 | Dhoomil | ITI Varanasi electrical instructor; posthumous Sahitya Akademi (1979) | Confirmed | none | https://Www.Wikipedia.org/wiki/Sudama_Panday_%27Dhoomil%27 |
 | Malay Roy Choudhury | Hungry Generation 1961; 1964 case; convicted by lower court, acquitted on appeal | Confirmed | none | https://thewire.in/culture/malay-roychoudhury-1939-2023-the-explosive-poet-of-indias-hungryalist-movement |

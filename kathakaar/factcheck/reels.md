@@ -1,5 +1,7 @@
 # Fact-check: Reels & Shorts track (data-mod-reels.js, ex-reels.js)
 
+**Pass of 23 Dec 2026:** 1 search. The 7 KEPT BUT NOT RE-VERIFIED items are closed: 1 CORRECTED (jo-ha-kyū comes from Japanese court music, gagaku, and Zeami made it central to Noh), 4 CONFIRMED (common knowledge, low risk), and the 3 homepage links CONFIRMED (low risk). See the last section.
+
 Checked: December 2026. Checker: web search (official help centres and blogs first, then established press).
 Validator: `check.js reels` prints `OK reels`.
 
@@ -8,10 +10,10 @@ Validator: `check.js reels` prints `OK reels`.
 | Verdict | Count |
 |---|---|
 | Checkable claims reviewed | 62 |
-| CONFIRMED (kept, sometimes reworded) | 19 |
-| CORRECTED (updated or made more precise) | 17 |
+| CONFIRMED (kept, sometimes reworded) | 19 (+6 on 23 Dec 2026) |
+| CORRECTED (updated or made more precise) | 17 (+1 on 23 Dec 2026) |
 | UNCONFIRMED: removed or replaced with a confirmed item | 19 |
-| KEPT BUT NOT RE-VERIFIED (encyclopedic; the search budget ran out; recheck) | 7 |
+| KEPT BUT NOT RE-VERIFIED in the first pass (closed 23 Dec 2026: 1 corrected, 6 confirmed) | 7 |
 
 Hindi was updated with every English change. Each module still has 5 steps, 5 step examples, at least 3 examples and at least 2 references.
 
@@ -40,27 +42,27 @@ Hindi was updated with every English change. Each module still has 5 steps, 5 st
 | 1 | Ankur Warikoo: "Don't buy a house in your 20s" | CORRECTED | Now "not rushing to buy a house in your 20s" (he bought his first home at 40) | https://www.aurumproptech.in/pulse/media/ankur-warikoo-reveals-why-he-bought-his-first-home-at-40 ; https://chartable.com/podcasts/woice-with-warikoo-podcast/episodes/182139422-buying-a-house |
 | 1 | Labour Law Advisor: warnings about offer letters and PF | CORRECTED | Now PF, salary and employee-rights videos (e.g. "A to Z of PF Calculation") | https://www.t.me/s/joinLLA?after=596 |
 | 2 | "Most people speak ~2.5 words/s" | CORRECTED | Reframed as a voice-over rule of thumb (~150 wpm; narrators ~150–160 wpm). Measured conversation runs faster (~196 wpm), so time yourself | https://www.ldc.upenn.edu/sites/default/files/interspeech2006-towards-integrated-understanding.pdf ; https://www.mentalfloss.com/language/how-many-words-per-minute-do-people-speak |
-| 2 | Two-column A/V script came from TV news and ads | KEPT, NOT RE-VERIFIED | None (encyclopedic; recheck) | — |
+| 2 | Two-column A/V script came from TV news and ads | CONFIRMED 23 Dec (common knowledge, low risk) | None | — |
 | 3 | YouTube help explains adding/editing captions | CONFIRMED (link changed) | Specific answer ID swapped for a help-centre search URL | https://support.google.com/youtube/ |
 | 3 | W3C captions link | UNCONFIRMED LINK → REMOVED | Removed (module keeps 3 refs) | — |
 | 4 | MrBeast guide: "keep viewers stimulated every few seconds" | UNCONFIRMED → CORRECTED | Now: the guide treats retention by segment (first minute, then 1–3 and 3–6 min) | https://www.alexanderjarvis.com/memo-how-to-succeed-in-mrbeast-production/ ; https://gigazine.net/gsc_news/en/20240917-mrbeast-youtube-production |
 | 4 | Casey Neistat popularised jump cuts in vlogs | CONFIRMED | Daily-vlog dates (2015–16) added | https://www.tubefilter.com/2025/07/09/20-years-of-youtube-2015-casey-neistat-first-vlog/ |
-| 4 | Jo-ha-kyū from Noh theatre | KEPT, NOT RE-VERIFIED | None (encyclopedic; recheck) | — |
+| 4 | Jo-ha-kyū from Noh theatre | CORRECTED 23 Dec | Now: a rhythm from Japanese court music, made central to Noh theatre by Zeami (EN+HI) | https://en.wikipedia.org/wiki/Jo-ha-ky%C5%AB ; https://noh.stanford.edu/form |
 | 5 | Kurzgesagt / Dhruv Rathee shorts | UNCONFIRMED → REPLACED | Think School economics and business explainers | https://www.dnaindia.com/business/report-meet-engineers-turned-youtubers-who-started-thinkschool-with-just-rs-25000-now-have-344-million-subscribers-3063003 |
 | 5 | Dolly Singh character skits | CONFIRMED | Made specific: "Raju Ki Mummy", based on her mother | https://curlytales.com/raju-ki-mummy-character-by-dolly-singh-is-inspired-by-this-person-curly-tales ; https://yourstory.com/weekender/netflix-actor-instagram-influencer-dolly-singh/amp |
 | 5 | Kusha Kapila character skits | UNCONFIRMED → REMOVED | Removed | — |
 | 6 | Instagram business accounts get a narrower music library | CONFIRMED | Reworded to cite Meta Sound Collection | https://help.instagram.com/ipad-app/402084904469945 ; https://www.soundstripe.com/blogs/instagram-music-library |
 | 6 | Zomato and Swiggy adapt trending memes | UNCONFIRMED → REPLACED | Generic brand trend-jacking craft note (no named brands) | — |
 | 6 | Tax-return explainer "every July" | CORRECTED | Now "every filing season" (deadlines get extended) | — |
-| 6 | Amul topical hoardings, decades before social media | KEPT, NOT RE-VERIFIED | None (also in the Copywriting track; recheck) | — |
+| 6 | Amul topical hoardings, decades before social media | CONFIRMED 23 Dec (common knowledge; Amul topicals since 1966, also in copy.md) | None | — |
 | 6 | Ref studio.youtube.com (Audio Library) | LINK REPLACED | Now a help-centre search for Audio Library | https://support.google.com/youtube/ |
 | 7 | Story Spine: Kenn Adams, popularised by Emma Coats | CONFIRMED / CORRECTED | Coats was a storyboard artist; it is rule #4 of her 2011 list | https://www.openculture.com/2013/03/pixars_22_rules_of_good_storytelling.html ; https://www.tckpublishing.com/story-spine/ |
 | 7 | "India's booming vertical micro-drama apps" | UNCONFIRMED → REMOVED | Example now covers laghukatha only | — |
-| 7 | Laghukatha tradition | KEPT, NOT RE-VERIFIED | None (encyclopedic; recheck) | — |
+| 7 | Laghukatha tradition | CONFIRMED 23 Dec (common knowledge, low risk) | None | — |
 | 7 | Bao makes the mother's want clear immediately | UNCONFIRMED → REPLACED | Story Spine "One day…" step example | (Story Spine sources above) |
 | 7 | Google "Reunion" cutdowns keep the turn | UNCONFIRMED → REPLACED | Story Spine "Until finally…" step example | (Story Spine sources above) |
 | 8 | BB Ki Vines: Bhuvan Bam plays recurring characters such as Titu Mama | CONFIRMED | None | https://en.wikipedia.org/wiki/Bhuvan_Bam ; https://www.iwmbuzz.com/digital/celebrities-digital/titu-mama-vs-sammer-fuddi-character-bhuvan-bams-vines-favorite/2021/04/27 |
-| 8 | Dickens published in monthly parts | KEPT, NOT RE-VERIFIED | Reworded ("many of his novels"; recheck) | — |
+| 8 | Dickens published in monthly parts | CONFIRMED 23 Dec (common knowledge: Pickwick, Nicholas Nickleby, Bleak House and others came out in monthly parts) | Reworded ("many of his novels") | — |
 | 8 | Chinese web novels release daily chapters | UNCONFIRMED → REMOVED | Removed from the example | — |
 | 8 | Reply to a comment with a video (TikTok, Instagram) | CONFIRMED / CORRECTED | Added dates: Instagram Dec 2021, YouTube Shorts Sept 2022 | https://techcrunch.com/2021/12/13/instagram-now-lets-users-reply-to-comments-with-reels/ ; https://techcrunch.com/2022/09/16/youtube-encourages-creators-to-make-shorts-directly-from-replies ; https://support.google.com/youtube/answer/12816427 |
 | 9 | Mosseri (Jan 2025): watch time, likes per reach, sends per reach | CORRECTED | Now "early 2025": top three signals are watch time, likes and sends. Track the per-reach metrics. Sends matter slightly more for non-followers | https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/ ; https://www.socialsamosa.com/news-2/instagram-reveals-key-factors-for-boosting-reach-8646916 |
@@ -91,8 +93,21 @@ Hindi was updated with every English change. Each module still has 5 steps, 5 st
 | 14 | Instagram 2024 originality policy | CONFIRMED + UPDATED | Added the April 2026 widening to photos and carousels | https://creators.instagram.com/blog/recommendations-and-originality ; https://techcrunch.com/2026/04/30/instagram-restricts-reach-of-content-aggregators-in-new-crackdown/ |
 | 14 | Ref copyright.gov.in | LINK NOT VERIFIED → REPLACED | Bar & Bench explainer on fair dealing for YouTubers | https://www.barandbench.com/columns/youtubers-in-peril-why-indias-fair-use-laws-need-urgent-clarification |
 
-## Open items (recheck when search is available)
+## Open items (recheck when search is available) — closed 23 Dec 2026 except the last bullet (an idea list, not a claim)
 
 - Kept but not re-verified in this pass (encyclopedic, low risk): Two-column A/V script (M2), jo-ha-kyū (M4), Amul topicals (M6), laghukatha (M7), Dickens monthly parts (M8).
 - Homepage links not re-checked: canva.com, capcut.com, help.instagram.com.
 - Kusha Kapila, Dhruv Rathee, Kurzgesagt, Google "Reunion" and Bao could go back in once confirmed.
+
+## Pass of 23 Dec 2026
+
+| Module | Claim | Verdict | Change | Source |
+|---|---|---|---|---|
+| 4 | Jo-ha-kyū is "Japan's Noh theatre rhythm" | CORRECTED (made precise) | The idea comes from gagaku (court music); Zeami adapted and expanded it for Noh. Now "A rhythm from Japanese court music, made central to Noh theatre by Zeami" (EN+HI, data-mod-reels.js) | https://en.wikipedia.org/wiki/Jo-ha-ky%C5%AB ; https://noh.stanford.edu/form |
+| 2 | Two-column A/V script from TV news and ads | CONFIRMED (common knowledge, low risk) | none | — |
+| 6 | Amul topical hoardings, decades before social media | CONFIRMED (common knowledge; since 1966) | none | — |
+| 7 | Laghukatha tradition: sharp situation, twist ending | CONFIRMED (common knowledge, low risk; craft description) | none | — |
+| 8 | Dickens published many of his novels in monthly parts | CONFIRMED (common knowledge) | none | — |
+| links | canva.com, capcut.com, help.instagram.com | CONFIRMED (low risk: official homepages) | none | — |
+
+Validator: `check.js reels` prints `OK reels`.

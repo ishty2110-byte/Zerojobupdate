@@ -533,6 +533,40 @@ h1 .kq-ico{width:.9em;height:.9em;vertical-align:-.1em;margin-right:.08em}
 .fbf input[type=text]{min-height:44px}
 .fbmod{margin:10px 0 0;text-align:right;font-size:.8rem}
 .fbmod a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+/* install the app, share my progress, tester trial (#/trial) */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kq-inst{margin-top:14px;border-left:4px solid var(--accent)}
+.isteps{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:10px}
+.istep{display:grid;grid-template-columns:30px 44px 1fr;gap:10px;align-items:center;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.isn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#0B1430;font-weight:700}
+.isi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#2F7BF6;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ist{font-size:.9rem;line-height:1.4;min-width:0}
+.ispill{display:inline-block;margin:4px 6px 0 0;padding:4px 10px;border-radius:10px;background:#fff;color:#111;font-weight:600;font-size:.85rem;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.iwarn{padding:10px 12px;border-radius:12px;border-left:4px solid var(--amber);background:var(--bg2);font-size:.9rem}
+.iother summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--accent);font-weight:600}
+.shname{display:flex;align-items:center;gap:8px;min-height:40px;margin:6px 0;color:var(--ink)}
+.shprev{margin:10px auto;max-width:300px;min-height:120px;display:grid;place-items:center}
+.shprev img{width:100%;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.5);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+@media (max-height:700px){.shprev{max-width:210px}}
+.shbtns{gap:8px;flex-wrap:wrap;justify-content:center}.shbtns .btn{min-height:44px}
+.tcard{margin-top:14px}.tform{margin-top:14px}
+.tday{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1.2}
+.tdots{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(2px,1vw,8px);margin-top:14px;max-width:560px}
+.tdot{aspect-ratio:1;max-width:34px;border-radius:50%;display:grid;place-items:center;font-size:clamp(.55rem,2.2vw,.75rem);font-weight:700;border:1.5px solid var(--line);color:var(--muted)}
+.tdot.done{background:var(--gold);border-color:#B8912F;color:#0B1430}
+.tdot.now{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px rgba(212,175,55,.25)}
+.tdot.miss{opacity:.55}
+.ttxt{font-size:1.05rem;margin:6px 0 12px}
+.tconsent ul{padding-left:1.2em;margin:6px 0 14px}.tconsent li{margin:6px 0}
+.tsent{color:var(--good)} .tlock{opacity:.85}
+.tq{border-radius:12px;padding:4px 0}.tq.tmiss{outline:2px solid var(--bad);outline-offset:4px}
+.tkey{margin:-4px 0 10px}
+.tform fieldset.off{opacity:.45}
+.tform .fbc{min-width:46px;justify-content:center}
+.tform label.tenonly{display:flex;align-items:center;gap:8px;min-height:40px;margin:4px 0;color:var(--ink)}
+.tform textarea{width:100%}
+.tpriv{margin-top:10px}
+#wbox .wtip{margin:8px 0 0}
 /* a page whose content is still loading (first visit only) */
 .kq-loading .kq-ld,.kq-loadfail p{color:var(--accent)}
 .kq-ld i{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--gold);margin-right:.5em;vertical-align:middle;animation:kqLd .9s ease-in-out infinite alternate}
@@ -577,6 +611,18 @@ h1 .kq-ico{width:.9em;height:.9em;vertical-align:-.1em;margin-right:.08em}
 <form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
  <input name="bot-field"> <input name="kind"> <input name="rating"> <textarea name="message"></textarea> <input name="page">
  <input name="lang"> <input name="device"> <input name="app-version"> <input name="contact"> <input name="fid">
+</form>
+<!-- Netlify Forms: hidden copies of the two tester-trial forms (#/trial); every field app.js posts is listed -->
+<form name="trial-checkin" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+ <input name="bot-field"> <input name="code"> <input name="day"> <input name="opened"> <input name="minutes"> <input name="did">
+ <textarea name="confusing"></textarea> <input name="mood"> <input name="lang"> <input name="device"> <input name="app-version"> <input name="fid">
+</form>
+<form name="trial-survey" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+ <input name="bot-field"> <input name="code"> <input name="sus1"> <input name="sus2"> <input name="sus3"> <input name="sus4"> <input name="sus5">
+ <input name="sus6"> <input name="sus7"> <input name="sus8"> <input name="sus9"> <input name="sus10"> <input name="feels_like_me">
+ <input name="hindi_clear"> <input name="hindi_natural"> <textarea name="most_useful"></textarea> <textarea name="most_confusing"></textarea>
+ <textarea name="wrong_fact"></textarea> <input name="recommend"> <input name="pay"> <input name="price"> <input name="lang"> <input name="device">
+ <input name="app-version"> <input name="fid">
 </form>
 </body>
 </html>

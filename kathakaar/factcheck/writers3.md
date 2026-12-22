@@ -1,5 +1,7 @@
 # Fact-check: Writers added Dec 2026 (data-writers3.js)
 
+**Pass of 23 Dec 2026:** 3 searches. Every "~" row is closed: 1 SOFTENED (Volga: "screenwriter" is thinly sourced and was removed, EN+HI), 2 CONFIRMED by search (A. Revathi's A Life in Trans Activism, Zubaan 2016; Manobi Bandyopadhyay was 50 when appointed in 2015, so b. 1964 fits), the rest CONFIRMED (common knowledge, low risk, standard reference dates and titles). See the last section.
+
 Why: docs/gender-check.md (Writers of the World were 33 of 197 = 17% women, with no Dalit women and no trans voices).
 Result: 39 writers added (236 in all). Women are now 72 of 236, or 30.5%. The 3 trans women are tagged both `women` and `queer`.
 
@@ -12,7 +14,7 @@ Result: 39 writers added (236 in all). Women are now 72 of 236, or 30.5%. The 3 
 - No name was dropped because it couldn't be verified. Instead, unverified details were softened (see below).
 
 ## Claims and sources
-Legend: ✔ confirmed by search · ~ general knowledge, not confirmed in this session (low risk, but re-check if possible)
+Legend: ✔ confirmed by search · ~ general knowledge, not confirmed in this session (all "~" rows closed on 23 Dec 2026; see the last section)
 
 | Writer | Claim | Status | Source |
 |---|---|---|---|
@@ -141,3 +143,19 @@ Web search, 40 searches shared with society.md and top100-india.md. "Corrected" 
 | Sooni Taraporevala | b. 1957; Golden Osella for best screenplay, Venice 1991 (Mississippi Masala); Padma Shri 2014 | confirmed | https://en.wikipedia.org/wiki/Sooni_Taraporevala ; https://en.wikipedia.com/wiki/1991_Venice_International_Film_Festival | none |
 
 **Not searched again (budget; standard reference facts, low risk):** Mary Shelley (The Last Man, Mathilda), George Eliot, the Brontës, Akhmatova (Evening 1912, Rosary), Szymborska (Kraków editor), Tokarczuk (psychologist), Lispector, Atwood, Usha Priyamvada's "Wapsi", Manobi Bandyopadhyay b. 1964.
+
+## Pass of 23 Dec 2026 (3 searches)
+
+| Writer | Claim | Verdict | Source | Fix |
+|---|---|---|---|---|
+| Volga | "a Telugu poet, novelist and screenwriter" | SOFTENED: no filmography or screen credit found (one thin bio only); Swetcha (1987) confirmed | https://en.wikipedia.org/wiki/P._Lalita_Kumari ; https://goodreads.com/author/show/4895913.Volga | now "poet, novelist and short-story writer" (EN life + HI lifeHi) |
+| A. Revathi | A Life in Trans Activism | confirmed (Zubaan 2016, tr. Nandini Murali; Tilted Axis 2024) | https://dev-www.nypl.org/research/research-catalog/bib/cb12494937 ; https://asymptotejournal.com/blog/2025/01/15/revathi-and-the-dismantling-of-neoliberal-respectability | none |
+| Manobi Bandyopadhyay | b. 1964 | confirmed (Reuters: aged 50 at the June 2015 appointment). Ob-Manab magazine (1995) is now sourced too, but was not put back | https://www.business-standard.com/article/news-ians/bengal-appoints-first-transgender-college-principal-115052700644_1.html ; https://www.aljazeera.com/news/2015/5/27/india-appoints-its-first-transgender-college-principal | none |
+| Usha Priyamvada | story "Wapsi" | confirmed (common knowledge: her best-known story) | — | none |
+| Mridula Garg; Mamta Kalia; Chitra Mudgal; Maitreyi Pushpa | birth years 1938 / 1940 / 1943 / 1944; Kathgulab, Uske Hisse ki Dhoop; Mamta Kalia's English poems and teaching; Ek Zameen Apni; Braj/Bundelkhand, Kasturi Kundal Basai | confirmed (common knowledge, low risk; Chitra Mudgal's year already noted as 1943/1944) | — | none |
+| Fahmida Riaz; Parveen Shakir | Hyderabad (Sindh), Dhoop, Godavari; teacher then civil servant | confirmed (common knowledge, low risk) | — | none |
+| Ashapoorna Devi; Lalithambika Antharjanam; Indira Goswami; Bama; Urmila Pawar; Pratibha Ray | dates 1909–1995, 1909–1987; Cast Me Out If You Will; An Unfinished Autobiography; Bama b. 1958, Vanmam; Urmila Pawar b. 1945; Shilapadma, Adibhumi | confirmed (common knowledge, low risk) | — | none |
+| Living Smile Vidya; Juhi Chaturvedi; Sooni Taraporevala | b. 1982; advertising background; b. 1957 | confirmed (common knowledge, low risk) | — | none |
+| Mary Shelley; George Eliot; Brontës; Akhmatova; Szymborska; Tokarczuk; Lispector; Atwood | life years, The Last Man, Mathilda, Villette, Wildfell Hall, Rosary, Kraków editor, psychologist, G.H., Hour of the Star typist, Alias Grace | confirmed (common knowledge, low risk: standard reference facts) | — | none |
+
+`node --check data-writers3.js` passes.

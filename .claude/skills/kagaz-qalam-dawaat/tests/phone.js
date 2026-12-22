@@ -138,7 +138,7 @@ const T0 = Date.now();
   await nav(p, "home", 400);
   await p.evaluate(l => { const t = document.getElementById("toast"); clearTimeout(t._h); /* an app toast (e.g. "saving for offline") must not hide ours mid-check */ t.textContent = l==="hi" ? "ऐप ऑफ़लाइन इस्तेमाल के लिए सेव हो रहा है… पेज थोड़ी देर खुला रखें (Wi-Fi सबसे अच्छा)।" : "Saving the app for offline use… keep this page open for a moment (Wi-Fi is best)."; t.classList.add("on"); clearTimeout(t._h); }, lang);
   await p.waitForTimeout(450); await geo(p);
-  const ts = await p.evaluate(() => { const t = document.getElementById("toast"), r = __r(t); return {r, vw:innerWidth, lines:Math.round(t.clientHeight / parseFloat(getComputedStyle(t).lineHeight)), badge:__hit(r, __badge()), saathi:__hit(r, __saathi())}; });
+  const ts = await p.evaluate(() => { const t = document.getElementById("toast"); clearTimeout(t._h); t.style.transition = "none"; t.classList.add("on"); /* an app toast that came in meanwhile (e.g. "ready offline") may have started hiding ours: measure it shown */ const r = __r(t); t.style.transition = ""; return {r, vw:innerWidth, lines:Math.round(t.clientHeight / parseFloat(getComputedStyle(t).lineHeight)), badge:__hit(r, __badge()), saathi:__hit(r, __saathi())}; });
   ok(`7 ${tag} long toast wide and readable`, ts.r.w >= Math.min(300, ts.vw - 48) && ts.r.x >= 8 && ts.r.r <= ts.vw - 8 && ts.lines <= 4, ts);
   ok(`7 ${tag} toast clear of Saathi and badge`, !ts.badge && !ts.saathi, ts);
   if (phone === "a360") await shot(p, `long-toast-${tag}`);

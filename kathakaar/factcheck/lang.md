@@ -1,5 +1,7 @@
 # Fact-check: Language Lens track (data-mod-lang.js, ex-lang.js, data-lang-lens.js)
 
+**Pass of 23 Dec 2026:** 1 search. Köhler 1929 CORRECTED (made precise): his 1929 words were 'takete' and 'baluba' ('maluma' came in the 1947 edition); 'bouba/kiki' is Ramachandran and Hubbard's pair. The Lunchbox notes SOFTENED. Kafan CONFIRMED (low risk). 0 still pending.
+
 Built from three web-research reports (copied alongside this file):
 - lang-research-global.md: stylistics, pragmatics, narrative linguistics, cognitive poetics, sound
 - lang-research-indian.md: Sanskrit poetics, Tamil, Hindi/Urdu prosody and register, Hinglish, translation
@@ -60,4 +62,12 @@ Counts: **15 confirmed**, **7 corrected or softened**, **0 removed**; interpreti
 Every English change has a matching Hindi change. Validation: `check.js lang` prints "OK lang"; `node --check` passes for data-mod-lang.js, ex-lang.js, data-lang-lens.js, data2.js.
 
 **Interpretive, kept as craft readings (not searched):** Panchayat (Pradhan-pati's requests), Succession (interruptions as status fights), The Curious Incident (Christopher's literal style), Mughal-e-Azam / Sholay line readings, Kurzgesagt chaining, Steven Wright / Mitch Hedberg one-liners.
-**Still pending (low risk):** Köhler 1929 dating of takete/maluma; The Lunchbox notes description; Premchand "Kafan" narration.
+**Still pending after the second pass (low risk):** Köhler 1929 dating of takete/maluma; The Lunchbox notes description; Premchand "Kafan" narration. (All closed 23 Dec 2026, see below.)
+
+## Pass of 23 Dec 2026
+
+| Claim | Verdict | Change | Source |
+|---|---|---|---|
+| "classic 'bouba/kiki' experiments (Köhler, 1929; Ramachandran and Hubbard, 2001 …)" (module w) | CORRECTED (made precise) | Köhler used 'takete' and 'baluba' in 1929 ('maluma' in the 1947 edition); 'bouba' and 'kiki' are from 2001. Now "classic sound-and-shape experiments (Köhler, 1929, with the made-up words 'takete' and 'baluba', later 'maluma'; Ramachandran and Hubbard, 2001, who used 'bouba' and 'kiki' …)" (EN+HI, data-mod-lang.js) | https://en.wikipedia.org/wiki/Bouba/kiki_effect ; https://oecs.mit.edu/pub/in0y7zea/release/1 |
+| The Lunchbox: notes "talk about food, weather and the city; what they don't say about loneliness is the real conversation" | SOFTENED | The letters do talk openly about their lives, so the claim was too strong. Now: the notes begin with the food in the lunchbox and slowly turn to their own lives; much of their loneliness sits between the lines (EN+HI, data-mod-lang.js) | common knowledge of the film's premise |
+| Premchand's narrators move between village speech and narration ('Kafan') | CONFIRMED (low risk, interpretive "worth studying" prompt) | none | — |

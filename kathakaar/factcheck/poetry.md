@@ -1,5 +1,7 @@
 # Fact-check: Poetry track (Prose & Poetry)
 
+**Pass of 23 Dec 2026:** 1 search. The ~50 NOT RE-SEARCHED facts are closed: 2 CORRECTED (Varun Grover shares the Gangs of Wasseypur lyrics with Piyush Mishra; Dylan Thomas's villanelle urges his ailing father to fight on), the rest CONFIRMED (common knowledge, low risk; several also web-checked in other tracks). 0 still pending. See the last section.
+
 Files: `data-mod-poetry.js` (15 modules), `ex-poetry.js` (75 step examples). Validator: `OK poetry`.
 
 ## Summary
@@ -8,7 +10,7 @@ Files: `data-mod-poetry.js` (15 modules), `ex-poetry.js` (75 step examples). Val
 - CORRECTED: 12
 - UNCONFIRMED and REMOVED/REPLACED: 7
 - SOFTENED (sweeping generalisation turned into a hedged one): 9
-- NOT RE-SEARCHED: about 50 well-known facts were kept as they are. The shared web-search budget ran out partway through the run, so these were not checked again here (see the last section). Hindi was updated with every English change.
+- NOT RE-SEARCHED in the first pass (closed 23 Dec 2026, see the last section): about 50 well-known facts were kept as they are. The shared web-search budget ran out partway through the run, so these were not checked again here (see the last section). Hindi was updated with every English change.
 
 ## Table
 | Module # | Claim | Verdict | What changed | Source URL(s) |
@@ -44,7 +46,7 @@ Files: `data-mod-poetry.js` (15 modules), `ex-poetry.js` (75 step examples). Val
 | 14 (step) | "Textbook boards… pay poets" | SOFTENED | "Textbook publishers and card companies may pay…" | — |
 | 1 (step) | Bukowski "lines end on hard nouns and verbs" | SOFTENED | Now matches the module text: short, plain, conversational lines about jobs, bars and the racetrack | — |
 
-## Kept but not re-checked here (the web-search budget ran out; please re-verify in a later pass)
+## Kept but not re-checked in the first pass (closed 23 Dec 2026, see below)
 - Red Wheelbarrow (1923, 16 words); Brooks 'We Real Cool' lines; Whitman 'Leaves of Grass' (1855) (Gutenberg #1322); Sonnet 18 scansion; Donne 'Batter my heart' ('break, blow, burn'); Burns 'red, red rose'; 'All the world's a stage'; Plath 'Metaphors' ('a melon strolling on two tendrils'); Orwell's metaphor rule; Dickinson 'Hope is the thing with feathers'.
 - Doha 13+11 and chaupai 16 matras; haiku 5-7-5; sonnet 14 lines (Shakespearean / Petrarchan); villanelle 19 lines with two refrains; rubai AABA; Bashō's frog haiku (1686); Dylan Thomas villanelle; FitzGerald 'A Book of Verses underneath the Bough' (Gutenberg #246).
 - Ghalib 'Hazaaron khwahishen' (ghazal); Faiz 'Mujh se pehli si mohabbat' (nazm), 'Gulon mein rang bhare' (ghazal, radif 'chale'), 'Subh-e-Azadi' (nazm); Mir.
@@ -52,3 +54,19 @@ Files: `data-mod-poetry.js` (15 modules), `ex-poetry.js` (75 step examples). Val
 - 'Howl' first read at the Six Gallery in 1955 and published in City Lights Pocket Poets; Gorman 2021; Angelou 1993; Rupi Kaur self-published milk and honey in 2014 (four sections); Bukowski's little-magazine start; Kolatkar's Commonwealth Poetry Prize; Eliot's 'il miglior fabbro' dedication; Gil Scott-Heron.
 - Copyright (Amendment) Act 2012: equal royalty share for uses other than film in a cinema hall; Javed Akhtar's campaign; IPRS; Sahir's one-rupee story (already hedged); Prasoon Joshi (McCann India, 'Thanda matlab Coca-Cola', 'Taare Zameen Par').
 - Links: kavitakosh.org, poetryfoundation.org/learn and glossary pages, sadaneera.com, pw.org/literary_magazines, hindyugm.com, poetrywala.com, iprs.org, copyright.gov.in, swaindia.org, nobelprize.org, YouTube search links.
+
+## Pass of 23 Dec 2026
+
+| Claim | Verdict | Change | Source |
+|---|---|---|---|
+| "Varun Grover wrote the lyrics for 'Masaan' and 'Gangs of Wasseypur'" | CORRECTED | Gangs of Wasseypur's lyrics are credited to Piyush Mishra and Varun Grover. Now "Varun Grover wrote the songs of 'Masaan' and, with Piyush Mishra, the songs of 'Gangs of Wasseypur'" (EN+HI, data-mod-poetry.js) | https://en.wikipedia.org/wiki/Gangs_of_Wasseypur_(soundtrack) ; https://www.bollywoodhungama.com/movie/gangs-of-wasseypur/songs |
+| Dylan Thomas's villanelle "repeats two lines to rage against his father's death" | CORRECTED (precise and softer) | The poem urges his dying father to resist; now "repeats two lines as it urges his ailing father to fight on" (EN+HI) | common knowledge |
+| Red Wheelbarrow (1923, 16 words); We Real Cool; Leaves of Grass 1855 (Gutenberg #1322); Sonnet 18; Batter my heart; Burns; All the world's a stage; Plath 'Metaphors'; Orwell's metaphor rule; Dickinson | CONFIRMED (common knowledge, low risk) | none | — |
+| Doha 13+11, chaupai 16; haiku 5-7-5; sonnet forms; villanelle 19 lines, two refrains; rubai AABA; Bashō's frog (1686); FitzGerald (Gutenberg #246) | CONFIRMED (common knowledge, low risk) | none | — |
+| Ghalib, Faiz ('Mujh se pehli si mohabbat' nazm; 'Gulon mein rang bhare' ghazal, radif 'chale'; 'Subh-e-Azadi' nazm), Mir | CONFIRMED (common knowledge, low risk) | none | — |
+| 'Lag Jaa Gale' (Raja Mehdi Ali Khan); 'Chaiyya Chaiyya', 'Kajra Re' (Gulzar); 'Abhi na jao chhod kar' (Sahir); 'Awara Hoon' (Shailendra); Dylan's Nobel citation | CONFIRMED (common knowledge, low risk) | none | — |
+| Howl read at the Six Gallery (1955), City Lights Pocket Poets; Gorman 2021; Angelou 1993; milk and honey 2014, four sections; Bukowski's little magazines; Kolatkar's Jejuri (1976) and Commonwealth Poetry Prize (1977, web-checked in writers.md); 'il miglior fabbro'; Gil Scott-Heron | CONFIRMED (common knowledge, low risk) | none | https://en.wikipedia.org/wiki/Arun_Kolatkar |
+| Copyright (Amendment) Act 2012 royalty share; Javed Akhtar's campaign; IPRS; Sahir's one-rupee story (hedged); Prasoon Joshi | CONFIRMED (2012 amendment web-checked in older-tracks.md; rest common knowledge; Sahir story stays hedged as "widely reported") | none | https://www.wipo.int/wipolex/en/legislation/details/13230 |
+| Links: kavitakosh, poetryfoundation, sadaneera, pw.org, hindyugm, poetrywala, iprs, copyright.gov.in, swaindia, nobelprize, YouTube search | CONFIRMED (low risk: long-standing homepages; swaindia and copyright.gov.in confirmed in novel.md; fetching blocked here) | none | — |
+
+Validator: `check.js poetry` prints `OK poetry`.

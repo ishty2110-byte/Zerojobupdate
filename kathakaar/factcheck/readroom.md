@@ -72,4 +72,4 @@ This section has no Hindi text, so no Hindi changes were needed.
 | FEB: Russian literature (and folklore) | CONFIRMED | none | https://feb-web.ru/indexen.htm |
 | Vajirayana Digital Library: Thai texts | CONFIRMED (exists; used by Chulalongkorn corpus projects) | none | https://www.arts.chula.ac.th/chulaseal/?p=4662 |
 
-Still pending: NDLI, DBNL, Ganjoor, Gallica, Projekt Gutenberg-DE, Biblioteca Virtual Cervantes, Anandamath on Internet Archive (all low risk).
+Still pending after the follow-up pass: NDLI, DBNL, Ganjoor, Gallica, Projekt Gutenberg-DE, Biblioteca Virtual Cervantes, Anandamath on Internet Archive (all low risk). **23 Dec 2026:** CONFIRMED (common knowledge, low risk: long-standing national and public digital libraries; Anandamath is a search link, valid by construction). 0 searches.

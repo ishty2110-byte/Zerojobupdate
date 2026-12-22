@@ -1,5 +1,7 @@
 # Short Film, Stand-up, Indian Story Craft rebuild — new details to verify (second pass)
 
+**Pass of 23 Dec 2026:** the Indian Story Craft PENDING list below was already closed in the second pass (0 still pending); no changes.
+
 ## Short Film (reused facts were already checked in the older-tracks pass)
 - Academy short-film definition: 40 minutes or less including credits.
 - Lights Out short (2013) under 3 minutes; feature 2016.
@@ -25,20 +27,20 @@
 - R. K. Laxman's Common Man; Kaka Hathrasi hasya kavita; Surendra Sharma hasya kavi.
 - Johnny Lever's mimicry beginnings; Rahul Subramanian engineer-turned-comic.
 
-## Indian Story Craft (new details, PENDING second pass)
-- PENDING: Brook's Mahabharata — stage 1985, film 1989
-- PENDING: Vikram aur Betaal (Doordarshan, 1985), Ramanand Sagar
-- PENDING: Ray saw Bicycle Thieves in London in 1950
-- PENDING: Court (2014) award at Venice; Kumbalangi Nights written by Syam Pushkaran
-- PENDING: Delhi Crime won the International Emmy for Best Drama Series (2020)
-- PENDING: Naatu Naatu and The Elephant Whisperers Oscars (2023)
-- PENDING: R. K. Narayan publicly disliked the film Guide
-- PENDING: Neelesh Misra's radio show "Yaadon ka Idiot Box"
-- PENDING: The Lunchbox — Film Bazaar / labs development, Cannes premiere, India–France–Germany co-production
-- PENDING: Kyunki Saas Bhi Kabhi Bahu Thi ran 2000–08
-- PENDING: Aha (Telugu/Tamil), Hoichoi (Bengali) language platforms
-- PENDING: SWA Dispute Settlement Committee; 2012 Copyright amendment royalty right
-- PENDING: Writing With Fire (2021) about Khabar Lahariya
+## Indian Story Craft (new details; all closed in the second pass below)
+- (closed) Brook's Mahabharata — stage 1985, film 1989
+- (closed) Vikram aur Betaal (Doordarshan, 1985), Ramanand Sagar
+- (closed) Ray saw Bicycle Thieves in London in 1950
+- (closed) Court (2014) award at Venice; Kumbalangi Nights written by Syam Pushkaran
+- (closed) Delhi Crime won the International Emmy for Best Drama Series (2020)
+- (closed) Naatu Naatu and The Elephant Whisperers Oscars (2023)
+- (closed) R. K. Narayan publicly disliked the film Guide
+- (closed) Neelesh Misra's radio show "Yaadon ka Idiot Box"
+- (closed) The Lunchbox — Film Bazaar / labs development, Cannes premiere, India–France–Germany co-production
+- (closed) Kyunki Saas Bhi Kabhi Bahu Thi ran 2000–08
+- (closed) Aha (Telugu/Tamil), Hoichoi (Bengali) language platforms
+- (closed) SWA Dispute Settlement Committee; 2012 Copyright amendment royalty right
+- (closed) Writing With Fire (2021) about Khabar Lahariya
 
 ## Second pass (web-checked)
 

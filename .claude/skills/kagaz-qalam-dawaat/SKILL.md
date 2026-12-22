@@ -107,7 +107,23 @@ World, `docs/top100/*.json` → `build_top100.py` → `data-top100.js`; `v:"src"
 `toolkit` in data3.js), talks/podcasts, badges, backup import/export + backup nudge, feedback page (`#/feedback`: built-in form posted to
 Netlify Forms, form name `feedback`, form detection enabled on the site; submissions in the Netlify dashboard → Forms;
 offline queue `kq.fbq`; hidden static copy of the form before `</body>` in index.html must list every field; Netlify also
-stores IP and user agent with each submission; copy fallback, and the only option in the offline file), Grammar check in the Writing Desk
+stores IP and user agent with each submission; copy fallback, and the only option in the offline file; queue entries carry
+`form` (none = "feedback"), capped per form by `FBCAP`), **Install the app** (`beforeinstallprompt` kept in `BIP` for our button in Settings, Home
+card `#instCard` at most one session a day, never before the welcome box or when installed (standalone / `S.installedAt`), "Not now" hides it
+for the day and never after 5; iPhone Safari → illustrated Share → Add to Home Screen → Add steps, iPhone Chrome/Firefox → "open in Safari
+first", Android without the prompt → menu ⋮ → Add to Home screen / Install app; `appinstalled` → thank-you toast), **Share my progress**
+(`shareProgress()`: a 1080x1350 PNG drawn on a canvas, night theme + `img/logo-emblem.jpg`, first name optional, tester code, level, XP,
+streak, modules per started track with level, Compass type; Hindi when the app is Hindi, waits for the fonts; Web Share with the file, else
+Download, plus "Copy as text"; `shareData()` is the ONLY thing it reads: never desk, exercises, beats, plan, sprints or backups; buttons on
+Home, Settings, Trial), **Tester trial** (`#/trial`, `data-trial.js` loaded on that page only: `KK.trial.days` [en,hi,min] x14,
+`checkin`, `sus`, `extra` (question texts shared word for word with `docs/trial-kit/`), `pay`. Personal link `#/trial?code=P07`
+(/^P\d{2}$/, not P00) sets `S.trial = {code, start}` (start never overwritten, a different code asks first; also Settings → Tester code);
+menu entry only when `S.trial` exists; consent box first (`S.trial.consent`); Day N of 14 from the start date, task + Done (+5 XP once),
+14 dots, daily check-in → Netlify form `trial-checkin` (code, day, opened, minutes, did, confusing, mood, lang, device, app-version, fid;
+one per day, editable, a queued copy of the same day is replaced; +5 XP once a day), final survey from day 12 → `trial-survey` (code,
+sus1–sus10, feels_like_me, hindi_clear, hindi_natural ("english-only"), most_useful, most_confusing, wrong_fact, recommend 0–10, pay,
+price, lang, device, app-version, fid; no score shown; +30 XP once). Hidden copies of both forms before `</body>`; privacy line under
+both; offline file → Copy my answers), Grammar check in the Writing Desk
 (`data-grammar.js`: origins, hiErrors, enErrors — precision over coverage, test for false alarms), sound & vibration
 (effects are WebAudio synth retuned to the theme key, D mixolydian; `FX()` = music/sound/haptic/vol; `sfx("tap"|"page"|"xp"|"level"|"ok"|"no"|"intro")`), page-turn
 leaf (`pageTurn()`), first-load splash in index.html (theme + language painted before load).
@@ -130,6 +146,10 @@ Serve: `cd kathakaar && python3 -m http.server 8765 &` then, from `.claude/skill
 - `node sfx.js`: tap notes and page-turn phrases from the sprite
 - `node phone.js`: phone fixes (quiz shuffle, Saathi hidden under pop-ups, badge corner kept clear, pinned top bar, Back closes pop-ups, next-module card, toasts, tap targets, 320 px, landscape, Hindi opening, keyboard, .ics folding, Hindi search variants) on emulated phones
 - `node feedback.js`: the feedback page (63+ checks)
+- `node trial.js`: tester trial, install button, share card (137 checks): hidden forms, lazy data-trial.js, personal link / code change /
+  bad code, consent, day maths on a fake clock, check-in + survey POST bodies (page.route), survey locked before day 12, offline queue →
+  sent once, old feedback entries, install prompt / iPhone / iPhone Chrome / Android / standalone / Home card once a day, share PNG en+hi
+  with a Writing Desk marker that must never appear, Web Share, 3 phones x 2 languages, offline single file
 - `node perf.js`: first-visit timings on slow 4G (via `perfserve.py`: one shared 1.6 Mbps pipe, 150 ms, plain and gzip) + cold-cache deep link,
   search, every route en/hi, background warm-up then every route offline, single file from file://. `OLD_DIR=<old kathakaar> node perf.js`
   adds before/after timings and the upgrade test (`git archive <commit> kathakaar | tar -x -C /tmp/old`); `PERF_ONLY=1` / `CHECKS_ONLY=1`.
@@ -176,7 +196,8 @@ keep our own buttons, toasts and "tap to skip" out of that corner. Quiz options 
 `docs/human-trial-plan.md`, `docs/grammar-lens-design.md`, `docs/society/` (evidence bank + outline).
 
 ## Open items (as of Dec 2026)
-- Feedback recipient (WhatsApp number / email / Google Form) from the user, then human trial (8–15 people, 2 weeks).
+- Human trial (≈12 people, 2 weeks): app side built (`#/trial`, Netlify forms `trial-checkin` / `trial-survey`, check the Forms
+  dashboard shows both after the first deploy); testers get `…/#/trial?code=P01`…`P99`.
 - Top-100 work titles and Arabic work titles in Hindi; some Rekhta `?lang=hi` links not individually opened.
 - First visit on slow 4G: done (lazy loading). The welcome box still waits for the 6.4 s opening unless the user taps (≈8.8 s vs 2.5 s).
 - Exact-time push notifications need a server (Netlify scheduled functions + web-push); suggested WhatsApp Channel.
