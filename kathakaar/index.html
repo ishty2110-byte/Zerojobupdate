@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B1430">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="icon" href="img/kqd-fav-64.png" type="image/png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/kqd-apple-180.png">
 <style>
 :root{
@@ -237,7 +237,8 @@ table{border-collapse:collapse;width:100%} td,th{padding:8px;border-bottom:1px s
 .kq-emblem.dip img{animation:kqDip .45s ease}
 @keyframes kqDip{40%{transform:scale(1.025)}}
 .kq-emblem.flash .kq-glow{animation:kqIgnite .7s ease-out}
-.brand .kq-icon{border-radius:10px;border:1px solid rgba(212,175,55,.6)}
+.brand .kq-icon{border-radius:12px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(212,175,55,.25))}
+.brand .kq-icon.kq-mark-a{border-radius:50%}
 .story-card .kq-full{width:180px;border-radius:14px;display:block}
 @media (max-width:560px){.story-card .row{flex-wrap:wrap!important}.story-card .kq-full{width:100%}}
 
@@ -259,8 +260,18 @@ table{border-collapse:collapse;width:100%} td,th{padding:8px;border-bottom:1px s
 @keyframes kqFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ---------- page turn between views ---------- */
-main.turn{animation:kqTurn .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes kqTurn{from{opacity:0;transform:perspective(1400px) rotateY(-9deg) translateX(18px);transform-origin:left center}to{opacity:1;transform:none}}
+main.turn{animation:kqTurn .62s cubic-bezier(.3,.6,.2,1)}
+@keyframes kqTurn{0%{opacity:.25;transform:translateX(10px)}45%{opacity:.6}100%{opacity:1;transform:none}}
+/* page-turn leaf */
+.kq-leaf{position:fixed;z-index:60;pointer-events:none;perspective:2200px}
+.kq-leaf-face{position:absolute;inset:0;transform-origin:left center;border-radius:0 14px 14px 0;
+ background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 6%),repeating-linear-gradient(180deg,transparent 0 31px,rgba(212,175,55,.08) 31px 32px),linear-gradient(100deg,#1a2756,#13204a 60%,#0f1a3f);
+ box-shadow:inset -40px 0 60px -30px rgba(0,0,0,.5),0 0 0 1px rgba(212,175,55,.25);animation:kqLeaf .72s cubic-bezier(.45,.05,.3,1) forwards}
+[data-theme="light"] .kq-leaf-face{background:linear-gradient(90deg,rgba(0,0,0,.1),transparent 6%),repeating-linear-gradient(180deg,transparent 0 31px,rgba(120,90,30,.08) 31px 32px),linear-gradient(100deg,#fbf3df,#f3e6c6 60%,#eadab3);box-shadow:inset -40px 0 60px -30px rgba(90,60,10,.35),0 0 0 1px rgba(160,120,40,.25)}
+.kq-leaf-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 55%);opacity:0;animation:kqShade .72s ease-out forwards}
+@keyframes kqLeaf{0%{transform:rotateY(0deg);opacity:1;filter:brightness(1)}55%{filter:brightness(1.25)}85%{opacity:.9}100%{transform:rotateY(-105deg);opacity:0;filter:brightness(.7)}}
+@keyframes kqShade{0%{opacity:0}40%{opacity:.8}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.kq-leaf{display:none}}
 
 /* ---------- ink drops, sparks, scroll ---------- */
 .kq-drop{position:fixed;z-index:90;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);box-shadow:0 0 10px #F6DC8C;animation:kqDrop .55s ease-in forwards}

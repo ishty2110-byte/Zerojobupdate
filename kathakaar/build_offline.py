@@ -7,7 +7,7 @@ for js in ("data.js", "data2.js", "data3.js", "data-modules.js", "data-mod-story
 html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', "")
 html = html.replace('<link rel="stylesheet" href="fonts/fonts.css">\n', "")  # single file uses device fonts to stay small
 import base64
-for name, mime in (("img/logo-emblem.jpg","image/jpeg"),("img/logo-full.jpg","image/jpeg"),("img/icon-192.jpg","image/jpeg"),("img/icon-64.png","image/png"),("img/icon-192.png","image/png")):
+for name, mime in (("img/logo-emblem.jpg","image/jpeg"),("img/logo-full.jpg","image/jpeg"),("img/icon-192.jpg","image/jpeg"),("img/icon-64.png","image/png"),("img/icon-192.png","image/png"),("img/kqd-mark-a.png","image/png"),("img/kqd-mark-b.png","image/png"),("img/kqd-mark-c.png","image/png"),("img/kqd-fav-64.png","image/png")):
     uri = f"data:{mime};base64," + base64.b64encode((d / name).read_bytes()).decode()
     html = html.replace(name, uri)
 (d / "KagazQalamDawaat-offline.html").write_text(html)

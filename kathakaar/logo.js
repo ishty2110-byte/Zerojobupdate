@@ -10,5 +10,9 @@ KK.emblem = function(o){
   return `<div class="kq-emblem ${o.cls||""}"><img src="img/logo-emblem.jpg" alt="Kagaz Qalam Dawaat emblem: a gold pen nib rising from an open book under a night sky" draggable="false">
   <i class="kq-glow"></i><i class="kq-shine"></i>${SPARKS.slice(0,n).map((s,i)=>`<i class="kq-sp" style="left:${s[0]}%;top:${s[1]}%;--d:${(i*.41)%2.6}s"></i>`).join("")}</div>`;
 };
-KK.icon = `<img class="kq-icon" src="img/icon-192.jpg" alt="" aria-hidden="true">`;
+/* small in-app mark: a gold seal cut from the user's own logo (a = seal, b = tile, c = arch; chosen in Settings) */
+KK.marks = {a:["Gold seal","सुनहरी मोहर"], b:["Royal tile","शाही टाइल"], c:["Arch window","मेहराब"]};
+KK.markSrc = {a:"img/kqd-mark-a.png", b:"img/kqd-mark-b.png", c:"img/kqd-mark-c.png"}; /* literal paths so the offline build can inline them */
+KK.iconOf = k => { k = KK.marks[k] ? k : "a"; return `<img class="kq-icon kq-mark-${k}" src="${KK.markSrc[k]}" alt="" aria-hidden="true">`; };
+KK.icon = KK.iconOf("a");
 })();

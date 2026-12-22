@@ -93,7 +93,7 @@ const NAV = [
  ["Explore", [["library","📚","Library: Books & Videos"],["works","⭐","Must-Study Works"]]],
  ["Research", [["methods","🧭","Methods Atlas"],["readroom","📖","Read & Watch Room"],["history","⏳","History of Storytelling"],["writers","🌏","Writers of the World"],["top100","🌐","Top 100 Translated Writers"],["arabic","🌙","Arabic Storytelling"],["advice","💡","Do's & Don'ts"]]],
  ["Grow", [["money","💰","Money Desk"],["forms","🖋️","Forms Academy"],["guides","🗺️","Career & Craft Guides"],["talks","🎙️","Conferences, Lectures & Podcasts"]]],
- ["You", [["sparks","✨","Daily Sparks"],["me","👤","Portfolio & Settings"]]]
+ ["You", [["sparks","✨","Daily Sparks"],["me","👤","Portfolio & Settings"],["feedback","💬","Send feedback"]]]
 ];
 function renderNav(){
   const r = route();
@@ -129,8 +129,8 @@ function go(){
   if (r.startsWith("track/") && T[r.slice(6)]) v.innerHTML = vTrack(r.slice(6));
   else v.innerHTML = (VIEWS[r] || VIEWS.home)();
   (AFTER[r.startsWith("track/")?"track":r]||(()=>{}))(r);
-  if (!REDUCED) { v.classList.remove("turn"); void v.offsetWidth; v.classList.add("turn"); }
-  if (go._n++) sfx("page");
+  const base = r.split("?")[0], turned = go._n++ && base !== go._last; go._last = base;
+  if (turned) { pageTurn(v); sfx("page"); }
   $$(".card.click,[data-jump]", v).forEach(c => { if (!c.hasAttribute("tabindex") && c.tagName!=="BUTTON" && c.tagName!=="A") { c.tabIndex=0; c.setAttribute("role","button"); } });
   $$("label:not([for])", v).forEach(l => { const n = l.nextElementSibling; if (n && n.id && /^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName) && !l.querySelector("input,select,textarea")) l.htmlFor = n.id; }); /* screen readers: name each field by the label above it */
   renderSide(); window.scrollTo(0,0);
@@ -222,6 +222,38 @@ function weekOf(pd, dateStr){ const d = pd.days.find(x=>x.date===dateStr); retur
 /* ---------------- views ---------------- */
 const VIEWS = {}, AFTER = {};
 
+/* ---- Feedback (no server: the tester sends it by WhatsApp, email or a form the owner sets in KK.feedbackForm) ---- */
+VIEWS.feedback = () => `<h1>💬 ${Lh("Send feedback","अपनी राय भेजें")}</h1>
+  <p class="muted">${Lh("Tell us what helped, what confused you and what broke. Nothing is sent automatically — you choose how to send it.","बताइए क्या काम आया, क्या उलझा और क्या टूटा। कुछ भी अपने-आप नहीं भेजा जाता — भेजने का तरीक़ा आप चुनते हैं।")}</p>
+  <div class="card" style="max-width:720px">
+   <label for="fbr">${Lh("How much does this app feel made for you? (1–5)","यह ऐप कितना आपके लिए बना लगता है? (1–5)")}</label>
+   <div class="tabs" id="fbr" role="radiogroup">${[1,2,3,4,5].map(n=>`<button type="button" data-fbr="${n}" role="radio" aria-checked="false">${"⭐".repeat(n)}</button>`).join("")}</div>
+   <label for="fbg">${Lh("What helped you most?","सबसे ज़्यादा क्या काम आया?")}</label><textarea id="fbg" rows="3"></textarea>
+   <label for="fbc">${Lh("What confused you or felt off?","क्या उलझाने वाला या अटपटा लगा?")}</label><textarea id="fbc" rows="3"></textarea>
+   <label for="fbb">${Lh("Did anything break? (page, button, what you did)","क्या कुछ टूटा? (पेज, बटन, आपने क्या किया)")}</label><textarea id="fbb" rows="3"></textarea>
+   <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button class="btn pri" id="fbw" type="button">🟢 ${Lh("Send on WhatsApp","WhatsApp पर भेजें")}</button>
+    <button class="btn" id="fbm" type="button">✉️ ${Lh("Send by email","ईमेल से भेजें")}</button>
+    <button class="btn ghost" id="fbcpy" type="button">📋 ${Lh("Copy text","टेक्स्ट कॉपी करें")}</button>
+    ${KK.feedbackForm?`<a class="btn ghost" href="${esc(KK.feedbackForm)}" target="_blank" rel="noopener">📝 ${Lh("Open feedback form","फ़ीडबैक फ़ॉर्म खोलें")} ↗</a>`:""}</div>
+   <p class="tiny muted" style="margin-top:10px">${Lh("The message includes your device type and the app's page count, nothing else — not your writing.","संदेश में सिर्फ़ आपके डिवाइस का प्रकार और ऐप की जानकारी होती है — आपका लेखन नहीं।")}</p></div>`;
+AFTER.feedback = () => {
+  let rate = 0;
+  $$("[data-fbr]").forEach(b => b.onclick = () => { rate = +b.dataset.fbr; $$("[data-fbr]").forEach(x => { const on = +x.dataset.fbr === rate; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); }); });
+  const text = () => [`Kagaz Qalam Dawaat — feedback`, `Feels made for me: ${rate||"-"}/5`, `Helped: ${$("#fbg").value.trim()||"-"}`, `Confusing / off: ${$("#fbc").value.trim()||"-"}`, `Broke: ${$("#fbb").value.trim()||"-"}`,
+    `Language: ${S.lang} · Writer type: ${S.compass?S.compass.type:"-"} · Device: ${/iPhone|iPad/.test(navigator.userAgent)?"iPhone/iPad":/Android/.test(navigator.userAgent)?"Android":"Computer"} · ${innerWidth}px`].join("\n");
+  $("#fbw").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(text()), "_blank", "noopener");
+  $("#fbm").onclick = () => { location.href = "mailto:?subject=" + encodeURIComponent("Kagaz Qalam Dawaat feedback") + "&body=" + encodeURIComponent(text()); };
+  $("#fbcpy").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(() => toast(Lh("Copied","कॉपी हो गया")), () => toast(Lh("Select and copy the text manually","टेक्स्ट ख़ुद चुनकर कॉपी करें"))); };
+};
+function backupNow(){ S.lastBackup = today(); saveNow(); download(`kagaz-qalam-dawaat-backup-${today()}.json`, JSON.stringify(S,null,1), "application/json"); toast(Lh("Backup saved to your Downloads","बैकअप आपके डाउनलोड में सेव हो गया")); }
+if (!S.firstDay) S.firstDay = today();
+function backupNudge(){
+  const old = S.firstDay <= ymd(addDays(new Date(), -3)), stale = !S.lastBackup || S.lastBackup <= ymd(addDays(new Date(), -14));
+  if (!old || !stale || !(S.xp > 0) || S.ticks["nudge:"+today()]) return "";
+  return `<div class="card" id="bkn" style="margin:14px 0;border-left:4px solid var(--gold)"><div class="row between" style="gap:10px;flex-wrap:wrap"><div><b>💾 ${Lh("Keep your progress safe","अपनी प्रगति सुरक्षित रखें")}</b><p class="small muted" style="margin:4px 0 0">${Lh("Everything you write here lives only in this browser on this device. Clearing browser data or changing phones will erase it. A backup file takes one tap.","यहाँ लिखा सब कुछ सिर्फ़ इसी डिवाइस के इसी ब्राउज़र में रहता है। ब्राउज़र का डेटा साफ़ करने या फ़ोन बदलने पर यह मिट जाएगा। बैकअप फ़ाइल बस एक टैप में बनती है।")}</p></div>
+   <div class="row" style="gap:6px"><button class="btn sm pri" id="bknGo" type="button">⬇️ ${Lh("Back up now","अभी बैकअप लें")}</button><button class="btn sm ghost" id="bknNo" type="button">${Lh("Later","बाद में")}</button></div></div></div>`;
+}
 VIEWS.home = () => {
   const {cur} = level(); const sp = dayLine(dayIndex());
   const pd = planData(); const td = pd && pd.days.find(d=>d.date===today());
@@ -239,6 +271,7 @@ VIEWS.home = () => {
     <div><div class="emb" id="heroEmb" title="${HI?"फिर से खोलें":"Open the story again"}">${emblemNow()}</div>
     <div class="emb-cap">${HI?`${doneLessons()}/${totalLessons()} पाठ · आसमान में ${Math.min(KK.emblemStars,2+(S.streak.count||0))} तारे · टैप करके कहानी फिर खोलें`:`${doneLessons()}/${totalLessons()} modules · ${Math.min(KK.emblemStars,2+(S.streak.count||0))} stars in your sky · tap to reopen the story`}</div></div>
   </section>
+  ${backupNudge()}
   <div class="grid g4" style="margin-top:16px">
     <div class="card"><div class="muted small">XP</div><div class="stat">${S.xp}</div></div>
     <div class="card"><div class="muted small">Day streak</div><div class="stat">🔥 ${S.streak.count||0}</div></div>
@@ -276,7 +309,8 @@ VIEWS.home = () => {
   </div>`;
 };
 
-AFTER.home = () => { $$("[data-hgd]").forEach(i => i.onchange = () => { goalTick(+i.dataset.hgd, i.checked); go(); }); const h = $("#heroEmb"); if (h) h.onclick = () => { const e = $(".kq-emblem", h); e.classList.remove("play"); void e.getBoundingClientRect(); e.classList.add("play"); }; };
+AFTER.home = () => { const bg = $("#bknGo"); if (bg) { bg.onclick = () => { backupNow(); $("#bkn").remove(); }; $("#bknNo").onclick = () => { S.ticks["nudge:"+today()] = true; save(); $("#bkn").remove(); }; }
+  $$("[data-hgd]").forEach(i => i.onchange = () => { goalTick(+i.dataset.hgd, i.checked); go(); }); const h = $("#heroEmb"); if (h) h.onclick = () => { const e = $(".kq-emblem", h); e.classList.remove("play"); void e.getBoundingClientRect(); e.classList.add("play"); }; };
 /* ---- track ---- */
 function vTrack(id){
   if (T[id].mods) return vModTrack(id);
@@ -705,6 +739,7 @@ VIEWS.me = () => {
   <div class="grid g2" style="margin-top:12px">
    <div class="card"><h3>Profile</h3><label>Your name</label><input type="text" id="mname" value="${esc(S.name)}">
     <label>Theme</label><div class="tabs"><button data-th="light" class="${S.theme==="light"?"on":""}">📜 Kagaz (paper)</button><button data-th="dark" class="${S.theme==="dark"?"on":""}">🌙 Raat (night)</button></div>
+    <label>${Lh("App icon","ऐप का निशान")}</label><div class="tabs">${Object.entries(KK.marks).map(([k,v])=>`<button data-mark="${k}" class="${(S.mark||"a")===k?"on":""}" aria-label="${Lh(v[0],v[1])}"><img src="${KK.markSrc[k]}" alt="" style="width:22px;height:22px;vertical-align:middle;margin-right:6px">${Lh(v[0],v[1])}</button>`).join("")}</div>
     <label>Language</label><div class="tabs"><button data-lang2="en" class="${S.lang==="en"?"on":""}">English</button><button data-lang2="hi" class="${S.lang==="hi"?"on":""}">हिन्दी</button></div>
     <label>${HI?"ऐप पढ़ने का फ़ॉन्ट":"App reading font"}</label><select id="mread"><option value="default" ${S.font.read==="default"?"selected":""}>${HI?"डिफ़ॉल्ट (ऐप का अपना)":"Default (app style)"}</option>${FONTS.filter(f=>!RTL_FONTS.includes(f[0])&&f[0]!=="kalam"&&f[0]!=="courier").map(f=>`<option value="${f[0]}" ${S.font.read===f[0]?"selected":""}>${esc(f[1])} — ${esc(fnote(f))}</option>`).join("")}</select>
     <label>${HI?"लेखन-ख़ानों का फ़ॉन्ट (अभ्यास, बीट बोर्ड, स्प्रिंट)":"Font for writing boxes (exercises, Beat Board, sprints)"}</label><select id="mwrap">${fontOptions(S.font.wrap||"lora")}</select>
@@ -738,10 +773,11 @@ AFTER.me = () => {
   $("#fxt").onclick = () => { sfx("intro"); setTimeout(()=>buzz([20,60,20]), 300); };
   const mc = $("#mcmp"); if (mc && S.compass) mc.onclick = e => { e.preventDefault(); CP = {i:0, a:{why:S.compass.why.slice(), what:S.compass.what.slice(), stage:S.compass.stage, time:S.compass.time, lang:S.compass.lang}}; location.hash = "#/compass"; };
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme=b.dataset.th; save(); go(); });
+  $$("[data-mark]").forEach(b => b.onclick = () => { S.mark=b.dataset.mark; save(); const bi=$(".brand .kq-icon"); if (bi) bi.outerHTML = KK.iconOf(S.mark); go(); });
   $("#mread").onchange = e => { S.font.read=e.target.value; save(); applyFonts(); };
   $("#mwrap").onchange = e => { S.font.wrap=e.target.value; save(); applyFonts(); };
   $$("[data-lang2]").forEach(b => b.onclick = () => { if (b.dataset.lang2!==S.lang) setLang(b.dataset.lang2); });
-  $("#mexp").onclick = () => download(`kagaz-qalam-dawaat-backup-${today()}.json`, JSON.stringify(S,null,1), "application/json");
+  $("#mexp").onclick = backupNow;
   $("#mimp").onchange = e => { const f=e.target.files[0]; if(!f) return; e.target.value=""; f.text().then(t=>{ let d;
     try { d = JSON.parse(t); } catch(err){ d = null; }
     const ok = d && typeof d==="object" && !Array.isArray(d) && typeof d.xp==="number" && d.done && typeof d.done==="object" && !Array.isArray(d.done) && (d.ex==null || typeof d.ex==="object");
@@ -902,7 +938,7 @@ function brandStory(){
    <div class="grid" style="margin-top:12px;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${C.map(c=>`<div class="card" style="margin:0"><div class="row" style="gap:8px;align-items:center"><span style="font-size:1.6rem">${c[0]}</span><div><b>${c[1]}</b> <span class="tiny muted">· ${c[2]}</span></div></div><p class="small" style="margin:8px 0 6px">${c[3]}</p><p class="tiny muted" style="margin:0">✨ ${c[4]}</p></div>`).join("")}</div>
    ${outro}</div>`;
 }
-const LOGO = KK.icon;
+const LOGO = KK.iconOf(S.mark || "a");
 
 /* ---- grow: forms academy ---- */
 let FF = {c:"", q:""};
@@ -1068,16 +1104,34 @@ function rustle(t0, dur, g){ const c = ac(); if (!c || c.state !== "running") re
   for (let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/n, 2);
   const src = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(), t = c.currentTime + t0; src.buffer = b; f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = 0.7;
   v.gain.value = (g||0.08) * FX().vol; src.connect(f).connect(v).connect(c.destination); src.start(t); }
+function flip(t0, dur, g){ const c = ac(); if (!c || c.state !== "running") return; const n = Math.floor(c.sampleRate*dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i=0;i<n;i++) { const u = i/n; d[i] = (Math.random()*2-1) * Math.sin(Math.PI*u) * (0.6 + 0.4*Math.sin(u*38)); }  /* papery flutter */
+  const src = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(), t = c.currentTime + t0; src.buffer = b;
+  f.type = "bandpass"; f.Q.value = 0.9; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(4200, t + dur*0.55); f.frequency.exponentialRampToValueAtTime(1500, t + dur);
+  v.gain.value = (g||0.07) * FX().vol; src.connect(f).connect(v).connect(c.destination); src.start(t); }
 function buzz(p){ if (FX().haptic && navigator.vibrate) try { navigator.vibrate(p); } catch(e){} }
 const SFX = {
   tap:   () => { tone(1320, 0, 0.09, "sine", 0.05, 760); buzz(8); },                       /* a nib touching ink: tiny "plip" */
-  page:  () => { rustle(0, 0.22, 0.05); },                                                   /* a page turning */
+  page:  () => { flip(0, 0.32, 0.07); rustle(0.30, 0.08, 0.035); buzz(6); },                /* a page turning: swish, then the leaf settles */
   xp:    () => { tone(988, 0, 0.16, "triangle", 0.07); tone(1480, 0.09, 0.26, "sine", 0.06); buzz([10,40,14]); },  /* Sitara twinkles */
   intro: () => { rustle(0, 0.45, 0.06); [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f, 0.5+i*0.16, 1.4, "sine", 0.05)); }, /* the book opens, a soft chime rises */
   level: () => { [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f, i*0.11, 0.9, "triangle", 0.06)); buzz([20,60,20,60,40]); },
   ok:    () => { tone(784, 0, 0.12, "sine", 0.06); tone(1175, 0.08, 0.2, "sine", 0.06); buzz(12); },
   no:    () => { tone(330, 0, 0.18, "sine", 0.06, 262); buzz([30,50,30]); }
 };
+/* a page of the book turning: a paper leaf lifts from the right edge and swings over the spine (left) */
+function pageTurn(v){
+  if (REDUCED) return;
+  v.classList.remove("turn"); void v.offsetWidth; v.classList.add("turn");
+  const r = v.getBoundingClientRect(), top = Math.max(r.top, 0), h = Math.min(innerHeight, r.bottom) - top;
+  if (h < 80) return;
+  $$(".kq-leaf").forEach(x => x.remove());
+  const leaf = document.createElement("div"); leaf.className = "kq-leaf"; leaf.setAttribute("aria-hidden", "true");
+  Object.assign(leaf.style, {left: r.left + "px", top: top + "px", width: r.width + "px", height: h + "px"});
+  leaf.innerHTML = '<i class="kq-leaf-face"></i><i class="kq-leaf-shade"></i>';
+  document.body.append(leaf);
+  setTimeout(() => leaf.remove(), 760);
+}
 function sfx(k){ try { SFX[k] && SFX[k](); } catch(e){} }
 /* browsers only allow sound after the first tap or key: unlock then */
 ["pointerdown","keydown"].forEach(ev => document.addEventListener(ev, () => { if (FX().sound) ac(); }, {once:true, passive:true}));
@@ -1699,7 +1753,7 @@ AFTER.top100 = () => {
 };
 
 /* ---------------- boot ---------------- */
-$("#brandIcon").outerHTML = KK.icon;
+$("#brandIcon").outerHTML = KK.iconOf(S.mark || "a");
 go(); saathiInit(); translate(document.body);
 let introShown = false;
 try { if (!sessionStorage.getItem("kq.intro")) { sessionStorage.setItem("kq.intro","1"); introShown = !REDUCED; showIntro(); } } catch(e) {}
@@ -1719,5 +1773,13 @@ function welcome(){
 }
 if (FRESH && !S.welcomed) setTimeout(welcome, introShown ? 3900 : 300);
 $("#skip").onclick = e => { e.preventDefault(); const v=$("#view"); v.focus(); v.scrollIntoView(); };
-if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  const firstInstall = !navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    const w = reg.installing; if (!w || !firstInstall) return;
+    /* first visit: the whole app (~3 MB) is being saved for offline use — say so, then confirm */
+    setTimeout(() => { if (w.state !== "activated") toast(Lh("Saving the app for offline use… keep this page open for a moment (Wi-Fi is best).","ऐप ऑफ़लाइन इस्तेमाल के लिए सेव हो रहा है… पेज थोड़ी देर खुला रखें (Wi-Fi सबसे अच्छा)।")); }, 2500);
+    w.addEventListener("statechange", () => { if (w.state === "activated") toast(Lh("✓ Ready offline — the app now works without internet.","✓ ऑफ़लाइन तैयार — अब ऐप बिना इंटरनेट के चलेगा।")); });
+  }).catch(()=>{});
+}
 })();

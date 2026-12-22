@@ -152,3 +152,10 @@ Every English change above has a matching Hindi change. Validator: `check.js nov
 ## Follow-up pass
 
 0 searches spent on this track (the shared cap went to the higher-risk Language Lens items). The ten items in "Still pending" above are standard readings of very well-known books and remain pending; no changes.
+
+## Fourth pass (web-checked, 2 searches)
+
+- Gatsby green light at the end of Daisy's dock as a symbol of Gatsby's longing: CONFIRMED (https://www.sparknotes.com/lit/Gatsby/central-idea-essay/what-does-the-green-light-mean/).
+- Palace of Illusions (Draupadi's retelling), Catch-22 circular logic, Mockingbird/Scout, A Suitable Boy's Hindustani-flavoured dialogue: searches did not return direct confirmation; they are standard readings, no exact figures or quotes, left unchanged and still PENDING.
+- Content softening (violence/sensitive topics), EN and HI both: Godfather restaurant scene now "carry out the plan he agreed with Sollozzo and McCluskey" (was "kill"); Da Vinci Code "murder in the Louvre" -> "mystery at the Louvre"; Christie "murderer" -> "culprit"; Hills Like White Elephants "(an abortion)" -> "a hard decision".
+- Remaining PENDING (interpretive, low risk): Catcher, Les Misérables, Catch-22, Mockingbird, Jane Eyre, Around the World in Eighty Days, Palace of Illusions, Harry Potter dialogue voices, A Suitable Boy dialogue.
