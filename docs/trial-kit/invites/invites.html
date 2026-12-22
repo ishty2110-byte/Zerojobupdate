@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trial invites P01–P12 · Kagaz Qalam Dawaat</title>
+<style>
+:root{--n:#0f1a3a;--c:#16224a;--g:#d4a94a;--p:#f4ead3;--m:#a9b3d1}
+*{box-sizing:border-box}body{margin:0;background:var(--n);color:var(--p);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+header{padding:20px 16px 8px;max-width:760px;margin:auto}h1{color:var(--g);font-size:1.4rem;margin:0 0 6px}header p{color:var(--m);margin:4px 0;font-size:.92rem}
+.lang{display:flex;gap:8px;margin:12px 0}.lang button{flex:1}
+main{max-width:760px;margin:auto;padding:0 12px 40px}
+.card{background:var(--c);border:1px solid #2a3870;border-radius:14px;padding:14px;margin:12px 0}
+.top{display:flex;gap:10px;align-items:center}.code{font-weight:700;color:var(--g);font-size:1.15rem;min-width:44px}
+input{flex:1;min-width:0;background:#0c1531;border:1px solid #33427d;color:var(--p);border-radius:10px;padding:10px;font-size:16px}
+pre{white-space:pre-wrap;word-break:break-word;background:#0c1531;border-radius:10px;padding:12px;margin:10px 0;font:inherit;font-size:.95rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button,a.btn{min-height:42px;border-radius:999px;border:1px solid var(--g);background:transparent;color:var(--p);padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.on,.pri{background:linear-gradient(135deg,#e9c46a,#b8862f);color:#1b1405;border-color:transparent}
+.done{color:#9fe0a6;font-size:.9rem;margin-left:4px}
+</style></head><body>
+<header><h1>✉️ Trial invites · P01–P12</h1>
+<p>Type each person's name, choose the language, then tap <b>Copy</b> (paste into their WhatsApp chat) or <b>Open in WhatsApp</b> (pick their chat). Names stay only in this browser.</p>
+<div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="hi">हिंदी</button><button data-l="hg">Hinglish</button></div></header>
+<main id="list"></main>
+<script>
+const T={"en": "Hi {n}! I've built a free app to learn writing (stories, scripts, poems, reels and more) in Hindi and English. It's called Kagaz Qalam Dawaat.\nWould you try it for 2 weeks and tell me honestly what works and what doesn't? About 15 minutes a day for 14 days, on your phone or laptop. Free, no sign-up. There's a small thank-you gift at the end.\nYour personal link: {l}\nIf you're in, just reply \"Yes\" and I'll send a short note and the day-by-day card.", "hi": "नमस्ते {n}! मैंने लिखना सीखने का एक मुफ़्त ऐप बनाया है: कहानी, स्क्रिप्ट, कविता, रील और बहुत कुछ, हिंदी और अंग्रेज़ी में। नाम है काग़ज़ क़लम दवात।\nक्या आप इसे 2 हफ़्ते चलाकर ईमानदारी से बताएँगे कि क्या अच्छा लगा और क्या नहीं? रोज़ बस 15 मिनट, 14 दिन, फ़ोन या लैपटॉप पर। मुफ़्त है, कोई साइन-अप नहीं। आख़िर में धन्यवाद का एक छोटा-सा तोहफ़ा भी।\nआपका अपना लिंक: {l}\nमन हो तो बस \"हाँ\" लिख दीजिए, फिर आपको एक छोटा नोट और रोज़ का कार्ड मिल जाएगा।", "hg": "Hi {n}! Maine likhna seekhne ka ek free app banaya hai: kahani, script, poetry, reels sab kuch, Hindi aur English mein. Naam hai Kagaz Qalam Dawaat.\nKya aap ise 2 hafte try karke honestly bataoge kya achha laga aur kya nahi? Roz bas 15 minute, 14 din, phone ya laptop pe. Free hai, koi sign-up nahi. End mein ek chhota sa thank-you gift bhi.\nAapka personal link: {l}\nInterested ho to bas \"Yes\" reply kar do, phir aapko ek chhota note aur day-wise card mil jayega."}, CODES=["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12"], L=c=>"https://kagaz-qalam-dawaat.netlify.app/#/trial?code="+c;
+let lang=localStorage.getItem("inv.lang")||"en"; const names=JSON.parse(localStorage.getItem("inv.names")||"{}");
+const msg=c=>{const n=(names[c]||"").trim()||(lang==="hi"?"[नाम]":"[Name]");return T[lang].replace("{n}",n).replace("{l}",L(c));};
+function draw(){document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+ document.getElementById("list").innerHTML=CODES.map(c=>`<section class="card"><div class="top"><span class="code">${c}</span><input data-c="${c}" placeholder="Name of tester ${c}" value="${(names[c]||"").replace(/"/g,"&quot;")}" aria-label="Name for ${c}"></div><pre id="m${c}"></pre><div class="row"><button class="pri" data-copy="${c}">Copy</button><a class="btn" id="w${c}" target="_blank" rel="noopener">Open in WhatsApp</a><span class="done" id="d${c}"></span></div></section>`).join("");
+ CODES.forEach(fill);}
+function fill(c){const t=msg(c);document.getElementById("m"+c).textContent=t;document.getElementById("w"+c).href="https://wa.me/?text="+encodeURIComponent(t);}
+document.addEventListener("input",e=>{const c=e.target.dataset.c;if(!c)return;names[c]=e.target.value;localStorage.setItem("inv.names",JSON.stringify(names));fill(c);});
+document.addEventListener("click",async e=>{const l=e.target.dataset.l;if(l){lang=l;localStorage.setItem("inv.lang",l);draw();return;}
+ const c=e.target.dataset.copy;if(c){const t=msg(c);try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById("m"+c));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");}
+ document.getElementById("d"+c).textContent="✓ copied";setTimeout(()=>document.getElementById("d"+c).textContent="",2000);}});
+draw();
+</script></body></html>
